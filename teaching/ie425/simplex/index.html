@@ -66,7 +66,9 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <dd>Two BFSs whose sets of non-basic variables differ in exactly one variable. Moving between them, one non-basic variable enters the basis and one basic variable leaves it.</dd>
 <dt>Degenerate BFS</dt>
 <dd>A BFS in which some basic variable equals 0 (more than \(n\) variables are zero).</dd>
-</dl><div class="tw"><table class="cp">
+</dl>
+<p>Figure 1 shows every basic solution of the running example, and the table lists their values.</p>
+<div class="sbs"><div class="fig"><svg width="306" height="318" viewBox="0 0 306 318" class="plot" role="img" aria-label="Basic solutions of the running example"><polygon points="62.0,294.4 178.0,294.4 178.0,207.4 120.0,120.4 62.0,120.4" class="fr"/><line x1="178.0" y1="294.4" x2="178.0" y2="21.8" style="stroke:#9a9a9a"/><line x1="62.0" y1="120.4" x2="270.8" y2="120.4" style="stroke:#9a9a9a"/><line x1="62.0" y1="33.4" x2="236.0" y2="294.4" style="stroke:#9a9a9a"/><text x="178.0" y="16.8" class="m" style="fill:#666">x<tspan baseline-shift="sub" font-size="9">1</tspan> = 4</text><text x="270.8" y="114.4" class="e" style="fill:#666">2x<tspan baseline-shift="sub" font-size="9">2</tspan> = 12</text><text x="220.2" y="262.5" style="fill:#666">3x<tspan baseline-shift="sub" font-size="9">1</tspan> + 2x<tspan baseline-shift="sub" font-size="9">2</tspan> = 18</text><line x1="62.0" y1="294.4" x2="276.6" y2="294.4" class="ax"/><line x1="62.0" y1="294.4" x2="62.0" y2="16.0" class="ax"/><text x="120.0" y="308.4" class="m">2</text><text x="178.0" y="308.4" class="m">4</text><text x="236.0" y="308.4" class="m">6</text><text x="57.0" y="240.4" class="e">2</text><text x="57.0" y="182.4" class="e">4</text><text x="57.0" y="124.4" class="e">6</text><text x="57.0" y="66.4" class="e">8</text><text x="280.6" y="298.4">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="58.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="62.0" cy="294.4" r="3.6" style="fill:#c8462b"/><circle cx="62.0" cy="120.4" r="3.6" style="fill:#c8462b"/><circle cx="178.0" cy="207.4" r="3.6" style="fill:#c8462b"/><circle cx="178.0" cy="294.4" r="3.6" style="fill:#c8462b"/><circle cx="120.0" cy="120.4" r="5" style="fill:#c8462b"/><circle cx="62.0" cy="33.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><circle cx="178.0" cy="120.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><circle cx="236.0" cy="294.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><text x="54.0" y="298.4" class="e">(0, 0)</text><text x="45.0" y="124.4" class="e">(0, 6)</text><text x="185.0" y="211.4">(4, 3)</text><text x="172.0" y="287.4" class="e">(4, 0)</text><text x="54.0" y="37.4" class="e">(0, 9)</text><text x="184.0" y="113.4">(4, 6)</text><text x="243.0" y="288.4">(6, 0)</text><text x="106.0" y="98.4" class="e" style="fill:#c8462b;font-weight:bold">optimal</text><text x="106.0" y="112.4" class="e" style="fill:#c8462b;font-weight:bold">(2, 6)</text><circle cx="193.9" cy="27.6" r="3.6" style="fill:#c8462b"/><text x="202.9" y="31.6">BFS</text><circle cx="193.9" cy="44.6" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><text x="202.9" y="48.6">basic, infeasible</text></svg></div><div class="tw"><table class="cp">
 <tr><th class="l">Corner \((x_1, x_2)\)</th><th>Non-basic</th><th>\((x_1, x_2, x_3, x_4, x_5)\)</th><th>Type</th></tr>
 <tr><td class="l">\((0, 0)\)</td><td>\(x_1, x_2\)</td><td>\((0, 0, 4, 12, 18)\)</td><td>BFS</td></tr>
 <tr><td class="l">\((0, 6)\)</td><td>\(x_1, x_4\)</td><td>\((0, 6, 4, 0, 6)\)</td><td>BFS</td></tr>
@@ -76,7 +78,8 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <tr><td class="l">\((0, 9)\)</td><td>\(x_1, x_5\)</td><td>\((0, 9, 4, -6, 0)\)</td><td>Basic, infeasible</td></tr>
 <tr><td class="l">\((4, 6)\)</td><td>\(x_3, x_4\)</td><td>\((4, 6, 0, 0, -6)\)</td><td>Basic, infeasible</td></tr>
 <tr><td class="l">\((6, 0)\)</td><td>\(x_2, x_5\)</td><td>\((6, 0, -2, 12, 0)\)</td><td>Basic, infeasible</td></tr>
-</table></div>
+</table></div></div>
+<p class="cap">Figure 1. Basic solutions of the running example. The five filled points are the BFSs (the corners of the feasible region); the three hollow points are basic solutions that violate a constraint.</p>
 <p>Not every choice of non-basic variables gives a basic solution: with \(x_1\) and \(x_3\) non-basic, the first equation becomes <span class="nw">\(0 = 4\).</span> The BFSs \((0, 0, 4, 12, 18)\) and \((0, 6, 4, 0, 6)\) are adjacent: \(x_1\) stays non-basic, \(x_2\) enters the basis, and \(x_4\) leaves.</p>
 <h2>The Algebra of an Iteration</h2>
 <p>Write the objective as equation (0), <span class="nw">\(Z - 3x_1 - 5x_2 = 0\),</span> above the three constraint equations. At the origin, the slack variables are basic and the system is already solved for them: <span class="nw">\(x_3 = 4\),</span> <span class="nw">\(x_4 = 12\),</span> <span class="nw">\(x_5 = 18\),</span> <span class="nw">\(Z = 0\).</span></p>
@@ -91,30 +94,63 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <dd>Use Gaussian elimination to make the entering variable&rsquo;s column a unit column with its 1 in the leaving variable&rsquo;s row: divide equation (2) by 2, then add 5 times the new equation (2) to equation (0) and subtract 2 times it from equation (3). The new system is solved for the new basis <span class="nw">\(\{x_2, x_3, x_5\}\).</span></dd>
 </dl>
 <p>After the pivot, equation (0) reads <span class="nw">\(Z - 3x_1 + \tfrac{5}{2}x_4 = 30\).</span> The coefficient of \(x_1\) is still negative, so the method continues. The coefficients in equation (0) are the rates at which \(Z\) would change if each non-basic variable were increased, and at the optimum they show why no move helps: <span class="nw">\(Z = 36 - \tfrac{3}{2}x_4 - x_5\).</span></p>
+<h2>The Algorithm at a Glance</h2>
+<p>Figure 2 puts the steps together. Each pass through the loop is one iteration: one variable enters the basis, one leaves, and the method moves to an adjacent corner point with a larger \(Z\) (or the same \(Z\) at a degenerate corner). Figure 3 shows the two iterations on the running example.</p>
+<div class="sbs"><div class="fig"><svg width="456" height="498" viewBox="0 0 456 498" class="flow" role="img" aria-label="Flowchart of the simplex method"><defs><marker id="fla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#444;stroke:none"/></marker></defs><rect x="40" y="8" width="270" height="56" rx="6" class="bx"/><text x="175.0" y="21.0" class="h">Initialization</text><text x="175.0" y="36.0">write the LP in augmented form;</text><text x="175.0" y="51.0">slacks are basic: start at the origin</text><line x1="175.0" y1="64.0" x2="175.0" y2="91.0" marker-end="url(#fla)"/><polygon points="175.0,92.0 310.0,132.0 175.0,172.0 40.0,132.0" class="dm"/><text x="175.0" y="118.0" class="h">Optimality test:</text><text x="175.0" y="132.0">is any coefficient</text><text x="175.0" y="146.0">in row (0) negative?</text><rect x="340" y="105" width="112" height="54" rx="6" class="ok"/><text x="396.0" y="117.0" class="h">Stop:</text><text x="396.0" y="132.0">the BFS is</text><text x="396.0" y="147.0">optimal</text><line x1="310.0" y1="132.0" x2="339.0" y2="132.0" marker-end="url(#fla)"/><text x="325.0" y="123" class="y">No</text><line x1="175.0" y1="172.0" x2="175.0" y2="197.0" marker-end="url(#fla)"/><text x="183.0" y="185.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="198" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="214.5" class="h">Step 1: entering variable</text><text x="175.0" y="229.5">most negative coefficient in row (0)</text><line x1="175.0" y1="246.0" x2="175.0" y2="271.0" marker-end="url(#fla)"/><polygon points="175.0,272.0 310.0,312.0 175.0,352.0 40.0,312.0" class="dm"/><text x="175.0" y="298.0">Is any entry in the</text><text x="175.0" y="312.0">entering column</text><text x="175.0" y="326.0">positive?</text><rect x="340" y="285" width="112" height="54" rx="6" class="bad"/><text x="396.0" y="297.0" class="h">Stop:</text><text x="396.0" y="312.0">Z is</text><text x="396.0" y="327.0">unbounded</text><line x1="310.0" y1="312.0" x2="339.0" y2="312.0" marker-end="url(#fla)"/><text x="325.0" y="303" class="y">No</text><line x1="175.0" y1="352.0" x2="175.0" y2="377.0" marker-end="url(#fla)"/><text x="183.0" y="365.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="378" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="394.5" class="h">Step 2: leaving variable</text><text x="175.0" y="409.5">minimum ratio: RHS &#247; positive entry</text><line x1="175.0" y1="426.0" x2="175.0" y2="449.0" marker-end="url(#fla)"/><rect x="40" y="450" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="466.5" class="h">Step 3: pivot</text><text x="175.0" y="481.5">Gaussian elimination gives the new BFS</text><polyline points="40,474 18,474 18,132 39,132" marker-end="url(#fla)"/><text x="10" y="303.0" class="y" transform="rotate(-90 10 303.0)">next iteration</text></svg></div><div class="fig"><svg width="271" height="283" viewBox="0 0 271 283" class="plot" role="img" aria-label="Path of the simplex method"><defs><marker id="spa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="56.0,259.6 172.0,259.6 172.0,172.6 114.0,85.6 56.0,85.6" class="fr" style="stroke:#7f95b5;stroke-width:1"/><line x1="56.0" y1="259.6" x2="241.6" y2="259.6" class="ax"/><line x1="56.0" y1="259.6" x2="56.0" y2="16.0" class="ax"/><text x="114.0" y="273.6" class="m">2</text><text x="172.0" y="273.6" class="m">4</text><text x="230.0" y="273.6" class="m">6</text><text x="51.0" y="205.6" class="e">2</text><text x="51.0" y="147.6" class="e">4</text><text x="51.0" y="89.6" class="e">6</text><text x="51.0" y="31.6" class="e">8</text><text x="245.6" y="263.6">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="52.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="172.0" cy="172.6" r="3" style="fill:#9a9a9a"/><circle cx="172.0" cy="259.6" r="3" style="fill:#9a9a9a"/><line x1="56.0" y1="253.6" x2="56.0" y2="93.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><line x1="62.0" y1="85.6" x2="106.0" y2="85.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><circle cx="56.0" cy="259.6" r="3.6" style="fill:#c8462b"/><circle cx="56.0" cy="85.6" r="3.6" style="fill:#c8462b"/><circle cx="114.0" cy="85.6" r="5" style="fill:#c8462b"/><text x="63.0" y="252.6" style="fill:#c8462b">Z = 0</text><text x="39.0" y="76.6" class="e" style="fill:#c8462b">Z = 30</text><text x="122.0" y="79.6" style="fill:#c8462b;font-weight:bold">Z = 36</text><text x="122.0" y="94.6" style="fill:#c8462b;font-weight:bold">optimal</text><text x="65.0" y="161.0" style="font-weight:bold">Iteration 1:</text><text x="65.0" y="176.0">x<tspan baseline-shift="sub" font-size="9">2</tspan> enters,</text><text x="65.0" y="191.0">x<tspan baseline-shift="sub" font-size="9">4</tspan> leaves</text><text x="111.1" y="34.9" class="m" style="font-weight:bold">Iteration 2:</text><text x="111.1" y="49.9" class="m">x<tspan baseline-shift="sub" font-size="9">1</tspan> enters, x<tspan baseline-shift="sub" font-size="9">5</tspan> leaves</text><text x="119.8" y="213.2" class="m" style="fill:#5a6f8f">feasible</text><text x="119.8" y="227.2" class="m" style="fill:#5a6f8f">region</text></svg></div></div>
+<p class="cap">Figure 2 (left). The simplex method for a maximization problem in standard form. Figure 3 (right). Its path on the running example: from \((0, 0)\) up the \(x_2\) axis to <span class="nw">\((0, 6)\),</span> then along the Plant 2 boundary to the optimum <span class="nw">\((2, 6)\).</span></p>
 <h2>The Simplex Tableau</h2>
-<p>The <b>tableau</b> keeps only the coefficients, one row per equation. The entering variable&rsquo;s column is shaded, and the <b>pivot element</b>, where it meets the leaving variable&rsquo;s row, is highlighted. Each tableau is obtained from the previous one by the pivot of Step 3.</p>
-<div class="tw"><table class="tab"><caption>Iteration 0. Basis <span class="nw">\(\{x_3, x_4, x_5\}\),</span> BFS <span class="nw">\((0, 0, 4, 12, 18)\),</span> <span class="nw">\(Z = 0\).</span> Entering \(x_2\) (most negative coefficient, \(-5\)); leaving \(x_4\) (minimum ratio 6).</caption>
+<p>The <b>tableau</b> keeps only the coefficients, one row per equation; each tableau is obtained from the previous one by the pivot of Step 3. Try each step yourself before opening it. Opening Step 1 shades the entering variable&rsquo;s column; opening Step 2 shows the ratio test and highlights the <b>pivot element</b>, where the entering column meets the leaving variable&rsquo;s row.</p>
+<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>&minus;3</td><td class="ec">&minus;5</td><td>0</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td>1</td><td class="ec">0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">&ndash;</td></tr>
 <tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>0</td><td class="pv">2</td><td>0</td><td>1</td><td>0</td><td class="r">12</td><td class="rt">\(12/2 = 6\) &larr; min</td></tr>
 <tr><td class="b">\(x_5\)</td><td>(3)</td><td>0</td><td>3</td><td class="ec">2</td><td>0</td><td>0</td><td>1</td><td class="r">18</td><td class="rt">\(18/2 = 9\)</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>Iteration 1. BFS <span class="nw">\((0, 6, 4, 0, 6)\),</span> <span class="nw">\(Z = 30\).</span> Entering \(x_1\) (coefficient \(-3\)); leaving \(x_5\) (minimum ratio 2).</caption>
+</table></div><div class="sx"><p><b>Iteration 0.</b> Basis <span class="nw">\(\{x_3, x_4, x_5\}\);</span> BFS <span class="nw">\((0, 0, 4, 12, 18)\),</span> the corner <span class="nw">\((0, 0)\);</span> <span class="nw">\(Z = 0\).</span></p>
+<details><summary>Optimality test</summary>
+<p>\(x_1\) and \(x_2\) have negative coefficients in row (0), so the BFS is not optimal.</p>
+</details>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_2\) enters: \(-5\) is the most negative coefficient.</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Ratios \(12/2 = 6\) and \(18/2 = 9\) (row 1 has a 0, so no ratio). The minimum is in row (2), so \(x_4\) leaves; the pivot element is 2.</p>
+</details>
+<details><summary>Step 3: pivot</summary>
+<p>Divide row (2) by 2; add 5 times the new row (2) to row (0); subtract 2 times it from row (3).</p>
+</details></div></div>
+<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec">&minus;3</td><td>0</td><td>0</td><td>\(\tfrac{5}{2}\)</td><td>0</td><td class="r">30</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td class="ec">1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">\(4/1 = 4\)</td></tr>
 <tr><td class="b">\(x_2\)</td><td>(2)</td><td>0</td><td class="ec">0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td><td class="rt">&ndash;</td></tr>
 <tr><td class="b">\(x_5\)</td><td>(3)</td><td>0</td><td class="pv">3</td><td>0</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">6</td><td class="rt">\(6/3 = 2\) &larr; min</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>Iteration 2. BFS <span class="nw">\((2, 6, 2, 0, 0)\),</span> <span class="nw">\(Z = 36\).</span> No negative coefficient in row (0): optimal.</caption>
-<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>1</td><td class="r">36</td></tr>
-<tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td></tr>
-<tr><td class="b">\(x_2\)</td><td>(2)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td></tr>
-<tr><td class="b">\(x_1\)</td><td>(3)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td></tr>
-</table></div>
-<p>The final tableau gives the optimal solution directly: the basic variables equal the right-hand sides (<span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> \(x_3 = 2\)), the non-basic ones are 0 (<span class="nw">\(x_4 = x_5 = 0\),</span> so Plants 2 and 3 are fully used), and <span class="nw">\(Z = 36\).</span></p>
+</table></div><div class="sx"><p><b>Iteration 1.</b> Basis <span class="nw">\(\{x_3, x_2, x_5\}\);</span> BFS <span class="nw">\((0, 6, 4, 0, 6)\),</span> the corner <span class="nw">\((0, 6)\);</span> <span class="nw">\(Z = 30\).</span></p>
+<details><summary>Optimality test</summary>
+<p>\(x_1\) still has a negative coefficient (\(-3\)), so the BFS is not optimal.</p>
+</details>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_1\) enters (\(-3\)).</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Ratios \(4/1 = 4\) and <span class="nw">\(6/3 = 2\).</span> The minimum is in row (3), so \(x_5\) leaves; the pivot element is 3.</p>
+</details>
+<details><summary>Step 3: pivot</summary>
+<p>Divide row (3) by 3; add 3 times the new row (3) to row (0); subtract it from row (1).</p>
+</details></div></div>
+<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
+<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>1</td><td class="r">36</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>(2)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>(3)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
+</table></div><div class="sx"><p><b>Iteration 2.</b> Basis <span class="nw">\(\{x_3, x_2, x_1\}\);</span> BFS <span class="nw">\((2, 6, 2, 0, 0)\),</span> the corner <span class="nw">\((2, 6)\);</span> <span class="nw">\(Z = 36\).</span></p>
+<details><summary>Optimality test</summary>
+<p>No coefficient in row (0) is negative, so this BFS is <b>optimal</b>.</p>
+</details>
+<details><summary>Reading the answer</summary>
+<p>The basic variables equal the right-hand sides (<span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> \(x_3 = 2\)), and the non-basic ones are 0 (<span class="nw">\(x_4 = x_5 = 0\):</span> Plants 2 and 3 are fully used).</p>
+</details></div></div>
 <h2>Special Cases</h2>
 <dl class="terms">
 <dt>Ties for the entering variable</dt>
@@ -126,29 +162,49 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <dt>Unbounded objective</dt>
 <dd>The entering variable&rsquo;s column has no positive coefficient, so the ratio test has no candidate: the entering variable can grow without limit while every basic variable stays non-negative, and <span class="nw">\(Z \to \infty\).</span></dd>
 </dl>
-<p><b>Example (multiple optima).</b> For \(\max Z = 3x_1 + 2x_2\) s.t. <span class="nw">\(6x_1 + 4x_2 \le 24\),</span> <span class="nw">\(10x_1 + 3x_2 \le 30\),</span> <span class="nw">\(x \ge 0\),</span> the simplex method reaches the optimal tableau below, where the non-basic \(x_4\) has coefficient 0 in row (0):</p>
-<div class="tw"><table class="tab"><caption>Optimal tableau: <span class="nw">\(x_1 = \tfrac{24}{11}\),</span> <span class="nw">\(x_2 = \tfrac{30}{11}\),</span> <span class="nw">\(Z = 12\).</span> The non-basic \(x_4\) has coefficient 0 in row (0).</caption>
-<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">RHS</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">12</td></tr>
-<tr><td class="b">\(x_2\)</td><td>(1)</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{5}{11}\)</td><td>\(-\tfrac{3}{11}\)</td><td class="r">\(\tfrac{30}{11}\)</td></tr>
-<tr><td class="b">\(x_1\)</td><td>(2)</td><td>0</td><td>1</td><td>0</td><td>\(-\tfrac{3}{22}\)</td><td>\(\tfrac{2}{11}\)</td><td class="r">\(\tfrac{24}{11}\)</td></tr>
-</table></div><div class="tw"><table class="tab"><caption>After pivoting \(x_4\) into the basis (in place of \(x_1\)): another optimal BFS, <span class="nw">\((0, 6, 0, 12)\),</span> with the same <span class="nw">\(Z = 12\).</span></caption>
-<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">RHS</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">12</td></tr>
-<tr><td class="b">\(x_2\)</td><td>(1)</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>1</td><td>\(\tfrac{1}{4}\)</td><td>0</td><td class="r">6</td></tr>
-<tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>\(\tfrac{11}{2}\)</td><td>0</td><td>\(-\tfrac{3}{4}\)</td><td>1</td><td class="r">12</td></tr>
-</table></div>
-<p><b>Example (unbounded).</b></p>
-<div class="tw"><table class="tab"><caption>Initial tableau for \(\max Z = x_1 + x_2\) s.t. <span class="nw">\(x_1 - x_2 \le 2\):</span> \(x_1\) enters, \(x_3\) leaves.</caption>
+<p><b>Example (multiple optima).</b> For \(\max Z = 3x_1 + 2x_2\) s.t. <span class="nw">\(6x_1 + 4x_2 \le 24\),</span> <span class="nw">\(10x_1 + 3x_2 \le 30\),</span> <span class="nw">\(x \ge 0\),</span> the simplex method reaches the optimal tableau below.</p>
+<div class="sbs q"><div class="tw"><table class="tab fx" style="width:497px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:41px"><col style="width:41px"><col style="width:41px"><col style="width:41px"><col style="width:50px"><col style="width:160px"></colgroup>
+<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">RHS</th><th>Ratio</th></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td class="ec">0</td><td class="r">12</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>(1)</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{5}{11}\)</td><td class="ec">\(-\tfrac{3}{11}\)</td><td class="r">\(\tfrac{30}{11}\)</td><td class="rt">&ndash;</td></tr>
+<tr><td class="b">\(x_1\)</td><td>(2)</td><td>0</td><td>1</td><td>0</td><td>\(-\tfrac{3}{22}\)</td><td class="pv">\(\tfrac{2}{11}\)</td><td class="r">\(\tfrac{24}{11}\)</td><td class="rt">\(\tfrac{24}{11}/\tfrac{2}{11} = 12\) &larr; min</td></tr>
+</table></div><div class="sx"><p><b>Optimal tableau.</b> Basis <span class="nw">\(\{x_2, x_1\}\);</span> BFS <span class="nw">\((\tfrac{24}{11}, \tfrac{30}{11}, 0, 0)\);</span> <span class="nw">\(Z = 12\).</span></p>
+<details><summary>Optimality test</summary>
+<p>No coefficient in row (0) is negative, so this BFS is optimal.</p>
+</details>
+<details class="s1 s2"><summary>Is it the only optimal solution?</summary>
+<p>No. The non-basic \(x_4\) has coefficient 0 in row (0), so increasing it does not change <span class="nw">\(Z\).</span> Pivot it in: the only positive entry in its column is in row (2) (ratio 12), so \(x_1\) leaves.</p>
+</details></div></div><div class="sbs q"><div class="tw"><table class="tab fx" style="width:497px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:41px"><col style="width:41px"><col style="width:41px"><col style="width:41px"><col style="width:50px"><col style="width:160px"></colgroup>
+<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">RHS</th><th>Ratio</th></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">12</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>(1)</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>1</td><td>\(\tfrac{1}{4}\)</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>\(\tfrac{11}{2}\)</td><td>0</td><td>\(-\tfrac{3}{4}\)</td><td>1</td><td class="r">12</td><td class="rt"></td></tr>
+</table></div><div class="sx"><p><b>After the pivot.</b> Basis <span class="nw">\(\{x_2, x_4\}\);</span> BFS <span class="nw">\((0, 6, 0, 12)\);</span> <span class="nw">\(Z = 12\).</span></p>
+<details><summary>What does this tableau show?</summary>
+<p>Another optimal solution with the same <span class="nw">\(Z\).</span> Now the non-basic \(x_1\) has coefficient 0 in row (0), and pivoting it back in returns to the first tableau. Every point on the edge between \((\tfrac{24}{11}, \tfrac{30}{11})\) and \((0, 6)\) is optimal.</p>
+</details></div></div>
+<p><b>Example (unbounded).</b> For \(\max Z = x_1 + x_2\) s.t. <span class="nw">\(x_1 - x_2 \le 2\),</span> <span class="nw">\(x \ge 0\):</span></p>
+<div class="sbs q"><div class="tw"><table class="tab fx" style="width:497px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:48px"><col style="width:48px"><col style="width:48px"><col style="width:50px"><col style="width:180px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec">&minus;1</td><td>&minus;1</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td class="pv">1</td><td>&minus;1</td><td>1</td><td class="r">2</td><td class="rt">\(2/1 = 2\) &larr; min</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>\(x_2\) should enter, but its column has no positive entry: no ratio, so \(Z\) is unbounded.</caption>
+</table></div><div class="sx"><p><b>Initial tableau.</b> Basis <span class="nw">\(\{x_3\}\);</span> BFS <span class="nw">\((0, 0, 2)\);</span> <span class="nw">\(Z = 0\).</span></p>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_1\) and \(x_2\) tie at <span class="nw">\(-1\);</span> break the tie arbitrarily: \(x_1\) enters.</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Only row (1) has a positive entry (ratio 2), so \(x_3\) leaves.</p>
+</details></div></div><div class="sbs q"><div class="tw"><table class="tab fx" style="width:497px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:48px"><col style="width:48px"><col style="width:48px"><col style="width:50px"><col style="width:180px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td class="ec">&minus;2</td><td>1</td><td class="r">2</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_1\)</td><td>(1)</td><td>0</td><td>1</td><td class="ec">&minus;1</td><td>1</td><td class="r">2</td><td class="rt">&ndash;</td></tr>
-</table></div>
+</table></div><div class="sx"><p><b>Iteration 1.</b> Basis <span class="nw">\(\{x_1\}\);</span> BFS <span class="nw">\((2, 0, 0)\);</span> <span class="nw">\(Z = 2\).</span></p>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_2\) enters (\(-2\)).</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Its column has no positive entry, so there is no ratio: \(x_2\) can grow without limit. With <span class="nw">\(x_3 = 0\),</span> \(x_1 = 2 + x_2\) and <span class="nw">\(Z = 2 + 2x_2 \to \infty\):</span> the objective is <b>unbounded</b>.</p>
+</details></div></div>
 <h2>Problems Not in Standard Form</h2>
 <p>The simplex method above assumes standard form (maximize, \(\le\) constraints with non-negative right-hand sides, non-negative variables), because then the origin is an obvious initial BFS. Other problems are first converted into an equivalent problem in a form the method can start from:</p>
 <div class="tw"><table class="cp">
@@ -161,39 +217,89 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <tr><td class="l">Equality constraint</td><td class="l">Add an artificial variable, which serves as the constraint&rsquo;s initial basic variable.</td></tr>
 </table></div>
 <p><b>The Big M method.</b> Artificial variables define a different, <i>artificial</i> problem whose origin is feasible. To force them back to zero, give each one a huge penalty in the objective: \(-M\bar{x}_i\) when maximizing, with \(M\) a very large positive number. Before starting, eliminate each artificial basic variable from row (0) by subtracting \(M\) times its row, so that the tableau is in <i>proper form</i>.</p>
-<p><b>Example.</b> Suppose Plant 3 in the running example must be used at full capacity: <span class="nw">\(3x_1 + 2x_2 = 18\).</span> The artificial problem is</p>
+<div class="sbs"><div class="sx wide"><p><b>Example.</b> Suppose Plant 3 in the running example must be used at full capacity: <span class="nw">\(3x_1 + 2x_2 = 18\).</span> Add an artificial variable \(\bar{x}_5\) to that equation and penalize it in the objective:</p>
 \[
-\max\; Z = 3x_1 + 5x_2 - M\bar{x}_5 \quad \text{s.t.} \quad x_1 + x_3 = 4, \quad 2x_2 + x_4 = 12, \quad 3x_1 + 2x_2 + \bar{x}_5 = 18, \quad x_1, x_2, x_3, x_4, \bar{x}_5 \ge 0.
+\begin{array}{l@{\quad}l}
+\max & Z = 3x_1 + 5x_2 - M\bar{x}_5 \\
+\text{s.t.} & x_1 + x_3 = 4 \\
+ & 2x_2 + x_4 = 12 \\
+ & 3x_1 + 2x_2 + \bar{x}_5 = 18 \\
+ & x_1, x_2, x_3, x_4, \bar{x}_5 \ge 0
+\end{array}
 \]
-<p>Row (0) starts as <span class="nw">\(Z - 3x_1 - 5x_2 + M\bar{x}_5 = 0\);</span> subtracting \(M\) times equation (3) gives <span class="nw">\(Z - (3M + 3)x_1 - (2M + 5)x_2 = -18M\).</span> The simplex method then visits <span class="nw">\((0, 0)\),</span> <span class="nw">\((4, 0)\),</span> <span class="nw">\((4, 3)\),</span> and <span class="nw">\((2, 6)\);</span> the first two are feasible only for the artificial problem, and from \((4, 3)\) on the path follows the real feasible region, which is the segment of \(3x_1 + 2x_2 = 18\) inside the other constraints.</p>
-<div class="tw"><table class="tab"><caption>Proper form: \(x_1\) enters (\(-3 - 3M\) is the most negative), \(x_3\) leaves. BFS <span class="nw">\((0, 0)\).</span></caption>
+<p>Row (0) starts as <span class="nw">\(Z - 3x_1 - 5x_2 + M\bar{x}_5 = 0\).</span> Subtracting \(M\) times equation (3) puts it in proper form: <span class="nw">\(Z - (3M + 3)x_1 - (2M + 5)x_2 = -18M\).</span></p>
+<p>The method then visits <span class="nw">\((0, 0)\),</span> <span class="nw">\((4, 0)\),</span> <span class="nw">\((4, 3)\),</span> and \((2, 6)\) (Figure 4). The first two points are feasible only for the artificial problem, where <span class="nw">\(\bar{x}_5 > 0\);</span> from \((4, 3)\) on, \(\bar{x}_5 = 0\) and the path stays on the original feasible region, the segment of <span class="nw">\(3x_1 + 2x_2 = 18\).</span></p></div><div class="fig"><svg width="311" height="289" viewBox="0 0 311 289" class="plot" role="img" aria-label="Path of the Big M method"><defs><marker id="bma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="50.0,265.4 166.0,265.4 166.0,178.4 108.0,91.4 50.0,91.4" class="fr" style="fill:#eceff3;stroke:#b5bcc6;stroke-width:1"/><line x1="108.0" y1="91.4" x2="166.0" y2="178.4" style="stroke:#224b8d;stroke-width:4.5;stroke-linecap:round"/><line x1="50.0" y1="265.4" x2="241.4" y2="265.4" class="ax"/><line x1="50.0" y1="265.4" x2="50.0" y2="16.0" class="ax"/><text x="108.0" y="279.4" class="m">2</text><text x="166.0" y="279.4" class="m">4</text><text x="224.0" y="279.4" class="m">6</text><text x="45.0" y="211.4" class="e">2</text><text x="45.0" y="153.4" class="e">4</text><text x="45.0" y="95.4" class="e">6</text><text x="45.0" y="37.4" class="e">8</text><text x="245.4" y="269.4">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="46.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><line x1="56.0" y1="265.4" x2="158.0" y2="265.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="166.0" y1="259.4" x2="166.0" y2="186.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="162.7" y1="173.4" x2="112.4" y2="98.1" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><circle cx="50.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="178.4" r="3.6" style="fill:#c8462b"/><circle cx="108.0" cy="91.4" r="5" style="fill:#c8462b"/><text x="108.0" y="257.4" class="m" style="fill:#c8462b;font-weight:bold">1</text><text x="156.0" y="225.9" class="m" style="fill:#c8462b;font-weight:bold">2</text><text x="148.0" y="128.9" class="m" style="fill:#c8462b;font-weight:bold">3</text><text x="57.0" y="258.4">(0, 0)</text><text x="173.0" y="258.4">(4, 0)</text><text x="175.0" y="182.4">(4, 3), Z = 27</text><text x="116.0" y="83.4" style="fill:#c8462b;font-weight:bold">(2, 6), Z = 36</text><rect x="139.7" y="21.6" width="14" height="11" style="fill:#eceff3;stroke:#b5bcc6"/><text x="158.7" y="31.6">artificial problem</text><line x1="139.7" y1="44.6" x2="153.7" y2="44.6" style="stroke:#224b8d;stroke-width:4.5"/><text x="158.7" y="48.6">original problem</text></svg></div></div>
+<p class="cap">Figure 4. The Big M path. The shaded region is feasible for the artificial problem; only the thick segment is feasible for the original problem.</p>
+<div class="sbs q"><div class="tw"><table class="tab fx bm" style="width:580px"><colgroup><col style="width:46px"><col style="width:36px"><col style="width:26px"><col style="width:70px"><col style="width:70px"><col style="width:62px"><col style="width:30px"><col style="width:60px"><col style="width:70px"><col style="width:110px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec">\(-3 - 3M\)</td><td>\(-5 - 2M\)</td><td>0</td><td>0</td><td>0</td><td class="r">\(-18M\)</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td class="pv">1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">\(4/1 = 4\) &larr; min</td></tr>
 <tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td class="ec">0</td><td>2</td><td>0</td><td>1</td><td>0</td><td class="r">12</td><td class="rt">&ndash;</td></tr>
 <tr><td class="b">\(\bar{x}_5\)</td><td>(3)</td><td>0</td><td class="ec">3</td><td>2</td><td>0</td><td>0</td><td>1</td><td class="r">18</td><td class="rt">\(18/3 = 6\)</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>\(x_2\) enters, \(\bar{x}_5\) leaves. BFS <span class="nw">\((4, 0)\).</span></caption>
+</table></div><div class="sx"><p><b>Iteration 0 (proper form).</b> Basis <span class="nw">\(\{x_3, x_4, \bar{x}_5\}\);</span> \((x_1, x_2) = (0, 0)\) with <span class="nw">\(\bar{x}_5 = 18\);</span> <span class="nw">\(Z = -18M\).</span></p>
+<details><summary>Optimality test</summary>
+<p>\(x_1\) and \(x_2\) have negative coefficients (\(M\) is huge), so the BFS is not optimal.</p>
+</details>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_1\) enters: \(-3 - 3M\) is more negative than \(-5 - 2M\) because \(M\) is huge.</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Ratios \(4/1 = 4\) and <span class="nw">\(18/3 = 6\),</span> so \(x_3\) leaves; the pivot element is 1.</p>
+</details>
+<details><summary>Step 3: pivot</summary>
+<p>Add \(3 + 3M\) times row (1) to row (0); subtract 3 times row (1) from row (3).</p>
+</details></div></div>
+<div class="sbs q"><div class="tw"><table class="tab fx bm" style="width:580px"><colgroup><col style="width:46px"><col style="width:36px"><col style="width:26px"><col style="width:70px"><col style="width:70px"><col style="width:62px"><col style="width:30px"><col style="width:60px"><col style="width:70px"><col style="width:110px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td class="ec">\(-5 - 2M\)</td><td>\(3 + 3M\)</td><td>0</td><td>0</td><td class="r">\(12 - 6M\)</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_1\)</td><td>(1)</td><td>0</td><td>1</td><td class="ec">0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">&ndash;</td></tr>
 <tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>0</td><td class="ec">2</td><td>0</td><td>1</td><td>0</td><td class="r">12</td><td class="rt">\(12/2 = 6\)</td></tr>
 <tr><td class="b">\(\bar{x}_5\)</td><td>(3)</td><td>0</td><td>0</td><td class="pv">2</td><td>&minus;3</td><td>0</td><td>1</td><td class="r">6</td><td class="rt">\(6/2 = 3\) &larr; min</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>\(x_3\) enters, \(x_4\) leaves. BFS <span class="nw">\((4, 3)\),</span> <span class="nw">\(Z = 27\):</span> the artificial variable is now 0.</caption>
+</table></div><div class="sx"><p><b>Iteration 1.</b> <span class="nw">\((x_1, x_2) = (4, 0)\),</span> but <span class="nw">\(\bar{x}_5 = 6 > 0\):</span> this point is feasible only for the artificial problem. <span class="nw">\(Z = 12 - 6M\).</span></p>
+<details><summary>Optimality test</summary>
+<p>\(x_2\) has a negative coefficient, so the BFS is not optimal.</p>
+</details>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_2\) enters (\(-5 - 2M\)).</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Ratios \(12/2 = 6\) and <span class="nw">\(6/2 = 3\),</span> so \(\bar{x}_5\) leaves; the pivot element is 2.</p>
+</details>
+<details><summary>Step 3: pivot</summary>
+<p>Divide row (3) by 2; add \(5 + 2M\) times the new row (3) to row (0); subtract 2 times it from row (2).</p>
+</details></div></div>
+<div class="sbs q"><div class="tw"><table class="tab fx bm" style="width:580px"><colgroup><col style="width:46px"><col style="width:36px"><col style="width:26px"><col style="width:70px"><col style="width:70px"><col style="width:62px"><col style="width:30px"><col style="width:60px"><col style="width:70px"><col style="width:110px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td class="ec">\(-\tfrac{9}{2}\)</td><td>0</td><td>\(\tfrac{5}{2} + M\)</td><td class="r">27</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_1\)</td><td>(1)</td><td>0</td><td>1</td><td>0</td><td class="ec">1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">\(4/1 = 4\)</td></tr>
 <tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>0</td><td>0</td><td class="pv">3</td><td>1</td><td>&minus;1</td><td class="r">6</td><td class="rt">\(6/3 = 2\) &larr; min</td></tr>
 <tr><td class="b">\(x_2\)</td><td>(3)</td><td>0</td><td>0</td><td>1</td><td class="ec">\(-\tfrac{3}{2}\)</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td class="r">3</td><td class="rt">&ndash;</td></tr>
-</table></div>
-<div class="tw"><table class="tab"><caption>Optimal: <span class="nw">\((x_1, x_2) = (2, 6)\),</span> <span class="nw">\(Z = 36\).</span></caption>
-<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>\(1 + M\)</td><td class="r">36</td></tr>
-<tr><td class="b">\(x_1\)</td><td>(1)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td></tr>
-<tr><td class="b">\(x_3\)</td><td>(2)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td></tr>
-<tr><td class="b">\(x_2\)</td><td>(3)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td></tr>
-</table></div>
+</table></div><div class="sx"><p><b>Iteration 2.</b> \((x_1, x_2) = (4, 3)\) and <span class="nw">\(\bar{x}_5 = 0\):</span> the point is now feasible for the original problem. <span class="nw">\(Z = 27\).</span></p>
+<details><summary>Optimality test</summary>
+<p>\(x_3\) has a negative coefficient (\(-\tfrac{9}{2}\)), so the BFS is not optimal.</p>
+</details>
+<details class="s1"><summary>Step 1: entering variable</summary>
+<p>\(x_3\) enters (\(-\tfrac{9}{2}\)).</p>
+</details>
+<details class="s2"><summary>Step 2: leaving variable</summary>
+<p>Ratios \(4/1 = 4\) and \(6/3 = 2\) (row 3 has a negative entry), so \(x_4\) leaves; the pivot element is 3.</p>
+</details>
+<details><summary>Step 3: pivot</summary>
+<p>Divide row (2) by 3, then eliminate \(x_3\) from rows (0), (1), and (3).</p>
+</details></div></div>
+<div class="sbs q"><div class="tw"><table class="tab fx bm" style="width:580px"><colgroup><col style="width:46px"><col style="width:36px"><col style="width:26px"><col style="width:70px"><col style="width:70px"><col style="width:62px"><col style="width:30px"><col style="width:60px"><col style="width:70px"><col style="width:110px"></colgroup>
+<tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>\(1 + M\)</td><td class="r">36</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>(1)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_3\)</td><td>(2)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>(3)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+</table></div><div class="sx"><p><b>Iteration 3.</b> <span class="nw">\((x_1, x_2) = (2, 6)\);</span> <span class="nw">\(Z = 36\).</span></p>
+<details><summary>Optimality test</summary>
+<p>No coefficient in row (0) is negative, since <span class="nw">\(1 + M > 0\),</span> so the tableau is <b>optimal</b>, with the artificial variable non-basic at 0.</p>
+</details>
+<details><summary>What did the requirement cost?</summary>
+<p>Nothing: Plant 3 was already fully used at the original optimum, so the optimal plan is the same.</p>
+</details></div></div>
 <p><b>Detecting infeasibility.</b> If the original problem has a feasible solution and \(M\) is large enough, all artificial variables are 0 at the optimum, and the artificial and original problems have the same optimal solution. If instead the optimality test passes while an artificial variable is still basic with a positive value, no point satisfies all the original constraints: the problem is <b>infeasible</b>. In practice, the right size of \(M\) is not known in advance, and very large values cause round-off errors in software, which is one reason solvers use other methods (such as the two-phase method) to start.</p>
 <h2>Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
@@ -300,7 +406,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-12 03:28:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-12 10:30:42 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
