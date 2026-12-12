@@ -10,6 +10,14 @@ International Mathematical Olympiad
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <style>
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+details.sol { margin: 0.9em 0 0.4em 0; }
+details.sol > summary { display: inline-block; cursor: pointer; list-style: none; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; user-select: none; }
+details.sol > summary::-webkit-details-marker { display: none; }
+details.sol > summary:hover { background: #e6edf8; }
+details.sol > summary .so { display: none; }
+details.sol[open] > summary .sc { display: none; }
+details.sol[open] > summary .so { display: inline; }
+details.sol[open] > summary { margin-bottom: 0.9em; }
 </style>
 <div class="infoblock">
 <div class="blocktitle">Problem</div>
@@ -26,9 +34,9 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 </div>
 ~~~
 
-== Solution
 ~~~
 {}{raw}
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
 <p>First, we expand each side of the inequality. Since \(x_1 \le x_2 \le \cdots \le x_n\), and each pair of indices appears twice in the double sum, we have</p>
 \[
 \begin{aligned}
@@ -82,4 +90,5 @@ B \cdot \frac{n^2(n^2-1)}{12} \ge \frac{n^2}{4}\,A^2
 x_r = (r-1)k + x_1 ,
 \]
 <p>so \(x_1, x_2, \ldots, x_n\) form an arithmetic progression, and the problem is solved.</p>
+</details>
 ~~~
