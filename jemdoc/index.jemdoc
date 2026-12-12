@@ -11,13 +11,11 @@ Assistant Professor | Oregon State University
 {{<img class="float" style="width: 200px; margin-left:0px; margin-top: 13px;margin-right: 30px;" src="images/leandro.jpg"></img>}}
 {{
 <div style="padding-left: 30px;margin-top:13px;">
-  <p style="margin: 5px 0;"><strong>Assistant Professor</strong><br>
-  Department of Mechanical, Industrial, and Manufacturing Engineering<br>
-   Oregon State University</p>
+  <p style="margin: 5px 0;"><strong>Assistant Professor</strong>, Oregon State University<br>
+  School of Mechanical, Industrial, and Manufacturing Engineering<br>
+  Affiliated Faculty, <a href="https://engineering.oregonstate.edu/academics/programs/artificial-intelligence/ai-degree-program-faculty">Artificial Intelligence Program</a></p>
   <p style="margin: 10px 0;">
-    I work on theoretical and computational analysis of algorithms for large-scale optimization problems, 
-    with a particular focus on nonsmooth and nonconvex problems. These challenges frequently arise in applications across machine learning, artificial intelligence, and data science. 
-    I focus on inexact block decomposable and trust-region methods.
+    My research focuses on the design, analysis, and implementation of algorithms for large-scale continuous optimization. I study problems with nonconvex objectives, nonsmooth terms, and constraints, motivated by applications in machine learning, data science, and scientific computing. A central goal is to understand how decomposition, inexact computation, and randomized or parallel updates can reduce computational effort while maintaining rigorous convergence and complexity guarantees.
   </p>
   <p>
     <a href="https://scholar.google.com/citations?user=pPzHK40AAAAJ&hl=en">[Google Scholar]</a> &nbsp;
@@ -29,24 +27,24 @@ Assistant Professor | Oregon State University
 ~~~
 
 
+== Research Interests
+My current research includes the following directions:
+- *Constrained optimization:* Augmented Lagrangian methods for composite nonconvex problems, including nonlinear constraints and inexact subproblem solutions.
+- *Parallel and distributed optimization:* ADMM and related decomposition methods, with an emphasis on adaptive algorithms, parallel updates, and computational and communication costs.
+- *Optimization with inexact information:* Proximal and trust-region methods that allow approximate function values, gradients, and proximal computations.
+- *Block coordinate methods:* Convergence and complexity analysis of cyclic, randomized, and parallel algorithms for structured optimization problems.
+- *Computational performance:* Understanding how block size, memory access, and hardware affect the time required to reach a prescribed accuracy.
+
 == Short Bio
+I received my Ph.D. in Industrial and Systems Engineering from Texas A&M University in 2025 under the supervision of David H. Gutman.
+My research includes collaborations with Renato D. C. Monteiro at Georgia Tech and with Drew P. Kouri and Robert J. Baraldi at Sandia National Laboratories.
+Before my doctoral studies, I earned a master’s degree in Mathematics from the Federal University of Pará (UFPA) and a bachelor’s degree in Computer Engineering from the Military Institute of Engineering (IME) in Brazil.
 
-I am an Assistant Professor in the School of Mechanical, Industrial, and Manufacturing Engineering 
-at Oregon State University. I received my Ph.D. in Industrial and Systems Engineering from Texas A&M University, 
-where I was advised by Dr. David Gutman. Over the past two years, 
-I had the privilege of working closely with Renato Monteiro from Georgia Tech. I also spent a summer at Sandia 
-National Laboratories collaborating with Drew Kouri and Robert (Bobby) Baraldi. Prior to my doctoral studies, I earned a Master’s degree in Mathematics from the Federal University of Pará (UFPA) 
-and a Bachelor’s degree in Computer Engineering from the Military Institute of Engineering (IME) in Brazil.
+I teach courses in optimization and computing, and I am developing a new graduate course, [teaching/ie599/index.html Large-Scale Optimization for Machine Learning]. See my [teaching.html Teaching page] for course descriptions and offerings.
 
-== Research Interest
-Lately, I’ve been particularly interested in the development and analysis of algorithms for large-scale optimization. My current focus includes:
-- Augmented Lagrangian methods.
-- Alternating Direction Method of Multipliers (ADMM) and its variants for large-scale and distributed optimization.
-- Trust Region methods, especially in the context of nonsmooth and inexact proximals.
-- Randomized Block Coordinate Descent (RBCD) techniques for decomposable problems.
+== Recent News
+- *\[October 2026\]* New preprint: [https://arxiv.org/abs/2611.00570 A Parallel Adaptive Proximal ADMM for Linearly Constrained Separable Composite Optimization Problems], joint work with Renato D. C. Monteiro and Gilson N. Silva, is available on arXiv.
+- *\[September 2026\]* New preprint: [https://arxiv.org/abs/2609.26747 Convergence Analysis of an Inexact Proximal Trust-Region Method], joint work with Robert J. Baraldi and Drew P. Kouri, is available on arXiv.
+- *\[June 2026\]* Our paper [https://doi.org/10.1007/s10107-026-02366-w An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs], joint work with David H. Gutman, Renato D. C. Monteiro, and Gilson N. Silva, was published in /Mathematical Programming/.
 
-== News
-~~~
-{}{raw}
-<iframe src="rss/news.html" style="border-width:0; border-style:none;" height="800px" width="100%" scrolling="yes"></iframe>
-~~~
+Earlier announcements are in the [news.html news archive].

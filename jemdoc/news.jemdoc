@@ -1,7 +1,11 @@
 # jemdoc: menu{MENU}{news.html}
 = News
 
-~~~
-{}{raw}
-<iframe src="rss/news.html" style="border-width:0; border-style:none;" height="800px" width="100%" scrolling="yes"></iframe>
-~~~
+== 2026
+- *\[October 2026\]* New preprint: [https://arxiv.org/abs/2611.00570 A Parallel Adaptive Proximal ADMM for Linearly Constrained Separable Composite Optimization Problems], joint work with Renato D. C. Monteiro and Gilson N. Silva, is available on arXiv.
+- *\[September 2026\]* New preprint: [https://arxiv.org/abs/2609.26747 Convergence Analysis of an Inexact Proximal Trust-Region Method], joint work with Robert J. Baraldi and Drew P. Kouri, is available on arXiv.
+- *\[June 2026\]* Our paper [https://doi.org/10.1007/s10107-026-02366-w An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs], joint work with David H. Gutman, Renato D. C. Monteiro, and Gilson N. Silva, was published in /Mathematical Programming/.
+
+== 2025
+- *\[July 2025\]* My optimization group at Oregon State University is seeking two motivated Ph.D. students to begin in September 2025.
+- *\[March 2025\]* I accepted a position at Oregon State University!
