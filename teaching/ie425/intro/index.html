@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../course.css" type="text/css" />
+<link rel="stylesheet" href="../topic.css" type="text/css" />
+<title>Introduction to Operations Research</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Introduction to Operations Research</h1>
+<div id="subtitle">IE 425: Industrial Systems Optimization</div>
+</div>
+<p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Operations research gives us a systematic, quantitative way to make decisions. This topic explains what the field is, where it is used, how a project unfolds in practice, and the vocabulary used throughout the course: decision variables, constraints, objective functions, feasible and optimal solutions. It ends with a first look at why some problems are too large to solve exactly, which is where heuristics come in.</p>
+</div>
+</div>
+<h2>What Is Operations Research?</h2>
+<p><b>Operations research (OR)</b> is the discipline of using advanced analytical methods to make better decisions. Its tools include mathematical models, optimization algorithms, simulation, and statistics, and it is often marketed together with <i>analytics</i> (see the professional society INFORMS, <a href="https://www.informs.org">www.informs.org</a>).</p>
+<p>The field started during World War II, when the Allies brought together scientists from many disciplines to decide how to use scarce military resources. Early projects included coordinating radar with antiaircraft batteries during the Battle of Britain, planning aircraft maintenance and inspection, and designing efficient search patterns for submarines. After the war, the same ideas spread to industry and government.</p>
+<p>The name of this course reflects the two halves of the field: <i>industrial systems</i> are the application area, and <i>optimization</i> is the family of methods, one of the main sub-areas of OR.</p>
+<h2>Where OR Is Used</h2>
+<p>We all make decisions all the time: personal, operational, corporate, and public-policy decisions. Some are easy and some are hard, and for many of them there is a big difference between a plan that merely works (a <i>feasible</i> plan) and the best possible plan (an <i>optimal</i> plan). OR is used wherever that difference is worth money, time, or lives.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Area</th><th class="l">Typical decisions</th></tr>
+<tr><td class="l">Production</td><td class="l">Production line design, scheduling, inventory, facility layout and location, supply chain design</td></tr>
+<tr><td class="l">Transportation</td><td class="l">Vehicle routing, logistics planning, fleet sizing, driver and equipment assignment</td></tr>
+<tr><td class="l">Healthcare</td><td class="l">Operating room scheduling, radiation therapy planning, medication storage and distribution</td></tr>
+<tr><td class="l">Services</td><td class="l">Call center staffing, design of waiting lines</td></tr>
+<tr><td class="l">Airlines</td><td class="l">Flight and crew schedules, fleet planning, recovery after disruptions</td></tr>
+<tr><td class="l">Revenue management</td><td class="l">Prices of plane tickets, hotel rooms, rental cars, event tickets</td></tr>
+<tr><td class="l">Finance and telecommunications</td><td class="l">Risk management, portfolio models, network design</td></tr>
+</table></div>
+<p>Large organizations report savings of tens or hundreds of millions of dollars per year from single OR projects, for example from re-assigning airline crews after disruptions, redesigning production and distribution systems, and optimizing delivery routes.</p>
+<h2>OR in Practice</h2>
+<p>A real OR project is more than solving a model. The typical phases are:</p>
+<ol class="steps">
+<li><b>Identify the problem</b> and confirm that OR can help.</li>
+<li><b>Identify the objectives</b> of the decision makers.</li>
+<li><b>Develop a model</b> that captures the key issues: formulate it and choose a solution method.</li>
+<li><b>Collect data</b> on the key quantities in the model.</li>
+<li><b>Test the model</b>: do its recommendations make sense on cases with known answers?</li>
+<li><b>Prepare to apply the model</b>: software, procedures, and training for the people who will use it.</li>
+<li><b>Implement</b> the model and monitor the results.</li>
+</ol>
+<p>The phases overlap and repeat: testing often reveals missing data or a missing constraint, which sends us back to the model.</p>
+<h2>Types of OR Models</h2>
+<p>OR models are classified in two ways.</p>
+<dl class="terms">
+<dt>By what the model does</dt>
+<dd><i>Prescriptive</i> models recommend a decision; optimization models are prescriptive, and they are the subject of this course. <i>Descriptive</i> models describe how an existing system performs so that we can draw conclusions about it; simulation and probability models (for example, waiting-line models) are descriptive. Both kinds can answer &ldquo;what if?&rdquo; questions.</dd>
+<dt>By how the model treats data</dt>
+<dd><i>Deterministic</i> models assume the data are known with certainty, using the best estimate of each value. <i>Stochastic</i> models use probability distributions and statistics to represent uncertainty explicitly.</dd>
+</dl>
+<p>Most of this course is about <b>deterministic optimization</b>. Uncertainty returns later through sensitivity analysis, which asks how the optimal decision changes when the data change.</p>
+<h2>The Language of Optimization</h2>
+<p>Every optimization problem has three ingredients, and each one has a name in the model:</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Problem ingredient</th><th class="l">Model component</th><th class="l">Example</th></tr>
+<tr><td class="l">Decisions to be made</td><td class="l">Decision variables</td><td class="l">How many units of product A to make this month</td></tr>
+<tr><td class="l">Rules the decisions must follow</td><td class="l">Constraints</td><td class="l">A machine must be serviced every 350 operating hours</td></tr>
+<tr><td class="l">A quantifiable goal to compare decisions</td><td class="l">Objective function</td><td class="l">Maximize the profit earned this month</td></tr>
+</table></div>
+<p>Optimization methods find values of the decision variables that</p>
+<ul>
+<li>satisfy all of the constraints (<b>feasibility</b>), and</li>
+<li>give the best value of the objective (<b>optimality</b>),</li>
+</ul>
+<p>without listing every possible combination of values. A solution that satisfies all of the constraints is a <b>feasible solution</b>; a feasible solution with the best objective value is an <b>optimal solution</b>.</p>
+<p><b>Mathematical programming</b> is an optimization approach in which the decision problem is written as a mathematical model, called a <i>mathematical program</i>. Here &ldquo;programming&rdquo; means <i>planning</i>, not computer programming. Mathematical programs come in different types, depending on the type of the decision variables (continuous or integer) and on the relationships among them (linear or nonlinear), and each type has its own solution methods. The next two topics cover <a href="/teaching/ie425/lp-formulations/index.html">linear programs</a> and <a href="/teaching/ie425/ip-nlp-formulations/index.html">integer and nonlinear programs</a>.</p>
+<h2>Large Problems and Heuristics</h2>
+<p>For many optimization problems, we can compute a guaranteed optimal solution only when the problem is small. A classic example is the <b>traveling salesman problem</b> (TSP): find the shortest route that visits each city on a list exactly once and returns to the starting city. With \(n\) cities and distances that are the same in both directions, there are</p>
+\[
+\frac{(n-1)!}{2}
+\]
+<p>different tours. That is 12 tours for 5 cities, 181,440 for 10 cities, and about \(6 \times 10^{16}\) for 20 cities, so trying every tour quickly becomes hopeless.</p>
+<p>A <b>heuristic</b> is a method that finds a good solution quickly for a problem that is hard to solve exactly, but without a guarantee that the solution is optimal. Whether a heuristic is acceptable depends on a practical question: how important is it to have the optimal solution, rather than a very good one found in time? Heuristics and metaheuristics are the last topic of the course (<a href="/teaching/ie425/metaheuristics/index.html">Metaheuristics</a>).</p>
+<h2>Worked Example: Framing a Decision</h2>
+<p>Before writing any mathematics, describe the problem in words. Consider this situation.</p>
+<div class="key"><p>You are an industrial engineer at a warehouse that delivers goods to 50 retailers. Each retailer receives one delivery per week, always on the same day of the week, and the amount delivered varies from week to week. Trucks of several sizes are available, each with its own fixed and per-mile cost.</p></div>
+<dl class="terms">
+<dt>Decisions (variables)</dt>
+<dd>Which day of the week each retailer is served; which trucks to use; which retailers each truck visits on each day, and in what order.</dd>
+<dt>Information needed (data)</dt>
+<dd>Weekly demand of each retailer; capacity, fixed cost, and cost per mile of each truck size; distances or travel times between the warehouse and the retailers; driver working-hour limits.</dd>
+<dt>Rules (constraints)</dt>
+<dd>Every retailer is served exactly once per week, on its assigned day; a truck cannot carry more than its capacity; each route must fit within a driver&rsquo;s shift.</dd>
+<dt>Goal (objective)</dt>
+<dd>Minimize the total weekly cost of the trucks and routes.</dd>
+</dl>
+<p>Two remarks. First, the demand varies, so a deterministic model would use an estimate (for example, a high percentile of weekly demand), while a stochastic model would use its distribution. Second, deciding routes means solving many traveling salesman problems, so for 50 retailers a heuristic may be the practical choice.</p>
+<h2>Practice Problems</h2>
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A hospital unit must decide which nurses work each 8-hour shift over the next two weeks. Each shift needs a minimum number of nurses, each nurse can work at most 5 shifts per week and never two shifts in a row, and nurses have stated which shifts they prefer. The hospital wants a schedule that respects all rules and satisfies as many preferences as possible.</p>
+<p class="part">(a)&nbsp; What are the decisions?</p>
+<p class="part">(b)&nbsp; What data are needed?</p>
+<p class="part">(c)&nbsp; What are the rules?</p>
+<p class="part">(d)&nbsp; What is the objective? Is a deterministic model reasonable here?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; For each nurse and each shift in the two weeks: does the nurse work that shift (yes or no)? These yes/no decisions will become binary variables.</p><p class="part"><b>(b)</b>&nbsp; The list of nurses and shifts; the minimum number of nurses required in each shift; the maximum number of shifts per week (5); which pairs of shifts are consecutive; each nurse&rsquo;s preference for each shift (for example, a score).</p><p class="part"><b>(c)</b>&nbsp; Each shift has at least its required number of nurses; each nurse works at most 5 shifts in each week; no nurse works two consecutive shifts; every decision is yes or no.</p><p class="part"><b>(d)</b>&nbsp; Maximize the total preference score of the assignments (equivalently, minimize the number of unmet preferences). A deterministic model is reasonable if the staffing requirements are known in advance; if patient demand is uncertain, the requirements could be set from a high percentile of demand, or a stochastic model could be used.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> Answer these questions about types of models and problem size.</p>
+<p class="part">(a)&nbsp; Classify each model as prescriptive or descriptive, and as deterministic or stochastic: (i) a linear program that chooses a product mix using estimated profits; (ii) a simulation of a call center with random call arrivals; (iii) a model that chooses how much to order when demand follows a known probability distribution.</p>
+<p class="part">(b)&nbsp; How many different tours does a traveling salesman problem with 6 cities have? With 12 cities?</p>
+<p class="part">(c)&nbsp; A computer evaluates one billion tours per second. Roughly how long would it take to try every tour of a 20-city problem?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; (i) Prescriptive and deterministic: it recommends a decision and treats the data as fixed. (ii) Descriptive and stochastic: it describes how the system performs under random arrivals. (iii) Prescriptive and stochastic: it recommends a decision and uses the probability distribution of demand.</p><p class="part"><b>(b)</b>&nbsp; With \(n\) cities there are \((n-1)!/2\) tours: \(5!/2 = 60\) tours for 6 cities and \(11!/2 = 19{,}958{,}400\) tours for 12 cities.</p><p class="part"><b>(c)</b>&nbsp; There are \(19!/2 \approx 6.08 \times 10^{16}\) tours. At \(10^9\) tours per second this takes about \(6.08 \times 10^{7}\) seconds, roughly 1.9 years, which is why we need smarter methods than enumeration.</p>
+</details>
+</div>
+</div>
+<h2>Quick Check</h2>
+<details><summary>When the data are assumed to be known with certainty, is the model deterministic or stochastic?</summary>
+<p>Deterministic. Stochastic models represent uncertainty with probability distributions.</p>
+</details>
+<details><summary>Are optimization models prescriptive or descriptive?</summary>
+<p>Prescriptive: they recommend a decision. Simulation and probability models are descriptive.</p>
+</details>
+<details><summary>What three ingredients does every optimization problem have?</summary>
+<p>Decisions (decision variables), rules (constraints), and a quantifiable goal (objective function).</p>
+</details>
+<details><summary>What do we call a solution that satisfies all of the constraints?</summary>
+<p>A feasible solution. It is optimal if, in addition, no other feasible solution has a better objective value.</p>
+</details>
+<details><summary>What does &ldquo;programming&rdquo; mean in &ldquo;mathematical programming&rdquo;?</summary>
+<p>Planning. A mathematical program is a mathematical description of a planning or decision problem.</p>
+</details>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 03:36:55 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
