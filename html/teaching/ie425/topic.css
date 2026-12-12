@@ -112,3 +112,19 @@ table.tab.bm th, table.tab.bm td { padding-left: 4px; padding-right: 4px; height
 .sbs.q:has(details.s1[open]) table.tab td.ec, .sbs.q:has(details.s1[open]) table.tab td.pv { background: #eef3fa; }
 .sbs.q:has(details.s2[open]) table.tab td.pv { background: #f6d9cc; font-weight: bold; }
 .sbs.q:has(details.s2[open]) table.tab td.rt { color: #555; }
+/* two columns: special-case examples side by side (rows line up); Big M example beside its tableaux */
+.duo { margin: 0.4em 0 1em 0; }
+.duo .sbs.q, .bmx .sbs.q { display: grid; grid-template-columns: min-content; justify-content: center; margin: 0.3em 0 1.1em 0; }
+.duo .sbs.q table.tab, .bmx .sbs.q table.tab { margin: 0 auto; }
+.duo .sbs.q > .sx, .bmx .sbs.q > .sx { max-width: none; margin-top: 0.15em; }
+@media (min-width: 1016px) {
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: start; }
+}
+table.tab.sc { font-size: 88%; }
+table.tab.sc th, table.tab.sc td { padding-left: 4px; padding-right: 4px; }
+table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
+.bmx { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 24px; margin: 0.6em 0 0.6em 0; }
+.bmx > .bl { flex: 1 1 290px; min-width: 0; }
+.bmx > .br { flex: 1 1 515px; min-width: 0; }
+.bmx > .bl .fig { margin: 0.8em 0 0.2em 0; }
+.bmx > .bl p.cap { margin-bottom: 0.8em; }
