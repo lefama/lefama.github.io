@@ -30,15 +30,15 @@ Students successfully completing this course should be able to:
 . Apply sensitivity analysis to deal with uncertainty in linear programs, and identify different techniques that can be used to solve optimization problems under uncertainty.
 
 == Topics
-Linked topics have a study page with a summary, worked examples, and practice problems.
-- Introduction to operations research
-- Mathematical programming formulations: linear, integer, and nonlinear programming
-- Computer solution of mathematical programs
+Each topic has a study page with a summary, worked examples, and practice problems.
+- [/teaching/ie425/intro/index.html Introduction to operations research]
+- Mathematical programming formulations: [/teaching/ie425/lp-formulations/index.html linear programming] and [/teaching/ie425/ip-nlp-formulations/index.html integer and nonlinear programming]
+- [/teaching/ie425/computer/index.html Computer solution of mathematical programs]
 - [/teaching/ie425/graphical/index.html Graphical solution method for linear programs]
-- The simplex method
-- Sensitivity analysis and linear programming under uncertainty
-- Network optimization algorithms
-- Metaheuristics
+- [/teaching/ie425/simplex/index.html The simplex method]
+- [/teaching/ie425/sensitivity/index.html Sensitivity analysis and linear programming under uncertainty]
+- [/teaching/ie425/networks/index.html Network optimization algorithms]
+- [/teaching/ie425/metaheuristics/index.html Metaheuristics]
 
 == Textbook
 - F.S. Hillier and G.J. Lieberman, /Introduction to Operations Research: 2024 Release/, McGraw-Hill ([http://www.mhhe.com/hillier www.mhhe.com\/hillier]). Previous editions also work.
