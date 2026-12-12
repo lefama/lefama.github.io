@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../course.css" type="text/css" />
+<link rel="stylesheet" href="../topic.css" type="text/css" />
+<title>Network Optimization</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Network Optimization</h1>
+<div id="subtitle">IE 425: Industrial Systems Optimization</div>
+</div>
+<p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Many optimization problems are about moving things through a network: goods through a supply chain, vehicles along roads, data through a communication system. This topic introduces the vocabulary of networks, the <b>minimum cost flow problem</b> (the general network model, which is a special linear program), and the <b>shortest path algorithm</b>, a fast method that exploits the network structure instead of using the simplex method.</p>
+</div>
+</div>
+<h2>Networks and Their Parts</h2>
+<p>A <b>network</b> (or graph) is a set of <b>nodes</b> connected by <b>arcs</b>. Networks are a visual aid for building models, and network models have a special mathematical structure that allows much faster algorithms than general linear programming.</p>
+<dl class="terms">
+<dt>Node (vertex)</dt>
+<dd>A point where flow starts, ends, or passes through: a plant, an airport, a street intersection, a time period, an event, a decision.</dd>
+<dt>Arc and edge (link)</dt>
+<dd>A connection between two nodes. A <i>directed arc</i> allows travel in one direction only (from \(i\) to \(j\)), like a pipeline or a one-way street; an <i>undirected edge</i> allows travel in either direction. A network is <i>directed</i> if it has only arcs and <i>undirected</i> if it has only edges.</dd>
+<dt>Arc data</dt>
+<dd>Each arc can have a cost per unit of flow (money, distance, or time) and a capacity, the maximum flow it can carry (unlimited if none is given).</dd>
+<dt>Supply, demand, and transshipment nodes</dt>
+<dd>A <i>supply node</i> (source) sends out more than it receives, such as a plant. A <i>demand node</i> (sink) receives more than it sends, such as a retail store. A <i>transshipment node</i> passes on exactly what it receives, such as a distribution center. Some nodes, like a hub airport, play several roles.</dd>
+<dt>Path</dt>
+<dd>A sequence of arcs or edges connecting two nodes, with no node visited twice. In a directed path, all arcs point the same way.</dd>
+</dl>
+<p>Network models appear in transportation (routing goods, scheduling fleets), manufacturing (production and inventory flows), communication (network design, information flow), energy, finance, and healthcare. Typical questions for a road network in a park are: what is the shortest route from the entrance to a scenic point (<i>shortest path</i>), along which roads should telephone lines run so that every station is connected (<i>minimum spanning tree</i>), and how can the most visitors be moved to the scenic point without exceeding road limits (<i>maximum flow</i>)?</p>
+<h2>The Minimum Cost Flow Problem</h2>
+<p>This is the most general network model of the course; the others are special cases. It has a directed, connected network; each arc \((i, j)\) has a cost \(c_{ij}\) per unit of flow and a capacity <span class="nw">\(u_{ij}\);</span> each node \(i\) has a net supply \(b_i\) (positive at supply nodes, negative at demand nodes, zero at transshipment nodes). The goal is to send the available supply to meet the demand at minimum total cost.</p>
+\[
+\min\; Z = \sum_{(i,j)} c_{ij} x_{ij} \quad \text{s.t.} \quad \sum_{j} x_{ij} - \sum_{j} x_{ji} = b_i \;\; \text{for each node } i, \qquad 0 \le x_{ij} \le u_{ij} \;\; \text{for each arc},
+\]
+<p>where \(x_{ij}\) is the flow on arc <span class="nw">\((i, j)\).</span> Each <b>flow-balance</b> constraint says that flow out minus flow in equals the net supply of the node. A feasible solution needs total supply equal to total demand (\(\sum_i b_i = 0\)); a dummy node can absorb any excess. When all \(b_i\) and \(u_{ij}\) are integers, the problem has an optimal solution with integer flows, even though it is solved as an LP.</p>
+<div class="fig"><svg width="440" height="240" viewBox="0 0 440 240" class="net" role="img" aria-label="Minimum cost flow example"><defs><marker id="nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="nahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahh"/></marker></defs><line x1="70.0" y1="70.0" x2="70.0" y2="188.0" marker-end="url(#nah)"/><line x1="83.3" y1="61.9" x2="199.9" y2="122.2" marker-end="url(#nah)"/><line x1="85.0" y1="55.0" x2="343.0" y2="55.0" marker-end="url(#nah)"/><line x1="83.3" y1="198.1" x2="199.9" y2="137.8" marker-end="url(#nah)"/><line x1="228.3" y1="136.9" x2="344.9" y2="197.2" marker-end="url(#nah)"/><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" marker-end="url(#nah)"/><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" marker-end="url(#nah)"/><circle cx="70" cy="55" r="15" class="s"/><text x="70" y="55">A</text><circle cx="70" cy="205" r="15" class="s"/><text x="70" y="205">B</text><circle cx="215" cy="130" r="15"/><text x="215" y="130">C</text><circle cx="360" cy="55" r="15" class="d"/><text x="360" y="55">D</text><circle cx="360" cy="205" r="15" class="d"/><text x="360" y="205">E</text><text x="28.0" y="130.0" class="w">2 (cap 10)</text><text x="137.4" y="102.3" class="w">4</text><text x="215.0" y="66.0" class="w">9</text><text x="137.4" y="157.7" class="w">3</text><text x="301.3" y="140.9" class="w">1 (cap 80)</text><text x="337.0" y="130.0" class="w">3</text><text x="383.0" y="130.0" class="w">2</text><text x="28" y="55" class="x">[50]</text><text x="28" y="205" class="x">[40]</text><text x="215" y="160" class="x">[0]</text><text x="408" y="55" class="x">[&minus;30]</text><text x="408" y="205" class="x">[&minus;60]</text></svg></div>
+<p class="cap">Figure 1. A distribution network. Green nodes supply goods and red nodes demand them; the number in brackets is the net supply <span class="nw">\(b_i\).</span> Each arc shows its cost per unit, and two arcs have capacities.</p>
+<p><b>Example.</b> For the network in Figure 1:</p>
+\[
+\begin{array}{l@{\quad}l@{\qquad}l}
+\min & Z = 2x_{AB} + 4x_{AC} + 9x_{AD} + 3x_{BC} + x_{CE} + 3x_{DE} + 2x_{ED} & \\
+\text{s.t.} & x_{AB} + x_{AC} + x_{AD} = 50 & \text{node A} \\
+ & -x_{AB} + x_{BC} = 40 & \text{node B} \\
+ & -x_{AC} - x_{BC} + x_{CE} = 0 & \text{node C} \\
+ & -x_{AD} + x_{DE} - x_{ED} = -30 & \text{node D} \\
+ & -x_{CE} - x_{DE} + x_{ED} = -60 & \text{node E} \\
+ & x_{AB} \le 10, \quad x_{CE} \le 80, \quad \text{all } x_{ij} \ge 0. &
+\end{array}
+\]
+<p>Solving it gives <span class="nw">\(x_{AC} = 40\),</span> <span class="nw">\(x_{AD} = 10\),</span> <span class="nw">\(x_{BC} = 40\),</span> <span class="nw">\(x_{CE} = 80\),</span> <span class="nw">\(x_{ED} = 20\),</span> and 0 on the other arcs, at a cost of 490. Both supplies go mostly through the cheap arc C&rarr;E, which is used to capacity; the rest of D&rsquo;s demand arrives directly from A and through E.</p>
+<h2>Special Cases</h2>
+<div class="tw"><table class="cp">
+<tr><th class="l">Problem</th><th class="l">As a minimum cost flow problem</th></tr>
+<tr><td class="l">Shortest path</td><td class="l">One supply node (the origin) with supply 1, one demand node (the destination) with demand 1, no capacities; an undirected edge becomes two arcs in opposite directions. Arc costs are distances or times.</td></tr>
+<tr><td class="l">Transportation</td><td class="l">Only supply nodes and demand nodes, with an arc from every source to every destination.</td></tr>
+<tr><td class="l">Assignment</td><td class="l">A transportation problem in which every supply and every demand equals 1.</td></tr>
+<tr><td class="l">Maximum flow</td><td class="l">Maximize the flow from a source to a sink without exceeding the arc capacities.</td></tr>
+</table></div>
+<p>All of these are linear programs and could be solved with the simplex method, but specialized algorithms are much faster: the network simplex and transportation simplex methods, the shortest path algorithm below, and the augmenting path algorithm for maximum flow. Shortest path models also appear in disguise: the cheapest production plan over time (nodes are inventory levels at the end of each period), a minimum cost staffing schedule (arcs are shifts), or the fewest moves to solve a puzzle (nodes are states, arcs are moves).</p>
+<h2>The Shortest Path Algorithm</h2>
+<p>Let \(l_{ij}\) be the length of arc \((i, j)\) and \(d_j\) the shortest distance from the origin O to node <span class="nw">\(j\).</span> The algorithm grows a set of <i>solved</i> nodes, whose shortest distances are known, one distance at a time.</p>
+<ol class="steps">
+<li><b>Initialize:</b> O is solved with <span class="nw">\(d_O = 0\).</span></li>
+<li><b>Candidates:</b> for each solved node \(i\) that is directly connected to unsolved nodes, find its closest unsolved neighbor \(j\) and the total distance <span class="nw">\(d_i + l_{ij}\).</span></li>
+<li><b>Add:</b> the candidate with the smallest total distance becomes solved, with that distance and the arc as its last connection. Ties all become solved together.</li>
+<li><b>Stop</b> when the destination T is solved. Follow the last connections backward from T to read the shortest path.</li>
+</ol><div class="fig"><svg width="440" height="260" viewBox="0 0 440 260" class="net" role="img" aria-label="Park road network"><line x1="45.9" y1="119.7" x2="114.1" y2="55.3" class="hl"/><line x1="50.0" y1="130.0" x2="175.0" y2="130.0"/><line x1="45.9" y1="140.3" x2="114.1" y2="204.7"/><line x1="134.1" y1="56.9" x2="180.9" y2="118.1" class="hl"/><line x1="140.0" y1="45.8" x2="290.0" y2="54.2"/><line x1="180.9" y1="141.9" x2="134.1" y2="203.1"/><line x1="202.6" y1="121.8" x2="292.4" y2="63.2" class="hl"/><line x1="202.2" y1="138.7" x2="282.8" y2="196.3" class="hl"/><line x1="140.0" y1="214.1" x2="280.0" y2="205.9"/><line x1="304.0" y1="70.0" x2="296.0" y2="190.0" class="hl"/><line x1="316.8" y1="64.3" x2="388.2" y2="120.7" class="hl"/><line x1="307.2" y1="196.3" x2="387.8" y2="138.7"/><circle cx="35" cy="130" r="15"/><text x="35" y="130">O</text><circle cx="125" cy="45" r="15"/><text x="125" y="45">A</text><circle cx="190" cy="130" r="15"/><text x="190" y="130">B</text><circle cx="125" cy="215" r="15"/><text x="125" y="215">C</text><circle cx="305" cy="55" r="15"/><text x="305" y="55">D</text><circle cx="295" cy="205" r="15"/><text x="295" y="205">E</text><circle cx="400" cy="130" r="15"/><text x="400" y="130">T</text><text x="87.6" y="95.5" class="w">2</text><text x="112.5" y="141.0" class="w">5</text><text x="72.4" y="180.5" class="w">4</text><text x="148.8" y="94.2" class="w">2</text><text x="214.4" y="61.0" class="w">7</text><text x="148.8" y="165.8" class="w">1</text><text x="253.5" y="101.7" class="w">4</text><text x="236.1" y="176.5" class="w">3</text><text x="210.6" y="221.0" class="w">4</text><text x="289.0" y="129.3" class="w">1</text><text x="345.7" y="101.1" class="w">5</text><text x="353.9" y="176.5" class="w">7</text><text x="35" y="100" class="dl">d = 0</text><text x="125" y="15" class="dl">d = 2</text><text x="190" y="100" class="dl">d = 4</text><text x="125" y="246" class="dl">d = 4</text><text x="305" y="25" class="dl">d = 8</text><text x="295" y="236" class="dl">d = 7</text><text x="400" y="100" class="dl">d = 13</text></svg></div>
+<p class="cap">Figure 2. Roads in a park, with their lengths in miles. Red: the shortest distances \(d\) from O and the roads on the two shortest routes to T.</p><div class="tw"><table class="cp">
+<tr><th>Iter.</th><th>Solved node \(i\)</th><th>Closest unsolved \(j\)</th><th>\(d_i + l_{ij}\)</th><th>Node(s) added</th><th>\(d_j\)</th><th>Last connection</th></tr>
+<tr><td rowspan="1">1</td><td>O</td><td>A</td><td>\(0 + 2 = 2\)</td><td rowspan="1">A</td><td rowspan="1">2</td><td rowspan="1">O&ndash;A</td></tr>
+<tr><td rowspan="2">2</td><td>O</td><td>C</td><td>\(0 + 4 = 4\)</td><td rowspan="2">C, B</td><td rowspan="2">4</td><td rowspan="2">O&ndash;C, A&ndash;B</td></tr>
+<tr><td>A</td><td>B</td><td>\(2 + 2 = 4\)</td></tr>
+<tr><td rowspan="3">3</td><td>A</td><td>D</td><td>\(2 + 7 = 9\)</td><td rowspan="3">E</td><td rowspan="3">7</td><td rowspan="3">B&ndash;E</td></tr>
+<tr><td>C</td><td>E</td><td>\(4 + 4 = 8\)</td></tr>
+<tr><td>B</td><td>E</td><td>\(4 + 3 = 7\)</td></tr>
+<tr><td rowspan="3">4</td><td>A</td><td>D</td><td>\(2 + 7 = 9\)</td><td rowspan="3">D</td><td rowspan="3">8</td><td rowspan="3">B&ndash;D, E&ndash;D</td></tr>
+<tr><td>B</td><td>D</td><td>\(4 + 4 = 8\)</td></tr>
+<tr><td>E</td><td>D</td><td>\(7 + 1 = 8\)</td></tr>
+<tr><td rowspan="2">5</td><td>E</td><td>T</td><td>\(7 + 7 = 14\)</td><td rowspan="2">T</td><td rowspan="2">13</td><td rowspan="2">D&ndash;T</td></tr>
+<tr><td>D</td><td>T</td><td>\(8 + 5 = 13\)</td></tr>
+</table></div>
+<p>The shortest distance from O to T is 13 miles, along two routes: O&ndash;A&ndash;B&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;4&nbsp;+&nbsp;5) and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;3&nbsp;+&nbsp;1&nbsp;+&nbsp;5), because D can be reached from B or from E at the same distance 8. Since each iteration solves the next nearest node, the algorithm also finds the shortest path from O to every node solved before T.</p>
+<h2>Practice Problems</h2>
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> Plants P and Q supply 30 and 20 units, customers C and D need 25 units each, and W is a warehouse. Arc labels are costs per unit; arc P&rarr;W can carry at most 25 units.<div class="fig"><svg width="400" height="230" viewBox="0 0 400 230" class="net" role="img" aria-label="Practice network 1"><defs><marker id="nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="nahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahh"/></marker></defs><line x1="68.3" y1="61.9" x2="174.9" y2="117.2" marker-end="url(#nah)"/><line x1="70.0" y1="55.0" x2="313.0" y2="55.0" marker-end="url(#nah)"/><line x1="68.3" y1="188.1" x2="174.9" y2="132.8" marker-end="url(#nah)"/><line x1="203.4" y1="118.3" x2="314.8" y2="62.6" marker-end="url(#nah)"/><line x1="203.4" y1="131.7" x2="314.8" y2="187.4" marker-end="url(#nah)"/><line x1="70.0" y1="195.0" x2="313.0" y2="195.0" marker-end="url(#nah)"/><circle cx="55" cy="55" r="15" class="s"/><text x="55" y="55">P</text><circle cx="55" cy="195" r="15" class="s"/><text x="55" y="195">Q</text><circle cx="190" cy="125" r="15"/><text x="190" y="125">W</text><circle cx="330" cy="55" r="15" class="d"/><text x="330" y="55">C</text><circle cx="330" cy="195" r="15" class="d"/><text x="330" y="195">D</text><text x="127.6" y="80.2" class="w">3</text><text x="192.5" y="66.0" class="w">7</text><text x="117.4" y="150.2" class="w">2</text><text x="264.9" y="99.8" class="w">2</text><text x="264.9" y="150.2" class="w">3</text><text x="192.5" y="184.0" class="w">6</text><text x="16" y="55" class="x">[30]</text><text x="16" y="195" class="x">[20]</text><text x="375" y="55" class="x">[&minus;25]</text><text x="375" y="195" class="x">[&minus;25]</text><text x="190" y="155" class="x">[0]</text></svg></div></p>
+<p class="part">(a)&nbsp; Define the decision variables.</p>
+<p class="part">(b)&nbsp; Write the objective function.</p>
+<p class="part">(c)&nbsp; Write the flow-balance and capacity constraints.</p>
+<p class="part">(d)&nbsp; Is the plan P&rarr;W 25, P&rarr;C 5, Q&rarr;D 20, W&rarr;C 20, W&rarr;D 5 feasible? What does it cost? Can you do better?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; \(x_{ij}\) = units shipped on arc <span class="nw">\((i, j)\):</span> <span class="nw">\(x_{PW}, x_{PC}, x_{QW}, x_{QD}, x_{WC}, x_{WD}\).</span></p><p class="part"><b>(b)</b>&nbsp; Minimize <span class="nw">\(Z = 3x_{PW} + 7x_{PC} + 2x_{QW} + 6x_{QD} + 2x_{WC} + 3x_{WD}\).</span></p><p class="part"><b>(c)</b>&nbsp; Node P: <span class="nw">\(x_{PW} + x_{PC} = 30\).</span> Node Q: <span class="nw">\(x_{QW} + x_{QD} = 20\).</span> Node W: <span class="nw">\(-x_{PW} - x_{QW} + x_{WC} + x_{WD} = 0\).</span> Node C: <span class="nw">\(-x_{PC} - x_{WC} = -25\).</span> Node D: <span class="nw">\(-x_{QD} - x_{WD} = -25\).</span> Capacity: <span class="nw">\(x_{PW} \le 25\).</span> All <span class="nw">\(x_{ij} \ge 0\).</span></p><p class="part"><b>(d)</b>&nbsp; Yes: P sends 30, Q sends 20, W receives 25 and sends 25, C receives 25, D receives 25. Its cost is <span class="nw">\(75 + 35 + 120 + 40 + 15 = 285\).</span> It can be improved: sending Q&rsquo;s 20 units through W (cost \(2 + 3 = 5\) per unit instead of 6) gives the optimal plan P&rarr;W 25, P&rarr;C 5, Q&rarr;W 20, W&rarr;C 20, W&rarr;D 25, with cost 265.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> Find the shortest path from O to T in the directed network below (arc lengths in miles).<div class="fig"><svg width="400" height="240" viewBox="0 0 400 240" class="net" role="img" aria-label="Practice network 2"><defs><marker id="nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="nahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahh"/></marker></defs><line x1="47.2" y1="111.3" x2="126.2" y2="54.9" marker-end="url(#nah)"/><line x1="47.2" y1="128.7" x2="126.2" y2="185.1" marker-end="url(#nah)"/><line x1="140.0" y1="180.0" x2="140.0" y2="62.0" marker-end="url(#nah)"/><line x1="155.0" y1="45.0" x2="243.0" y2="45.0" marker-end="url(#nah)"/><line x1="149.4" y1="183.3" x2="249.4" y2="58.3" marker-end="url(#nah)"/><line x1="155.0" y1="195.0" x2="243.0" y2="195.0" marker-end="url(#nah)"/><line x1="149.4" y1="56.7" x2="249.4" y2="181.7" marker-end="url(#nah)"/><line x1="260.0" y1="60.0" x2="260.0" y2="178.0" marker-end="url(#nah)"/><line x1="272.2" y1="53.7" x2="351.2" y2="110.1" marker-end="url(#nah)"/><line x1="272.2" y1="186.3" x2="351.2" y2="129.9" marker-end="url(#nah)"/><circle cx="35" cy="120" r="15"/><text x="35" y="120">O</text><circle cx="140" cy="45" r="15"/><text x="140" y="45">A</text><circle cx="140" cy="195" r="15"/><text x="140" y="195">B</text><circle cx="260" cy="45" r="15"/><text x="260" y="45">C</text><circle cx="260" cy="195" r="15"/><text x="260" y="195">D</text><circle cx="365" cy="120" r="15"/><text x="365" y="120">T</text><text x="93.9" y="91.5" class="w">4</text><text x="81.1" y="166.5" class="w">3</text><text x="151.0" y="120.0" class="w">1</text><text x="200.0" y="56.0" class="w">2</text><text x="184.6" y="156.9" class="w">6</text><text x="200.0" y="206.0" class="w">7</text><text x="167.4" y="96.9" class="w">5</text><text x="249.0" y="120.0" class="w">1</text><text x="306.1" y="91.5" class="w">6</text><text x="318.9" y="166.5" class="w">3</text></svg></div></p>
+<p class="part">(a)&nbsp; Apply the shortest path algorithm, showing each iteration.</p>
+<p class="part">(b)&nbsp; What is the shortest path, and how long is it?</p>
+<p class="part">(c)&nbsp; What are the shortest distances from O to the other nodes?</p>
+<p class="part">(d)&nbsp; Write the problem as a minimum cost flow problem: what are the supplies and demands?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; Solved nodes <span class="nw">\(i\),</span> their closest unsolved neighbors <span class="nw">\(j\),</span> and the distances:</p><div class="tw"><table class="cp">
+<tr><th>Iter.</th><th>\(i\)</th><th>\(j\)</th><th>\(d_i + l_{ij}\)</th><th>Added</th><th>\(d_j\)</th><th>Last arc</th></tr>
+<tr><td rowspan="1">1</td><td>O</td><td>B</td><td>\(0 + 3 = 3\)</td><td rowspan="1">B</td><td rowspan="1">3</td><td rowspan="1">O&ndash;B</td></tr>
+<tr><td rowspan="2">2</td><td>O</td><td>A</td><td>\(0 + 4 = 4\)</td><td rowspan="2">A</td><td rowspan="2">4</td><td rowspan="2">O&ndash;A, B&ndash;A</td></tr>
+<tr><td>B</td><td>A</td><td>\(3 + 1 = 4\)</td></tr>
+<tr><td rowspan="2">3</td><td>B</td><td>C</td><td>\(3 + 6 = 9\)</td><td rowspan="2">C</td><td rowspan="2">6</td><td rowspan="2">A&ndash;C</td></tr>
+<tr><td>A</td><td>C</td><td>\(4 + 2 = 6\)</td></tr>
+<tr><td rowspan="3">4</td><td>B</td><td>D</td><td>\(3 + 7 = 10\)</td><td rowspan="3">D</td><td rowspan="3">7</td><td rowspan="3">C&ndash;D</td></tr>
+<tr><td>A</td><td>D</td><td>\(4 + 5 = 9\)</td></tr>
+<tr><td>C</td><td>D</td><td>\(6 + 1 = 7\)</td></tr>
+<tr><td rowspan="2">5</td><td>C</td><td>T</td><td>\(6 + 6 = 12\)</td><td rowspan="2">T</td><td rowspan="2">10</td><td rowspan="2">D&ndash;T</td></tr>
+<tr><td>D</td><td>T</td><td>\(7 + 3 = 10\)</td></tr>
+</table></div><p class="part"><b>(b)</b>&nbsp; The shortest distance is 10, along O&rarr;A&rarr;C&rarr;D&rarr;T (4&nbsp;+&nbsp;2&nbsp;+&nbsp;1&nbsp;+&nbsp;3). Because A is reached at distance 4 both directly and through B (\(3 + 1\)), O&rarr;B&rarr;A&rarr;C&rarr;D&rarr;T is also a shortest path.</p><div class="fig"><svg width="400" height="245" viewBox="0 0 400 245" class="net" role="img" aria-label="Practice network 2 solved"><defs><marker id="nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="nahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahh"/></marker></defs><line x1="47.2" y1="111.3" x2="126.2" y2="54.9" class="hl" marker-end="url(#nahh)"/><line x1="47.2" y1="128.7" x2="126.2" y2="185.1" class="hl" marker-end="url(#nahh)"/><line x1="140.0" y1="180.0" x2="140.0" y2="62.0" class="hl" marker-end="url(#nahh)"/><line x1="155.0" y1="45.0" x2="243.0" y2="45.0" class="hl" marker-end="url(#nahh)"/><line x1="149.4" y1="183.3" x2="249.4" y2="58.3" marker-end="url(#nah)"/><line x1="155.0" y1="195.0" x2="243.0" y2="195.0" marker-end="url(#nah)"/><line x1="149.4" y1="56.7" x2="249.4" y2="181.7" marker-end="url(#nah)"/><line x1="260.0" y1="60.0" x2="260.0" y2="178.0" class="hl" marker-end="url(#nahh)"/><line x1="272.2" y1="53.7" x2="351.2" y2="110.1" marker-end="url(#nah)"/><line x1="272.2" y1="186.3" x2="351.2" y2="129.9" class="hl" marker-end="url(#nahh)"/><circle cx="35" cy="120" r="15"/><text x="35" y="120">O</text><circle cx="140" cy="45" r="15"/><text x="140" y="45">A</text><circle cx="140" cy="195" r="15"/><text x="140" y="195">B</text><circle cx="260" cy="45" r="15"/><text x="260" y="45">C</text><circle cx="260" cy="195" r="15"/><text x="260" y="195">D</text><circle cx="365" cy="120" r="15"/><text x="365" y="120">T</text><text x="93.9" y="91.5" class="w">4</text><text x="81.1" y="166.5" class="w">3</text><text x="151.0" y="120.0" class="w">1</text><text x="200.0" y="56.0" class="w">2</text><text x="184.6" y="156.9" class="w">6</text><text x="200.0" y="206.0" class="w">7</text><text x="167.4" y="96.9" class="w">5</text><text x="249.0" y="120.0" class="w">1</text><text x="306.1" y="91.5" class="w">6</text><text x="318.9" y="166.5" class="w">3</text><text x="35" y="92" class="dl">d = 0</text><text x="140" y="17" class="dl">d = 4</text><text x="140" y="226" class="dl">d = 3</text><text x="260" y="17" class="dl">d = 6</text><text x="260" y="226" class="dl">d = 7</text><text x="365" y="92" class="dl">d = 10</text></svg></div><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(d_B = 3\),</span> <span class="nw">\(d_A = 4\),</span> <span class="nw">\(d_C = 6\),</span> <span class="nw">\(d_D = 7\),</span> <span class="nw">\(d_T = 10\):</span> the algorithm solves every node before T.</p><p class="part"><b>(d)</b>&nbsp; Supply 1 at O, demand 1 at T (net supply \(-1\)), net supply 0 at every other node, arc costs equal to the lengths, and no capacities. The optimal flow is 1 on each arc of a shortest path and 0 elsewhere.</p>
+</details>
+</div>
+</div>
+<h2>Quick Check</h2>
+<details><summary>In a supply chain, what kind of node is a distribution center?</summary>
+<p>A transshipment node: what comes in also goes out.</p>
+</details>
+<details><summary>How is the number of feet between two workstations represented in a network model?</summary>
+<p>As the cost (length) of the arc between the two workstation nodes.</p>
+</details>
+<details><summary>What does a flow-balance constraint say?</summary>
+<p>For each node, flow out minus flow in equals the node&rsquo;s net supply (positive for supply, negative for demand, zero for transshipment).</p>
+</details>
+<details><summary>Which network problems are special cases of the minimum cost flow problem?</summary>
+<p>Among others, the shortest path, transportation, assignment, and maximum flow problems.</p>
+</details>
+<details><summary>Does the shortest path algorithm also give shortest paths to nodes other than the destination?</summary>
+<p>Yes: every node solved before the destination already has its shortest distance from the origin.</p>
+</details>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 03:34:06 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
