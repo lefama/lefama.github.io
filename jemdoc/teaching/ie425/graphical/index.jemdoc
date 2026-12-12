@@ -65,6 +65,35 @@ p.part { margin: 0.25em 0 0.45em 0; }
 ol.steps li { margin-bottom: 0.45em; }
 dl.terms dt { font-weight: bold; margin-top: 0.5em; }
 dl.terms dd { margin-left: 1.6em; }
+.iw { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.6em 28px; margin: 0.8em 0 0.4em 0; }
+.iw-left { flex: none; max-width: 100%; }
+@media (min-width: 1000px) { .iw-left { position: sticky; top: 6px; } }
+.iw-scroll { overflow-x: auto; max-width: 100%; }
+.iw-right { flex: 1 1 330px; max-width: 470px; min-width: 0; }
+ol.iw-steps { margin-top: 0; padding-left: 1.3em; }
+ol.iw-steps li { margin-bottom: 0.9em; }
+.iw-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.45em 0 0.2em 0; }
+.iw button { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.iw button:hover { background: #f0f4fa; }
+.iw button[aria-pressed="true"] { background: #dbe5f2; border-color: #527bbd; }
+.iw button.go { background: #224b8d; border-color: #224b8d; color: #fff; }
+.iw button.go:hover { background: #1b3d73; }
+.iw-slide { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0.5em 0 0.2em 0; font-size: 92%; }
+.iw-slide input { width: 190px; accent-color: #c8462b; }
+.iw-zv { font-family: Georgia, serif; color: #c8462b; min-width: 4.5em; }
+p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4em auto 0 auto; padding: 0.45em 0.7em; min-height: 4.4em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; }
+.iw svg .iw-off { display: none; }
+.iw .gl.iw-off { visibility: hidden; }
+.iw.iw-regon .gl.bg { background: rgba(255, 255, 255, 0.88); padding: 0 2px; border-radius: 2px; }
+.geo-fig .gl.iw-zl { font-family: Georgia, serif; font-size: 15px; background: rgba(255, 255, 255, 0.85); padding: 1px 3px; border-radius: 3px; }
+.geo-fig line.iw-grid { stroke: #ececec; stroke-width: 1; }
+.geo-fig polygon.iw-sh { fill: #527bbd; fill-opacity: 0.13; stroke: none; }
+.geo-fig polygon.iw-reg { fill: #c9d8ee; stroke: #527bbd; stroke-width: 1.5; }
+.geo-fig line.iw-bd { stroke: #222; stroke-width: 1.5; }
+.geo-fig line.iw-nn { stroke: #222; stroke-width: 2.2; }
+.geo-fig line.iw-obj { stroke: #c8462b; stroke-width: 1.6; stroke-dasharray: 7 4; }
+.geo-fig line.iw-seg { stroke: #c8462b; stroke-width: 4.5; }
+.geo-fig line.iw-gh { stroke: #c8462b; stroke-opacity: 0.35; stroke-width: 1.1; stroke-dasharray: 4 4; }
 </style>
 <div class="infoblock">
 <div class="blocktitle">In this topic</div>
@@ -100,39 +129,205 @@ dl.terms dd { margin-left: 1.6em; }
 == The Method, Step by Step
 ~~~
 {}{raw}
-<ol class="steps">
-<li><b>Draw each constraint boundary.</b> Replace the inequality by an equality and draw the resulting line; two points are enough, for example where the line meets the axes. Then decide which side of the line satisfies the inequality, by testing a point such as the origin.</li>
-<li><b>Find the feasible region.</b> It is the set of points that lie on the correct side of every constraint, including \(x_1 \ge 0\) and \(x_2 \ge 0\).</li>
-<li><b>Draw the objective as a line.</b> Fix a value of \(Z\), for example \(3x_1 + 5x_2 = 10\), and draw that line. Draw a second value to see which way the line moves as \(Z\) improves. All these lines are parallel, and the vector of objective coefficients, here \((3, 5)\), points in the direction in which \(Z\) increases.</li>
-<li><b>Slide the objective line.</b> Move it parallel to itself in the improving direction for as long as it still touches the feasible region. The last feasible point it touches is an optimal solution.</li>
-</ol>
-<div class="lp-row">
-<div class="lp-panel"><div class="geo-fig" id="geo-figw1" style="width:389px;height:371px"><svg width="389" height="371" viewBox="0 0 389 371" role="img" aria-label="Feasible region of the running example"><defs><marker id="ah-w1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-w1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,342.8 162,342.8 162,243.8 96,144.8 30,144.8" class="fr"/><line x1="30" y1="342.8" x2="356.8" y2="342.8" class="ax" marker-end="url(#ah-w1)"/><line x1="30" y1="342.8" x2="30" y2="16" class="ax" marker-end="url(#ah-w1)"/><line x1="63" y1="342.8" x2="63" y2="346.8" class="tick"/><line x1="96" y1="342.8" x2="96" y2="346.8" class="tick"/><text x="96" y="357.8" text-anchor="middle" class="tk">2</text><line x1="129" y1="342.8" x2="129" y2="346.8" class="tick"/><line x1="162" y1="342.8" x2="162" y2="346.8" class="tick"/><text x="162" y="357.8" text-anchor="middle" class="tk">4</text><line x1="195" y1="342.8" x2="195" y2="346.8" class="tick"/><line x1="228" y1="342.8" x2="228" y2="346.8" class="tick"/><text x="228" y="357.8" text-anchor="middle" class="tk">6</text><line x1="261" y1="342.8" x2="261" y2="346.8" class="tick"/><line x1="294" y1="342.8" x2="294" y2="346.8" class="tick"/><text x="294" y="357.8" text-anchor="middle" class="tk">8</text><line x1="327" y1="342.8" x2="327" y2="346.8" class="tick"/><line x1="26" y1="309.8" x2="30" y2="309.8" class="tick"/><line x1="26" y1="276.8" x2="30" y2="276.8" class="tick"/><text x="23" y="280.8" text-anchor="end" class="tk">2</text><line x1="26" y1="243.8" x2="30" y2="243.8" class="tick"/><line x1="26" y1="210.8" x2="30" y2="210.8" class="tick"/><text x="23" y="214.8" text-anchor="end" class="tk">4</text><line x1="26" y1="177.8" x2="30" y2="177.8" class="tick"/><line x1="26" y1="144.8" x2="30" y2="144.8" class="tick"/><text x="23" y="148.8" text-anchor="end" class="tk">6</text><line x1="26" y1="111.8" x2="30" y2="111.8" class="tick"/><line x1="26" y1="78.8" x2="30" y2="78.8" class="tick"/><text x="23" y="82.8" text-anchor="end" class="tk">8</text><line x1="26" y1="45.8" x2="30" y2="45.8" class="tick"/><text x="24" y="356.8" text-anchor="end" class="tk">0</text><line x1="162" y1="342.8" x2="162" y2="32.6"/><line x1="30" y1="144.8" x2="340.2" y2="144.8"/><line x1="30" y1="45.8" x2="228" y2="342.8"/><circle cx="30" cy="342.8" r="2.6" class="pt"/><circle cx="162" cy="342.8" r="2.6" class="pt"/><circle cx="162" cy="243.8" r="2.6" class="pt"/><circle cx="96" cy="144.8" r="2.6" class="pt"/><circle cx="30" cy="144.8" r="2.6" class="pt"/><circle cx="30" cy="45.8" r="2.8" class="op"/><circle cx="162" cy="144.8" r="2.8" class="op"/><circle cx="228" cy="342.8" r="2.8" class="op"/></svg>
-<span class="gl s" style="left:368.8px;top:343.8px">\(x_1\)</span>
-<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
-<span class="gl s" style="left:183.5px;top:42.5px">\(x_1 = 4\)</span>
-<span class="gl s" style="left:313.8px;top:134.8px">\(2x_2 = 12\)</span>
-<span class="gl s" style="left:230.2px;top:268.6px">\(3x_1 + 2x_2 = 18\)</span>
-<span class="gl s" style="left:183.7px;top:240.4px">\((4, 3)\)</span>
-<span class="gl s" style="left:110.6px;top:131.2px">\((2, 6)\)</span>
-<span class="gl s" style="left:48.2px;top:131.6px">\((0, 6)\)</span>
-<span class="gl s" style="left:180.2px;top:329.6px">\((4, 0)\)</span>
-<span class="gl s" style="left:51.7px;top:42.4px">\((0, 9)\)</span>
-<span class="gl s" style="left:180.2px;top:131.6px">\((4, 6)\)</span>
-<span class="gl s" style="left:241.7px;top:327.6px">\((6, 0)\)</span>
-<span class="gl c" style="left:86.8px;top:263.6px">\(\text{feasible region}\)</span>
-</div><p class="lp-sub">(a) Constraints, feasible region, and corner points</p></div>
-<div class="lp-panel"><div class="geo-fig" id="geo-figw2" style="width:389px;height:371px"><svg width="389" height="371" viewBox="0 0 389 371" role="img" aria-label="Objective lines of the running example"><defs><marker id="ah-w2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-w2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,342.8 162,342.8 162,243.8 96,144.8 30,144.8" class="fr"/><line x1="30" y1="342.8" x2="356.8" y2="342.8" class="ax" marker-end="url(#ah-w2)"/><line x1="30" y1="342.8" x2="30" y2="16" class="ax" marker-end="url(#ah-w2)"/><line x1="63" y1="342.8" x2="63" y2="346.8" class="tick"/><line x1="96" y1="342.8" x2="96" y2="346.8" class="tick"/><text x="96" y="357.8" text-anchor="middle" class="tk">2</text><line x1="129" y1="342.8" x2="129" y2="346.8" class="tick"/><line x1="162" y1="342.8" x2="162" y2="346.8" class="tick"/><text x="162" y="357.8" text-anchor="middle" class="tk">4</text><line x1="195" y1="342.8" x2="195" y2="346.8" class="tick"/><line x1="228" y1="342.8" x2="228" y2="346.8" class="tick"/><text x="228" y="357.8" text-anchor="middle" class="tk">6</text><line x1="261" y1="342.8" x2="261" y2="346.8" class="tick"/><line x1="294" y1="342.8" x2="294" y2="346.8" class="tick"/><text x="294" y="357.8" text-anchor="middle" class="tk">8</text><line x1="327" y1="342.8" x2="327" y2="346.8" class="tick"/><line x1="26" y1="309.8" x2="30" y2="309.8" class="tick"/><line x1="26" y1="276.8" x2="30" y2="276.8" class="tick"/><text x="23" y="280.8" text-anchor="end" class="tk">2</text><line x1="26" y1="243.8" x2="30" y2="243.8" class="tick"/><line x1="26" y1="210.8" x2="30" y2="210.8" class="tick"/><text x="23" y="214.8" text-anchor="end" class="tk">4</text><line x1="26" y1="177.8" x2="30" y2="177.8" class="tick"/><line x1="26" y1="144.8" x2="30" y2="144.8" class="tick"/><text x="23" y="148.8" text-anchor="end" class="tk">6</text><line x1="26" y1="111.8" x2="30" y2="111.8" class="tick"/><line x1="26" y1="78.8" x2="30" y2="78.8" class="tick"/><text x="23" y="82.8" text-anchor="end" class="tk">8</text><line x1="26" y1="45.8" x2="30" y2="45.8" class="tick"/><text x="24" y="356.8" text-anchor="end" class="tk">0</text><line x1="162" y1="342.8" x2="162" y2="32.6" class="lt"/><line x1="30" y1="144.8" x2="340.2" y2="144.8" class="lt"/><line x1="30" y1="45.8" x2="228" y2="342.8" class="lt"/><line x1="30" y1="276.8" x2="140" y2="342.8" class="ob"/><line x1="30" y1="210.8" x2="250" y2="342.8" class="ob"/><line x1="30" y1="105.2" x2="340.2" y2="291.3" class="ob"/><line x1="195" y1="309.8" x2="227.3" y2="256" class="arr r" marker-end="url(#ar-w2)"/><circle cx="96" cy="144.8" r="4.0" class="opt"/></svg>
-<span class="gl s" style="left:368.8px;top:343.8px">\(x_1\)</span>
-<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
-<span class="gl s z" style="left:105.2px;top:299.5px">\(Z = 10\)</span>
-<span class="gl s z" style="left:138.4px;top:253.4px">\(Z = 20\)</span>
-<span class="gl s z" style="left:293.8px;top:241.2px">\(Z = 36\)</span>
-<span class="gl s z" style="left:259.5px;top:276.2px">\(\text{increasing } Z\)</span>
-<span class="gl s z" style="left:109.7px;top:129.6px">\((2, 6)\)</span>
-</div><p class="lp-sub">(b) Objective lines \(3x_1 + 5x_2 = Z\)</p></div>
+<div class="iw" id="iw">
+<div class="iw-left"><div class="iw-scroll"><div class="geo-fig" style="width:436px;height:426px"><svg width="436" height="426" viewBox="0 0 436 426" role="img" aria-label="Interactive graph of the running example"><defs><marker id="iw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="iw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="80" y1="417.6" x2="80" y2="36" class="iw-grid"/><line x1="8" y1="345.6" x2="389.6" y2="345.6" class="iw-grid"/><line x1="116" y1="417.6" x2="116" y2="36" class="iw-grid"/><line x1="8" y1="309.6" x2="389.6" y2="309.6" class="iw-grid"/><line x1="152" y1="417.6" x2="152" y2="36" class="iw-grid"/><line x1="8" y1="273.6" x2="389.6" y2="273.6" class="iw-grid"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-grid"/><line x1="8" y1="237.6" x2="389.6" y2="237.6" class="iw-grid"/><line x1="224" y1="417.6" x2="224" y2="36" class="iw-grid"/><line x1="8" y1="201.6" x2="389.6" y2="201.6" class="iw-grid"/><line x1="260" y1="417.6" x2="260" y2="36" class="iw-grid"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-grid"/><line x1="296" y1="417.6" x2="296" y2="36" class="iw-grid"/><line x1="8" y1="129.6" x2="389.6" y2="129.6" class="iw-grid"/><line x1="332" y1="417.6" x2="332" y2="36" class="iw-grid"/><line x1="8" y1="93.6" x2="389.6" y2="93.6" class="iw-grid"/><line x1="368" y1="417.6" x2="368" y2="36" class="iw-grid"/><line x1="8" y1="57.6" x2="389.6" y2="57.6" class="iw-grid"/><polygon points="44,381.6 389.6,381.6 389.6,36 44,36" class="iw-sh iw-off" data-k="sh-nn"/><polygon points="8,417.6 188,417.6 188,36 8,36" class="iw-sh iw-off" data-k="sh-c1"/><polygon points="8,417.6 389.6,417.6 389.6,165.6 8,165.6" class="iw-sh iw-off" data-k="sh-c2"/><polygon points="8,417.6 284,417.6 29.6,36 8,36" class="iw-sh iw-off" data-k="sh-c3"/><polygon points="44,381.6 188,381.6 188,273.6 116,165.6 44,165.6" class="iw-reg iw-off" data-k="reg"/><line x1="8" y1="381.6" x2="400.4" y2="381.6" class="ax" marker-end="url(#iw-ah)"/><line x1="44" y1="417.6" x2="44" y2="25.2" class="ax" marker-end="url(#iw-ah)"/><line x1="80" y1="381.6" x2="80" y2="385.6" class="tick"/><line x1="40" y1="345.6" x2="44" y2="345.6" class="tick"/><line x1="116" y1="381.6" x2="116" y2="385.6" class="tick"/><line x1="40" y1="309.6" x2="44" y2="309.6" class="tick"/><text x="116" y="396.6" text-anchor="middle" class="tk">2</text><text x="37" y="313.6" text-anchor="end" class="tk">2</text><line x1="152" y1="381.6" x2="152" y2="385.6" class="tick"/><line x1="40" y1="273.6" x2="44" y2="273.6" class="tick"/><line x1="188" y1="381.6" x2="188" y2="385.6" class="tick"/><line x1="40" y1="237.6" x2="44" y2="237.6" class="tick"/><text x="188" y="396.6" text-anchor="middle" class="tk">4</text><text x="37" y="241.6" text-anchor="end" class="tk">4</text><line x1="224" y1="381.6" x2="224" y2="385.6" class="tick"/><line x1="40" y1="201.6" x2="44" y2="201.6" class="tick"/><line x1="260" y1="381.6" x2="260" y2="385.6" class="tick"/><line x1="40" y1="165.6" x2="44" y2="165.6" class="tick"/><text x="260" y="396.6" text-anchor="middle" class="tk">6</text><text x="37" y="169.6" text-anchor="end" class="tk">6</text><line x1="296" y1="381.6" x2="296" y2="385.6" class="tick"/><line x1="40" y1="129.6" x2="44" y2="129.6" class="tick"/><line x1="332" y1="381.6" x2="332" y2="385.6" class="tick"/><line x1="40" y1="93.6" x2="44" y2="93.6" class="tick"/><text x="332" y="396.6" text-anchor="middle" class="tk">8</text><text x="37" y="97.6" text-anchor="end" class="tk">8</text><line x1="368" y1="381.6" x2="368" y2="385.6" class="tick"/><line x1="40" y1="57.6" x2="44" y2="57.6" class="tick"/><text x="38" y="395.6" text-anchor="end" class="tk">0</text><line x1="44" y1="417.6" x2="44" y2="36" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="8" y1="381.6" x2="389.6" y2="381.6" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-bd iw-off" data-k="c1"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-bd iw-off" data-k="c2"/><line x1="29.6" y1="36" x2="284" y2="417.6" class="iw-bd iw-off" data-k="c3"/><g id="iw-ghost"></g><line id="iw-obj" class="iw-obj iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0"/><line id="iw-seg" class="iw-seg iw-off" x1="0" y1="0" x2="0" y2="0"/><line id="iw-arr" class="arr r iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0" marker-end="url(#iw-ar)"/><circle cx="44" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="273.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="57.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="188" cy="165.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="260" cy="381.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="5.5" class="opt iw-off" data-k="opt"/></svg>
+<span class="gl s" style="left:418.4px;top:381.6px">\(x_1\)</span>
+<span class="gl s" style="left:44px;top:10.1px">\(x_2\)</span>
+<span class="gl s iw-off bg" data-k="c1" style="left:222.2px;top:50.4px">\(x_1 = 4\)</span>
+<span class="gl s iw-off bg" data-k="c2" style="left:351.8px;top:150.5px">\(2x_2 = 12\)</span>
+<span class="gl s iw-off bg" data-k="c3" style="left:296px;top:282.6px">\(3x_1 + 2x_2 = 18\)</span>
+<span class="gl c iw-off" data-k="reg" style="left:99.8px;top:289.8px">\(\text{feasible region}\)</span>
+<span class="gl s iw-off" data-k="cp" style="left:69.9px;top:368.6px">\((0, 0)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:213.9px;top:368.6px">\((4, 0)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:216.1px;top:265.7px">\((4, 3)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:140.5px;top:150.5px">\((2, 6)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:69.9px;top:150.5px">\((0, 6)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:71.4px;top:49.7px">\((0, 9)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:213.9px;top:150.5px">\((4, 6)\)</span>
+<span class="gl s iw-off bg" data-k="cp" style="left:285.9px;top:368.6px">\((6, 0)\)</span>
+<span class="gl s z iw-off bg" data-k="opt" style="left:143px;top:131.4px">\(\text{optimal}\)</span>
+<span class="gl s z iw-zl iw-off" id="iw-zl" data-k="obj" style="left:0px;top:0px"></span>
+</div></div>
+<p class="iw-status" id="iw-status" aria-live="polite">Start with Step 1: draw the constraints one at a time.</p></div>
+<div class="iw-right">
+<ol class="steps iw-steps">
+<li><b>Draw each constraint boundary.</b> Replace the inequality by an equality and draw the resulting line; two points are enough, for example where the line meets the axes. Then test a point such as the origin to decide which side of the line satisfies the inequality.
+<div class="iw-btns">
+<button type="button" data-c="nn" aria-pressed="false">Nonnegativity: \(x_1, x_2 \ge 0\)</button>
+<button type="button" data-c="c1" aria-pressed="false">Plant 1: \(x_1 \le 4\)</button>
+<button type="button" data-c="c2" aria-pressed="false">Plant 2: \(2x_2 \le 12\)</button>
+<button type="button" data-c="c3" aria-pressed="false">Plant 3: \(3x_1 + 2x_2 \le 18\)</button>
+</div></li>
+<li><b>Find the feasible region.</b> It is the set of points that lie on the correct side of every constraint: where all the shaded areas overlap.
+<div class="iw-btns">
+<button type="button" data-a="reg" aria-pressed="false">Feasible region</button>
+<button type="button" data-a="cp" aria-pressed="false">Corner points</button>
+</div></li>
+<li><b>Draw the objective as a line.</b> Fix a value of \(Z\) and draw the line \(3x_1 + 5x_2 = Z\). Lines for different values of \(Z\) are parallel, and \(Z\) increases in the direction of the objective coefficients \((3, 5)\), shown by the arrow.
+<div class="iw-btns">
+<button type="button" data-z="10" aria-pressed="false">\(Z = 10\)</button>
+<button type="button" data-z="20" aria-pressed="false">\(Z = 20\)</button>
+<button type="button" data-z="30" aria-pressed="false">\(Z = 30\)</button>
 </div>
-<p class="geo-cap">Figure 1. The running example. In (a), filled dots are corner-point feasible solutions and open dots are corner-point infeasible solutions. In (b), the dashed lines are objective lines; moving them in the direction of the arrow increases \(Z\), and the last feasible point they touch is \((2, 6)\).</p>
+<div class="iw-slide"><label for="iw-z">Move the line:</label> <input type="range" id="iw-z" min="0" max="45" step="1" value="0"> <span class="iw-zv" id="iw-zv"></span></div></li>
+<li><b>Slide the objective line.</b> Move it parallel to itself in the improving direction for as long as it still touches the feasible region. The last feasible point it touches is an optimal solution.
+<div class="iw-btns">
+<button type="button" class="go" id="iw-go">&#9654; Slide to the optimum</button>
+<button type="button" id="iw-reset">Reset</button>
+</div></li>
+</ol>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("iw"); if (!root) return;
+  var S = 36, OX = 44, OY = 381.6, XMIN = -1.0, XMAX = 9.6, YMIN = -1.0, YMAX = 9.6;
+  var REG = [[0, 0], [4, 0], [4, 3], [2, 6], [0, 6]];
+  var DIR = [3 / Math.sqrt(34), 5 / Math.sqrt(34)];
+  var X1 = "<i>x</i><sub>1</sub>", X2 = "<i>x</i><sub>2</sub>", ZI = "<i>Z</i>";
+  var NAMES = {nn: "Nonnegativity", c1: "Plant 1", c2: "Plant 2", c3: "Plant 3"};
+  var MSG = {
+    nn: "Nonnegativity: " + X1 + " &ge; 0 and " + X2 + " &ge; 0 keep only the first quadrant (shaded). Their boundaries are the two axes.",
+    c1: "Plant 1, " + X1 + " &le; 4: the boundary " + X1 + " = 4 is a vertical line. Test the origin: 0 &le; 4 is true, so the side containing (0, 0), to the left of the line, is shaded.",
+    c2: "Plant 2, 2" + X2 + " &le; 12: the boundary 2" + X2 + " = 12 is the horizontal line " + X2 + " = 6. Test the origin: 0 &le; 12 is true, so the side below the line is shaded.",
+    c3: "Plant 3, 3" + X1 + " + 2" + X2 + " &le; 18: the boundary passes through its axis points (6, 0) and (0, 9). Test the origin: 0 &le; 18 is true, so the side below the line is shaded."
+  };
+  var st = {on: {nn: false, c1: false, c2: false, c3: false}, reg: false, cp: false, z: null};
+  var anim = null;
+  var slider = document.getElementById("iw-z"), zv = document.getElementById("iw-zv"), status = document.getElementById("iw-status");
+
+  function px(x) { return OX + S * x; }
+  function py(y) { return OY - S * y; }
+  function fmt(v) { var r = Math.round(v * 100) / 100; if (Math.abs(r) < 1e-9) r = 0; return String(r); }
+  function pt(p) { return "(" + fmt(p[0]) + ", " + fmt(p[1]) + ")"; }
+  function money(z) { return "$" + Math.round(z * 1000).toLocaleString("en-US"); }
+  function show(k, on) {
+    root.querySelectorAll('[data-k="' + k + '"]').forEach(function (e) { e.classList.toggle("iw-off", !on); });
+  }
+  function setLine(el, a, b) {
+    el.setAttribute("x1", px(a[0])); el.setAttribute("y1", py(a[1]));
+    el.setAttribute("x2", px(b[0])); el.setAttribute("y2", py(b[1]));
+  }
+  // the line 3x + 5y = z clipped to a box
+  function clip(z, x0, x1, y0, y1) {
+    var P = [], e = 1e-9;
+    [x0, x1].forEach(function (x) { var y = (z - 3 * x) / 5; if (y >= y0 - e && y <= y1 + e) P.push([x, y]); });
+    [y0, y1].forEach(function (y) { var x = (z - 5 * y) / 3; if (x >= x0 - e && x <= x1 + e) P.push([x, y]); });
+    if (P.length < 2) return null;
+    P.sort(function (a, b) { return a[0] - b[0]; });
+    return [P[0], P[P.length - 1]];
+  }
+  // the part of the line inside the feasible region (convex polygon)
+  function inRegion(z) {
+    var P = [];
+    for (var i = 0; i < REG.length; i++) {
+      var A = REG[i], B = REG[(i + 1) % REG.length];
+      var fa = 3 * A[0] + 5 * A[1] - z, fb = 3 * B[0] + 5 * B[1] - z;
+      if (Math.abs(fa) < 1e-9) P.push(A);
+      if (fa * fb < 0) { var t = fa / (fa - fb); P.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); }
+    }
+    if (!P.length) return null;
+    P.sort(function (a, b) { return a[0] - b[0]; });
+    return [P[0], P[P.length - 1]];
+  }
+  function allOn() { return st.on.nn && st.on.c1 && st.on.c2 && st.on.c3; }
+  function setAll(v) { ["nn", "c1", "c2", "c3"].forEach(function (c) { st.on[c] = v; }); }
+
+  function zMessage(z) {
+    var zs = (Math.abs(z - Math.round(z)) < 1e-9) ? String(Math.round(z)) : z.toFixed(1);
+    var seg = inRegion(z);
+    if (!seg) return ZI + " = " + zs + ": the line misses the feasible region, so no feasible plan earns " + money(z) + ". Slide back until the line last touches the region.";
+    var single = Math.hypot(seg[1][0] - seg[0][0], seg[1][1] - seg[0][1]) < 1e-6;
+    if (single && z > 18) return ZI + " = 36: the line touches the feasible region at a single point, (2, 6). Any larger " + ZI + " misses the region, so (2, 6) is <b>optimal</b>: produce 2 batches of product 1 and 6 batches of product 2 per week, for a profit of $36,000.";
+    if (single) return ZI + " = 0: the only feasible point on this line is (0, 0). Increase " + ZI + " to move the line in the direction of the arrow.";
+    return ZI + " = " + zs + ": every point on the thick part of the line, from " + pt(seg[0]) + " to " + pt(seg[1]) + ", is a feasible plan with a profit of " + money(z) + ". Increase " + ZI + " to move the line in the direction of the arrow.";
+  }
+
+  function render() {
+    ["nn", "c1", "c2", "c3"].forEach(function (c) {
+      show(c, st.on[c]); show("sh-" + c, st.on[c] && !st.reg);
+      root.querySelector('[data-c="' + c + '"]').setAttribute("aria-pressed", st.on[c]);
+    });
+    show("reg", st.reg); show("cp", st.cp); root.classList.toggle("iw-regon", st.reg);
+    root.querySelector('[data-a="reg"]').setAttribute("aria-pressed", st.reg);
+    root.querySelector('[data-a="cp"]').setAttribute("aria-pressed", st.cp);
+    var z = st.z, ghost = document.getElementById("iw-ghost"), seg = document.getElementById("iw-seg");
+    root.querySelectorAll("[data-z]").forEach(function (b) { b.setAttribute("aria-pressed", z !== null && Math.abs(z - b.getAttribute("data-z")) < 1e-9); });
+    if (z === null) { show("obj", false); show("opt", false); seg.classList.add("iw-off"); ghost.innerHTML = ""; zv.textContent = ""; return; }
+    show("obj", true);
+    zv.innerHTML = ZI + " = " + ((Math.abs(z - Math.round(z)) < 1e-9) ? Math.round(z) : z.toFixed(1));
+    var L = clip(z, XMIN, XMAX, YMIN, YMAX);
+    setLine(document.getElementById("iw-obj"), L[0], L[1]);
+    var g = "";
+    [10, 20, 30].forEach(function (k) {
+      if (k < z - 0.5) { var G = clip(k, XMIN, XMAX, YMIN, YMAX); g += '<line class="iw-gh" x1="' + px(G[0][0]) + '" y1="' + py(G[0][1]) + '" x2="' + px(G[1][0]) + '" y2="' + py(G[1][1]) + '"/>'; }
+    });
+    ghost.innerHTML = g;
+    var R = inRegion(z);
+    if (R) { setLine(seg, R[0], R[1]); seg.classList.remove("iw-off"); } else seg.classList.add("iw-off");
+    // arrow and label near the lower-right end of the line, just above the x1 axis
+    var A = [(z - 5 * 0.55) / 3, 0.55];
+    if (A[0] > 8.2) A = [8.2, (z - 3 * 8.2) / 5];
+    var T = [A[0] + 1.1 * DIR[0], A[1] + 1.1 * DIR[1]];
+    setLine(document.getElementById("iw-arr"), A, T);
+    var zl = document.getElementById("iw-zl");
+    zl.style.left = px(T[0] + 0.62) + "px"; zl.style.top = py(T[1] + 0.12) + "px";
+    zl.innerHTML = zv.innerHTML;
+    show("opt", Math.abs(z - 36) < 1e-9);
+  }
+  function say(html) { status.innerHTML = html; }
+  function stop() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+  function setZ(z, quiet) {
+    if (!st.reg) { setAll(true); st.reg = true; }
+    st.z = z; slider.value = Math.round(z); render();
+    if (!quiet) say(zMessage(z));
+  }
+
+  root.querySelectorAll("[data-c]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stop(); var c = b.getAttribute("data-c");
+      st.on[c] = !st.on[c];
+      if (!st.on[c]) { st.reg = false; st.cp = false; st.z = null; say(NAMES[c] + " removed."); }
+      else say(MSG[c] + (allOn() ? " All four constraints are drawn: on to Step 2." : ""));
+      render();
+    });
+  });
+  root.querySelector('[data-a="reg"]').addEventListener("click", function () {
+    stop(); st.reg = !st.reg;
+    if (st.reg) { setAll(true); say("The feasible region (blue) is where all four constraints hold: the area that every shading covered. Every point in it, including its edges, is a feasible production plan."); }
+    else { st.z = null; say("Feasible region hidden."); }
+    render();
+  });
+  root.querySelector('[data-a="cp"]').addEventListener("click", function () {
+    stop(); st.cp = !st.cp;
+    if (st.cp) { setAll(true); say("Corner points are where two constraint boundaries meet. Filled dots are corner-point feasible (CPF) solutions: (0, 0), (4, 0), (4, 3), (2, 6), (0, 6). Open dots, (0, 9), (4, 6), (6, 0), are corner-point infeasible: they violate a constraint."); }
+    else say("Corner points hidden.");
+    render();
+  });
+  root.querySelectorAll("[data-z]").forEach(function (b) {
+    b.addEventListener("click", function () { stop(); setZ(Number(b.getAttribute("data-z"))); });
+  });
+  slider.addEventListener("input", function () { stop(); setZ(Number(slider.value)); });
+  document.getElementById("iw-go").addEventListener("click", function () {
+    stop();
+    var z0 = (st.z === null || st.z >= 36) ? 0 : st.z, t0 = null;
+    setZ(z0, true);
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var z = Math.min(36, z0 + (t - t0) / 1000 * 14);
+      setZ(z, z < 36); if (z < 36) say(zMessage(z));
+      anim = z < 36 ? requestAnimationFrame(step) : null;
+    }
+    anim = requestAnimationFrame(step);
+  });
+  document.getElementById("iw-reset").addEventListener("click", function () {
+    stop(); setAll(false); st.reg = false; st.cp = false; st.z = null; slider.value = 0; render();
+    say("Start with Step 1: draw the constraints one at a time.");
+  });
+  render();
+})();
+</script>
+<p class="geo-cap">Figure 1. The running example, step by step. Each shaded area is where one constraint holds, and the feasible region is where they all overlap. The dashed red line is the objective line \(3x_1 + 5x_2 = Z\): its thick part contains the feasible solutions with that value of \(Z\), and the arrow points in the direction in which \(Z\) increases.</p>
 <p>For the running example, the optimal solution is \((x_1, x_2) = (2, 6)\) with \(Z = 36\): produce 2 batches of product 1 and 6 batches of product 2 per week, for a weekly profit of $36,000. At this point the constraints \(2x_2 \le 12\) and \(3x_1 + 2x_2 \le 18\) hold with equality, so they are <i>binding</i> (or <i>active</i>), while Plant 1 still has 2 of its 4 hours available.</p>
 ~~~
 
@@ -151,9 +346,9 @@ dl.terms dd { margin-left: 1.6em; }
 <dt>Corner point</dt>
 <dd>A point where constraint boundaries intersect: two lines in two dimensions, three planes in three dimensions, and in general \(n\) constraint boundaries when there are \(n\) decision variables. A corner point that is feasible is a <i>corner-point feasible (CPF) solution</i>; otherwise it is a <i>corner-point infeasible solution</i>.</dd>
 <dt>Adjacent CPF solutions</dt>
-<dd>Two CPF solutions joined by an edge of the feasible region. For example, \((4, 0)\) and \((2, 6)\) are the two CPF solutions adjacent to \((4, 3)\) in Figure 1(a).</dd>
+<dd>Two CPF solutions joined by an edge of the feasible region. For example, \((4, 0)\) and \((2, 6)\) are the two CPF solutions adjacent to \((4, 3)\) in Figure 1 (with the corner points shown).</dd>
 </dl>
-<p>In Figure 1(a), the running example has 5 CPF solutions, \((0, 0)\), \((4, 0)\), \((4, 3)\), \((2, 6)\), \((0, 6)\), and 3 corner-point infeasible solutions, \((0, 9)\), \((4, 6)\), \((6, 0)\). With \(m\) constraints (counting the nonnegativity constraints) and \(n\) decision variables there are at most \(\binom{m}{n}\) corner points. Here \(m = 5\) and \(n = 2\), so at most \(\binom{5}{2} = 10\); there are only 8 because two pairs of boundaries are parallel (\(x_1 = 0\) and \(x_1 = 4\), and \(x_2 = 0\) and \(2x_2 = 12\)).</p>
+<p>With the corner points shown in Figure 1, the running example has 5 CPF solutions, \((0, 0)\), \((4, 0)\), \((4, 3)\), \((2, 6)\), \((0, 6)\), and 3 corner-point infeasible solutions, \((0, 9)\), \((4, 6)\), \((6, 0)\). With \(m\) constraints (counting the nonnegativity constraints) and \(n\) decision variables there are at most \(\binom{m}{n}\) corner points. Here \(m = 5\) and \(n = 2\), so at most \(\binom{5}{2} = 10\); there are only 8 because two pairs of boundaries are parallel (\(x_1 = 0\) and \(x_1 = 4\), and \(x_2 = 0\) and \(2x_2 = 12\)).</p>
 ~~~
 
 == Properties of Corner-Point Solutions
@@ -348,7 +543,7 @@ dl.terms dd { margin-left: 1.6em; }
 <p>No. A linear program has no optimal solution when it is infeasible (no feasible solutions) or unbounded (the objective improves without limit).</p>
 </details>
 <details><summary>With \(n\) decision variables, how many constraint boundaries meet at a corner point?</summary>
-<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraints are binding at a corner point.</p>
+<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraint boundaries are binding at a corner point.</p>
 </details>
 ~~~
 
