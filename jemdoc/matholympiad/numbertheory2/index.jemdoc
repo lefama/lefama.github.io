@@ -1,0 +1,91 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../jemdoc.css}
+= Number Theory: Problem 2
+IMO Shortlist 1998, Number Theory Problem 5
+
+{{&larr;}} [/matholympiad.html Back to Math Olympiad]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+</style>
+<div class="infoblock">
+<div class="blocktitle">Problem</div>
+<div class="blockcontent">
+<p><b>(a)</b> If \(m\) and \(n\) are positive integers such that \(2^n - 1\) divides \(m^2 + 9\), prove that \(n\) is a power of \(2\).</p>
+<p><b>(b)</b> If \(n\) is a power of \(2\), prove that there exists a positive integer \(m\) such that \(2^n - 1\) divides \(m^2 + 9\).</p>
+</div>
+</div>
+~~~
+
+== Solution
+~~~
+{}{raw}
+<h3>(a)</h3>
+<p>Write \(n = 2^a b\) with \(b\) odd, and suppose that \(b \ge 3\). Then \(2^b - 1 \equiv -1 \pmod 4\), so \(2^b - 1\) has a prime divisor \(p \equiv -1 \pmod 4\) (a product of primes that are all \(\equiv 1 \pmod 4\) would itself be \(\equiv 1 \pmod 4\)). Since \(b \mid n\), we have \(2^b - 1 \mid 2^n - 1\), and so</p>
+\[
+p \mid 2^b - 1 \mid 2^n - 1 \mid m^2 + 9 = m^2 + 3^2 .
+\]
+<p>Because \(p \equiv 3 \pmod 4\), \(-1\) is not a quadratic residue modulo \(p\). Hence \(p \mid m^2 + 3^2\) forces \(p \mid 3\) (otherwise \((m \cdot 3^{-1})^2 \equiv -1 \pmod p\)). Thus \(p = 3\) and \(3 \mid 2^b - 1\); since \(b\) is odd, this gives</p>
+\[
+1 \equiv 2^b \equiv (-1)^b = -1 \pmod 3 ,
+\]
+<p>a contradiction. Therefore \(b = 1\), and \(n = 2^a\).</p>
+
+<h3>(b)</h3>
+<p>For \(n = 1 = 2^0\) there is nothing to prove, since \(2^1 - 1 = 1\). We show by induction on \(a \ge 1\) that there is a positive integer \(m_a\) such that</p>
+\[
+2^{2^a} - 1 \mid m_a^2 + 9 .
+\]
+<p><i>Base case.</i> For \(a = 1\) we have \(2^{2} - 1 = 3\), and we can take \(m_1 = 3\).</p>
+<p><i>Inductive step.</i> Suppose that \(2^{2^a} - 1 \mid m_a^2 + 9\) for some \(a \ge 1\). Since</p>
+\[
+2^{2^{a+1}} - 1 = \left(2^{2^a} - 1\right)\left(2^{2^a} + 1\right)
+\]
+<p>and the two factors are odd and differ by \(2\), they are coprime. Therefore</p>
+\[
+2^{2^{a+1}} - 1 \mid m_{a+1}^2 + 9
+\iff
+\begin{cases}
+2^{2^a} - 1 \mid m_{a+1}^2 + 9, \\[2pt]
+2^{2^a} + 1 \mid m_{a+1}^2 + 9.
+\end{cases}
+\]
+<p>The first condition holds if we take \(m_{a+1} \equiv m_a \pmod{2^{2^a} - 1}\).</p>
+<p>For the second condition, let \(p\) be a prime with \(p^k \,\|\, 2^{2^a} + 1\), \(k \ge 1\). Then</p>
+\[
+2^{2^a} \equiv -1 \pmod p
+\;\Longrightarrow\;
+\left(2^{2^{a-1}}\right)^2 \equiv -1 \pmod p
+\;\Longrightarrow\;
+\left(\frac{-1}{p}\right) = 1
+\;\Longrightarrow\;
+p \equiv 1 \pmod 4 .
+\]
+<p>Moreover, \(p \ne 3\): for \(a \ge 1\) we have \(2^{2^a} \equiv 1 \pmod 3\), so \(2^{2^a} + 1 \equiv 2 \pmod 3\). Hence</p>
+\[
+\left(\frac{-9}{p}\right) = \left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)^{2} = 1 ,
+\]
+<p>so the congruence \(n_p^2 \equiv -9 \pmod p\) has a solution. Since \(p\) is odd and \(p \nmid n_p\) (because \(p \nmid 9\)), Hensel&rsquo;s lemma lifts it to a solution of</p>
+\[
+n_p^2 \equiv -9 \pmod{p^k} .
+\]
+<p>Finally, write \(2^{2^a} + 1 = p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}\) and choose \(m_{a+1}\) such that</p>
+\[
+\begin{cases}
+m_{a+1} \equiv m_a \pmod{2^{2^a} - 1}, \\[2pt]
+m_{a+1} \equiv n_{p_i} \pmod{p_i^{k_i}}, \quad 1 \le i \le r.
+\end{cases}
+\]
+<p>The moduli are pairwise coprime, so such an \(m_{a+1}\), which we may take to be positive, exists by the Chinese remainder theorem. It satisfies both conditions above, so \(2^{2^{a+1}} - 1 \mid m_{a+1}^2 + 9\), which completes the induction. \(\blacksquare\)</p>
+
+<h3>Remark: Hensel&rsquo;s lemma</h3>
+<p>The lifting step in part (b) uses the following form of Hensel&rsquo;s lemma. Let \(f\) be a polynomial with integer coefficients and \(p\) a prime. If \(f(x_1) \equiv 0 \pmod p\) and \(p \nmid f'(x_1)\), then for every \(k \ge 1\) there is an integer \(x_k \equiv x_1 \pmod p\) with \(f(x_k) \equiv 0 \pmod{p^k}\).</p>
+<p>Indeed, suppose \(f(x_k) \equiv 0 \pmod{p^k}\) and put \(x_{k+1} = x_k + t\,p^k\). Since \(f(x + h) - f(x) - h f'(x)\) is divisible by \(h^2\),</p>
+\[
+f(x_k + t\,p^k) \equiv f(x_k) + t\,p^k f'(x_k) \pmod{p^{k+1}} ,
+\]
+<p>and because \(f'(x_k) \equiv f'(x_1) \not\equiv 0 \pmod p\), we can choose \(t\) so that \(\frac{f(x_k)}{p^k} + t\,f'(x_k) \equiv 0 \pmod p\). Then \(f(x_{k+1}) \equiv 0 \pmod{p^{k+1}}\). In part (b) we apply this to \(f(x) = x^2 + 9\), for which \(f'(n_p) = 2n_p\) is not divisible by \(p\).</p>
+~~~
