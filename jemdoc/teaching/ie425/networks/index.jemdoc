@@ -84,21 +84,196 @@ IE 425: Industrial Systems Optimization
 <li><b>Candidates:</b> for each solved node \(i\) that is directly connected to unsolved nodes, find its closest unsolved neighbor \(j\) and the total distance <span class="nw">\(d_i + l_{ij}\).</span></li>
 <li><b>Add:</b> the candidate with the smallest total distance becomes solved, with that distance and the arc as its last connection. Ties all become solved together.</li>
 <li><b>Stop</b> when the destination T is solved. Follow the last connections backward from T to read the shortest path.</li>
-</ol><div class="sbs"><div class="fig"><svg width="370" height="219" viewBox="0 0 440 260" class="net" role="img" aria-label="Park road network"><line x1="45.9" y1="119.7" x2="114.1" y2="55.3" class="hl"/><line x1="50.0" y1="130.0" x2="175.0" y2="130.0"/><line x1="45.9" y1="140.3" x2="114.1" y2="204.7"/><line x1="134.1" y1="56.9" x2="180.9" y2="118.1" class="hl"/><line x1="140.0" y1="45.8" x2="290.0" y2="54.2"/><line x1="180.9" y1="141.9" x2="134.1" y2="203.1"/><line x1="202.6" y1="121.8" x2="292.4" y2="63.2" class="hl"/><line x1="202.2" y1="138.7" x2="282.8" y2="196.3" class="hl"/><line x1="140.0" y1="214.1" x2="280.0" y2="205.9"/><line x1="304.0" y1="70.0" x2="296.0" y2="190.0" class="hl"/><line x1="316.8" y1="64.3" x2="388.2" y2="120.7" class="hl"/><line x1="307.2" y1="196.3" x2="387.8" y2="138.7"/><circle cx="35" cy="130" r="15"/><text x="35" y="130">O</text><circle cx="125" cy="45" r="15"/><text x="125" y="45">A</text><circle cx="190" cy="130" r="15"/><text x="190" y="130">B</text><circle cx="125" cy="215" r="15"/><text x="125" y="215">C</text><circle cx="305" cy="55" r="15"/><text x="305" y="55">D</text><circle cx="295" cy="205" r="15"/><text x="295" y="205">E</text><circle cx="400" cy="130" r="15"/><text x="400" y="130">T</text><text x="87.6" y="95.5" class="w">2</text><text x="112.5" y="141.0" class="w">5</text><text x="72.4" y="180.5" class="w">4</text><text x="148.8" y="94.2" class="w">2</text><text x="214.4" y="61.0" class="w">7</text><text x="148.8" y="165.8" class="w">1</text><text x="253.5" y="101.7" class="w">4</text><text x="236.1" y="176.5" class="w">3</text><text x="210.6" y="221.0" class="w">4</text><text x="289.0" y="129.3" class="w">1</text><text x="345.7" y="101.1" class="w">5</text><text x="353.9" y="176.5" class="w">7</text><text x="35" y="100" class="dl">d = 0</text><text x="125" y="15" class="dl">d = 2</text><text x="190" y="100" class="dl">d = 4</text><text x="125" y="246" class="dl">d = 4</text><text x="305" y="25" class="dl">d = 8</text><text x="295" y="236" class="dl">d = 7</text><text x="400" y="100" class="dl">d = 13</text></svg></div><div class="tw"><table class="cp">
+</ol><style>
+.sp { margin: 0.9em 0 0.3em 0; }
+.sp-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.7em 0; }
+.sp button { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.sp button:hover { background: #f0f4fa; }
+.sp button:disabled { opacity: 0.45; cursor: default; background: #fff; }
+.sp button.go { background: #224b8d; border-color: #224b8d; color: #fff; min-width: 13.5em; }
+.sp button.go:hover { background: #1b3d73; }
+.sp button.go:disabled { background: #224b8d; }
+.sp-it { font-size: 88%; color: #555; margin-left: 4px; }
+.sp-score { font-size: 88%; color: #2f6b2f; }
+.sp-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.6em 20px; }
+.sp-left { flex: none; width: 410px; max-width: 100%; }
+.sp-net { overflow-x: auto; }
+.sp-net svg { display: block; margin: 0 auto; width: 100%; height: auto; }
+@media (max-width: 1100px) { .sp-left { width: 392px; } }
+p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; box-sizing: border-box; }
+.sp table.cp { margin: 0; font-size: 92%; }
+.sp table.cp th, .sp table.cp td { padding: 3px 7px; }
+.sp tr.fut td { visibility: hidden; border-bottom-color: transparent; }
+.sp tr.pend td.res { visibility: hidden; }
+.sp tr.cur td { background: #f1f5fb; }
+.sp tr.win td.cnd { font-weight: bold; background: #fbece6; }
+.sp tr.cur td.res { font-weight: bold; }
+.sp .net line.e.tree { stroke: #c8462b; stroke-width: 2.6; }
+.sp .net line.e.route { stroke: #c8462b; stroke-width: 4.2; }
+.sp .net .cand line.halo { stroke: #fff; stroke-width: 6; }
+.sp .net .cand line.dash { stroke: #2f6bc0; stroke-width: 2; stroke-dasharray: 6 4; }
+.sp .net .cand rect { fill: #2f6bc0; stroke: #fff; stroke-width: 1.5; }
+.sp .net .cand text { fill: #fff; font-size: 12px; font-weight: bold; }
+.sp .net .cand.win line.dash { stroke: #c8462b; stroke-dasharray: none; stroke-width: 2.6; }
+.sp .net .cand.win rect { fill: #c8462b; }
+.sp .net .cand.lose { opacity: 0.3; }
+.sp .net .off { display: none; }
+.sp .net path.ab { fill: #2f6bc0; stroke: none; }
+.sp .net path.ar { fill: #c8462b; stroke: none; }
+.sp .net circle.hit { fill: transparent; stroke: none; }
+.sp .net .nd { outline: none; }
+.sp .net .nd.solved circle.c { fill: #fbece6; stroke: #c8462b; stroke-width: 1.8; }
+.sp .net .nd.new circle.c { fill: #f3b9a4; }
+.sp .net .nd.route circle.c { fill: #f3b9a4; stroke-width: 2.4; }
+.sp .net .nd.pick { cursor: pointer; }
+.sp .net .nd.pick:hover circle.c { stroke: #2f6bc0; stroke-width: 2.6; }
+.sp .net .nd:focus-visible circle.c { stroke: #2f6bc0; stroke-width: 3; }
+.sp .net .nd.no circle.c { stroke: #888; stroke-dasharray: 3 2; }
+.sp .net text.dl { font-size: 12px; fill: #c8462b; }
+.sp .net text.dl.hid { visibility: hidden; }
+</style>
+<div class="sp" id="sp">
+<div class="sp-bar"><button type="button" id="sp-back">&#9664; Back</button><button type="button" class="go" id="sp-next">Show candidates &#9654;</button><button type="button" id="sp-run">Run to T</button><button type="button" id="sp-reset">Reset</button><span class="sp-it" id="sp-it">Start</span> <span class="sp-score" id="sp-score"></span></div>
+<div class="sp-row">
+<div class="sp-left"><div class="sp-net"><svg width="410" height="242" viewBox="0 0 440 260" class="net" role="img" aria-label="Park road network for the shortest path algorithm"><defs><marker id="sp-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ab"/></marker><marker id="sp-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ar"/></marker></defs><line x1="45.9" y1="119.7" x2="114.1" y2="55.3" class="e" data-e="O-A"/><line x1="50.0" y1="130.0" x2="175.0" y2="130.0" class="e" data-e="O-B"/><line x1="45.9" y1="140.3" x2="114.1" y2="204.7" class="e" data-e="O-C"/><line x1="134.1" y1="56.9" x2="180.9" y2="118.1" class="e" data-e="A-B"/><line x1="140.0" y1="45.8" x2="290.0" y2="54.2" class="e" data-e="A-D"/><line x1="180.9" y1="141.9" x2="134.1" y2="203.1" class="e" data-e="B-C"/><line x1="202.6" y1="121.8" x2="292.4" y2="63.2" class="e" data-e="B-D"/><line x1="202.2" y1="138.7" x2="282.8" y2="196.3" class="e" data-e="B-E"/><line x1="140.0" y1="214.1" x2="280.0" y2="205.9" class="e" data-e="C-E"/><line x1="304.0" y1="70.0" x2="296.0" y2="190.0" class="e" data-e="D-E"/><line x1="316.8" y1="64.3" x2="388.2" y2="120.7" class="e" data-e="D-T"/><line x1="307.2" y1="196.3" x2="387.8" y2="138.7" class="e" data-e="E-T"/><g class="cand off" data-c="O-A"><line x1="45.9" y1="119.7" x2="111.9" y2="57.4" class="halo"/><line x1="45.9" y1="119.7" x2="111.9" y2="57.4" class="dash" marker-end="url(#sp-ab)"/><rect x="84.1" y="66.6" width="17" height="18" rx="9"/><text x="92.6" y="75.6">2</text></g><g class="cand off" data-c="O-C"><line x1="45.9" y1="140.3" x2="111.9" y2="202.6" class="halo"/><line x1="45.9" y1="140.3" x2="111.9" y2="202.6" class="dash" marker-end="url(#sp-ab)"/><rect x="84.1" y="175.4" width="17" height="18" rx="9"/><text x="92.6" y="184.4">4</text></g><g class="cand off" data-c="A-B"><line x1="134.1" y1="56.9" x2="179.1" y2="115.7" class="halo"/><line x1="134.1" y1="56.9" x2="179.1" y2="115.7" class="dash" marker-end="url(#sp-ab)"/><rect x="158.1" y="90.4" width="17" height="18" rx="9"/><text x="166.6" y="99.4">4</text></g><g class="cand off" data-c="A-D"><line x1="140.0" y1="45.8" x2="287.0" y2="54.0" class="halo"/><line x1="140.0" y1="45.8" x2="287.0" y2="54.0" class="dash" marker-end="url(#sp-ab)"/><rect x="231.7" y="42.4" width="17" height="18" rx="9"/><text x="240.2" y="51.4">9</text></g><g class="cand off" data-c="C-E"><line x1="140.0" y1="214.1" x2="277.0" y2="206.1" class="halo"/><line x1="140.0" y1="214.1" x2="277.0" y2="206.1" class="dash" marker-end="url(#sp-ab)"/><rect x="225.3" y="199.6" width="17" height="18" rx="9"/><text x="233.8" y="208.6">8</text></g><g class="cand off" data-c="B-E"><line x1="202.2" y1="138.7" x2="280.4" y2="194.5" class="halo"/><line x1="202.2" y1="138.7" x2="280.4" y2="194.5" class="dash" marker-end="url(#sp-ab)"/><rect x="248.7" y="169.0" width="17" height="18" rx="9"/><text x="257.2" y="178.0">7</text></g><g class="cand off" data-c="B-D"><line x1="202.6" y1="121.8" x2="289.9" y2="64.8" class="halo"/><line x1="202.6" y1="121.8" x2="289.9" y2="64.8" class="dash" marker-end="url(#sp-ab)"/><rect x="255.1" y="73.0" width="17" height="18" rx="9"/><text x="263.6" y="82.0">8</text></g><g class="cand off" data-c="E-D"><line x1="296.0" y1="190.0" x2="303.8" y2="73.0" class="halo"/><line x1="296.0" y1="190.0" x2="303.8" y2="73.0" class="dash" marker-end="url(#sp-ab)"/><rect x="292.9" y="100.0" width="17" height="18" rx="9"/><text x="301.4" y="109.0">8</text></g><g class="cand off" data-c="E-T"><line x1="307.2" y1="196.3" x2="385.4" y2="140.5" class="halo"/><line x1="307.2" y1="196.3" x2="385.4" y2="140.5" class="dash" marker-end="url(#sp-ab)"/><rect x="350.2" y="148.0" width="24" height="18" rx="9"/><text x="362.2" y="157.0">14</text></g><g class="cand off" data-c="D-T"><line x1="316.8" y1="64.3" x2="385.9" y2="118.8" class="halo"/><line x1="316.8" y1="64.3" x2="385.9" y2="118.8" class="dash" marker-end="url(#sp-ab)"/><rect x="353.8" y="94.0" width="24" height="18" rx="9"/><text x="365.8" y="103.0">13</text></g><text x="87.6" y="95.5" class="w">2</text><text x="112.5" y="141.0" class="w">5</text><text x="72.4" y="180.5" class="w">4</text><text x="148.8" y="94.2" class="w">2</text><text x="214.4" y="61.0" class="w">7</text><text x="148.8" y="165.8" class="w">1</text><text x="253.5" y="101.7" class="w">4</text><text x="236.1" y="176.5" class="w">3</text><text x="210.6" y="221.0" class="w">4</text><text x="289.0" y="129.3" class="w">1</text><text x="345.7" y="101.1" class="w">5</text><text x="353.9" y="176.5" class="w">7</text><g class="nd" data-n="O" tabindex="0" role="button" aria-label="Node O"><circle cx="35" cy="130" r="21" class="hit"/><circle cx="35" cy="130" r="15" class="c"/><text x="35" y="130">O</text></g><g class="nd" data-n="A" tabindex="0" role="button" aria-label="Node A"><circle cx="125" cy="45" r="21" class="hit"/><circle cx="125" cy="45" r="15" class="c"/><text x="125" y="45">A</text></g><g class="nd" data-n="B" tabindex="0" role="button" aria-label="Node B"><circle cx="190" cy="130" r="21" class="hit"/><circle cx="190" cy="130" r="15" class="c"/><text x="190" y="130">B</text></g><g class="nd" data-n="C" tabindex="0" role="button" aria-label="Node C"><circle cx="125" cy="215" r="21" class="hit"/><circle cx="125" cy="215" r="15" class="c"/><text x="125" y="215">C</text></g><g class="nd" data-n="D" tabindex="0" role="button" aria-label="Node D"><circle cx="305" cy="55" r="21" class="hit"/><circle cx="305" cy="55" r="15" class="c"/><text x="305" y="55">D</text></g><g class="nd" data-n="E" tabindex="0" role="button" aria-label="Node E"><circle cx="295" cy="205" r="21" class="hit"/><circle cx="295" cy="205" r="15" class="c"/><text x="295" y="205">E</text></g><g class="nd" data-n="T" tabindex="0" role="button" aria-label="Node T"><circle cx="400" cy="130" r="21" class="hit"/><circle cx="400" cy="130" r="15" class="c"/><text x="400" y="130">T</text></g><text x="35" y="100" class="dl hid" data-d="O">d = 0</text><text x="125" y="15" class="dl hid" data-d="A">d = 2</text><text x="190" y="100" class="dl hid" data-d="B">d = 4</text><text x="125" y="246" class="dl hid" data-d="C">d = 4</text><text x="305" y="25" class="dl hid" data-d="D">d = 8</text><text x="295" y="236" class="dl hid" data-d="E">d = 7</text><text x="400" y="100" class="dl hid" data-d="T">d = 13</text></svg></div>
+<p class="sp-status" id="sp-status" aria-live="polite">The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press Next to see the candidates for iteration 1.</p></div>
+<div class="tw"><table class="cp">
 <tr><th>Iter.</th><th>Solved \(i\)</th><th>Closest \(j\)</th><th>\(d_i + l_{ij}\)</th><th>Added</th><th>\(d_j\)</th><th>Last arc</th></tr>
-<tr><td rowspan="1">1</td><td>O</td><td>A</td><td>\(0 + 2 = 2\)</td><td rowspan="1">A</td><td rowspan="1">2</td><td rowspan="1">O&ndash;A</td></tr>
-<tr><td rowspan="2">2</td><td>O</td><td>C</td><td>\(0 + 4 = 4\)</td><td rowspan="2">C, B</td><td rowspan="2">4</td><td rowspan="2">O&ndash;C, A&ndash;B</td></tr>
-<tr><td>A</td><td>B</td><td>\(2 + 2 = 4\)</td></tr>
-<tr><td rowspan="3">3</td><td>A</td><td>D</td><td>\(2 + 7 = 9\)</td><td rowspan="3">E</td><td rowspan="3">7</td><td rowspan="3">B&ndash;E</td></tr>
-<tr><td>C</td><td>E</td><td>\(4 + 4 = 8\)</td></tr>
-<tr><td>B</td><td>E</td><td>\(4 + 3 = 7\)</td></tr>
-<tr><td rowspan="3">4</td><td>A</td><td>D</td><td>\(2 + 7 = 9\)</td><td rowspan="3">D</td><td rowspan="3">8</td><td rowspan="3">B&ndash;D, E&ndash;D</td></tr>
-<tr><td>B</td><td>D</td><td>\(4 + 4 = 8\)</td></tr>
-<tr><td>E</td><td>D</td><td>\(7 + 1 = 8\)</td></tr>
-<tr><td rowspan="2">5</td><td>E</td><td>T</td><td>\(7 + 7 = 14\)</td><td rowspan="2">T</td><td rowspan="2">13</td><td rowspan="2">D&ndash;T</td></tr>
-<tr><td>D</td><td>T</td><td>\(8 + 5 = 13\)</td></tr>
-</table></div></div>
-<p class="cap">Figure 2. Roads in a park, with their lengths in miles. Red: the shortest distances \(d\) from O and the roads on the two shortest routes to T. The table shows each iteration of the algorithm.</p>
+<tr data-it="1" data-w="1"><td rowspan="1">1</td><td class="cnd">O</td><td class="cnd">A</td><td class="cnd">\(0 + 2 = 2\)</td><td rowspan="1" class="res">A</td><td rowspan="1" class="res">2</td><td rowspan="1" class="res">O&ndash;A</td></tr>
+<tr data-it="2" data-w="1"><td rowspan="2">2</td><td class="cnd">O</td><td class="cnd">C</td><td class="cnd">\(0 + 4 = 4\)</td><td rowspan="2" class="res">C, B</td><td rowspan="2" class="res">4</td><td rowspan="2" class="res">O&ndash;C, A&ndash;B</td></tr>
+<tr data-it="2" data-w="1"><td class="cnd">A</td><td class="cnd">B</td><td class="cnd">\(2 + 2 = 4\)</td></tr>
+<tr data-it="3" data-w="0"><td rowspan="3">3</td><td class="cnd">A</td><td class="cnd">D</td><td class="cnd">\(2 + 7 = 9\)</td><td rowspan="3" class="res">E</td><td rowspan="3" class="res">7</td><td rowspan="3" class="res">B&ndash;E</td></tr>
+<tr data-it="3" data-w="0"><td class="cnd">C</td><td class="cnd">E</td><td class="cnd">\(4 + 4 = 8\)</td></tr>
+<tr data-it="3" data-w="1"><td class="cnd">B</td><td class="cnd">E</td><td class="cnd">\(4 + 3 = 7\)</td></tr>
+<tr data-it="4" data-w="0"><td rowspan="3">4</td><td class="cnd">A</td><td class="cnd">D</td><td class="cnd">\(2 + 7 = 9\)</td><td rowspan="3" class="res">D</td><td rowspan="3" class="res">8</td><td rowspan="3" class="res">B&ndash;D, E&ndash;D</td></tr>
+<tr data-it="4" data-w="1"><td class="cnd">B</td><td class="cnd">D</td><td class="cnd">\(4 + 4 = 8\)</td></tr>
+<tr data-it="4" data-w="1"><td class="cnd">E</td><td class="cnd">D</td><td class="cnd">\(7 + 1 = 8\)</td></tr>
+<tr data-it="5" data-w="0"><td rowspan="2">5</td><td class="cnd">E</td><td class="cnd">T</td><td class="cnd">\(7 + 7 = 14\)</td><td rowspan="2" class="res">T</td><td rowspan="2" class="res">13</td><td rowspan="2" class="res">D&ndash;T</td></tr>
+<tr data-it="5" data-w="1"><td class="cnd">D</td><td class="cnd">T</td><td class="cnd">\(8 + 5 = 13\)</td></tr>
+</table></div>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("sp"); if (!root) return;
+  var DATA = {"its": [{"k": 1, "cands": [["O", "A", 0, 2, 2]], "m": 2, "added": [["A", ["O"]]]}, {"k": 2, "cands": [["O", "C", 0, 4, 4], ["A", "B", 2, 2, 4]], "m": 4, "added": [["C", ["O"]], ["B", ["A"]]]}, {"k": 3, "cands": [["A", "D", 2, 7, 9], ["C", "E", 4, 4, 8], ["B", "E", 4, 3, 7]], "m": 7, "added": [["E", ["B"]]]}, {"k": 4, "cands": [["A", "D", 2, 7, 9], ["B", "D", 4, 4, 8], ["E", "D", 7, 1, 8]], "m": 8, "added": [["D", ["B", "E"]]]}, {"k": 5, "cands": [["E", "T", 7, 7, 14], ["D", "T", 8, 5, 13]], "m": 13, "added": [["T", ["D"]]]}], "msg": {"start": "The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press Next to see the candidates for iteration 1.", "cand": ["<b>Iteration 1.</b> Each solved node offers its closest unsolved neighbor: O &rarr; A, 0 + 2 = 2. C (4) and B (5) are farther from O, so they wait. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 2.</b> Each solved node offers its closest unsolved neighbor: O &rarr; C, 0 + 4 = 4; A &rarr; B, 2 + 2 = 4. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 3.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; C &rarr; E, 4 + 4 = 8; B &rarr; E, 4 + 3 = 7. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 4.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; B &rarr; D, 4 + 4 = 8; E &rarr; D, 7 + 1 = 8. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 5.</b> Each solved node offers its closest unsolved neighbor: E &rarr; T, 7 + 7 = 14; D &rarr; T, 8 + 5 = 13. Which node is solved next? Click it on the network, or press Next."], "add": ["The smallest total is 2, so A is solved with <i>d</i><sub>A</sub> = 2. Its last connection is O&ndash;A.", "C and B tie for the smallest total, 4, so they are solved together with <i>d</i> = 4. Their last connections are O&ndash;C and A&ndash;B.", "The smallest total is 7, so E is solved with <i>d</i><sub>E</sub> = 7. Its last connection is B&ndash;E.", "The smallest total, 8, is reached from both B and E, so D is solved with <i>d</i><sub>D</sub> = 8 and keeps both last connections, B&ndash;D and E&ndash;D.", "The smallest total is 13, so T is solved with <i>d</i><sub>T</sub> = 13. Its last connection is D&ndash;T. The destination T is solved, so the algorithm stops. Press Next to trace the path back."], "trace": "<b>Trace back.</b> Follow the last connections backward from T: T &larr; D; D &larr; B and D &larr; E; B &larr; A and E &larr; B; A &larr; O. Because D has two last connections (a tie), there are two shortest routes, each 13 miles long: O&ndash;A&ndash;B&ndash;D&ndash;T and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T."}, "trace": [[["D", "T"]], [["B", "D"], ["E", "D"]], [["A", "B"], ["B", "E"]], [["O", "A"]]], "orig": "O", "d": {"O": 0, "A": 2, "C": 4, "B": 4, "E": 7, "D": 8, "T": 13}};
+  var ITS = DATA.its, MSG = DATA.msg, TRACE = DATA.trace, ORIG = DATA.orig, DIST = DATA.d;
+  var NIT = ITS.length, LAST = 2 * NIT + 1;
+  var p = 0, timer = null, tsteps = [], tried = {}, right = 0, asked = 0;
+  var status = document.getElementById("sp-status"), nextB = document.getElementById("sp-next"), backB = document.getElementById("sp-back");
+  var itL = document.getElementById("sp-it"), scoreL = document.getElementById("sp-score");
+  var svg = root.querySelector("svg");
+
+  function q(s) { return root.querySelectorAll(s); }
+  function edge(a, b) { return svg.querySelector('line.e[data-e="' + a + '-' + b + '"]') || svg.querySelector('line.e[data-e="' + b + '-' + a + '"]'); }
+  function node(n) { return svg.querySelector('.nd[data-n="' + n + '"]'); }
+  function say(h) { status.innerHTML = h; }
+  function stopTrace() { tsteps.forEach(clearTimeout); tsteps = []; }
+  function stopRun() { if (timer) { clearInterval(timer); timer = null; } }
+  // phase p: 0 start; 2k-1 candidates of iteration k; 2k iteration k added; LAST trace back
+  function done(pp) { return pp >= LAST ? NIT : Math.floor(pp / 2); }
+  function curIt(pp) { return pp >= LAST ? 0 : (pp % 2 ? (pp + 1) / 2 : pp / 2); }
+
+  function render() {
+    var nd = done(p), k = curIt(p), isCand = p % 2 === 1 && p < LAST, isAdd = p > 0 && p % 2 === 0 && p < LAST;
+    var solved = {}; solved[ORIG] = true;
+    q("line.e").forEach(function (e) { e.classList.remove("tree", "route"); });
+    q(".nd").forEach(function (e) { e.classList.remove("solved", "new", "route", "pick", "no"); });
+    q("text.dl").forEach(function (e) { e.classList.add("hid"); });
+    for (var t = 0; t < nd; t++) {
+      ITS[t].added.forEach(function (a) {
+        solved[a[0]] = true;
+        a[1].forEach(function (i) { edge(i, a[0]).classList.add("tree"); });
+        if (isAdd && t === nd - 1) node(a[0]).classList.add("new");
+      });
+    }
+    Object.keys(solved).forEach(function (n) { node(n).classList.add("solved"); svg.querySelector('text.dl[data-d="' + n + '"]').classList.remove("hid"); });
+    q(".cand").forEach(function (g) { g.classList.add("off"); g.classList.remove("win", "lose"); g.querySelector("line.dash").setAttribute("marker-end", "url(#sp-ab)"); });
+    if (isCand || isAdd) {
+      var it = ITS[k - 1];
+      it.cands.forEach(function (c) {
+        var g = svg.querySelector('.cand[data-c="' + c[0] + '-' + c[1] + '"]');
+        g.classList.remove("off");
+        if (isAdd) {
+          if (c[4] === it.m) { g.classList.add("win"); g.querySelector("line.dash").setAttribute("marker-end", "url(#sp-ar)"); }
+          else g.classList.add("lose");
+        }
+      });
+    }
+    if (isCand) q(".nd").forEach(function (e) { if (!solved[e.getAttribute("data-n")]) e.classList.add("pick"); });
+    q("tr[data-it]").forEach(function (r) {
+      var ri = +r.getAttribute("data-it");
+      r.classList.toggle("fut", ri > (isCand ? k : nd));
+      r.classList.toggle("pend", isCand && ri === k);
+      r.classList.toggle("cur", (isCand || isAdd) && ri === k);
+      r.classList.toggle("win", isAdd && ri === k && r.getAttribute("data-w") === "1");
+    });
+    backB.disabled = p === 0;
+    nextB.disabled = p === LAST;
+    nextB.innerHTML = p === LAST ? "Done" : (p + 1 === LAST ? "Trace back from T &#9654;" : ((p + 1) % 2 ? "Show candidates &#9654;" : "Solve the closest &#9654;"));
+    itL.textContent = p === 0 ? "Start" : (p === LAST ? "" : "Iteration " + k + " of " + NIT);
+    if (p === 0) say(MSG.start);
+    else if (isCand) say(MSG.cand[k - 1]);
+    else if (isAdd) say(MSG.add[k - 1]);
+    else { say(MSG.trace); runTrace(); }
+  }
+  function runTrace() {
+    stopTrace();
+    var dest = ITS[NIT - 1].added[0][0];
+    node(dest).classList.add("route");
+    TRACE.forEach(function (st, s) {
+      tsteps.push(setTimeout(function () {
+        st.forEach(function (e) { edge(e[0], e[1]).classList.add("route"); node(e[0]).classList.add("route"); });
+      }, 450 * (s + 1)));
+    });
+  }
+  function go(np) { stopTrace(); p = Math.max(0, Math.min(LAST, np)); render(); }
+  function score() {
+    scoreL.textContent = asked ? "Predictions right on the first try: " + right + " of " + asked : "";
+  }
+
+  nextB.addEventListener("click", function () { stopRun(); go(p + 1); });
+  backB.addEventListener("click", function () { stopRun(); go(p - 1); });
+  document.getElementById("sp-reset").addEventListener("click", function () { stopRun(); tried = {}; right = 0; asked = 0; score(); go(0); });
+  document.getElementById("sp-run").addEventListener("click", function () {
+    stopRun(); if (p === LAST) go(0);
+    timer = setInterval(function () { if (p >= LAST) { stopRun(); return; } go(p + 1); }, 1100);
+  });
+  function guess(n) {
+    stopRun();
+    var isCand = p % 2 === 1 && p < LAST;
+    if (!isCand) {
+      if (p === LAST) say("The algorithm is done. Press Reset to start over.");
+      else if (p === LAST - 1) say("The destination is solved. Press Next to trace the path back.");
+      else say("Press <b>Show candidates</b> first, then predict which node is solved next.");
+      return;
+    }
+    var k = curIt(p), it = ITS[k - 1];
+    var solvedNow = {}; solvedNow[ORIG] = true;
+    for (var t = 0; t < k - 1; t++) ITS[t].added.forEach(function (a) { solvedNow[a[0]] = true; });
+    if (solvedNow[n]) { say(n + " is already solved, with <i>d</i><sub>" + n + "</sub> = " + DIST[n] + ". Pick an unsolved node."); return; }
+    var first = !tried[k]; tried[k] = true;
+    var win = it.added.some(function (a) { return a[0] === n; });
+    if (first) { asked++; if (win) right++; score(); }
+    if (win) { go(p + 1); say("<b>Right!</b> " + MSG.add[k - 1]); return; }
+    var mine = it.cands.filter(function (c) { return c[1] === n; });
+    var el = node(n); el.classList.add("no"); setTimeout(function () { el.classList.remove("no"); }, 900);
+    if (mine.length) {
+      var best = Math.min.apply(null, mine.map(function (c) { return c[4]; }));
+      say("<b>Not quite.</b> " + n + "&rsquo;s total is " + best + ", but another candidate has a smaller total. Try again, or press Next.");
+    } else {
+      say("<b>Not quite.</b> " + n + " is not a candidate in this iteration: no solved node has " + n + " as its closest unsolved neighbor. Try again, or press Next.");
+    }
+  }
+  q(".nd").forEach(function (e) {
+    var n = e.getAttribute("data-n");
+    e.addEventListener("click", function () { guess(n); });
+    e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); guess(n); } });
+  });
+  render();
+})();
+</script>
+<p class="cap">Figure 2. Roads in a park, with their lengths in miles, and the shortest path algorithm one step at a time. Solved nodes are red, labeled with their shortest distance \(d\) from O. Dashed blue arrows are the candidates of the current iteration, labeled with <span class="nw">\(d_i + l_{ij}\),</span> and thick red roads are last connections. The table fills in one iteration at a time.</p>
 <p>The shortest distance from O to T is 13 miles, along two routes: O&ndash;A&ndash;B&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;4&nbsp;+&nbsp;5) and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;3&nbsp;+&nbsp;1&nbsp;+&nbsp;5), because D can be reached from B or from E at the same distance 8. Since each iteration solves the next nearest node, the algorithm also finds the shortest path from O to every node solved before T.</p>
 ~~~
 
