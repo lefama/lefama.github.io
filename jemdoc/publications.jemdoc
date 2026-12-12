@@ -1,19 +1,22 @@
 # jemdoc: menu{MENU}{publications.html}
 = Publications
 
-== Preprints
-. L.F. Maia, D.H. Gutman, R.D.C. Monteiro and G. Silva [https://arxiv.org/abs/2407.09927 An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs .] (Submitted to Mathematical Programming)
+== Peer-Reviewed Journal Articles
+. L.F. Maia, D.H. Gutman, R.D.C. Monteiro and G.N. Silva, [https://doi.org/10.1007/s10107-026-02366-w An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs.] /Mathematical Programming/, 2026. Published online.
+. L.F. Maia and D.H. Gutman, [https://doi.org/10.1007/s11590-024-02161-6 The Randomized Block Coordinate Descent Method in the Hölder Smooth Setting.] /Optimization Letters/, 19, pp. 1--20, 2025.
+. L.F. Maia, D.H. Gutman and R.C. Hughes, [https://link.springer.com/article/10.1007/s10957-024-02404-7 The Inexact Cyclic Block Proximal Gradient Method and Properties of Inexact Proximal Maps.] /Journal of Optimization Theory and Applications/, 201(2), pp. 668--698, 2024.
+. L.F. Maia, H.B. Nobre, C.M. Justel and C.C.F. Oliveira, [https://www.revistasg.uff.br/sg/article/view/V9N4A6/SGV9N4A6 Community Detection Problem for an Academic Network (in Portuguese).] /Sistemas & Gestão/, 9(4), pp. 480--487, 2014.
 
 
-== Journal Papers
-
-. L.F. Maia and D.H. Gutman, [https://link.springer.com/article/10.1007/s11590-024-02161-6 The Randomized Block Coordinate Descent Method in the Hölder Smooth Setting.] Optimization Letters
-. L.F. Maia, D.H. Gutman and R.C. Rughes, [https://link.springer.com/article/10.1007/s10957-024-02404-7 The Inexact Cyclic Block Proximal Gradient Method and Properties of Inexact Proximal Maps.] Journal of Optimization Theory and Applications.
-. L.F. Maia, H.B. Nobre and C.M. Justel, Community Detection Problem for an Academic Network. Sistemas & Gestao
-
-
-== Conference Papers
-. L.F. Maia,  R. Baraldi and D.P.Kouri, [https://www.sandia.gov/app/uploads/sites/210/2024/12/CSRI-2024-proceedings_Final.pdf A Weighted Proximal Trust-Region Method.] Computer 
-Science Research Institute Summer Proceedings (Sandia National Laboratories).
+== Submitted Manuscripts
+. L.F. Maia, R.D.C. Monteiro and G.N. Silva, [https://arxiv.org/abs/2611.00570 A Parallel Adaptive Proximal ADMM for Linearly Constrained Separable Composite Optimization Problems.] Submitted to /Mathematics of Operations Research/, 2026.
+. R.J. Baraldi, D.P. Kouri and L.F. Maia, [https://arxiv.org/abs/2609.26747 Convergence Analysis of an Inexact Proximal Trust-Region Method.] Submitted to /INFORMS Journal on Optimization/, 2026.
+. L.F. Maia, A.V.B. Nascimento, P.S.M. Santos and G.N. Silva, [https://arxiv.org/abs/2604.27406 A Regularized Hessian-Free Inexact Newton-Type Method with Global O(k{{<sup>&minus;2</sup>}}) Convergence.] /Computational Optimization and Applications/, minor revision requested, 2026.
 
 
+== Proceedings
+. L.F. Maia, R.J. Baraldi and D.P. Kouri, [https://www.sandia.gov/app/uploads/sites/210/2024/12/CSRI-2024-proceedings_Final.pdf A Weighted Proximal Trust-Region Method.] /Computer Science Research Institute Summer Proceedings/, Sandia National Laboratories, 2024.
+
+
+== Dissertation
+. L.F. Maia, [https://oaktrust.library.tamu.edu/items/df202d32-971a-4166-89f4-4e295bb6f6f9 Block Decomposable Methods for Large-Scale Optimization Problems.] Ph.D. Dissertation, Texas A&M University, 2025.
