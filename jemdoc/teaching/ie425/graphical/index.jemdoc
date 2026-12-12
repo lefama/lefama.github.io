@@ -52,6 +52,12 @@ details { margin: 0.2em 0 1.4em 1.2em; }
 details summary { cursor: pointer; color: #224b8d; }
 details[open] summary { margin-bottom: 0.3em; }
 p.prob { margin-bottom: 0; }
+.pp-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 40px; }
+.pp-col { flex: 1 1 400px; min-width: 0; }
+.pp-col details { margin-left: 0; }
+p.part { margin: 0.25em 0 0.45em 0; }
+.pp-fig { display: flex; justify-content: center; margin: 0.3em 0 0.6em 0; }
+.pp-col table.cp { margin-left: auto; margin-right: auto; }
 .nw { white-space: nowrap; }
 ol.steps li { margin-bottom: 0.45em; }
 dl.terms dt { font-weight: bold; margin-top: 0.5em; }
@@ -235,7 +241,7 @@ dl.terms dd { margin-left: 1.6em; }
 == Beyond Two Variables
 ~~~
 {}{raw}
-<p>Each axis corresponds to one decision variable, so the graphical method only works for very small problems: two variables on paper, three with a three-dimensional picture (see Problem 6 below), and no more. But the key fact survives in any dimension: when there are \(n\) decision variables, a corner point lies where \(n\) constraint boundaries meet, that is, where \(n\) constraints are binding. This suggests an algebraic way to generate and check corner points, which is how a computer solves larger problems.</p>
+<p>Each axis corresponds to one decision variable, so the graphical method only works for very small problems: two variables on paper, three with a three-dimensional picture, and no more. But the key fact survives in any dimension: when there are \(n\) decision variables, a corner point lies where \(n\) constraint boundaries meet, that is, where \(n\) constraints are binding. This suggests an algebraic way to generate and check corner points, which is how a computer solves larger problems.</p>
 <p>The <b>simplex method</b> starts at a CPF solution (often the origin) and repeatedly moves along an edge of the feasible region to an adjacent CPF solution with a better value of \(Z\). Moving along an edge means relaxing one of the \(n\) binding constraint boundaries while keeping the other \(n - 1\). It stops when no adjacent CPF solution is better, which, by property 4, means the current one is optimal. For the running example, one such path is</p>
 \[
 (0, 0),\ Z = 0 \quad\longrightarrow\quad (0, 6),\ Z = 30 \quad\longrightarrow\quad (2, 6),\ Z = 36,
@@ -247,7 +253,9 @@ dl.terms dd { margin-left: 1.6em; }
 == Practice Problems
 ~~~
 {}{raw}
-<p>Solve each problem graphically: draw the feasible region, find its corner points, and identify the optimal solution and the binding constraints. Then open the answer to check your work.</p>
+<p>Solve each problem graphically, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
 <p class="prob"><b>Problem 1.</b></p>
 \[
 \begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
@@ -258,39 +266,31 @@ dl.terms dd { margin-left: 1.6em; }
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
+<p class="part">(a)&nbsp; Draw the feasible region and find its corner points.</p>
+<p class="part">(b)&nbsp; Find the optimal solution and the optimal value of \(Z\).</p>
+<p class="part">(c)&nbsp; Which constraints are binding at the optimal solution?</p>
 <details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; The feasible region is the shaded polygon below. Its corner points are <span class="nw">\((0, 0)\),</span> <span class="nw">\((6, 0)\),</span> <span class="nw">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\),</span> <span class="nw">\((3, 5)\),</span> and <span class="nw">\((0, 5)\).</span> The corner \(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) is where \(x_1 + x_2 = 8\) meets <span class="nw">\(2x_1 - x_2 = 12\).</span></p>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp1" style="width:396px;height:364px"><svg width="396" height="364" viewBox="0 0 396 364" role="img" aria-label="Solution of Problem 1"><defs><marker id="ah-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,335.6 246,335.6 270,287.6 138,155.6 30,155.6" class="fr"/><line x1="30" y1="335.6" x2="364" y2="335.6" class="ax" marker-end="url(#ah-p1)"/><line x1="30" y1="335.6" x2="30" y2="16" class="ax" marker-end="url(#ah-p1)"/><line x1="66" y1="335.6" x2="66" y2="339.6" class="tick"/><line x1="102" y1="335.6" x2="102" y2="339.6" class="tick"/><text x="102" y="350.6" text-anchor="middle" class="tk">2</text><line x1="138" y1="335.6" x2="138" y2="339.6" class="tick"/><line x1="174" y1="335.6" x2="174" y2="339.6" class="tick"/><text x="174" y="350.6" text-anchor="middle" class="tk">4</text><line x1="210" y1="335.6" x2="210" y2="339.6" class="tick"/><line x1="246" y1="335.6" x2="246" y2="339.6" class="tick"/><text x="246" y="350.6" text-anchor="middle" class="tk">6</text><line x1="282" y1="335.6" x2="282" y2="339.6" class="tick"/><line x1="318" y1="335.6" x2="318" y2="339.6" class="tick"/><text x="318" y="350.6" text-anchor="middle" class="tk">8</text><line x1="26" y1="299.6" x2="30" y2="299.6" class="tick"/><line x1="26" y1="263.6" x2="30" y2="263.6" class="tick"/><text x="23" y="267.6" text-anchor="end" class="tk">2</text><line x1="26" y1="227.6" x2="30" y2="227.6" class="tick"/><line x1="26" y1="191.6" x2="30" y2="191.6" class="tick"/><text x="23" y="195.6" text-anchor="end" class="tk">4</text><line x1="26" y1="155.6" x2="30" y2="155.6" class="tick"/><line x1="26" y1="119.6" x2="30" y2="119.6" class="tick"/><text x="23" y="123.6" text-anchor="end" class="tk">6</text><line x1="26" y1="83.6" x2="30" y2="83.6" class="tick"/><line x1="26" y1="47.6" x2="30" y2="47.6" class="tick"/><text x="23" y="51.6" text-anchor="end" class="tk">8</text><text x="24" y="349.6" text-anchor="end" class="tk">0</text><line x1="30" y1="155.6" x2="350.4" y2="155.6"/><line x1="30" y1="47.6" x2="318" y2="335.6"/><line x1="246" y1="335.6" x2="350.4" y2="126.8"/><line x1="138" y1="335.6" x2="30" y2="191.6" class="ob"/><line x1="306" y1="335.6" x2="76.5" y2="29.6" class="ob"/><line x1="192" y1="263.6" x2="238.1" y2="229" class="arr r" marker-end="url(#ar-p1)"/><circle cx="30" cy="335.6" r="2.6" class="pt"/><circle cx="246" cy="335.6" r="2.6" class="pt"/><circle cx="138" cy="155.6" r="2.6" class="pt"/><circle cx="30" cy="155.6" r="2.6" class="pt"/><circle cx="270" cy="287.6" r="4.0" class="opt"/></svg>
+<span class="gl s" style="left:376px;top:336.6px">\(x_1\)</span>
+<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
+<span class="gl s" style="left:173.2px;top:126px">\((3, 5)\)</span>
+<span class="gl s" style="left:48.7px;top:168.2px">\((0, 5)\)</span>
+<span class="gl s" style="left:231.4px;top:320.5px">\((6, 0)\)</span>
+<span class="gl s z" style="left:302.3px;top:283.6px">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\)</span>
+<span class="gl s" style="left:317.1px;top:142.6px">\(x_2 = 5\)</span>
+<span class="gl s" style="left:66.8px;top:129.2px">\(x_1 + x_2 = 8\)</span>
+<span class="gl s" style="left:283.1px;top:167.1px">\(2x_1 - x_2 = 12\)</span>
+<span class="gl s z" style="left:101.5px;top:247.9px">\(Z = 12\)</span>
+<span class="gl s z" style="left:257.2px;top:209.9px">\(\text{increasing } Z\)</span>
+</div><p class="lp-sub">Optimal: \(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\), \(Z = \tfrac{92}{3}\)</p></div></div>
+<p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 4x_1 + 3x_2\) at the corner points, the largest value is at <span class="nw">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\):</span> the optimal solution is \((x_1, x_2) = \left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) with <span class="nw">\(Z = \tfrac{92}{3} \approx 30.67\).</span> Its coordinates are not integers, which is perfectly normal for a linear program.</p>
 <table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((6, 0)\)</td><td>\(24\)</td></tr><tr class="best"><td>\((\tfrac{20}{3}, \tfrac{4}{3})\)</td><td>\(\tfrac{92}{3}\)</td></tr><tr><td>\((3, 5)\)</td><td>\(27\)</td></tr><tr><td>\((0, 5)\)</td><td>\(15\)</td></tr></table>
-<p>The optimal solution is \((x_1, x_2) = \left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) with \(Z = \tfrac{92}{3} \approx 30.67\). It lies where \(x_1 + x_2 = 8\) meets \(2x_1 - x_2 = 12\), so these two constraints are binding. The optimum does not have integer coordinates, which is perfectly normal for a linear program.</p>
+<p class="part"><b>(c)</b>&nbsp; \(x_1 + x_2 \le 8\) and \(2x_1 - x_2 \le 12\) are binding (they hold with equality). The constraint \(x_2 \le 5\) is not binding: it has slack <span class="nw">\(5 - \tfrac{4}{3} = \tfrac{11}{3}\).</span></p>
 </details>
+</div>
+<div class="pp-col">
 <p class="prob"><b>Problem 2.</b></p>
-\[
-\begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
-\text{maximize} & Z = & 5x_1 & + & 4x_2 &  &  \\
-\text{subject to} &  & 6x_1 & + & 4x_2 & \le & 24 \\
- &  & x_1 & + & 2x_2 & \le & 6 \\
- &  &  &  & x_2 & \le & 2 \\
- &  & x_1, &  & x_2 & \ge & 0
-\end{array}
-\]
-<details><summary>Show answer</summary>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((4, 0)\)</td><td>\(20\)</td></tr><tr class="best"><td>\((3, 1.5)\)</td><td>\(21\)</td></tr><tr><td>\((2, 2)\)</td><td>\(18\)</td></tr><tr><td>\((0, 2)\)</td><td>\(8\)</td></tr></table>
-<p>The optimal solution is \((x_1, x_2) = (3, 1.5)\) with \(Z = 21\). The binding constraints are \(6x_1 + 4x_2 \le 24\) and \(x_1 + 2x_2 \le 6\); the constraint \(x_2 \le 2\) has slack \(0.5\).</p>
-</details>
-<p class="prob"><b>Problem 3.</b></p>
-\[
-\begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
-\text{maximize} & Z = & 2x_1 & + & 3x_2 &  &  \\
-\text{subject to} &  & x_1 & + & x_2 & \le & 6 \\
- &  & x_1 & + & 3x_2 & \le & 12 \\
- &  & 2x_1 & + & x_2 & \le & 10 \\
- &  & x_1, &  & x_2 & \ge & 0
-\end{array}
-\]
-<details><summary>Show answer</summary>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((5, 0)\)</td><td>\(10\)</td></tr><tr><td>\((4, 2)\)</td><td>\(14\)</td></tr><tr class="best"><td>\((3, 3)\)</td><td>\(15\)</td></tr><tr><td>\((0, 4)\)</td><td>\(12\)</td></tr></table>
-<p>The optimal solution is \((x_1, x_2) = (3, 3)\) with \(Z = 15\). The binding constraints are \(x_1 + x_2 \le 6\) and \(x_1 + 3x_2 \le 12\).</p>
-</details>
-<p class="prob"><b>Problem 4.</b></p>
 \[
 \begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
 \text{minimize} & Z = & 2x_1 & + & 3x_2 &  &  \\
@@ -300,39 +300,30 @@ dl.terms dd { margin-left: 1.6em; }
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
+<p class="part">(a)&nbsp; Draw the feasible region and find its corner points.</p>
+<p class="part">(b)&nbsp; Find the optimal solution and the optimal value of \(Z\).</p>
+<p class="part">(c)&nbsp; Which constraints are binding at the optimal solution?</p>
+<p class="part">(d)&nbsp; Would the problem still have an optimal solution if we maximized \(Z\) instead?</p>
 <details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; The feasible region is unbounded: it extends without limit up and to the right (shaded below). Its corner points are <span class="nw">\((0, 6)\),</span> <span class="nw">\((1, 3)\),</span> <span class="nw">\((3, 1)\),</span> and <span class="nw">\((6, 0)\).</span></p>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp2" style="width:376px;height:342px"><svg width="376" height="342" viewBox="0 0 376 342" role="img" aria-label="Solution of Problem 2"><defs><marker id="ah-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,74 70,194 150,274 270,314 334,314 334,26 30,26" class="fr"/><line x1="30" y1="314" x2="344" y2="314" class="ax" marker-end="url(#ah-p2)"/><line x1="30" y1="314" x2="30" y2="16" class="ax" marker-end="url(#ah-p2)"/><line x1="70" y1="314" x2="70" y2="318" class="tick"/><text x="70" y="329" text-anchor="middle" class="tk">1</text><line x1="110" y1="314" x2="110" y2="318" class="tick"/><text x="110" y="329" text-anchor="middle" class="tk">2</text><line x1="150" y1="314" x2="150" y2="318" class="tick"/><text x="150" y="329" text-anchor="middle" class="tk">3</text><line x1="190" y1="314" x2="190" y2="318" class="tick"/><text x="190" y="329" text-anchor="middle" class="tk">4</text><line x1="230" y1="314" x2="230" y2="318" class="tick"/><text x="230" y="329" text-anchor="middle" class="tk">5</text><line x1="270" y1="314" x2="270" y2="318" class="tick"/><text x="270" y="329" text-anchor="middle" class="tk">6</text><line x1="310" y1="314" x2="310" y2="318" class="tick"/><text x="310" y="329" text-anchor="middle" class="tk">7</text><line x1="26" y1="274" x2="30" y2="274" class="tick"/><text x="23" y="278" text-anchor="end" class="tk">1</text><line x1="26" y1="234" x2="30" y2="234" class="tick"/><text x="23" y="238" text-anchor="end" class="tk">2</text><line x1="26" y1="194" x2="30" y2="194" class="tick"/><text x="23" y="198" text-anchor="end" class="tk">3</text><line x1="26" y1="154" x2="30" y2="154" class="tick"/><text x="23" y="158" text-anchor="end" class="tk">4</text><line x1="26" y1="114" x2="30" y2="114" class="tick"/><text x="23" y="118" text-anchor="end" class="tk">5</text><line x1="26" y1="74" x2="30" y2="74" class="tick"/><text x="23" y="78" text-anchor="end" class="tk">6</text><line x1="26" y1="34" x2="30" y2="34" class="tick"/><text x="23" y="38" text-anchor="end" class="tk">7</text><text x="24" y="328" text-anchor="end" class="tk">0</text><line x1="30" y1="154" x2="190" y2="314"/><line x1="30" y1="234" x2="270" y2="314"/><line x1="30" y1="74" x2="110" y2="314"/><line x1="30" y1="194" x2="210" y2="314" class="ob"/><line x1="30" y1="114" x2="330" y2="314" class="ob"/><line x1="240" y1="254" x2="217.8" y2="287.3" class="arr r" marker-end="url(#ar-p2)"/><circle cx="30" cy="74" r="2.6" class="pt"/><circle cx="70" cy="194" r="2.6" class="pt"/><circle cx="270" cy="314" r="2.6" class="pt"/><circle cx="150" cy="274" r="4.0" class="opt"/></svg>
+<span class="gl s" style="left:356px;top:315px">\(x_1\)</span>
+<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
+<span class="gl s" style="left:51.5px;top:74px">\((0, 6)\)</span>
+<span class="gl s" style="left:86.7px;top:180.5px">\((1, 3)\)</span>
+<span class="gl s" style="left:275.1px;top:299.9px">\((6, 0)\)</span>
+<span class="gl s z" style="left:162.3px;top:258.8px">\((3, 1)\)</span>
+<span class="gl s z" style="left:103.1px;top:138.9px">\(Z = 15\)</span>
+<span class="gl s z" style="left:258.9px;top:230.7px">\(\text{decreasing } Z\)</span>
+<span class="gl c" style="left:218px;top:90px">\(\text{feasible region}\)</span>
+</div><p class="lp-sub">Optimal: \((3, 1)\), \(Z = 9\)</p></div></div>
+<p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 2x_1 + 3x_2\) at the corner points, the smallest value is at <span class="nw">\((3, 1)\):</span> the optimal solution is \((x_1, x_2) = (3, 1)\) with <span class="nw">\(Z = 9\).</span> Even though the region is unbounded, we are minimizing, so the objective line moves toward the origin and stops at <span class="nw">\((3, 1)\).</span></p>
 <table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 6)\)</td><td>\(18\)</td></tr><tr><td>\((1, 3)\)</td><td>\(11\)</td></tr><tr class="best"><td>\((3, 1)\)</td><td>\(9\)</td></tr><tr><td>\((6, 0)\)</td><td>\(12\)</td></tr></table>
-<p>The feasible region is unbounded (it extends up and to the right), but since we are minimizing, the objective line moves toward the origin and the problem still has an optimal solution: \((x_1, x_2) = (3, 1)\) with \(Z = 9\). The binding constraints are \(x_1 + x_2 \ge 4\) and \(x_1 + 3x_2 \ge 6\).</p>
+<p class="part"><b>(c)</b>&nbsp; \(x_1 + x_2 \ge 4\) and \(x_1 + 3x_2 \ge 6\) are binding. The constraint \(3x_1 + x_2 \ge 6\) is not binding: at <span class="nw">\((3, 1)\),</span> <span class="nw">\(3x_1 + x_2 = 10\),</span> so it has surplus <span class="nw">\(4\).</span></p>
+<p class="part"><b>(d)</b>&nbsp; No. When maximizing, the objective line moves up and to the right, and since the feasible region is unbounded in that direction, \(Z\) can be made as large as we like: the objective is unbounded and there is no optimal solution.</p>
 </details>
-<p class="prob"><b>Problem 5.</b></p>
-\[
-\begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
-\text{maximize} & Z = & 5x_1 & + & 4x_2 &  &  \\
-\text{subject to} &  & 6x_1 & + & 4x_2 & \le & 24 \\
- &  & x_1 & + & 2x_2 & \le & 6 \\
- &  & -x_1 & + & x_2 & \le & 1 \\
- &  &  &  & x_2 & \le & 2 \\
- &  & x_1, &  & x_2 & \ge & 0
-\end{array}
-\]
-<details><summary>Show answer</summary>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((4, 0)\)</td><td>\(20\)</td></tr><tr class="best"><td>\((3, 1.5)\)</td><td>\(21\)</td></tr><tr><td>\((2, 2)\)</td><td>\(18\)</td></tr><tr><td>\((1, 2)\)</td><td>\(13\)</td></tr><tr><td>\((0, 1)\)</td><td>\(4\)</td></tr></table>
-<p>The optimal solution is \((x_1, x_2) = (3, 1.5)\) with \(Z = 21\). Compare with Problem 2: the new constraint \(-x_1 + x_2 \le 1\) cuts off the corner \((0, 2)\) and creates the corners \((0, 1)\) and \((1, 2)\), but it is not binding at the optimum, so the optimal solution does not change.</p>
-</details>
-<p class="prob"><b>Problem 6.</b> (Three variables.)</p>
-\[
-\begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
-\text{maximize} & Z = & 3x_1 & + & 2x_2 & + & 4x_3 &  &  \\
-\text{subject to} &  & x_1 & + & x_2 & + & x_3 & \le & 6 \\
- &  & x_1 &  &  &  &  & \le & 4 \\
- &  &  &  &  &  & x_3 & \le & 3 \\
- &  & x_1, &  & x_2, &  & x_3 & \ge & 0
-\end{array}
-\]
-<details><summary>Show answer</summary>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((4, 0, 0)\)</td><td>\(12\)</td></tr><tr><td>\((0, 6, 0)\)</td><td>\(12\)</td></tr><tr><td>\((0, 0, 3)\)</td><td>\(12\)</td></tr><tr><td>\((4, 2, 0)\)</td><td>\(16\)</td></tr><tr><td>\((0, 3, 3)\)</td><td>\(18\)</td></tr><tr><td>\((4, 0, 2)\)</td><td>\(20\)</td></tr><tr class="best"><td>\((3, 0, 3)\)</td><td>\(21\)</td></tr></table>
-<p>With three variables, each constraint boundary is a plane and the feasible region is a solid with flat faces (a polyhedron) with the \(8\) corner points listed above. The objective is a family of parallel planes \(3x_1 + 2x_2 + 4x_3 = Z\); pushing the plane in the direction \((3, 2, 4)\), it leaves the solid at \((x_1, x_2, x_3) = (3, 0, 3)\), where \(Z = 21\). The binding constraints are \(x_1 + x_2 + x_3 \le 6\), \(x_3 \le 3\), and \(x_2 \ge 0\).</p>
-</details>
+</div>
+</div>
 ~~~
 
 == Quick Check
