@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../course.css" type="text/css" />
+<link rel="stylesheet" href="../topic.css" type="text/css" />
+<title>Sensitivity Analysis</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Sensitivity Analysis</h1>
+<div id="subtitle">IE 425: Industrial Systems Optimization</div>
+</div>
+<p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>The data of a linear program are estimates: profits change, capacity is added, a better machine is installed. Sensitivity analysis answers the question &ldquo;when does the optimal plan change, and by how much does the profit change?&rdquo; without solving the model again. This topic explains the Sensitivity Report produced by Excel Solver and Gurobi (shadow prices, reduced costs, and allowable ranges), shows where its numbers come from on the graph of the running example, and lists when the report can and cannot be trusted.</p>
+</div>
+</div>
+<h2>Why Sensitivity Analysis?</h2>
+<p>Write the LP as \(\max\, c^T x\) subject to <span class="nw">\(Ax \le b\),</span> <span class="nw">\(x \ge 0\):</span> \(c\) holds the profit per unit of each activity, \(b\) the amount of each resource available, and \(A\) the resource used per unit of each activity. Each &ldquo;what if&rdquo; question changes one of these parts.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Question</th><th class="l">Changes</th><th class="l">Answered by</th></tr>
+<tr><td class="l">If a profit changes, should we make a different product mix?</td><td class="l">\(c_j\)</td><td class="l">Allowable increase and decrease of each objective coefficient</td></tr>
+<tr><td class="l">What is one more unit of a resource worth?</td><td class="l">\(b_i\)</td><td class="l">Shadow price of the constraint and its allowable range</td></tr>
+<tr><td class="l">What if a product uses less of a resource, or a product or constraint is added?</td><td class="l"><span class="nw">\(A\),</span> or the size of the model</td><td class="l">Not covered by the report: solve again</td></tr>
+</table></div>
+<p>We use the running example: maximize \(Z = 3x_1 + 5x_2\) ($1,000s per week) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), <span class="nw">\(x \ge 0\).</span> The optimal plan is \(x^* = (2, 6)\) with <span class="nw">\(Z^* = 36\),</span> and Plants 2 and 3 use all their hours.</p>
+<h2>Reading the Sensitivity Report</h2>
+<p>In Excel Solver, select the <i>Sensitivity</i> report when Solver finishes (method Simplex LP). It has two tables.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Variable</th><th>Final value</th><th>Reduced cost</th><th>Objective coefficient</th><th>Allowable increase</th><th>Allowable decrease</th><th>Range for \(c_j\)</th></tr>
+<tr><td class="l">\(x_1\) (product 1)</td><td>2</td><td>0</td><td>3</td><td>4.5</td><td>3</td><td>\([0, 7.5]\)</td></tr>
+<tr><td class="l">\(x_2\) (product 2)</td><td>6</td><td>0</td><td>5</td><td>1E+30</td><td>3</td><td>\([2, \infty)\)</td></tr>
+</table></div><div class="tw"><table class="cp">
+<tr><th class="l">Constraint</th><th>Final value</th><th>Shadow price</th><th>Right-hand side</th><th>Allowable increase</th><th>Allowable decrease</th><th>Range for \(b_i\)</th></tr>
+<tr><td class="l">Plant 1 hours</td><td>2</td><td>0</td><td>4</td><td>1E+30</td><td>2</td><td>\([2, \infty)\)</td></tr>
+<tr><td class="l">Plant 2 hours</td><td>12</td><td>1.5</td><td>12</td><td>6</td><td>6</td><td>\([6, 18]\)</td></tr>
+<tr><td class="l">Plant 3 hours</td><td>18</td><td>1</td><td>18</td><td>6</td><td>6</td><td>\([12, 24]\)</td></tr>
+</table></div><dl class="terms">
+<dt>Final value</dt>
+<dd>The optimal value of each variable, or the amount of each resource used.</dd>
+<dt>Allowable increase and decrease (variables)</dt>
+<dd>How far the objective coefficient \(c_j\) can move, one at a time, while the current solution \(x^*\) stays optimal. The total profit still changes with <span class="nw">\(c_j\).</span> Excel writes an unlimited change as 1E+30.</dd>
+<dt>Reduced cost</dt>
+<dd>For a variable at 0, how much its objective coefficient must improve before it becomes worthwhile to produce it. It is 0 for every variable that is positive in the solution.</dd>
+<dt>Shadow price</dt>
+<dd>The change in the optimal objective value per extra unit of the right-hand side: <span class="nw">\(y_i = \Delta Z^* / \Delta b_i\).</span> One more hour in Plant 2 is worth $1,500, one more hour in Plant 3 is worth $1,000, and one more hour in Plant 1 is worth nothing, because Plant 1 already has 2 idle hours. A non-binding constraint always has a shadow price of 0.</dd>
+<dt>Allowable increase and decrease (constraints)</dt>
+<dd>The range of <span class="nw">\(b_i\),</span> one at a time, over which the shadow price stays valid.</dd>
+</dl>
+<p>The shadow prices are the coefficients of the slack variables in row (0) of the final <a href="/teaching/ie425/simplex/index.html">simplex tableau</a> (\(\tfrac{3}{2}\) for \(x_4\) and 1 for \(x_5\)), and they are the optimal values of the dual LP.</p>
+<h2>Where the Numbers Come From</h2>
+<p><b>Objective coefficient ranges.</b> The corner \((2, 6)\) is optimal as long as the objective line is &ldquo;between&rdquo; the two binding constraints, that is, as long as its slope \(-c_1/c_2\) lies between the slope of the Plant 3 line, <span class="nw">\(-\tfrac{3}{2}\),</span> and the slope of the Plant 2 line, 0. With \(c_2 = 5\) this gives <span class="nw">\(0 \le c_1/5 \le \tfrac{3}{2}\),</span> so <span class="nw">\(0 \le c_1 \le 7.5\).</span> With <span class="nw">\(c_1 = 3\),</span> it gives <span class="nw">\(3/c_2 \le \tfrac{3}{2}\),</span> so <span class="nw">\(c_2 \ge 2\).</span> At an endpoint of the range, the objective line is parallel to a binding constraint, and there are multiple optimal solutions.</p>
+<p><b>Shadow prices and right-hand-side ranges.</b> If \(b_2\) changes while the same constraints stay binding, the optimum is still where \(2x_2 = b_2\) meets <span class="nw">\(3x_1 + 2x_2 = 18\):</span> \(x_2 = b_2/2\) and <span class="nw">\(x_1 = (18 - b_2)/3\),</span> so</p>
+\[
+Z^* = 3 \cdot \frac{18 - b_2}{3} + 5 \cdot \frac{b_2}{2} = 18 + 1.5\, b_2 .
+\]
+<p>Each extra hour adds 1.5, the shadow price. The formula holds while the corner stays feasible: \(x_1 \ge 0\) requires <span class="nw">\(b_2 \le 18\),</span> and \(x_1 \le 4\) requires <span class="nw">\(b_2 \ge 6\).</span> In the same way, \(Z^* = b_3 + 18\) for <span class="nw">\(12 \le b_3 \le 24\),</span> which gives the shadow price 1 for Plant 3.</p>
+<div class="fig"><svg width="554" height="302" viewBox="0 0 554 302" class="plot" role="img" aria-label="Sensitivity ranges on the graph"><line x1="30" y1="254" x2="222" y2="254" class="ax"/><line x1="30" y1="254" x2="30" y2="14" class="ax"/><text x="78" y="268" class="m">2</text><text x="126" y="268" class="m">4</text><text x="174" y="268" class="m">6</text><text x="25" y="210" class="e">2</text><text x="25" y="162" class="e">4</text><text x="25" y="114" class="e">6</text><text x="25" y="66" class="e">8</text><text x="226" y="258">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="26" y="8">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><polygon points="30.0,254.0 126.0,254.0 126.0,182.0 78.0,110.0 30.0,110.0" class="fr"/><line x1="126.0" y1="254.0" x2="126.0" y2="23.6" style="stroke:#9a9a9a"/><line x1="30.0" y1="110.0" x2="222.0" y2="110.0" style="stroke:#224b8d;stroke-width:2.2"/><line x1="30.0" y1="38.0" x2="174.0" y2="254.0" style="stroke:#224b8d;stroke-width:2.2"/><line x1="30.0" y1="81.2" x2="222.0" y2="196.4" class="ob"/><circle cx="78.0" cy="110.0" r="3.6"/><text x="181.2" y="104.0" style="fill:#224b8d">c<tspan baseline-shift="sub" font-size="9">1</tspan> = 0</text><text x="177.6" y="232.4" style="fill:#224b8d">c<tspan baseline-shift="sub" font-size="9">1</tspan> = 7.5</text><text x="150.0" y="140.0" style="fill:#c8462b">Z = 36</text><text x="81.6" y="101.6">(2, 6)</text><line x1="322" y1="254" x2="514" y2="254" class="ax"/><line x1="322" y1="254" x2="322" y2="14" class="ax"/><text x="370" y="268" class="m">2</text><text x="418" y="268" class="m">4</text><text x="466" y="268" class="m">6</text><text x="317" y="210" class="e">2</text><text x="317" y="162" class="e">4</text><text x="317" y="114" class="e">6</text><text x="317" y="66" class="e">8</text><text x="518" y="258">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="318" y="8">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><polygon points="322.0,254.0 418.0,254.0 418.0,182.0 370.0,110.0 322.0,110.0" class="fr"/><line x1="418.0" y1="254.0" x2="418.0" y2="23.6" style="stroke:#9a9a9a"/><line x1="322.0" y1="38.0" x2="466.0" y2="254.0" style="stroke:#9a9a9a"/><line x1="322.0" y1="182.0" x2="514.0" y2="182.0" style="stroke:#9a9a9a;stroke-dasharray:4 3"/><line x1="322.0" y1="110.0" x2="514.0" y2="110.0" style="stroke:#224b8d;stroke-width:2.2"/><line x1="322.0" y1="38.0" x2="514.0" y2="38.0" style="stroke:#9a9a9a;stroke-dasharray:4 3"/><circle cx="418.0" cy="182.0" r="3.6"/><circle cx="370.0" cy="110.0" r="3.6"/><circle cx="322.0" cy="38.0" r="3.6"/><text x="446.8" y="176.0">b<tspan baseline-shift="sub" font-size="9">2</tspan> = 6</text><text x="446.8" y="104.0" style="fill:#224b8d">b<tspan baseline-shift="sub" font-size="9">2</tspan> = 12</text><text x="446.8" y="32.0">b<tspan baseline-shift="sub" font-size="9">2</tspan> = 18</text><text x="126" y="298" class="m">(a) Rotating the objective line</text><text x="418" y="298" class="m">(b) Moving the Plant 2 boundary</text></svg></div>
+<p class="cap">Figure 1. (a) As \(c_1\) changes, the objective line \(c_1 x_1 + 5x_2 = Z\) rotates around <span class="nw">\((2, 6)\);</span> the point stays optimal from \(c_1 = 0\) (parallel to the Plant 2 line) to \(c_1 = 7.5\) (parallel to the Plant 3 line). (b) As \(b_2\) changes, the line \(2x_2 = b_2\) moves and the optimal corner slides along the Plant 3 line, from \((4, 3)\) at \(b_2 = 6\) to \((0, 9)\) at <span class="nw">\(b_2 = 18\).</span></p>
+<h2>Using the Report</h2>
+<p><b>Example 1: a profit falls.</b> The profit of product 1 drops from $3,000 to $2,000 per batch. Since 2 is inside the range <span class="nw">\([0, 7.5]\),</span> the plan \((2, 6)\) stays optimal; the profit falls by <span class="nw">\(2 \times \$1{,}000\),</span> from $36,000 to $34,000 per week.</p>
+<p><b>Example 2: buying capacity.</b> Overtime in Plant 2 costs $1,000 per hour. Each hour is worth the shadow price, $1,500, so each one gains $500, and the shadow price is valid up to <span class="nw">\(b_2 = 18\):</span> buy up to 6 hours, for a gain of \(6 \times \$500 = \$3{,}000\) per week. Beyond 18 hours the shadow price changes (it drops to 0, since the optimal corner reaches the \(x_2\) axis), so the model must be solved again.</p>
+<p><b>Example 3: outside the range.</b> If the profit of product 1 rose to $8,000, above 7.5, the current plan would no longer be optimal (the optimum moves to \((4, 3)\)), and the report cannot say by how much the profit changes: solve again.</p>
+<h2>Sensitivity in Python and Gurobi</h2>
+<p>After <code>m.optimize()</code> on the model from <a href="/teaching/ie425/computer/index.html">Computer Solution of Mathematical Programs</a>, Gurobi gives the same information through attributes: <code>RC</code> (reduced cost), <code>SAObjLow</code> and <code>SAObjUp</code> (objective coefficient range), <code>Pi</code> (shadow price), and <code>SARHSLow</code> and <code>SARHSUp</code> (right-hand-side range). Gurobi writes infinity as <code>1e+100</code>.</p>
+<pre class="code">for v in m.getVars():
+    print(v.VarName, v.X, &quot;RC:&quot;, v.RC, &quot;range:&quot;, v.SAObjLow, &quot;to&quot;, v.SAObjUp)
+for c in m.getConstrs():
+    print(c.ConstrName, &quot;slack:&quot;, c.Slack, &quot;price:&quot;, c.Pi,
+          &quot;range:&quot;, c.SARHSLow, &quot;to&quot;, c.SARHSUp)</pre><pre class="out">x1 2.0 RC: 0.0 range: 0.0 to 7.5
+x2 6.0 RC: 0.0 range: 2.0 to 1e+100
+Plant1 slack: 2.0 price: 0.0 range: 2.0 to 1e+100
+Plant2 slack: 0.0 price: 1.5 range: 6.0 to 18.0
+Plant3 slack: 0.0 price: 1.0 range: 12.0 to 24.0</pre>
+<h2>When to Trust the Report</h2>
+<ul>
+<li>Use the Simplex LP method in Excel; GRG Nonlinear does not produce the LP Sensitivity Report.</li>
+<li>The report is for continuous LPs. Do not interpret its ranges for integer or binary models.</li>
+<li>Each range assumes that only one number changes. If several change together, solve again (or use a joint analysis).</li>
+<li>Outside an allowable range, the shadow price or the optimal plan changes: solve again.</li>
+<li>Changes to the coefficients in <span class="nw">\(A\),</span> new variables, and new constraints are not covered: solve again.</li>
+<li>Report both the plan \(x^*\) and the objective value <span class="nw">\(Z^*\):</span> the value can change even when the plan does not.</li>
+</ul>
+<h2>Practice Problems</h2>
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A shop solves \(\max Z = 4x_1 + 6x_2\) (dollars per day) subject to \(x_1 + 2x_2 \le 16\) (machine hours), \(3x_1 + 2x_2 \le 24\) (labor hours), \(x_2 \le 7\) (market), <span class="nw">\(x \ge 0\),</span> and gets this report:<div class="tw"><table class="cp">
+<tr><th class="l">Variable</th><th>Final</th><th>Reduced cost</th><th>Coef.</th><th>Allow. incr.</th><th>Allow. decr.</th></tr>
+<tr><td class="l">\(x_1\)</td><td>4</td><td>0</td><td>4</td><td>5</td><td>1</td></tr>
+<tr><td class="l">\(x_2\)</td><td>6</td><td>0</td><td>6</td><td>2</td><td>\(\tfrac{10}{3}\)</td></tr>
+</table></div><div class="tw"><table class="cp">
+<tr><th class="l">Constraint</th><th>Final</th><th>Shadow price</th><th>RHS</th><th>Allow. incr.</th><th>Allow. decr.</th></tr>
+<tr><td class="l">Machine</td><td>16</td><td>2.5</td><td>16</td><td>\(\tfrac{4}{3}\)</td><td>8</td></tr>
+<tr><td class="l">Labor</td><td>24</td><td>0.5</td><td>24</td><td>24</td><td>4</td></tr>
+<tr><td class="l">Market</td><td>6</td><td>0</td><td>7</td><td>1E+30</td><td>1</td></tr>
+</table></div></p>
+<p class="part">(a)&nbsp; What are the optimal plan and profit, and which constraints are binding?</p>
+<p class="part">(b)&nbsp; The profit of product 1 rises to $8. Does the plan change? What is the new profit?</p>
+<p class="part">(c)&nbsp; Extra labor costs $0.40 per hour. Is it worth buying? How many hours can be evaluated with the report?</p>
+<p class="part">(d)&nbsp; The profit of product 1 rises to $10. What can you conclude?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; <span class="nw">\(x_1 = 4\),</span> <span class="nw">\(x_2 = 6\),</span> \(Z = 4(4) + 6(6) = \$52\) per day. Machine and labor are binding (shadow prices 2.5 and 0.5); the market constraint is not (6 of 7, shadow price 0).</p><p class="part"><b>(b)</b>&nbsp; The range for \(c_1\) is <span class="nw">\([4 - 1, 4 + 5] = [3, 9]\),</span> and 8 is inside it, so the plan stays <span class="nw">\((4, 6)\).</span> The profit becomes <span class="nw">\(8(4) + 6(6) = \$68\).</span></p><p class="part"><b>(c)</b>&nbsp; Yes: each labor hour is worth $0.50 and costs $0.40, a gain of $0.10 per hour. The shadow price is valid up to \(24 + 24 = 48\) hours, so the report covers up to 24 extra hours, a gain of up to \(24 \times \$0.10 = \$2.40\) per day.</p><p class="part"><b>(d)</b>&nbsp; \(c_1 = 10\) is above 9, so \((4, 6)\) is no longer optimal and the report cannot give the new profit. Solving again gives \((8, 0)\) with <span class="nw">\(Z = \$80\):</span> make only product 1.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> Consider \(\max Z = 4x_1 + 3x_2\) subject to <span class="nw">\(x_1 + x_2 \le 8\),</span> <span class="nw">\(2x_1 + x_2 \le 12\),</span> <span class="nw">\(x \ge 0\).</span></p>
+<p class="part">(a)&nbsp; Find the optimal solution.</p>
+<p class="part">(b)&nbsp; Find the range of \(c_1\) (with \(c_2 = 3\)) and of \(c_2\) (with \(c_1 = 4\)) over which it stays optimal.</p>
+<p class="part">(c)&nbsp; Find the shadow price and the right-hand-side range of each constraint.</p>
+<p class="part">(d)&nbsp; Use part (c) to predict \(Z^*\) if the first right-hand side rises from 8 to 10, and check your answer.</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; Both constraints are binding at the optimum: \(x_1 + x_2 = 8\) and \(2x_1 + x_2 = 12\) give <span class="nw">\(x^* = (4, 4)\),</span> with <span class="nw">\(Z^* = 28\).</span> The other corners give \(Z = 24\) at \((6, 0)\) and \(Z = 24\) at <span class="nw">\((0, 8)\).</span></p><p class="part"><b>(b)</b>&nbsp; The slope \(-c_1/c_2\) must lie between the slopes of the two binding lines, \(-2\) and <span class="nw">\(-1\),</span> so <span class="nw">\(1 \le c_1/c_2 \le 2\).</span> With <span class="nw">\(c_2 = 3\):</span> <span class="nw">\(3 \le c_1 \le 6\).</span> With <span class="nw">\(c_1 = 4\):</span> <span class="nw">\(2 \le c_2 \le 4\).</span></p><p class="part"><b>(c)</b>&nbsp; Solve \(y_1 + 2y_2 = 4\) and <span class="nw">\(y_1 + y_2 = 3\):</span> <span class="nw">\(y_1 = 2\),</span> <span class="nw">\(y_2 = 1\).</span> For <span class="nw">\(b_1\):</span> the corner is <span class="nw">\(x_1 = 12 - b_1\),</span> <span class="nw">\(x_2 = 2b_1 - 12\),</span> feasible for <span class="nw">\(6 \le b_1 \le 12\).</span> For <span class="nw">\(b_2\):</span> <span class="nw">\(x_1 = b_2 - 8\),</span> <span class="nw">\(x_2 = 16 - b_2\),</span> feasible for <span class="nw">\(8 \le b_2 \le 16\).</span></p><p class="part"><b>(d)</b>&nbsp; 10 is inside <span class="nw">\([6, 12]\),</span> so <span class="nw">\(Z^* = 28 + 2 \times 2 = 32\).</span> Check: \(x = (12 - 10, 20 - 12) = (2, 8)\) and <span class="nw">\(Z = 4(2) + 3(8) = 32\).</span></p>
+</details>
+</div>
+</div>
+<h2>Quick Check</h2>
+<details><summary>A constraint is not binding at the optimum. What is its shadow price?</summary>
+<p>Zero: extra units of a resource that is not used up do not change the optimal value.</p>
+</details>
+<details><summary>An objective coefficient changes but stays within its allowable range. What changes?</summary>
+<p>The optimal plan stays the same, but the optimal objective value changes.</p>
+</details>
+<details><summary>What does 1E+30 mean in Excel&rsquo;s Sensitivity Report?</summary>
+<p>No finite limit: Excel&rsquo;s way of writing infinity.</p>
+</details>
+<details><summary>Can the report be used when two right-hand sides change at the same time?</summary>
+<p>Not directly: the ranges assume one change at a time. Solve the model again.</p>
+</details>
+<details><summary>Where do shadow prices appear in the final simplex tableau?</summary>
+<p>As the coefficients of the slack variables in row (0).</p>
+</details>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 03:31:35 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
