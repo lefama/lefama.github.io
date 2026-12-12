@@ -71,3 +71,44 @@ table.xl td.o { background: #e3f3e3; font-weight: bold; }
 .pp-col table.cp { font-size: 88%; }
 .pp-col table.cp th, .pp-col table.cp td { padding: 3px 7px; }
 table.xl { border: 1px solid #c9cdd2; }
+/* side-by-side layouts: figure | table, tableau | explanation */
+.sbs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6em 28px; margin: 0.9em 0 1em 0; }
+.sbs > * { flex: none; min-width: 0; max-width: 100%; }
+.sbs > .sx { flex: 1 1 220px; max-width: 330px; font-size: 94%; }
+.sbs > .sx.wide { flex: 1 1 300px; max-width: 440px; font-size: 100%; }
+.sbs > .sx p { margin: 0.25em 0; }
+.sbs table.tab, .sbs table.cp { margin: 0; }
+.sbs .fig { margin: 0; }
+.sbs + p.cap { margin-top: -0.3em; }
+.sbs table.cp { font-size: 92%; }
+.sbs table.cp th, .sbs table.cp td { padding: 3px 8px; }
+.ex-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 32px; }
+.ex-col { flex: 1 1 360px; min-width: 0; }
+.ex-col table.tab { margin-left: auto; margin-right: auto; font-size: 88%; }
+.ex-col table.tab th, .ex-col table.tab td { padding: 2px 7px; }
+.flow rect, .flow polygon { stroke-width: 1.3; }
+.flow .bx { fill: #f3f6fb; stroke: #527bbd; }
+.flow .dm { fill: #fff8e6; stroke: #c9a227; }
+.flow .ok { fill: #e3f3e3; stroke: #4a8a4a; }
+.flow .bad { fill: #fbece6; stroke: #c8462b; }
+.flow line, .flow polyline { stroke: #444; stroke-width: 1.3; fill: none; }
+.flow text { font: 12.5px Georgia, serif; fill: #222; text-anchor: middle; dominant-baseline: central; }
+.flow text.h { font-weight: bold; }
+.flow text.y { font-size: 11.5px; fill: #555; font-style: italic; }
+.sbs > .tcol table.tab { margin: 0 auto; }
+.ctr table { margin-left: auto; margin-right: auto; }
+table.tab.fx { table-layout: fixed; }
+table.tab.fx th, table.tab.fx td { height: 27px; padding-top: 0; padding-bottom: 0; }
+table.tab.fx td.rt { white-space: nowrap; }
+table.tab.bm { font-size: 86%; }
+table.tab.bm th, table.tab.bm td { padding-left: 4px; padding-right: 4px; height: 25px; }
+/* step-by-step walkthroughs: steps are show/hide boxes; highlights appear as steps open */
+.sbs.q { align-items: flex-start; }
+.sbs.q > .sx details { margin: 0.15em 0 0.2em 0; }
+.sbs.q > .sx details summary { font-weight: bold; }
+.sbs.q > .sx details p { margin: 0.1em 0 0.35em 1.15em; }
+.sbs.q table.tab td.ec, .sbs.q table.tab td.pv { background: none; font-weight: normal; }
+.sbs.q table.tab td.rt { color: transparent; }
+.sbs.q:has(details.s1[open]) table.tab td.ec, .sbs.q:has(details.s1[open]) table.tab td.pv { background: #eef3fa; }
+.sbs.q:has(details.s2[open]) table.tab td.pv { background: #f6d9cc; font-weight: bold; }
+.sbs.q:has(details.s2[open]) table.tab td.rt { color: #555; }

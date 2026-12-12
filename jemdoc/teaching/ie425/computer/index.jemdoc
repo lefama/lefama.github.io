@@ -22,7 +22,7 @@ IE 425: Industrial Systems Optimization
 ~~~
 {}{raw}
 <p>We solve the running example: maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week. Each part of the model has a home in each tool:</p>
-<div class="tw"><table class="cp">
+<div class="tw ctr"><table class="cp">
 <tr><th class="l">Model part</th><th class="l">Excel Solver</th><th class="l">Python and Gurobi</th></tr>
 <tr><td class="l">Data (coefficients, right-hand sides)</td><td class="l">Data cells</td><td class="l">Numbers or Python lists</td></tr>
 <tr><td class="l">Decision variables</td><td class="l">Variable cells (changing cells)</td><td class="l"><code>m.addVar()</code></td></tr>
@@ -42,7 +42,7 @@ IE 425: Industrial Systems Optimization
 <li><b>Reserve the variable cells.</b> One empty cell per decision variable, under the matching coefficients: B11 for \(x_1\) and C11 for <span class="nw">\(x_2\).</span> Enter 0 as a starting value; Solver will overwrite them.</li>
 <li><b>Write the objective formula.</b> In B12 enter <code>=SUMPRODUCT(B4:C4,B11:C11)</code>, which multiplies the two ranges pair by pair and adds the products: <span class="nw">\(3x_1 + 5x_2\).</span></li>
 <li><b>Write the constraint formulas.</b> In D7 enter <code>=SUMPRODUCT(B7:C7,$B$11:$C$11)</code> and copy it down to D9. The dollar signs lock the variable range. Column E (<code>&lt;=</code>) is only a label; Solver gets the direction of each constraint in the next step.</li>
-</ol><div class="tw"><table class="xl">
+</ol><div class="tw ctr"><table class="xl">
 <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
 <tr><th>1</th><td colspan="6"><b>Production plan</b></td></tr>
 <tr><th>3</th><td></td><td>Product 1</td><td>Product 2</td><td></td><td></td><td></td></tr>
@@ -77,7 +77,7 @@ IE 425: Industrial Systems Optimization
 == Python and Gurobi
 ~~~
 {}{raw}
-<p><b>Setup.</b> Install Anaconda (Python 3), then in the Anaconda Prompt run <code>conda install -c gurobi gurobi</code>. Get a free academic license at gurobi.com and activate it with <code>grbgetkey</code> (on the campus network or VPN). Without a license, <code>pip install gurobipy</code> installs a version limited to small models (up to 2,000 variables). Work in a Jupyter notebook and run each cell with Shift + Enter.</p>
+<p><b>Setup.</b> Have your preferred Python IDE installed, and make sure it works before you start.</p>
 <p>The whole model fits in a few lines, and each line reads like the model on paper:</p>
 <pre class="code">import gurobipy as gp
 from gurobipy import GRB
