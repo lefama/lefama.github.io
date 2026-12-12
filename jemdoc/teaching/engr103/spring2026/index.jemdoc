@@ -1,0 +1,45 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+= ENGR 103: Engineering Computation and Algorithmic Thinking
+Spring 2026 --- Oregon State University
+
+{{&larr;}} [/teaching/engr103/index.html Back to the ENGR 103 course page]
+
+== Term Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Term:* March 30 -- June 12, 2026
+- *Lectures:* Mondays and Fridays, 4:00 PM -- 4:50 PM, Kearney Hall 112
+- *Studios:* four sections, on Wednesdays and Thursdays (110 minutes each)
+- *Teaching team:* Donghoon Ji (Graduate Teaching Assistant); Grace Okoye, Ryan Nguyen, Alejandro Chavez, and Sebastian Elder (Undergraduate Learning Assistants)
+
+== Grading
+- Homework: 20%
+- Studios: 30%
+- Participation (attendance, in-class exercises, and professional development activities): 20%
+- Exams (midterm and final): 30%
+
+== Homework and Exams
+- *Homework* is released on Canvas. Each assignment has a coding part, followed a week later by a code-and-review lookback.
+- *Live demos:* coding homework is graded in person. During the two weeks after the due date, each student gives a 10-minute demo to a GTA or ULA.
+- *Studios:* ten studios, one per week. Students attend their registered section, and studio work is checked off in the studio.
+- *Midterm:* Friday, May 1, in class.
+- *Final exam:* Thursday, June 11, 12:00 PM -- 1:50 PM.
+- Both exams are open-notes, with no internet.
+
+== Schedule
+~~~
+{}{table}{SCHEDULE}
+Week | Dates | Lecture topic | Studio | Homework and exams ||
+1 | Mar 30 -- Apr 3 | Introduction to Computational Thinking and Algorithms | Studio 1: Algorithms, Computation, and Python Environment Setup | HW 1 (student survey); HW 2 released ||
+2 | Apr 6 -- Apr 10 | Syntax vs. Semantics; Representations: Types and Identifiers | Studio 2: Input, Output, Variables, and Expressions | HW 2 due ||
+3 | Apr 13 -- Apr 17 | Input\/Output, Arithmetic Expressions, and Functions | Studio 3: Functions | HW 2 lookback due; HW 3 released; HW 2 live demos ||
+4 | Apr 20 -- Apr 24 | Control Structures: Conditionals and Relational\/Logical Operators | Studio 4: If\/Else Control Structures | HW 3 due; HW 2 live demos ||
+5 | Apr 27 -- May 1 | Control Structures: Repetition | Studio 5: Repetition Control Structures (while loops) | *Midterm (Friday, May 1)*; HW 3 lookback due; HW 4 released; HW 3 live demos ||
+6 | May 4 -- May 8 | Control Structures: Repetition | Studio 6: Repetition Control Structures (for loops) | HW 4 due; HW 3 live demos ||
+7 | May 11 -- May 15 | Linear Structures: 1D Arrays | Studio 7: Lists | HW 4 lookback due; HW 5 released; HW 4 live demos ||
+8 | May 18 -- May 22 | Linear Structures: 2D Arrays | Studio 8: 2D Lists | HW 5 due; HW 4 live demos ||
+9 | May 25 -- May 29 | Reading from and Writing to Files; Plotting | Studio 9: Input\/Output Files and Plotting | HW 5 lookback due; HW 5 live demos ||
+10 | Jun 1 -- Jun 5 | More on Reading from and Writing to Files; Plotting | Studio 10: More on Input\/Output Files and Plotting | HW 5 live demos ||
+Finals | Jun 8 -- Jun 12 | | | *Final exam (Thursday, June 11, 12:00 PM -- 1:50 PM)*
+~~~

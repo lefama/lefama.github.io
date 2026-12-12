@@ -1,9 +1,16 @@
 # jemdoc: menu{MENU}{teaching.html}
 = Teaching
 
-More info about the courses this group offers/
+Courses I teach at Oregon State University. Click a course for its description and past terms.
 
-== Courses
+== Undergraduate Courses
+- [/teaching/engr103/index.html *ENGR 103: Engineering Computation and Algorithmic Thinking*] \n
+  [/teaching/engr103/spring2026/index.html Spring 2026] {{&middot;}} Spring 2027 (upcoming)
+- *IE 425: Industrial Systems Optimization* \n
+  Fall 2026 {{&middot;}} Fall 2027 (upcoming)
 
-- [/teaching/course1 *Course 1*]
-- [/teaching/course2 *Course 2*]
+== Graduate Courses
+- *IE 521: Industrial Systems Optimization I* \n
+  Spring 2026 {{&middot;}} Winter 2027 (upcoming)
+- *IE 599 (Special Topics): Large-Scale Optimization for Machine Learning* \n
+  Winter 2027 (upcoming)

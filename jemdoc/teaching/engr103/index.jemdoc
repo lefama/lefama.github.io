@@ -1,0 +1,46 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../jemdoc.css}
+# jemdoc: addcss{course.css}
+= ENGR 103: Engineering Computation and Algorithmic Thinking
+Oregon State University, College of Engineering
+
+{{&larr;}} [/teaching.html Back to Teaching]
+
+== Offerings
+- *Spring 2027* --- upcoming
+- [/teaching/engr103/spring2026/index.html *Spring 2026*] --- schedule, teaching team, grading, and exams
+
+== Course Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Credits:* 3
+- *Meetings:* two 50-minute lectures and one 110-minute studio per week
+- *Programming language:* Python
+- *Prerequisites:* ENGR 102 and MTH 112 or higher, or an ALEKS score of at least 60
+- *Required materials:* None. Students bring a laptop with Python to the studios.
+
+== Course Description
+Explores fundamental computational concepts and practices with algorithmic thinking. Focuses on problem-solving skills, algorithm design, debugging, and writing programs using universal design principles. Articulates limitations in these solutions related to social or structural inequities, such as racial, cultural, gender, socioeconomic, and accessibility. Explores computation through an application to specific topics.
+
+== Learning Outcomes
+Students completing this course should be able to:
+. Demonstrate the ability to create a computer program to solve a problem using universal design.
+. Demonstrate the use of software to perform engineering problem solving.
+. Use critical thinking to identify computational solutions and articulate limitations related to social or structural inequities, such as racial, cultural, gender, socioeconomic, and accessibility.
+. Describe the separate roles of modeling and analysis in engineering practice.
+. Acquire and apply new knowledge from external sources in engineering computation.
+. Refine goals for academic, personal, and professional achievement by generating a resume, digital portfolio, and\/or code repository.
+
+== Topics
+- Computational thinking and algorithms
+- Syntax vs. semantics; representations: types and identifiers
+- Input\/output, arithmetic expressions, and functions
+- Control structures: conditionals and relational\/logical operators
+- Control structures: repetition (while and for loops)
+- Linear structures: 1D and 2D arrays (lists)
+- Reading from and writing to files; plotting
+
+== Course Format
+- *Lectures* are interactive and include solving problems in class.
+- *Studios* combine individual and group activities with hands-on Python coding, one studio per week.
+- *Homework* assignments are completed individually.
+- *Exams:* one midterm and one final.
