@@ -43,44 +43,62 @@
 </li>
 <li><p><b>Meetings:</b> two 110-minute studios per week</p>
 </li>
-<li><p><b>Programming languages:</b> C++, Python, Julia, and MATLAB</p>
+<li><p><b>Programming:</b> Assignments may be completed in C++, Python, Julia, or MATLAB; proficiency in one of these languages is sufficient.</p>
 </li>
 <li><p><b>Prerequisites:</b> real analysis and linear algebra</p>
 </li>
 </ul>
+<p>Students should be comfortable with mathematical proofs, limits and convergence, derivatives and gradients, and basic matrix analysis, including norms and eigenvalues. The course begins with a brief review of the mathematical tools used in the subsequent algorithmic analysis.</p>
 <h2>Why Large-Scale Optimization?</h2>
-<p>Optimization is at the heart of modern machine learning, data science, and engineering. Many of today's problems are huge: models with millions or billions of parameters, datasets too large to fit in a single computer's memory, and systems with many interacting components. At this scale, classical methods that rely on second-order information or full matrix factorizations become too expensive. Methods that exploit problem structure, such as first-order, decomposition, and inexact methods, become essential.</p>
-<p>Important applications that rely on these methods include:</p>
+<p>Optimization provides the computational foundation for many problems in machine learning, data science, and engineering. As the number of variables or observations grows, the cost of evaluating derivatives, storing and manipulating matrices, communicating between processors, and solving subproblems becomes increasingly important. Forming and factoring large dense matrices or solving every subproblem to high accuracy can be prohibitively expensive. Efficient algorithms exploit problem structure and balance the progress made in each iteration with the work required to compute it.</p>
+<p>This graduate course develops the mathematical foundations and computational implementation of methods for large-scale continuous optimization, with machine learning as a principal source of applications. We study how algorithms are derived, the assumptions that support their convergence, how quickly they approach a solution, and how to implement them efficiently. Particular attention is given to first-order methods, block coordinate methods, Lagrangian and augmented Lagrangian methods, the alternating direction method of multipliers (ADMM), and inexact computation.</p>
+<p>Motivating examples include:</p>
 <ul>
-<li><p>training machine learning models, from logistic regression to deep neural networks;</p>
+<li><p>Regularized least squares and LASSO, illustrating smooth objectives, nonsmooth regularization, and sparse solutions.</p>
 </li>
-<li><p>sparse regression and compressed sensing in statistics and signal processing;</p>
+<li><p>Logistic regression and related optimization models for classification.</p>
 </li>
-<li><p>image reconstruction, such as MRI and computational imaging;</p>
+<li><p>Separable and consensus formulations arising in distributed learning and optimization over networks.</p>
 </li>
-<li><p>PDE-constrained optimization and optimal control in scientific computing;</p>
-</li>
-<li><p>distributed optimization over networks, such as power grids and sensor networks;</p>
-</li>
-<li><p>large-scale problems in logistics, supply chains, and operations.</p>
+<li><p>Inverse problems in imaging and scientific computing, where evaluating a model or solving a subproblem may be computationally expensive.</p>
 </li>
 </ul>
-<p>In this course, we will go through essential topics for large-scale optimization methods, covering both the theory behind them (why they converge and how fast) and how to implement them efficiently.</p>
+<p>Throughout the course, mathematical analysis is connected to numerical experiments. We examine convergence guarantees together with practical measures such as solution accuracy, iteration counts, elapsed time, and memory requirements.</p>
 <h2>Topics</h2>
-<p>Topics include:</p>
+<p>The course is organized around the following themes, with the depth of coverage varying by offering.</p>
 <ul>
-<li><p>Review of methods of proof, real analysis, and linear algebra</p>
+<li><p><b>Mathematical foundations:</b> Brief review of methods of proof and selected results from real analysis and linear algebra used in optimization.</p>
 </li>
-<li><p>Selected topics in convex analysis</p>
+<li><p><b>Convex analysis:</b> Convex sets and functions, subgradients, projections, and optimality conditions.</p>
 </li>
-<li><p>Gradient and subgradient descent, projected and proximal methods, Bregman distances, and Lagrangian and augmented Lagrangian methods</p>
+<li><p><b>First-order methods:</b> Gradient and subgradient methods, projected gradient methods, and proximal methods; step-size selection, convergence rates, and iteration complexity.</p>
 </li>
-<li><p>Block decomposable methods: cyclic, randomized, and parallel coordinate descent</p>
+<li><p><b>Bregman distances and mirror descent:</b> Algorithm design using geometries beyond the Euclidean distance.</p>
 </li>
-<li><p>Inexact methods, including inexact proximal methods</p>
+<li><p><b>Block coordinate methods:</b> Cyclic, randomized, and parallel block updates; exploiting block structure and comparing the cost of different update strategies.</p>
+</li>
+<li><p><b>Lagrangian and augmented Lagrangian methods:</b> Duality, multiplier updates, and methods for constrained optimization.</p>
+</li>
+<li><p><b>Alternating direction method of multipliers (ADMM):</b> Variable splitting, alternating updates, and applications to separable and consensus formulations; convergence under appropriate assumptions and practical stopping criteria.</p>
+</li>
+<li><p><b>Inexact methods:</b> Approximate proximal computations and subproblem solves; accuracy requirements and their effect on convergence and computational cost.</p>
 </li>
 </ul>
-<h2>Textbook and References</h2>
+<h2>Learning Outcomes</h2>
+<p>By the end of the course, students should be able to:</p>
+<ol>
+<li><p>Identify smoothness, convexity, constraints, sparsity, and block structure in optimization models arising in machine learning and related applications.</p>
+</li>
+<li><p>Derive selected first-order, block coordinate, and multiplier methods and analyze their convergence under appropriate assumptions.</p>
+</li>
+<li><p>Reformulate suitable separable optimization problems for solution by ADMM.</p>
+</li>
+<li><p>Implement optimization algorithms, select step sizes and stopping criteria, and conduct numerical comparisons.</p>
+</li>
+<li><p>Evaluate the tradeoffs among iteration complexity, work per iteration, memory requirements, and elapsed time, including the effect of inexact computation.</p>
+</li>
+</ol>
+<h2>References</h2>
 <ul>
 <li><p>A. Beck, <i>First-Order Methods in Optimization</i>, MOS-SIAM Series on Optimization, SIAM, 2017.</p>
 </li>
@@ -90,21 +108,24 @@
 </li>
 <li><p>J.-B. Hiriart-Urruty and C. Lemaréchal, <i>Fundamentals of Convex Analysis</i>, Springer, 2001.</p>
 </li>
-<li><p>S. Boyd and L. Vandenberghe, <i>Convex Optimization</i>, Cambridge University Press, 2004.</p>
+<li><p>S. Boyd and L. Vandenberghe, <a href="https://web.stanford.edu/~boyd/cvxbook/"><i>Convex Optimization</i></a>, Cambridge University Press, 2004.</p>
 </li>
-<li><p>E.K. Ryu and W. Yin, <i>Large-Scale Convex Optimization: Algorithms &amp; Analyses via Monotone Operators</i>, Cambridge University Press, 2022.</p>
+<li><p>E. K. Ryu and W. Yin, <a href="https://large-scale-book.mathopt.com/"><i>Large-Scale Convex Optimization: Algorithms &amp; Analyses via Monotone Operators</i></a>, Cambridge University Press, 2022.</p>
+</li>
+<li><p>S. Boyd, N. Parikh, E. Chu, B. Peleato, and J. Eckstein, &ldquo;<a href="https://web.stanford.edu/~boyd/papers/admm_distr_stats.html">Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers</a>,&rdquo; <i>Foundations and Trends in Machine Learning</i>, 3(1):1&ndash;122, 2011.</p>
 </li>
 </ul>
 <h2>Course Format</h2>
+<p>The course combines mathematical analysis with numerical implementation and experimentation.</p>
 <ul>
-<li><p><b>Homework</b> combines proofs and implementation, in any of the programming languages above.</p>
+<li><p><b>Homework:</b> Assignments combine mathematical proofs, algorithm implementation, and analysis of computational results. Programming assignments may be completed in any one of the languages listed above.</p>
 </li>
-<li><p><b>Exams:</b> two midterms and a final exam.</p>
+<li><p><b>Exams:</b> Two midterms and a final exam.</p>
 </li>
 </ul>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-11 22:22:08 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-11 22:33:45 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
