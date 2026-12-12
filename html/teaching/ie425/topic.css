@@ -1,0 +1,73 @@
+/* Shared styles for the IE 425 topic pages */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+h3 { font-size: 105%; margin-top: 1.2em; }
+ol.steps li { margin-bottom: 0.45em; }
+dl.terms dt { font-weight: bold; margin-top: 0.5em; }
+dl.terms dd { margin-left: 1.6em; }
+.nw { white-space: nowrap; }
+table.cp { border: none; border-collapse: collapse; margin: 0.5em 0 0.7em 1.2em; }
+table.cp th, table.cp td { border: none; border-bottom: 1px solid #ddd; padding: 3px 14px; text-align: center; vertical-align: top; }
+table.cp th { color: #527bbd; border-bottom: 1px solid #aaa; }
+table.cp td.l, table.cp th.l { text-align: left; }
+table.cp tr.best td { font-weight: bold; background: #fbece6; }
+.tw { overflow-x: auto; max-width: 100%; }
+table.tab { border: none; border-collapse: collapse; margin: 0.4em 0 0.8em 1.2em; font-size: 95%; }
+table.tab th, table.tab td { padding: 2px 9px; text-align: center; border: none; }
+table.tab th { color: #527bbd; border-bottom: 1px solid #aaa; }
+table.tab td.b, table.tab th.b { border-right: 1px solid #aaa; text-align: left; }
+table.tab td.r, table.tab th.r { border-left: 1px solid #aaa; }
+table.tab tr.z td { border-bottom: 1px solid #ccc; }
+table.tab td.ec { background: #eef3fa; }
+table.tab td.pv { background: #f6d9cc; font-weight: bold; }
+table.tab td.rt { color: #555; text-align: left; border-left: 1px solid #ddd; }
+table.tab caption { caption-side: top; text-align: left; font-size: 92%; color: #444; padding-bottom: 2px; }
+details { margin: 0.2em 0 1.2em 1.2em; }
+details summary { cursor: pointer; color: #224b8d; }
+details[open] summary { margin-bottom: 0.3em; }
+p.prob { margin-bottom: 0.2em; }
+.pp-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 32px; }
+.pp-col { flex: 1 1 360px; min-width: 0; }
+.pp-col details { margin-left: 0; }
+.pp-col table.cp, .pp-col table.tab { margin-left: auto; margin-right: auto; }
+p.part { margin: 0.25em 0 0.45em 0; }
+.fig { display: flex; justify-content: center; overflow-x: auto; margin: 0.6em 0 0.3em 0; }
+.fig svg { overflow: visible; flex: none; }
+p.cap { text-align: center; font-size: 92%; color: #444; margin: 0.2em 0 1.1em 0; }
+.key { background: #f3f6fb; border: 1px solid #d5deec; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.8em 0; }
+.key p { margin: 0.3em 0; }
+pre.code { background: #f6f8fa; border: 1px solid #dde2e8; border-radius: 4px; padding: 0.6em 0.9em; overflow-x: auto; font-size: 88%; line-height: 1.35; }
+pre.out { background: #fbfbf4; border: 1px dashed #ccc; border-radius: 4px; padding: 0.5em 0.9em; overflow-x: auto; font-size: 85%; color: #333; }
+code { font-size: 92%; }
+table.xl { border-collapse: collapse; margin: 0.5em 0 0.8em 1.2em; font: 13px Arial, Helvetica, sans-serif; }
+table.xl th { background: #eef0f2; color: #555; font-weight: normal; border: 1px solid #c9cdd2; padding: 2px 8px; }
+table.xl td { border: 1px solid #d6d9dd; padding: 2px 8px; min-width: 36px; }
+table.xl td.v { background: #fff4cc; }
+table.xl td.f { background: #e8f1fb; }
+table.xl td.o { background: #e3f3e3; font-weight: bold; }
+.net line, .net path { stroke: #444; stroke-width: 1.3; fill: none; }
+.net .hl { stroke: #c8462b; stroke-width: 2.6; }
+.net circle { fill: #fff; stroke: #222; stroke-width: 1.4; }
+.net circle.s { fill: #e3f3e3; }
+.net circle.d { fill: #fbece6; }
+.net text { font: 14px Georgia, serif; fill: #222; text-anchor: middle; dominant-baseline: central; }
+.net text.w { font-size: 12.5px; fill: #224b8d; }
+.net text.x { font-size: 12px; fill: #555; }
+.net text.dl { font-size: 12px; fill: #c8462b; }
+.net path.ah { fill: #444; stroke: none; }
+.net path.ahh { fill: #c8462b; stroke: none; }
+.plot line, .plot path, .plot polyline { fill: none; stroke: #222; stroke-width: 1.3; }
+.plot .ax { stroke: #555; stroke-width: 1.1; }
+.plot .gr { stroke: #e2e2e2; stroke-width: 1; }
+.plot .cv { stroke: #224b8d; stroke-width: 2; }
+.plot .ob { stroke: #c8462b; stroke-dasharray: 6 4; }
+.plot polygon.fr { fill: #dbe5f2; stroke: none; }
+.plot circle { fill: #c8462b; stroke: none; }
+.plot text { font: 12px Georgia, serif; fill: #444; }
+.plot text.m { text-anchor: middle; }
+.plot text.e { text-anchor: end; }
+.pp-col table.tab { font-size: 86%; margin-left: auto; margin-right: auto; }
+.pp-col table.tab th, .pp-col table.tab td { padding: 2px 6px; }
+.pp-col pre.code { font-size: 80%; padding: 0.5em 0.7em; }
+.pp-col table.cp { font-size: 88%; }
+.pp-col table.cp th, .pp-col table.cp td { padding: 3px 7px; }
+table.xl { border: 1px solid #c9cdd2; }
