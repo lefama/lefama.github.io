@@ -30,7 +30,7 @@ Students successfully completing this course should be able to:
 . Apply sensitivity analysis to deal with uncertainty in linear programs, and identify different techniques that can be used to solve optimization problems under uncertainty.
 
 == Topics
-Each topic has a study page with a summary, worked examples, and practice problems.
+Each topic has a study page with a summary, worked examples, and practice problems. Please, if you find any error or have any comment, just shoot me an email at leandro dot maia at oregonstate dot edu.
 - [/teaching/ie425/intro/index.html Introduction to operations research]
 - Mathematical programming formulations: [/teaching/ie425/lp-formulations/index.html linear programming] and [/teaching/ie425/ip-nlp-formulations/index.html integer and nonlinear programming]
 - [/teaching/ie425/computer/index.html Computer solution of mathematical programs]
