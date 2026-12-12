@@ -1,26 +1,40 @@
 # jemdoc: menu{MENU}{talks.html}
 = Talks
 
+== 2026
+
+*INFORMS Annual Meeting*, San Francisco, California — "A Parallel Proximal ADMM for Linearly-Constrained Composite Functions", November 2026.
+
+*INFORMS Optimization Society Conference*, Atlanta, Georgia — "A Parallel Proximal ADMM for Linearly-Constrained Composite Functions", March 2026.
+
+*Robotics Seminar, Oregon State University*, Corvallis, Oregon — "Block Decomposable Methods for Large-Scale Optimization Problems", 2026.
+
 == 2025
 
-* **Texas A&M University** *, College Station, Texas - "Block Decomposable Methods for Large-Scale Optimization Problems", May 2025.
+*AI Seminar, Oregon State University*, Corvallis, Oregon — "Block Decomposable & Trust Region Methods for Large-Scale Optimization Problems", 2025.
 
-* **INFORMS Student Chapter (Texas Tech University)** *, Zoom - "Block Decomposable and Trust Region Methods for Large-Scale Optimization Problems", February 2025.
+*Math Colloquium, Oregon State University*, Corvallis, Oregon — "Block Decomposable & Trust Region Methods for Large-Scale Optimization Problems", 2025.
+
+*INFORMS Annual Meeting*, Atlanta, Georgia — "An Adaptive Proximal ADMM for Nonconvex Linearly-Constrained Composite Programs", October 2025.
+
+*Texas A&M University*, College Station, Texas — "Block Decomposable Methods for Large-Scale Optimization Problems", May 2025.
+
+*INFORMS Student Chapter (Texas Tech University)*, Zoom — "Block Decomposable and Trust Region Methods for Large-Scale Optimization Problems", February 2025.
 
 == 2024
 
-* **INFORMS Annual Meeting** *, Seattle, Washington — "Proximal ADMM for Nonconvex Optimization Problems", October 2024.
+*INFORMS Annual Meeting*, Seattle, Washington — "An Adaptive Proximal ADMM for Nonconvex Linearly-Constrained Composite Programs", October 2024.
 
-* **International Symposium on Mathematical Programming (ISMP)** *, Montreal, Canada — "Proximal ADMM for Nonconvex Optimization Problems", July 2024.
+*25th International Symposium on Mathematical Programming (ISMP)*, Montreal, Canada — "An Adaptive Proximal ADMM for Nonconvex Linearly-Constrained Composite Programs", July 2024.
 
-* **INFORMS Optimization Society** *, Houston, Texas — "Proximal ADMM for Nonconvex Optimization Problems", March 2024.
+*INFORMS Optimization Society Conference*, Houston, Texas — "An Adaptive Block Proximal ADMM for Weakly Convex, Linearly-Constrained Composite Functions", March 2024.
 
 == 2023
 
-* **INFORMS Annual Meeting** *, Phoenix, Arizona — "Block (Cyclic and Randomized) Proximal Gradient Method and Properties of an Inexact Proximal Map", October 2023.
+*INFORMS Annual Meeting*, Phoenix, Arizona — "The Inexact Block Proximal Gradient Method and Inexact Proximal Maps", October 2023.
 
-* **SIAM Conference on Optimization** *, Seattle, Washington — "Block (Cyclic and Randomized) Proximal Gradient Method and Properties of an Inexact Proximal Map", May 2023.
+*SIAM Conference on Optimization*, Seattle, Washington — "The Inexact Proximal Gradient Method and Inexact Proximal Maps", May 2023.
 
 == 2022
 
-* **INFORMS Annual Meeting** *, Indianapolis, Indiana — "Block  Proximal Gradient Method and Properties of an Inexact Proximal Map", October 2023.
+*INFORMS Annual Meeting*, Indianapolis, Indiana — "The Inexact Cyclic Block Proximal Gradient Method and Inexact Proximal Maps", October 2022.
