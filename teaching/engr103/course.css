@@ -1,0 +1,35 @@
+/* Styles for course pages */
+#SCHEDULE {
+	border: 1px solid #b0b8c4;
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 0.92em;
+	margin-top: 0.5em;
+}
+
+#SCHEDULE td {
+	text-align: left;
+	vertical-align: top;
+	padding: 5px 8px;
+	border: 1px solid #c9d0da;
+}
+
+#SCHEDULE tr.r1 td {
+	font-weight: bold;
+	background-color: #e4ebf5;
+	border-bottom: 2px solid #8a99ad;
+}
+
+#SCHEDULE tr:nth-child(even) td {
+	background-color: #f7f9fc;
+}
+
+#SCHEDULE tr.r1 td,
+#SCHEDULE td.c1,
+#SCHEDULE td.c2 {
+	white-space: nowrap;
+}
+
+#SCHEDULE td.c1 {
+	text-align: center;
+}
