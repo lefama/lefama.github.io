@@ -1,0 +1,47 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+= IE 425: Industrial Systems Optimization
+Fall 2026 --- Oregon State University
+
+{{&larr;}} [/teaching/ie425/index.html Back to the IE 425 course page]
+
+== Term Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Term:* Fall 2026
+- *Lectures:* Tuesdays and Thursdays, 12:00 PM -- 1:50 PM, Bexell Hall 103
+
+== Grading
+- Midterm 1: 15\%
+- Midterm 2: 15\%
+- Final exam: 30\%
+- Homework: 15\%
+- Project presentation and report: 20\%
+- Quizzes: 5\%
+- *Extra credit:* non-graded homework problems (1\%, for completion), IISE meeting attendance (up to 2\%), and challenge problems (up to 1\%)
+
+== Homework, Quizzes, Project, and Exams
+- *Homework* is submitted on Gradescope as one PDF per group of three or four students. Each assignment has 3--5 graded problems plus non-graded practice problems, which earn credit for a meaningful attempt. The lowest homework score is dropped. Late work loses 25\% per 24 hours and earns no credit after 72 hours.
+- *Quizzes* are short Canvas quizzes, typically taken in class. The lowest quiz score is dropped, and there are no make-up quizzes.
+- *Project:* teams of five or six. Topics are distributed in the third week. The final deliverables are a team presentation (75\% of the project grade) on Thursday, December 3, 12:00 PM -- 1:50 PM, and a written report of at most three pages (25\%).
+- *IISE extra credit:* students can attend up to four IISE meetings during the term, each worth 0.5 points, for at most 2 points.
+- *Midterm 1:* Tuesday, November 3, 12:00 PM -- 1:50 PM.
+- *Midterm 2:* Thursday, November 19, 12:00 PM -- 1:50 PM.
+- *Final exam:* Wednesday, December 9, 9:30 AM -- 11:20 AM. Its conceptual section is cumulative.
+- All exams are closed book and closed notes. Students may bring a handwritten formula sheet (8.5 x 11 inches, both sides): one for each midterm and two for the final. No laptops, tablets, or other electronic devices are allowed.
+
+== Schedule
+Readings are from Hillier and Lieberman, /Introduction to Operations Research/.
+~~~
+{}{table}{SCHEDULE}
+No. | Topic | Reading ||
+1 | Introduction to Operations Research | Ch. 1; Sec. 2.5 ||
+2 | Mathematical Programming Formulations: Linear Programming | Secs. 3.1 -- 3.4, 3.7 ||
+3 | Mathematical Programming Formulations: Integer and Nonlinear Programming | Secs. 12.1 -- 12.3, 12.5, 13.1 -- 13.3 ||
+4 | Computer Solution of Mathematical Programs | Secs. 3.5, 3.6, 4.10, Appendix 4.1, 12.1 ||
+5 | Graphical Solution Method for Linear Programs | Secs. 3.1, 3.2 ||
+6 | Simplex Method for Linear Programming | Secs. 4.1 -- 4.7 ||
+7 | Sensitivity Analysis and Linear Programming under Uncertainty | Secs. 4.9, 7.3 -- 7.7 ||
+8 | Network Optimization Algorithms | Secs. 10.1 -- 10.3, 10.6 ||
+9 | Metaheuristics | Secs. 14.1, 14.4
+~~~

@@ -1,0 +1,58 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../jemdoc.css}
+# jemdoc: addcss{course.css}
+= IE 425: Industrial Systems Optimization
+Oregon State University, School of Mechanical, Industrial, and Manufacturing Engineering
+
+{{&larr;}} [/teaching.html Back to Teaching]
+
+== Offerings
+- *Fall 2027* --- upcoming
+- [/teaching/ie425/fall2026/index.html *Fall 2026*] --- schedule, grading, project, and exams
+
+== Course Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Level:* undergraduate
+- *Credits:* 4
+- *Meetings:* two 110-minute class meetings per week
+- *Prerequisites:* MTH 264, MTH 306, or MTH 341; and IE 255 or ST 314
+
+== Course Description
+A first course in operations research. Topics include mathematical programming formulations and solutions, the simplex method, network optimization, introduction to metaheuristics, and linear programming under uncertainty.
+
+== Learning Outcomes
+Students successfully completing this course should be able to:
+. Formulate mathematical programming models for optimization problems.
+. Solve small linear programs manually using the simplex method.
+. Identify different types of mathematical programming formulations, such as linear, integer, and nonlinear models, and explain their computational complexity characteristics.
+. Apply specialized network algorithms to solve specific network optimization problems.
+. Apply metaheuristic algorithms to complex optimization problems.
+. Apply sensitivity analysis to deal with uncertainty in linear programs, and identify different techniques that can be used to solve optimization problems under uncertainty.
+
+== Topics
+- Introduction to operations research
+- Mathematical programming formulations: linear, integer, and nonlinear programming
+- Computer solution of mathematical programs
+- Graphical solution method for linear programs
+- The simplex method
+- Sensitivity analysis and linear programming under uncertainty
+- Network optimization algorithms
+- Metaheuristics
+
+== Textbook
+- F.S. Hillier and G.J. Lieberman, /Introduction to Operations Research: 2024 Release/, McGraw-Hill ([http://www.mhhe.com/hillier www.mhhe.com\/hillier]). Previous editions also work.
+
+== Course Format
+- *Lectures* use slides that are posted on Canvas.
+- *Homework* is done in groups of three or four. Each assignment has graded problems and non-graded practice problems.
+- *Quizzes:* short quizzes, typically in class.
+- *Project:* teams of five or six build a project in parts during the term, ending with a team presentation and a short written report.
+- *Exams:* two midterms and a final, closed book, with a handwritten formula sheet.
+- *Challenge problems:* optional, for students who want to go deeper (see below).
+
+== Challenge Problems
+Some homework assignments include optional challenge problems for students who want to engage more deeply with the course material.
+- A student who correctly solves all assigned challenge problems during the term may earn up to 1 additional point in the final course average.
+- Each challenge problem must be submitted in LaTeX, and one or two of them, selected by the instructor, are presented orally during office hours or another scheduled time.
+- During the presentation, the student explains the full solution and answers questions about the main steps. This verifies both correctness and understanding.
+- A student who cannot demonstrate a selected challenge problem receives no credit for the challenge problems.
