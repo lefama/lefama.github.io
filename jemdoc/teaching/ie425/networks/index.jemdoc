@@ -45,21 +45,207 @@ IE 425: Industrial Systems Optimization
 \min\; Z = \sum_{(i,j)} c_{ij} x_{ij} \quad \text{s.t.} \quad \sum_{j} x_{ij} - \sum_{j} x_{ji} = b_i \;\; \text{for each node } i, \qquad 0 \le x_{ij} \le u_{ij} \;\; \text{for each arc},
 \]
 <p>where \(x_{ij}\) is the flow on arc <span class="nw">\((i, j)\).</span> Each <b>flow-balance</b> constraint says that flow out minus flow in equals the net supply of the node. A feasible solution needs total supply equal to total demand (\(\sum_i b_i = 0\)); a dummy node can absorb any excess. When all \(b_i\) and \(u_{ij}\) are integers, the problem has an optimal solution with integer flows, even though it is solved as an LP.</p>
-<div class="fig"><svg width="440" height="240" viewBox="0 0 440 240" class="net" role="img" aria-label="Minimum cost flow example"><defs><marker id="nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="nahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahh"/></marker></defs><line x1="70.0" y1="70.0" x2="70.0" y2="188.0" marker-end="url(#nah)"/><line x1="83.3" y1="61.9" x2="199.9" y2="122.2" marker-end="url(#nah)"/><line x1="85.0" y1="55.0" x2="343.0" y2="55.0" marker-end="url(#nah)"/><line x1="83.3" y1="198.1" x2="199.9" y2="137.8" marker-end="url(#nah)"/><line x1="228.3" y1="136.9" x2="344.9" y2="197.2" marker-end="url(#nah)"/><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" marker-end="url(#nah)"/><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" marker-end="url(#nah)"/><circle cx="70" cy="55" r="15" class="s"/><text x="70" y="55">A</text><circle cx="70" cy="205" r="15" class="s"/><text x="70" y="205">B</text><circle cx="215" cy="130" r="15"/><text x="215" y="130">C</text><circle cx="360" cy="55" r="15" class="d"/><text x="360" y="55">D</text><circle cx="360" cy="205" r="15" class="d"/><text x="360" y="205">E</text><text x="28.0" y="130.0" class="w">2 (cap 10)</text><text x="137.4" y="102.3" class="w">4</text><text x="215.0" y="66.0" class="w">9</text><text x="137.4" y="157.7" class="w">3</text><text x="301.3" y="140.9" class="w">1 (cap 80)</text><text x="337.0" y="130.0" class="w">3</text><text x="383.0" y="130.0" class="w">2</text><text x="28" y="55" class="x">[50]</text><text x="28" y="205" class="x">[40]</text><text x="215" y="160" class="x">[0]</text><text x="408" y="55" class="x">[&minus;30]</text><text x="408" y="205" class="x">[&minus;60]</text></svg></div>
-<p class="cap">Figure 1. A distribution network. Green nodes supply goods and red nodes demand them; the number in brackets is the net supply <span class="nw">\(b_i\).</span> Each arc shows its cost per unit, and two arcs have capacities.</p>
-<p><b>Example.</b> For the network in Figure 1:</p>
-\[
-\begin{array}{l@{\quad}l@{\qquad}l}
-\min & Z = 2x_{AB} + 4x_{AC} + 9x_{AD} + 3x_{BC} + x_{CE} + 3x_{DE} + 2x_{ED} & \\
-\text{s.t.} & x_{AB} + x_{AC} + x_{AD} = 50 & \text{node A} \\
- & -x_{AB} + x_{BC} = 40 & \text{node B} \\
- & -x_{AC} - x_{BC} + x_{CE} = 0 & \text{node C} \\
- & -x_{AD} + x_{DE} - x_{ED} = -30 & \text{node D} \\
- & -x_{CE} - x_{DE} + x_{ED} = -60 & \text{node E} \\
- & x_{AB} \le 10, \quad x_{CE} \le 80, \quad \text{all } x_{ij} \ge 0. &
-\end{array}
-\]
-<p>Solving it gives <span class="nw">\(x_{AC} = 40\),</span> <span class="nw">\(x_{AD} = 10\),</span> <span class="nw">\(x_{BC} = 40\),</span> <span class="nw">\(x_{CE} = 80\),</span> <span class="nw">\(x_{ED} = 20\),</span> and 0 on the other arcs, at a cost of 490. Both supplies go mostly through the cheap arc C&rarr;E, which is used to capacity; the rest of D&rsquo;s demand arrives directly from A and through E.</p>
+<p><b>Example.</b> In the network of Figure 1, plants A and B supply 50 and 40 units, customers D and E need 30 and 60, and C is a transshipment point. Try to find a cheap shipping plan yourself: type a flow for each arc in the model below the figure, and the page checks every constraint and adds up the cost as you go.</p>
+<style>
+.mcf { margin: 0.8em 0 0.2em 0; width: 0; min-width: 100%; }
+.mcf-top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6em 26px; }
+.mcf-net { flex: none; max-width: 100%; overflow-x: auto; }
+.mcf-net svg { display: block; overflow: visible; }
+.mcf-side { flex: 1 1 260px; max-width: 340px; }
+.mcf-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.45em; }
+.mcf button { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.mcf button:hover { background: #f0f4fa; }
+.mcf button.go { background: #224b8d; border-color: #224b8d; color: #fff; }
+.mcf button.go:hover { background: #1b3d73; }
+p.mcf-status { margin: 0; padding: 0.45em 0.7em; min-height: 9.5em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; box-sizing: border-box; }
+.mcf .tw { margin: 0.8em 0 0 0; }
+table.mcf-lp { border: none; border-collapse: collapse; margin: 0 auto; }
+table.mcf-lp th, table.mcf-lp td { border: none; padding: 2px 4px; text-align: center; white-space: nowrap; }
+table.mcf-lp th.v { color: #224b8d; cursor: pointer; padding-bottom: 0; }
+table.mcf-lp th.nowh { color: #527bbd; font-weight: normal; font-size: 90%; padding-left: 12px; }
+table.mcf-lp td.lab { text-align: right; color: #444; padding-right: 10px; font-size: 92%; }
+table.mcf-lp td.lab[data-n] { cursor: pointer; }
+table.mcf-lp td.o { padding: 2px 1px; }
+table.mcf-lp tr.inp td { padding-bottom: 6px; border-bottom: 1px solid #ccd5e3; }
+table.mcf-lp tr.obj td { padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid #e3e8f0; }
+table.mcf-lp tr.capr td { padding-top: 6px; border-top: 1px solid #e3e8f0; }
+table.mcf-lp input { width: 3.6em; font: inherit; font-size: 92%; text-align: right; padding: 1px 3px; border: 1px solid #9fb3d6; border-radius: 3px; }
+table.mcf-lp td.now { text-align: left; padding-left: 12px; min-width: 4.5em; }
+table.mcf-lp .ok { color: #2f7a2f; }
+table.mcf-lp .bad { color: #c8462b; }
+table.mcf-lp td.cap.bad { background: #fbe3dc; }
+table.mcf-lp .col { background: #eef3fa; }
+table.mcf-lp tr.sel td { background: #fff7e3; }
+table.mcf-lp td.hp, table.mcf-lp tr.sel td.hp { background: #d9eed9; }
+table.mcf-lp td.hn, table.mcf-lp tr.sel td.hn { background: #fbe0c8; }
+@media (max-width: 900px) { table.mcf-lp th, table.mcf-lp td { padding-left: 2px; padding-right: 2px; } table.mcf-lp input { width: 3em; } table.mcf-lp td.now { padding-left: 6px; min-width: 3.5em; } table.mcf-lp td.lab { padding-right: 5px; } }
+p.mcf-note { text-align: center; font-size: 88%; color: #555; margin: 0.3em 0 0 0; }
+.mcf .net .arc { cursor: pointer; outline: none; }
+.mcf .net .arc .hit { stroke: transparent; stroke-width: 14; fill: none; }
+.mcf .net .arc .ln { fill: none; }
+.mcf .net .arc.fl .ln { stroke: #2f6bc0; }
+.mcf .net .arc.over .ln { stroke: #c8462b; }
+.mcf .net .arc.out .ln { stroke: #2f8a2f; }
+.mcf .net .arc.in .ln { stroke: #d9822b; }
+.mcf .net .arc.sel .ln { stroke: #224b8d; }
+.mcf .net .arc:focus-visible .ln { stroke: #224b8d; }
+.mcf .net .fb rect { fill: #fff; stroke: #2f6bc0; stroke-width: 1.3; }
+.mcf .net .fb text { font-size: 12px; font-weight: bold; fill: #2f6bc0; }
+.mcf .net .arc.over .fb rect { stroke: #c8462b; }
+.mcf .net .arc.over .fb text { fill: #c8462b; }
+.mcf .net .fb.off { display: none; }
+.mcf .net .nd { cursor: pointer; outline: none; }
+.mcf .net .nd circle.c { stroke: #888; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.mcf .net .nd.ok circle.c { stroke: #2f8a2f; stroke-width: 3; stroke-dasharray: none; }
+.mcf .net .nd circle.halo { fill: none; stroke: none; stroke-width: 2.2; }
+.mcf .net .nd.hs circle.halo { stroke: #224b8d; }
+.mcf .net .nd.ht circle.halo { stroke: #2f8a2f; }
+.mcf .net .nd.hh circle.halo { stroke: #d9822b; }
+.mcf .net .nd:focus-visible circle.halo { stroke: #224b8d; }
+.mcf .net path.mk { stroke: none; }
+</style>
+<div class="mcf" id="mcf">
+<div class="mcf-top">
+<div class="mcf-net"><svg width="440" height="240" viewBox="0 0 440 240" class="net" role="img" aria-label="Distribution network for the minimum cost flow example"><defs><marker id="mcf-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#444"/></marker><marker id="mcf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#2f6bc0"/></marker><marker id="mcf-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#c8462b"/></marker><marker id="mcf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#2f8a2f"/></marker><marker id="mcf-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#d9822b"/></marker><marker id="mcf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#224b8d"/></marker></defs><g class="arc" data-a="AB" tabindex="0" role="button" aria-label="Arc A to B"><path d="M70.0,70.0 L70.0,188.0" class="hit"/><path d="M70.0,70.0 L70.0,188.0" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="70.0" data-y="148.0"><rect x="58.0" y="139.0" width="24" height="18" rx="4"/><text x="70.0" y="148.0">0</text></g></g><g class="arc" data-a="AC" tabindex="0" role="button" aria-label="Arc A to C"><path d="M83.3,61.9 L199.9,122.2" class="hit"/><path d="M83.3,61.9 L199.9,122.2" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="159.9" data-y="101.5"><rect x="147.9" y="92.5" width="24" height="18" rx="4"/><text x="159.9" y="101.5">0</text></g></g><g class="arc" data-a="AD" tabindex="0" role="button" aria-label="Arc A to D"><path d="M85.0,55.0 L343.0,55.0" class="hit"/><path d="M85.0,55.0 L343.0,55.0" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="249.8" data-y="55.0"><rect x="237.8" y="46.0" width="24" height="18" rx="4"/><text x="249.8" y="55.0">0</text></g></g><g class="arc" data-a="BC" tabindex="0" role="button" aria-label="Arc B to C"><path d="M83.3,198.1 L199.9,137.8" class="hit"/><path d="M83.3,198.1 L199.9,137.8" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="159.9" data-y="158.5"><rect x="147.9" y="149.5" width="24" height="18" rx="4"/><text x="159.9" y="158.5">0</text></g></g><g class="arc" data-a="CE" tabindex="0" role="button" aria-label="Arc C to E"><path d="M228.3,136.9 L344.9,197.2" class="hit"/><path d="M228.3,136.9 L344.9,197.2" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="304.9" data-y="176.5"><rect x="292.9" y="167.5" width="24" height="18" rx="4"/><text x="304.9" y="176.5">0</text></g></g><g class="arc" data-a="DE" tabindex="0" role="button" aria-label="Arc D to E"><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="hit"/><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="348.0" data-y="153.3"><rect x="336.0" y="144.3" width="24" height="18" rx="4"/><text x="348.0" y="153.3">0</text></g></g><g class="arc" data-a="ED" tabindex="0" role="button" aria-label="Arc E to D"><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="hit"/><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="372.0" data-y="106.7"><rect x="360.0" y="97.7" width="24" height="18" rx="4"/><text x="372.0" y="106.7">0</text></g></g><g class="nd" data-n="A" tabindex="0" role="button" aria-label="Node A"><circle cx="70" cy="55" r="20" class="halo"/><circle cx="70" cy="55" r="15" class="c s"/><text x="70" y="55">A</text></g><g class="nd" data-n="B" tabindex="0" role="button" aria-label="Node B"><circle cx="70" cy="205" r="20" class="halo"/><circle cx="70" cy="205" r="15" class="c s"/><text x="70" y="205">B</text></g><g class="nd" data-n="C" tabindex="0" role="button" aria-label="Node C"><circle cx="215" cy="130" r="20" class="halo"/><circle cx="215" cy="130" r="15" class="c"/><text x="215" y="130">C</text></g><g class="nd" data-n="D" tabindex="0" role="button" aria-label="Node D"><circle cx="360" cy="55" r="20" class="halo"/><circle cx="360" cy="55" r="15" class="c d"/><text x="360" y="55">D</text></g><g class="nd" data-n="E" tabindex="0" role="button" aria-label="Node E"><circle cx="360" cy="205" r="20" class="halo"/><circle cx="360" cy="205" r="15" class="c d"/><text x="360" y="205">E</text></g><text x="28.0" y="130.0" class="w">2 (cap 10)</text><text x="137.4" y="102.3" class="w">4</text><text x="215.0" y="66.0" class="w">9</text><text x="137.4" y="157.7" class="w">3</text><text x="301.3" y="140.9" class="w">1 (cap 80)</text><text x="337.0" y="130.0" class="w">3</text><text x="383.0" y="130.0" class="w">2</text><text x="28" y="55" class="x">[50]</text><text x="28" y="205" class="x">[40]</text><text x="215" y="160" class="x">[0]</text><text x="408" y="55" class="x">[&minus;30]</text><text x="408" y="205" class="x">[&minus;60]</text></svg></div>
+<div class="mcf-side"><div class="mcf-btns"><button type="button" class="go" id="mcf-opt">Show optimal</button><button type="button" id="mcf-reset">Reset</button></div>
+<p class="mcf-status" id="mcf-status" aria-live="polite">Every flow starts at 0. Type a flow for each arc in the model below and watch the nodes: a node&rsquo;s ring turns green when its flow-balance constraint holds. Click a node or an arc to see its constraint or its variable in the model.</p></div>
+</div>
+<div class="tw"><table class="mcf-lp">
+<tr><th></th><th colspan="2" class="v" data-a="AB" tabindex="0" role="button">\(x_{AB}\)</th><th colspan="2" class="v" data-a="AC" tabindex="0" role="button">\(x_{AC}\)</th><th colspan="2" class="v" data-a="AD" tabindex="0" role="button">\(x_{AD}\)</th><th colspan="2" class="v" data-a="BC" tabindex="0" role="button">\(x_{BC}\)</th><th colspan="2" class="v" data-a="CE" tabindex="0" role="button">\(x_{CE}\)</th><th colspan="2" class="v" data-a="DE" tabindex="0" role="button">\(x_{DE}\)</th><th colspan="2" class="v" data-a="ED" tabindex="0" role="button">\(x_{ED}\)</th><th></th><th></th><th class="nowh">now</th></tr>
+<tr class="inp"><td class="lab">flow</td><td colspan="2" data-a="AB"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AB" aria-label="Flow on arc A to B"></td><td colspan="2" data-a="AC"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AC" aria-label="Flow on arc A to C"></td><td colspan="2" data-a="AD"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AD" aria-label="Flow on arc A to D"></td><td colspan="2" data-a="BC"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="BC" aria-label="Flow on arc B to C"></td><td colspan="2" data-a="CE"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="CE" aria-label="Flow on arc C to E"></td><td colspan="2" data-a="DE"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="DE" aria-label="Flow on arc D to E"></td><td colspan="2" data-a="ED"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="ED" aria-label="Flow on arc E to D"></td><td></td><td></td><td></td></tr>
+<tr class="obj"><td class="lab">\(\min\; Z =\)</td><td class="o" data-a="AB"></td><td class="t" data-a="AB">\(2x_{AB}\)</td><td class="o" data-a="AC">\(+\)</td><td class="t" data-a="AC">\(4x_{AC}\)</td><td class="o" data-a="AD">\(+\)</td><td class="t" data-a="AD">\(9x_{AD}\)</td><td class="o" data-a="BC">\(+\)</td><td class="t" data-a="BC">\(3x_{BC}\)</td><td class="o" data-a="CE">\(+\)</td><td class="t" data-a="CE">\(x_{CE}\)</td><td class="o" data-a="DE">\(+\)</td><td class="t" data-a="DE">\(3x_{DE}\)</td><td class="o" data-a="ED">\(+\)</td><td class="t" data-a="ED">\(2x_{ED}\)</td><td></td><td></td><td class="now" id="mcf-z">0</td></tr>
+<tr data-n="A"><td class="lab" data-n="A">node A</td><td class="o" data-a="AB" data-n="A" data-s="1"></td><td class="t" data-a="AB" data-n="A" data-s="1">\(x_{AB}\)</td><td class="o" data-a="AC" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AC" data-n="A" data-s="1">\(x_{AC}\)</td><td class="o" data-a="AD" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AD" data-n="A" data-s="1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(50\)</td><td class="now" data-n="A"></td></tr>
+<tr data-n="B"><td class="lab" data-n="B">node B</td><td class="o" data-a="AB" data-n="B" data-s="-1">\(-\)</td><td class="t" data-a="AB" data-n="B" data-s="-1">\(x_{AB}\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="B" data-s="1">\(+\)</td><td class="t" data-a="BC" data-n="B" data-s="1">\(x_{BC}\)</td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(40\)</td><td class="now" data-n="B"></td></tr>
+<tr data-n="C"><td class="lab" data-n="C">node C</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="AC" data-n="C" data-s="-1">\(x_{AC}\)</td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="BC" data-n="C" data-s="-1">\(x_{BC}\)</td><td class="o" data-a="CE" data-n="C" data-s="1">\(+\)</td><td class="t" data-a="CE" data-n="C" data-s="1">\(x_{CE}\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(0\)</td><td class="now" data-n="C"></td></tr>
+<tr data-n="D"><td class="lab" data-n="D">node D</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="AD" data-n="D" data-s="-1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE" data-n="D" data-s="1">\(+\)</td><td class="t" data-a="DE" data-n="D" data-s="1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="ED" data-n="D" data-s="-1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-30\)</td><td class="now" data-n="D"></td></tr>
+<tr data-n="E"><td class="lab" data-n="E">node E</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="CE" data-n="E" data-s="-1">\(x_{CE}\)</td><td class="o" data-a="DE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="DE" data-n="E" data-s="-1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="E" data-s="1">\(+\)</td><td class="t" data-a="ED" data-n="E" data-s="1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-60\)</td><td class="now" data-n="E"></td></tr>
+<tr class="capr"><td class="lab">capacity</td><td class="o" data-a="AB"></td><td class="t cap" data-a="AB">\(\le 10\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t cap" data-a="CE">\(\le 80\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td></td><td></td><td class="now" id="mcf-cap"></td></tr>
+</table></div>
+<p class="mcf-note">All flows are nonnegative, <span class="nw">\(x_{ij} \ge 0\).</span></p>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("mcf"); if (!root) return;
+  var D = {"arcs": [{"id": "AB", "u": "A", "v": "B", "c": 2, "cap": 10}, {"id": "AC", "u": "A", "v": "C", "c": 4, "cap": null}, {"id": "AD", "u": "A", "v": "D", "c": 9, "cap": null}, {"id": "BC", "u": "B", "v": "C", "c": 3, "cap": null}, {"id": "CE", "u": "C", "v": "E", "c": 1, "cap": 80}, {"id": "DE", "u": "D", "v": "E", "c": 3, "cap": null}, {"id": "ED", "u": "E", "v": "D", "c": 2, "cap": null}], "b": {"A": 50, "B": 40, "C": 0, "D": -30, "E": -60}, "opt": {"AB": 0, "AC": 40, "AD": 10, "BC": 40, "CE": 80, "DE": 0, "ED": 20}, "best": 490, "msg": {"start": "Every flow starts at 0. Type a flow for each arc in the model below and watch the nodes: a node&rsquo;s ring turns green when its flow-balance constraint holds. Click a node or an arc to see its constraint or its variable in the model.", "opt": "<b>Optimal plan</b>, with cost <i>Z</i> = 490. A ships 40 to C and 10 directly to D, B ships 40 to C, C sends all 80 on to E (the most C&rarr;E can carry), and E keeps 60 and passes 20 on to D. Since C&rarr;E is full, the last 10 units for D cannot take the cheap route A&rarr;C&rarr;E&rarr;D (4 + 1 + 2 = 7 per unit) and go directly from A, at 9."}};
+  var ARC = {}; D.arcs.forEach(function (a) { ARC[a.id] = a; });
+  var svg = root.querySelector("svg"), status = document.getElementById("mcf-status");
+  var sel = null, f = {}, MK = {sel: "d", out: "g", "in": "o", over: "r", fl: "b", "": "k"};
+  function q(s) { return root.querySelectorAll(s); }
+  function X(id) { return "<i>x</i><sub>" + id + "</sub>"; }
+  function nm(a) { return a.u + "&rarr;" + a.v; }
+  function fmt(v) { var r = Math.round(v * 100) / 100; if (Math.abs(r) < 1e-9) r = 0; return r < 0 ? "&minus;" + (-r) : String(r); }
+  function andj(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
+  function read() {
+    q("input.mcf-in").forEach(function (i) { var v = parseFloat(i.value); f[i.getAttribute("data-a")] = v > 0 ? v : 0; });
+  }
+  function io(n) {
+    var o = 0, ii = 0;
+    D.arcs.forEach(function (a) { if (a.u === n) o += f[a.id]; if (a.v === n) ii += f[a.id]; });
+    return [o, ii];
+  }
+  function okNode(n) { var t = io(n); return Math.abs(t[0] - t[1] - D.b[n]) < 1e-9; }
+  function over(a) { return a.cap !== null && f[a.id] > a.cap + 1e-9; }
+  function cost() { var z = 0; D.arcs.forEach(function (a) { z += a.c * f[a.id]; }); return z; }
+  function allZero() { return D.arcs.every(function (a) { return f[a.id] === 0; }); }
+
+  function render() {
+    D.arcs.forEach(function (a) {
+      var g = svg.querySelector('.arc[data-a="' + a.id + '"]'), v = f[a.id], st = "";
+      if (sel && sel.t === "a" && sel.id === a.id) st = "sel";
+      else if (sel && sel.t === "n" && a.u === sel.id) st = "out";
+      else if (sel && sel.t === "n" && a.v === sel.id) st = "in";
+      else if (over(a)) st = "over";
+      else if (v > 0) st = "fl";
+      g.setAttribute("class", "arc " + st + (over(a) ? " over" : ""));
+      var w = v > 0 ? 1.6 + Math.min(v, 90) / 90 * 3.4 : 1.3;
+      if (st === "out" || st === "in") w = Math.max(w, 2.6);
+      if (st === "sel") w = Math.max(w + 1.2, 4);
+      var ln = g.querySelector(".ln");
+      ln.style.strokeWidth = w.toFixed(2); ln.setAttribute("marker-end", "url(#mcf-" + MK[st] + ")");
+      var fb = g.querySelector(".fb");
+      fb.classList.toggle("off", !(v > 0));
+      var txt = fmt(v).replace("&minus;", "-"), bw = 10 + 7 * txt.length, bx = +fb.getAttribute("data-x");
+      fb.querySelector("text").textContent = txt;
+      var r = fb.querySelector("rect"); r.setAttribute("width", bw); r.setAttribute("x", (bx - bw / 2).toFixed(1));
+    });
+    Object.keys(D.b).forEach(function (n) {
+      var g = svg.querySelector('.nd[data-n="' + n + '"]'), cl = "nd" + (okNode(n) ? " ok" : "");
+      if (sel && sel.t === "n" && sel.id === n) cl += " hs";
+      if (sel && sel.t === "a" && ARC[sel.id].u === n) cl += " ht";
+      if (sel && sel.t === "a" && ARC[sel.id].v === n) cl += " hh";
+      g.setAttribute("class", cl);
+      var t = io(n), c = root.querySelector('td.now[data-n="' + n + '"]'), ok = okNode(n);
+      c.innerHTML = fmt(t[0] - t[1]) + (ok ? " &#10003;" : " &#10007;");
+      c.className = "now " + (ok ? "ok" : "bad");
+    });
+    document.getElementById("mcf-z").innerHTML = "<b>" + fmt(cost()) + "</b>";
+    var capOk = true;
+    q("td.cap").forEach(function (c) { var a = ARC[c.getAttribute("data-a")], b = over(a); c.classList.toggle("bad", b); if (b) capOk = false; });
+    var cc = document.getElementById("mcf-cap"); cc.innerHTML = capOk ? "&#10003;" : "&#10007;"; cc.className = "now " + (capOk ? "ok" : "bad");
+    q(".col, .hp, .hn").forEach(function (e) { e.classList.remove("col", "hp", "hn"); });
+    q("tr.sel").forEach(function (e) { e.classList.remove("sel"); });
+    if (sel && sel.t === "n") {
+      root.querySelector('tr[data-n="' + sel.id + '"]').classList.add("sel");
+      q('td[data-n="' + sel.id + '"][data-s]').forEach(function (e) { e.classList.add(e.getAttribute("data-s") === "1" ? "hp" : "hn"); });
+    }
+    if (sel && sel.t === "a") {
+      q('[data-a="' + sel.id + '"]').forEach(function (e) { if (e.tagName === "TD" || e.tagName === "TH") e.classList.add("col"); });
+      q('td[data-a="' + sel.id + '"][data-s]').forEach(function (e) { e.classList.add(e.getAttribute("data-s") === "1" ? "hp" : "hn"); });
+    }
+  }
+  function say(h) { status.innerHTML = h; }
+  function summary() {
+    if (allZero()) { say(D.msg.start); return; }
+    var bad = [], ov = [], z = cost();
+    Object.keys(D.b).forEach(function (n) { if (!okNode(n)) { var t = io(n); bad.push(n + " (out &minus; in = " + fmt(t[0] - t[1]) + ", needs " + fmt(D.b[n]) + ")"); } });
+    D.arcs.forEach(function (a) { if (over(a)) ov.push(nm(a) + " carries " + fmt(f[a.id]) + ", over its capacity of " + a.cap); });
+    var ovs = ov.length ? " " + andj(ov).charAt(0).toUpperCase() + andj(ov).slice(1) + "." : "";
+    if (bad.length) say("<b>Not feasible yet.</b> Flow balance fails at " + andj(bad) + "." + ovs + " Cost so far: <i>Z</i> = " + fmt(z) + ".");
+    else if (ov.length) say("<b>Not feasible.</b> Every node balances, but " + andj(ov) + ".");
+    else if (Math.abs(z - D.best) < 1e-9) say("<b>Optimal!</b> Every flow-balance constraint holds, no capacity is exceeded, and the cost, <i>Z</i> = " + fmt(z) + ", is the minimum.");
+    else say("<b>Feasible plan</b> with cost <i>Z</i> = " + fmt(z) + ", which is " + fmt(z - D.best) + " more than the minimum, " + D.best + ". Can you find a cheaper route?");
+  }
+  function nodeMsg(n) {
+    var outs = [], ins = [], t = io(n), b = D.b[n];
+    D.arcs.forEach(function (a) { if (a.u === n) outs.push(X(a.id)); if (a.v === n) ins.push(X(a.id)); });
+    var kind = b > 0 ? "a supply node" : (b < 0 ? "a demand node" : "a transshipment node");
+    var h = "<b>Node " + n + "</b> is " + kind + ", with net supply <i>b</i><sub>" + n + "</sub> = " + fmt(b) + ". Its flow-balance constraint: flow out (" +
+      (outs.length ? outs.join(" + ") : "none") + ", green) minus flow in (" + (ins.length ? ins.join(" + ") : "none") + ", orange) equals " + fmt(b) + ".";
+    if (b === 0) h += " What comes in must go out.";
+    h += " Now: " + fmt(t[0]) + " &minus; " + fmt(t[1]) + " = " + fmt(t[0] - t[1]) + (okNode(n) ? ", so it holds." : ", so it does not hold yet.");
+    return h;
+  }
+  function arcMsg(id) {
+    var a = ARC[id];
+    var h = "<b>Arc " + nm(a) + "</b>: variable " + X(id) + ", cost " + a.c + " per unit. It appears in exactly two flow-balance constraints: +" + X(id) +
+      " at node " + a.u + ", where it starts (green), and &minus;" + X(id) + " at node " + a.v + ", where it ends (orange).";
+    if (a.cap !== null) h += " It also has a capacity, " + X(id) + " &le; " + a.cap + ".";
+    return h + " Every column of the model has this +1/&minus;1 pattern, the structure that network algorithms exploit.";
+  }
+  function pick(t, id) {
+    if (sel && sel.t === t && sel.id === id) { sel = null; render(); summary(); return; }
+    sel = {t: t, id: id}; render(); say(t === "n" ? nodeMsg(id) : arcMsg(id));
+  }
+  function setAll(vals) { q("input.mcf-in").forEach(function (i) { i.value = vals[i.getAttribute("data-a")]; }); read(); render(); }
+
+  q("input.mcf-in").forEach(function (i) {
+    i.addEventListener("input", function () { read(); render(); summary(); });
+    i.addEventListener("change", function () { var v = parseFloat(i.value); if (!(v > 0)) i.value = 0; });
+  });
+  function bindKey(e, fn) {
+    e.addEventListener("click", fn);
+    e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(); } });
+  }
+  q(".arc").forEach(function (g) { bindKey(g, function () { pick("a", g.getAttribute("data-a")); }); });
+  q("th.v").forEach(function (h) { bindKey(h, function () { pick("a", h.getAttribute("data-a")); }); });
+  q(".nd").forEach(function (g) { bindKey(g, function () { pick("n", g.getAttribute("data-n")); }); });
+  q("td.lab[data-n]").forEach(function (c) { c.addEventListener("click", function () { pick("n", c.getAttribute("data-n")); }); });
+  document.getElementById("mcf-opt").addEventListener("click", function () { setAll(D.opt); say(D.msg.opt); });
+  document.getElementById("mcf-reset").addEventListener("click", function () { var z = {}; D.arcs.forEach(function (a) { z[a.id] = 0; }); sel = null; setAll(z); say(D.msg.start); });
+  read(); render();
+})();
+</script>
+<p class="cap">Figure 1. A distribution network and its model. Green nodes supply goods and red nodes demand them; the number in brackets is the net supply <span class="nw">\(b_i\).</span> Each arc shows its cost per unit, and two arcs have capacities. A node&rsquo;s ring turns green when its flow-balance constraint holds, and each arc shows its flow. Click a node or an arc to see its constraint or its variable in the model.</p>
 ~~~
 
 == Special Cases
@@ -126,6 +312,10 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
 .sp .net .nd.new circle.c { fill: #f3b9a4; }
 .sp .net .nd.route circle.c { fill: #f3b9a4; stroke-width: 2.4; }
 .sp .net .nd.pick { cursor: pointer; }
+@keyframes sp-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.25; } }
+.sp .net .nd.pick circle.c { stroke: #2f6bc0; stroke-width: 2.2; stroke-dasharray: 4 3; animation: sp-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sp .net .nd.pick circle.c { animation: none; } }
+.sp-q { display: block; margin-top: 0.4em; padding: 0.25em 0.5em; background: #fff3cd; border-radius: 3px; }
 .sp .net .nd.pick:hover circle.c { stroke: #2f6bc0; stroke-width: 2.6; }
 .sp .net .nd:focus-visible circle.c { stroke: #2f6bc0; stroke-width: 3; }
 .sp .net .nd.no circle.c { stroke: #888; stroke-dasharray: 3 2; }
@@ -136,7 +326,7 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
 <div class="sp-bar"><button type="button" id="sp-back">&#9664; Back</button><button type="button" class="go" id="sp-next">Show candidates &#9654;</button><button type="button" id="sp-run">Run to T</button><button type="button" id="sp-reset">Reset</button><span class="sp-it" id="sp-it">Start</span> <span class="sp-score" id="sp-score"></span></div>
 <div class="sp-row">
 <div class="sp-left"><div class="sp-net"><svg width="410" height="242" viewBox="0 0 440 260" class="net" role="img" aria-label="Park road network for the shortest path algorithm"><defs><marker id="sp-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ab"/></marker><marker id="sp-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ar"/></marker></defs><line x1="45.9" y1="119.7" x2="114.1" y2="55.3" class="e" data-e="O-A"/><line x1="50.0" y1="130.0" x2="175.0" y2="130.0" class="e" data-e="O-B"/><line x1="45.9" y1="140.3" x2="114.1" y2="204.7" class="e" data-e="O-C"/><line x1="134.1" y1="56.9" x2="180.9" y2="118.1" class="e" data-e="A-B"/><line x1="140.0" y1="45.8" x2="290.0" y2="54.2" class="e" data-e="A-D"/><line x1="180.9" y1="141.9" x2="134.1" y2="203.1" class="e" data-e="B-C"/><line x1="202.6" y1="121.8" x2="292.4" y2="63.2" class="e" data-e="B-D"/><line x1="202.2" y1="138.7" x2="282.8" y2="196.3" class="e" data-e="B-E"/><line x1="140.0" y1="214.1" x2="280.0" y2="205.9" class="e" data-e="C-E"/><line x1="304.0" y1="70.0" x2="296.0" y2="190.0" class="e" data-e="D-E"/><line x1="316.8" y1="64.3" x2="388.2" y2="120.7" class="e" data-e="D-T"/><line x1="307.2" y1="196.3" x2="387.8" y2="138.7" class="e" data-e="E-T"/><g class="cand off" data-c="O-A"><line x1="45.9" y1="119.7" x2="111.9" y2="57.4" class="halo"/><line x1="45.9" y1="119.7" x2="111.9" y2="57.4" class="dash" marker-end="url(#sp-ab)"/><rect x="84.1" y="66.6" width="17" height="18" rx="9"/><text x="92.6" y="75.6">2</text></g><g class="cand off" data-c="O-C"><line x1="45.9" y1="140.3" x2="111.9" y2="202.6" class="halo"/><line x1="45.9" y1="140.3" x2="111.9" y2="202.6" class="dash" marker-end="url(#sp-ab)"/><rect x="84.1" y="175.4" width="17" height="18" rx="9"/><text x="92.6" y="184.4">4</text></g><g class="cand off" data-c="A-B"><line x1="134.1" y1="56.9" x2="179.1" y2="115.7" class="halo"/><line x1="134.1" y1="56.9" x2="179.1" y2="115.7" class="dash" marker-end="url(#sp-ab)"/><rect x="158.1" y="90.4" width="17" height="18" rx="9"/><text x="166.6" y="99.4">4</text></g><g class="cand off" data-c="A-D"><line x1="140.0" y1="45.8" x2="287.0" y2="54.0" class="halo"/><line x1="140.0" y1="45.8" x2="287.0" y2="54.0" class="dash" marker-end="url(#sp-ab)"/><rect x="231.7" y="42.4" width="17" height="18" rx="9"/><text x="240.2" y="51.4">9</text></g><g class="cand off" data-c="C-E"><line x1="140.0" y1="214.1" x2="277.0" y2="206.1" class="halo"/><line x1="140.0" y1="214.1" x2="277.0" y2="206.1" class="dash" marker-end="url(#sp-ab)"/><rect x="225.3" y="199.6" width="17" height="18" rx="9"/><text x="233.8" y="208.6">8</text></g><g class="cand off" data-c="B-E"><line x1="202.2" y1="138.7" x2="280.4" y2="194.5" class="halo"/><line x1="202.2" y1="138.7" x2="280.4" y2="194.5" class="dash" marker-end="url(#sp-ab)"/><rect x="248.7" y="169.0" width="17" height="18" rx="9"/><text x="257.2" y="178.0">7</text></g><g class="cand off" data-c="B-D"><line x1="202.6" y1="121.8" x2="289.9" y2="64.8" class="halo"/><line x1="202.6" y1="121.8" x2="289.9" y2="64.8" class="dash" marker-end="url(#sp-ab)"/><rect x="255.1" y="73.0" width="17" height="18" rx="9"/><text x="263.6" y="82.0">8</text></g><g class="cand off" data-c="E-D"><line x1="296.0" y1="190.0" x2="303.8" y2="73.0" class="halo"/><line x1="296.0" y1="190.0" x2="303.8" y2="73.0" class="dash" marker-end="url(#sp-ab)"/><rect x="292.9" y="100.0" width="17" height="18" rx="9"/><text x="301.4" y="109.0">8</text></g><g class="cand off" data-c="E-T"><line x1="307.2" y1="196.3" x2="385.4" y2="140.5" class="halo"/><line x1="307.2" y1="196.3" x2="385.4" y2="140.5" class="dash" marker-end="url(#sp-ab)"/><rect x="350.2" y="148.0" width="24" height="18" rx="9"/><text x="362.2" y="157.0">14</text></g><g class="cand off" data-c="D-T"><line x1="316.8" y1="64.3" x2="385.9" y2="118.8" class="halo"/><line x1="316.8" y1="64.3" x2="385.9" y2="118.8" class="dash" marker-end="url(#sp-ab)"/><rect x="353.8" y="94.0" width="24" height="18" rx="9"/><text x="365.8" y="103.0">13</text></g><text x="87.6" y="95.5" class="w">2</text><text x="112.5" y="141.0" class="w">5</text><text x="72.4" y="180.5" class="w">4</text><text x="148.8" y="94.2" class="w">2</text><text x="214.4" y="61.0" class="w">7</text><text x="148.8" y="165.8" class="w">1</text><text x="253.5" y="101.7" class="w">4</text><text x="236.1" y="176.5" class="w">3</text><text x="210.6" y="221.0" class="w">4</text><text x="289.0" y="129.3" class="w">1</text><text x="345.7" y="101.1" class="w">5</text><text x="353.9" y="176.5" class="w">7</text><g class="nd" data-n="O" tabindex="0" role="button" aria-label="Node O"><circle cx="35" cy="130" r="21" class="hit"/><circle cx="35" cy="130" r="15" class="c"/><text x="35" y="130">O</text></g><g class="nd" data-n="A" tabindex="0" role="button" aria-label="Node A"><circle cx="125" cy="45" r="21" class="hit"/><circle cx="125" cy="45" r="15" class="c"/><text x="125" y="45">A</text></g><g class="nd" data-n="B" tabindex="0" role="button" aria-label="Node B"><circle cx="190" cy="130" r="21" class="hit"/><circle cx="190" cy="130" r="15" class="c"/><text x="190" y="130">B</text></g><g class="nd" data-n="C" tabindex="0" role="button" aria-label="Node C"><circle cx="125" cy="215" r="21" class="hit"/><circle cx="125" cy="215" r="15" class="c"/><text x="125" y="215">C</text></g><g class="nd" data-n="D" tabindex="0" role="button" aria-label="Node D"><circle cx="305" cy="55" r="21" class="hit"/><circle cx="305" cy="55" r="15" class="c"/><text x="305" y="55">D</text></g><g class="nd" data-n="E" tabindex="0" role="button" aria-label="Node E"><circle cx="295" cy="205" r="21" class="hit"/><circle cx="295" cy="205" r="15" class="c"/><text x="295" y="205">E</text></g><g class="nd" data-n="T" tabindex="0" role="button" aria-label="Node T"><circle cx="400" cy="130" r="21" class="hit"/><circle cx="400" cy="130" r="15" class="c"/><text x="400" y="130">T</text></g><text x="35" y="100" class="dl hid" data-d="O">d = 0</text><text x="125" y="15" class="dl hid" data-d="A">d = 2</text><text x="190" y="100" class="dl hid" data-d="B">d = 4</text><text x="125" y="246" class="dl hid" data-d="C">d = 4</text><text x="305" y="25" class="dl hid" data-d="D">d = 8</text><text x="295" y="236" class="dl hid" data-d="E">d = 7</text><text x="400" y="100" class="dl hid" data-d="T">d = 13</text></svg></div>
-<p class="sp-status" id="sp-status" aria-live="polite">The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press Next to see the candidates for iteration 1.</p></div>
+<p class="sp-status" id="sp-status" aria-live="polite">The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press <b>Show candidates</b> to begin.</p></div>
 <div class="tw"><table class="cp">
 <tr><th>Iter.</th><th>Solved \(i\)</th><th>Closest \(j\)</th><th>\(d_i + l_{ij}\)</th><th>Added</th><th>\(d_j\)</th><th>Last arc</th></tr>
 <tr data-it="1" data-w="1"><td rowspan="1">1</td><td class="cnd">O</td><td class="cnd">A</td><td class="cnd">\(0 + 2 = 2\)</td><td rowspan="1" class="res">A</td><td rowspan="1" class="res">2</td><td rowspan="1" class="res">O&ndash;A</td></tr>
@@ -156,7 +346,7 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
 <script>
 (function () {
   var root = document.getElementById("sp"); if (!root) return;
-  var DATA = {"its": [{"k": 1, "cands": [["O", "A", 0, 2, 2]], "m": 2, "added": [["A", ["O"]]]}, {"k": 2, "cands": [["O", "C", 0, 4, 4], ["A", "B", 2, 2, 4]], "m": 4, "added": [["C", ["O"]], ["B", ["A"]]]}, {"k": 3, "cands": [["A", "D", 2, 7, 9], ["C", "E", 4, 4, 8], ["B", "E", 4, 3, 7]], "m": 7, "added": [["E", ["B"]]]}, {"k": 4, "cands": [["A", "D", 2, 7, 9], ["B", "D", 4, 4, 8], ["E", "D", 7, 1, 8]], "m": 8, "added": [["D", ["B", "E"]]]}, {"k": 5, "cands": [["E", "T", 7, 7, 14], ["D", "T", 8, 5, 13]], "m": 13, "added": [["T", ["D"]]]}], "msg": {"start": "The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press Next to see the candidates for iteration 1.", "cand": ["<b>Iteration 1.</b> Each solved node offers its closest unsolved neighbor: O &rarr; A, 0 + 2 = 2. C (4) and B (5) are farther from O, so they wait. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 2.</b> Each solved node offers its closest unsolved neighbor: O &rarr; C, 0 + 4 = 4; A &rarr; B, 2 + 2 = 4. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 3.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; C &rarr; E, 4 + 4 = 8; B &rarr; E, 4 + 3 = 7. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 4.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; B &rarr; D, 4 + 4 = 8; E &rarr; D, 7 + 1 = 8. Which node is solved next? Click it on the network, or press Next.", "<b>Iteration 5.</b> Each solved node offers its closest unsolved neighbor: E &rarr; T, 7 + 7 = 14; D &rarr; T, 8 + 5 = 13. Which node is solved next? Click it on the network, or press Next."], "add": ["The smallest total is 2, so A is solved with <i>d</i><sub>A</sub> = 2. Its last connection is O&ndash;A.", "C and B tie for the smallest total, 4, so they are solved together with <i>d</i> = 4. Their last connections are O&ndash;C and A&ndash;B.", "The smallest total is 7, so E is solved with <i>d</i><sub>E</sub> = 7. Its last connection is B&ndash;E.", "The smallest total, 8, is reached from both B and E, so D is solved with <i>d</i><sub>D</sub> = 8 and keeps both last connections, B&ndash;D and E&ndash;D.", "The smallest total is 13, so T is solved with <i>d</i><sub>T</sub> = 13. Its last connection is D&ndash;T. The destination T is solved, so the algorithm stops. Press Next to trace the path back."], "trace": "<b>Trace back.</b> Follow the last connections backward from T: T &larr; D; D &larr; B and D &larr; E; B &larr; A and E &larr; B; A &larr; O. Because D has two last connections (a tie), there are two shortest routes, each 13 miles long: O&ndash;A&ndash;B&ndash;D&ndash;T and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T."}, "trace": [[["D", "T"]], [["B", "D"], ["E", "D"]], [["A", "B"], ["B", "E"]], [["O", "A"]]], "orig": "O", "d": {"O": 0, "A": 2, "C": 4, "B": 4, "E": 7, "D": 8, "T": 13}};
+  var DATA = {"its": [{"k": 1, "cands": [["O", "A", 0, 2, 2]], "m": 2, "added": [["A", ["O"]]]}, {"k": 2, "cands": [["O", "C", 0, 4, 4], ["A", "B", 2, 2, 4]], "m": 4, "added": [["C", ["O"]], ["B", ["A"]]]}, {"k": 3, "cands": [["A", "D", 2, 7, 9], ["C", "E", 4, 4, 8], ["B", "E", 4, 3, 7]], "m": 7, "added": [["E", ["B"]]]}, {"k": 4, "cands": [["A", "D", 2, 7, 9], ["B", "D", 4, 4, 8], ["E", "D", 7, 1, 8]], "m": 8, "added": [["D", ["B", "E"]]]}, {"k": 5, "cands": [["E", "T", 7, 7, 14], ["D", "T", 8, 5, 13]], "m": 13, "added": [["T", ["D"]]]}], "msg": {"start": "The origin O starts solved, with <i>d</i><sub>O</sub> = 0. Press <b>Show candidates</b> to begin.", "cand": ["<b>Iteration 1.</b> Each solved node offers its closest unsolved neighbor: O &rarr; A, 0 + 2 = 2. C (4) and B (5) are farther from O, so they wait. <span class=\"sp-q\"><b>Your turn (optional):</b> click the node you think is solved next to test yourself, or press <b>Solve the closest</b> to see it.</span>", "<b>Iteration 2.</b> Each solved node offers its closest unsolved neighbor: O &rarr; C, 0 + 4 = 4; A &rarr; B, 2 + 2 = 4. <span class=\"sp-q\"><b>Your turn (optional):</b> click the node you think is solved next to test yourself, or press <b>Solve the closest</b> to see it.</span>", "<b>Iteration 3.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; C &rarr; E, 4 + 4 = 8; B &rarr; E, 4 + 3 = 7. <span class=\"sp-q\"><b>Your turn (optional):</b> click the node you think is solved next to test yourself, or press <b>Solve the closest</b> to see it.</span>", "<b>Iteration 4.</b> Each solved node offers its closest unsolved neighbor: A &rarr; D, 2 + 7 = 9; B &rarr; D, 4 + 4 = 8; E &rarr; D, 7 + 1 = 8. <span class=\"sp-q\"><b>Your turn (optional):</b> click the node you think is solved next to test yourself, or press <b>Solve the closest</b> to see it.</span>", "<b>Iteration 5.</b> Each solved node offers its closest unsolved neighbor: E &rarr; T, 7 + 7 = 14; D &rarr; T, 8 + 5 = 13. <span class=\"sp-q\"><b>Your turn (optional):</b> click the node you think is solved next to test yourself, or press <b>Solve the closest</b> to see it.</span>"], "add": ["The smallest total is 2, so A is solved with <i>d</i><sub>A</sub> = 2. Its last connection is O&ndash;A.", "C and B tie for the smallest total, 4, so they are solved together with <i>d</i> = 4. Their last connections are O&ndash;C and A&ndash;B.", "The smallest total is 7, so E is solved with <i>d</i><sub>E</sub> = 7. Its last connection is B&ndash;E.", "The smallest total, 8, is reached from both B and E, so D is solved with <i>d</i><sub>D</sub> = 8 and keeps both last connections, B&ndash;D and E&ndash;D.", "The smallest total is 13, so T is solved with <i>d</i><sub>T</sub> = 13. Its last connection is D&ndash;T. The destination T is solved, so the algorithm stops. Press <b>Trace back from T</b> to read the path."], "trace": "<b>Trace back.</b> Follow the last connections backward from T: T &larr; D; D &larr; B and D &larr; E; B &larr; A and E &larr; B; A &larr; O. Because D has two last connections (a tie), there are two shortest routes, each 13 miles long: O&ndash;A&ndash;B&ndash;D&ndash;T and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T."}, "trace": [[["D", "T"]], [["B", "D"], ["E", "D"]], [["A", "B"], ["B", "E"]], [["O", "A"]]], "orig": "O", "d": {"O": 0, "A": 2, "C": 4, "B": 4, "E": 7, "D": 8, "T": 13}};
   var ITS = DATA.its, MSG = DATA.msg, TRACE = DATA.trace, ORIG = DATA.orig, DIST = DATA.d;
   var NIT = ITS.length, LAST = 2 * NIT + 1;
   var p = 0, timer = null, tsteps = [], tried = {}, right = 0, asked = 0;
@@ -244,7 +434,7 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
     var isCand = p % 2 === 1 && p < LAST;
     if (!isCand) {
       if (p === LAST) say("The algorithm is done. Press Reset to start over.");
-      else if (p === LAST - 1) say("The destination is solved. Press Next to trace the path back.");
+      else if (p === LAST - 1) say("The destination is solved. Press <b>Trace back from T</b> to read the path.");
       else say("Press <b>Show candidates</b> first, then predict which node is solved next.");
       return;
     }
@@ -260,9 +450,9 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
     var el = node(n); el.classList.add("no"); setTimeout(function () { el.classList.remove("no"); }, 900);
     if (mine.length) {
       var best = Math.min.apply(null, mine.map(function (c) { return c[4]; }));
-      say("<b>Not quite.</b> " + n + "&rsquo;s total is " + best + ", but another candidate has a smaller total. Try again, or press Next.");
+      say("<b>Not quite.</b> " + n + "&rsquo;s total is " + best + ", but another candidate has a smaller total. Try again, or press <b>Solve the closest</b>.");
     } else {
-      say("<b>Not quite.</b> " + n + " is not a candidate in this iteration: no solved node has " + n + " as its closest unsolved neighbor. Try again, or press Next.");
+      say("<b>Not quite.</b> " + n + " is not a candidate in this iteration: no solved node has " + n + " as its closest unsolved neighbor. Try again, or press <b>Solve the closest</b>.");
     }
   }
   q(".nd").forEach(function (e) {
@@ -273,7 +463,7 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
   render();
 })();
 </script>
-<p class="cap">Figure 2. Roads in a park, with their lengths in miles, and the shortest path algorithm one step at a time. Solved nodes are red, labeled with their shortest distance \(d\) from O. Dashed blue arrows are the candidates of the current iteration, labeled with <span class="nw">\(d_i + l_{ij}\),</span> and thick red roads are last connections. The table fills in one iteration at a time.</p>
+<p class="cap">Figure 2. Roads in a park, with their lengths in miles, and the shortest path algorithm one step at a time. Solved nodes are red, labeled with their shortest distance \(d\) from O. Dashed blue arrows are the candidates of the current iteration, labeled with <span class="nw">\(d_i + l_{ij}\),</span> and thick red roads are last connections. The table fills in one iteration at a time. Before each step you can click the node you think is solved next to test yourself; this is optional.</p>
 <p>The shortest distance from O to T is 13 miles, along two routes: O&ndash;A&ndash;B&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;4&nbsp;+&nbsp;5) and O&ndash;A&ndash;B&ndash;E&ndash;D&ndash;T (2&nbsp;+&nbsp;2&nbsp;+&nbsp;3&nbsp;+&nbsp;1&nbsp;+&nbsp;5), because D can be reached from B or from E at the same distance 8. Since each iteration solves the next nearest node, the algorithm also finds the shortest path from O to every node solved before T.</p>
 ~~~
 
