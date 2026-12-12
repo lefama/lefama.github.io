@@ -1,0 +1,50 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../jemdoc.css}
+= IE 599 (Special Topics): Large-Scale Optimization for Machine Learning
+Oregon State University, School of Mechanical, Industrial, and Manufacturing Engineering
+
+{{&larr;}} [/teaching.html Back to Teaching]
+
+== Offerings
+- *Coming soon*
+
+== Course Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Level:* graduate
+- *Credits:* 3
+- *Meetings:* two 110-minute studios per week
+- *Programming languages:* C\+\+, Python, Julia, and MATLAB
+- *Prerequisites:* real analysis and linear algebra
+
+== Why Large-Scale Optimization?
+Optimization is at the heart of modern machine learning, data science, and engineering. Many of today's problems are huge: models with millions or billions of parameters, datasets too large to fit in a single computer's memory, and systems with many interacting components. At this scale, classical methods that rely on second-order information or full matrix factorizations become too expensive. Methods that exploit problem structure, such as first-order, decomposition, and inexact methods, become essential.
+
+Important applications that rely on these methods include:
+- training machine learning models, from logistic regression to deep neural networks;
+- sparse regression and compressed sensing in statistics and signal processing;
+- image reconstruction, such as MRI and computational imaging;
+- PDE-constrained optimization and optimal control in scientific computing;
+- distributed optimization over networks, such as power grids and sensor networks;
+- large-scale problems in logistics, supply chains, and operations.
+
+In this course, we will go through essential topics for large-scale optimization methods, covering both the theory behind them (why they converge and how fast) and how to implement them efficiently.
+
+== Topics
+Topics include:
+- Review of methods of proof, real analysis, and linear algebra
+- Selected topics in convex analysis
+- Gradient and subgradient descent, projected and proximal methods, Bregman distances, and Lagrangian and augmented Lagrangian methods
+- Block decomposable methods: cyclic, randomized, and parallel coordinate descent
+- Inexact methods, including inexact proximal methods
+
+== Textbook and References
+- A. Beck, /First-Order Methods in Optimization/, MOS-SIAM Series on Optimization, SIAM, 2017.
+- A. Beck, /Introduction to Nonlinear Optimization: Theory, Algorithms, and Applications with Python and MATLAB/, 2nd edition, MOS-SIAM Series on Optimization, SIAM, 2023.
+- J.-B. Hiriart-Urruty and C. Lemaréchal, /Convex Analysis and Minimization Algorithms I and II/, Springer, 1993.
+- J.-B. Hiriart-Urruty and C. Lemaréchal, /Fundamentals of Convex Analysis/, Springer, 2001.
+- S. Boyd and L. Vandenberghe, /Convex Optimization/, Cambridge University Press, 2004.
+- E.K. Ryu and W. Yin, /Large-Scale Convex Optimization: Algorithms & Analyses via Monotone Operators/, Cambridge University Press, 2022.
+
+== Course Format
+- *Homework* combines proofs and implementation, in any of the programming languages above.
+- *Exams:* two midterms and a final exam.
