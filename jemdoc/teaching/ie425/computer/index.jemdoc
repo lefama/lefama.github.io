@@ -1,0 +1,203 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+# jemdoc: addcss{../topic.css}
+= Computer Solution of Mathematical Programs
+IE 425: Industrial Systems Optimization
+
+{{&larr;}} [/teaching/ie425/index.html Back to IE 425]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Real models are solved by software. This topic shows two ways to do it, using the running production-planning example: a spreadsheet with <b>Excel Solver</b>, and a short <b>Python</b> program that calls the <b>Gurobi</b> optimizer. Both build the same three pieces (variables, objective, constraints), both report the optimal plan, the slack in each constraint, and the shadow prices used in sensitivity analysis, and both can handle integer and binary variables.</p>
+</div>
+</div>
+~~~
+
+== The Same Model, Two Tools
+~~~
+{}{raw}
+<p>We solve the running example: maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week. Each part of the model has a home in each tool:</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Model part</th><th class="l">Excel Solver</th><th class="l">Python and Gurobi</th></tr>
+<tr><td class="l">Data (coefficients, right-hand sides)</td><td class="l">Data cells</td><td class="l">Numbers or Python lists</td></tr>
+<tr><td class="l">Decision variables</td><td class="l">Variable cells (changing cells)</td><td class="l"><code>m.addVar()</code></td></tr>
+<tr><td class="l">Objective</td><td class="l">Objective cell with a formula</td><td class="l"><code>m.setObjective(..., GRB.MAXIMIZE)</code></td></tr>
+<tr><td class="l">Constraints</td><td class="l">Formula cells compared with data cells</td><td class="l"><code>m.addConstr(...)</code></td></tr>
+<tr><td class="l">Solve</td><td class="l">Solve button, method Simplex LP</td><td class="l"><code>m.optimize()</code></td></tr>
+<tr><td class="l">Results</td><td class="l">Variable cells, Answer and Sensitivity reports</td><td class="l"><code>x.X</code>, <code>m.ObjVal</code>, <code>c.Slack</code>, <code>c.Pi</code></td></tr>
+</table></div>
+~~~
+
+== Excel Solver: Building the Spreadsheet
+~~~
+{}{raw}
+<p><b>Setup.</b> Use the desktop version of Excel and turn on the Solver add-in once: on Windows, <i>File &rarr; Options &rarr; Add-ins &rarr; Manage: Excel Add-ins &rarr; Go</i>, then check <i>Solver Add-in</i>; on a Mac, <i>Tools &rarr; Excel Add-ins</i>. Solver then appears at the right end of the <i>Data</i> tab.</p>
+<ol class="steps">
+<li><b>Enter the data.</b> Type each number of the model in its own cell, with labels, so the sheet reads like the model: objective coefficients in B4:C4, constraint coefficients in B7:C9, right-hand sides in F7:F9.</li>
+<li><b>Reserve the variable cells.</b> One empty cell per decision variable, under the matching coefficients: B11 for \(x_1\) and C11 for <span class="nw">\(x_2\).</span> Enter 0 as a starting value; Solver will overwrite them.</li>
+<li><b>Write the objective formula.</b> In B12 enter <code>=SUMPRODUCT(B4:C4,B11:C11)</code>, which multiplies the two ranges pair by pair and adds the products: <span class="nw">\(3x_1 + 5x_2\).</span></li>
+<li><b>Write the constraint formulas.</b> In D7 enter <code>=SUMPRODUCT(B7:C7,$B$11:$C$11)</code> and copy it down to D9. The dollar signs lock the variable range. Column E (<code>&lt;=</code>) is only a label; Solver gets the direction of each constraint in the next step.</li>
+</ol><div class="tw"><table class="xl">
+<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><th>1</th><td colspan="6"><b>Production plan</b></td></tr>
+<tr><th>3</th><td></td><td>Product 1</td><td>Product 2</td><td></td><td></td><td></td></tr>
+<tr><th>4</th><td>Profit ($K per batch)</td><td>3</td><td>5</td><td></td><td></td><td></td></tr>
+<tr><th>6</th><td></td><td colspan="2">Hours per batch</td><td>Used</td><td></td><td>Available</td></tr>
+<tr><th>7</th><td>Plant 1</td><td>1</td><td>0</td><td class="f">2</td><td>&lt;=</td><td>4</td></tr>
+<tr><th>8</th><td>Plant 2</td><td>0</td><td>2</td><td class="f">12</td><td>&lt;=</td><td>12</td></tr>
+<tr><th>9</th><td>Plant 3</td><td>3</td><td>2</td><td class="f">18</td><td>&lt;=</td><td>18</td></tr>
+<tr><th>11</th><td>Batches produced</td><td class="v">2</td><td class="v">6</td><td></td><td></td><td></td></tr>
+<tr><th>12</th><td>Total profit ($K)</td><td class="o">36</td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<p class="cap">The spreadsheet after solving. Yellow: variable cells. Blue: constraint formulas. Green: objective cell. Rows 2, 5, and 10 are blank.</p>
+~~~
+
+== Excel Solver: Solving and Reading the Results
+~~~
+{}{raw}
+<p>Open <i>Data &rarr; Solver</i> and fill in the <b>Solver Parameters</b> dialog:</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Field</th><th class="l">Entry</th></tr>
+<tr><td class="l">Set Objective</td><td class="l">$B$12</td></tr>
+<tr><td class="l">To</td><td class="l">Max (Min for a cost problem)</td></tr>
+<tr><td class="l">By Changing Variable Cells</td><td class="l">$B$11:$C$11</td></tr>
+<tr><td class="l">Subject to the Constraints</td><td class="l">Add: $D$7:$D$9 &lt;= $F$7:$F$9 (one range entry covers all three plants)</td></tr>
+<tr><td class="l">Make Unconstrained Variables Non-Negative</td><td class="l">Checked, so that \(x \ge 0\)</td></tr>
+<tr><td class="l">Select a Solving Method</td><td class="l">Simplex LP</td></tr>
+</table></div>
+<p>Click <i>Solve</i>. The message &ldquo;Solver found a solution. All Constraints and optimality conditions are satisfied&rdquo; means an optimal solution was found (with Simplex LP, a global optimum). Choose <i>Keep Solver Solution</i>, select the <i>Answer</i> and <i>Sensitivity</i> reports, and click OK. Other messages: &ldquo;Solver could not find a feasible solution&rdquo; (the constraints conflict) and &ldquo;The Objective Cell values do not converge&rdquo; (the model is unbounded).</p>
+<p><b>Reading the plan.</b> Make 2 batches of product 1 and 6 of product 2 per week for a profit of $36,000. Plants 2 and 3 use all their hours (D8 = F8 and D9 = F9), so those constraints are <i>binding</i>; Plant 1 uses 2 of its 4 hours, leaving 2 hours of slack. The Sensitivity report is the subject of <a href="/teaching/ie425/sensitivity/index.html">sensitivity analysis</a>.</p>
+~~~
+
+== Python and Gurobi
+~~~
+{}{raw}
+<p><b>Setup.</b> Install Anaconda (Python 3), then in the Anaconda Prompt run <code>conda install -c gurobi gurobi</code>. Get a free academic license at gurobi.com and activate it with <code>grbgetkey</code> (on the campus network or VPN). Without a license, <code>pip install gurobipy</code> installs a version limited to small models (up to 2,000 variables). Work in a Jupyter notebook and run each cell with Shift + Enter.</p>
+<p>The whole model fits in a few lines, and each line reads like the model on paper:</p>
+<pre class="code">import gurobipy as gp
+from gurobipy import GRB
+
+m = gp.Model(&quot;ProductionPlan&quot;)
+
+x1 = m.addVar(lb=0, name=&quot;x1&quot;)   # batches of product 1 per week
+x2 = m.addVar(lb=0, name=&quot;x2&quot;)   # batches of product 2 per week
+
+m.setObjective(3*x1 + 5*x2, GRB.MAXIMIZE)
+
+m.addConstr(x1 &lt;= 4, name=&quot;Plant1&quot;)
+m.addConstr(2*x2 &lt;= 12, name=&quot;Plant2&quot;)
+m.addConstr(3*x1 + 2*x2 &lt;= 18, name=&quot;Plant3&quot;)
+
+m.optimize()
+
+print(&quot;x1 =&quot;, x1.X, &quot; x2 =&quot;, x2.X)
+print(&quot;Profit ($K) =&quot;, m.ObjVal)
+for c in m.getConstrs():
+    print(c.ConstrName, &quot;slack:&quot;, c.Slack, &quot; dual:&quot;, c.Pi)</pre>
+<p>The end of the output:</p>
+<pre class="out">Optimal objective  3.600000000e+01
+x1 = 2.0  x2 = 6.0
+Profit ($K) = 36.0
+Plant1 slack: 2.0  dual: 0.0
+Plant2 slack: 0.0  dual: 1.5
+Plant3 slack: 0.0  dual: 1.0</pre><ul>
+<li><code>gp.Model()</code> creates an empty model; <code>m.addVar(lb=0)</code> adds a variable with lower bound 0 (also Gurobi&rsquo;s default).</li>
+<li><code>m.setObjective(expr, GRB.MAXIMIZE)</code> sets the objective. Gurobi <b>minimizes by default</b>, so always state the sense.</li>
+<li><code>m.addConstr()</code> takes <code>&lt;=</code>, <code>&gt;=</code>, or <code>==</code> (a single <code>=</code> is a Python error).</li>
+<li>After <code>m.optimize()</code>: <code>x.X</code> is a variable&rsquo;s optimal value, <code>m.ObjVal</code> is <span class="nw">\(Z\),</span> <code>c.Slack</code> is the right-hand side minus the left-hand side, and <code>c.Pi</code> is the shadow price (dual value) of the constraint: one more hour in Plant 2 adds $1,500.</li>
+<li>Other final messages are <i>Infeasible model</i> and <i>Unbounded model</i>.</li>
+</ul>
+~~~
+
+== Integer and Binary Variables
+~~~
+{}{raw}
+<p>Both tools handle the integer programs of the <a href="/teaching/ie425/ip-nlp-formulations/index.html">previous topic</a>:</p>
+<ul>
+<li>In Excel Solver, add a constraint on the variable cells with the relation <code>int</code> (integer) or <code>bin</code> (binary). Solver then runs a series of LPs (branch and bound) behind the scenes.</li>
+<li>In Gurobi, declare the type when the variable is created: <code>m.addVar(vtype=GRB.INTEGER)</code> or <code>m.addVar(vtype=GRB.BINARY)</code>.</li>
+</ul>
+<p>The shadow prices and allowable ranges of the sensitivity report apply only to continuous LPs; do not interpret them for integer or binary models.</p>
+~~~
+
+== Common Mistakes
+~~~
+{}{raw}
+<div class="tw"><table class="cp">
+<tr><th class="l">Mistake</th><th class="l">What happens</th><th class="l">Fix</th></tr>
+<tr><td class="l">Numbers typed into formulas (<code>=3*B11+5*C11</code>)</td><td class="l">Every formula must be rewritten when the data change</td><td class="l">Point formulas at data cells: <code>=SUMPRODUCT(B4:C4,B11:C11)</code></td></tr>
+<tr><td class="l">Variable range not locked before copying D7 down</td><td class="l">D8:D9 refer to the wrong cells</td><td class="l">Use <code>$B$11:$C$11</code></td></tr>
+<tr><td class="l">Non-negative box unchecked</td><td class="l">Variables can become negative</td><td class="l">Check the box, or add B11:C11 &gt;= 0</td></tr>
+<tr><td class="l">Method left on GRG Nonlinear</td><td class="l">No LP sensitivity report and no guarantee of a global optimum</td><td class="l">Select Simplex LP</td></tr>
+<tr><td class="l"><code>3x1</code> instead of <code>3*x1</code></td><td class="l">SyntaxError</td><td class="l">Put <code>*</code> between coefficient and variable</td></tr>
+<tr><td class="l">No sense in <code>setObjective</code></td><td class="l">Gurobi minimizes; a profit model returns \(Z = 0\)</td><td class="l">Pass <code>GRB.MAXIMIZE</code> or <code>GRB.MINIMIZE</code></td></tr>
+<tr><td class="l">Reading <code>x1.X</code> before <code>m.optimize()</code></td><td class="l">AttributeError</td><td class="l">Optimize first, then read the values</td></tr>
+<tr><td class="l">Running a constraint cell twice</td><td class="l">The model has duplicate constraints</td><td class="l">Restart the kernel and run all cells</td></tr>
+</table></div>
+~~~
+
+== Practice Problems
+~~~
+{}{raw}
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A shop makes two products. Each unit of product 1 needs 1 machine hour and 3 labor hours, and each unit of product 2 needs 2 machine hours and 2 labor hours. There are 16 machine hours and 24 labor hours per day, at most 7 units of product 2 can be sold per day, and the profits are $4 and $6 per unit. You will solve it with Excel Solver.</p>
+<p class="part">(a)&nbsp; Write the LP.</p>
+<p class="part">(b)&nbsp; Describe the spreadsheet: data cells, variable cells, and the formulas for the objective and the constraints.</p>
+<p class="part">(c)&nbsp; Fill in the Solver Parameters.</p>
+<p class="part">(d)&nbsp; Solver returns <span class="nw">\(x_1 = 4\),</span> <span class="nw">\(x_2 = 6\).</span> What is the profit, and which constraints are binding? What is the slack of each constraint?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; Maximize \(Z = 4x_1 + 6x_2\) subject to \(x_1 + 2x_2 \le 16\) (machine), \(3x_1 + 2x_2 \le 24\) (labor), \(x_2 \le 7\) (market), <span class="nw">\(x_1, x_2 \ge 0\).</span></p><p class="part"><b>(b)</b>&nbsp; Data: profits in B4:C4; coefficients <span class="nw">\((1, 2)\),</span> <span class="nw">\((3, 2)\),</span> \((0, 1)\) in B7:C9; right-hand sides 16, 24, 7 in F7:F9. Variable cells B11:C11. Objective in B12: <code>=SUMPRODUCT(B4:C4,B11:C11)</code>. Hours used in D7: <code>=SUMPRODUCT(B7:C7,$B$11:$C$11)</code>, copied to D8:D9.</p><p class="part"><b>(c)</b>&nbsp; Set Objective $B$12, To: Max, By Changing $B$11:$C$11, constraint $D$7:$D$9 &lt;= $F$7:$F$9, non-negativity checked, method Simplex LP.</p><p class="part"><b>(d)</b>&nbsp; \(Z = 4(4) + 6(6) = \$52\) per day. Machine: \(4 + 12 = 16\) and labor: \(12 + 12 = 24\) are binding (slack 0). The market constraint has slack <span class="nw">\(7 - 6 = 1\).</span></p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> A feed mix uses two ingredients costing $2 and $3 per kg. The mix needs at least 8 units of energy and 12 units of protein; ingredient 1 provides 1 unit of each per kg, ingredient 2 provides 1 unit of energy and 3 of protein per kg. At most 10 kg of ingredient 1 are available.</p>
+<p class="part">(a)&nbsp; Write a gurobipy program that solves the model and prints the values, slacks, and shadow prices.</p>
+<p class="part">(b)&nbsp; What should it print? Explain the sign of each slack and shadow price.</p>
+<p class="part">(c)&nbsp; What goes wrong if <code>GRB.MAXIMIZE</code> is typed by mistake?</p>
+<p class="part">(d)&nbsp; How would you require whole kilograms, and would the answer change?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; </p><pre class="code">import gurobipy as gp
+from gurobipy import GRB
+
+m = gp.Model(&quot;Feed&quot;)
+x1 = m.addVar(name=&quot;x1&quot;)   # kg, ingredient 1
+x2 = m.addVar(name=&quot;x2&quot;)   # kg, ingredient 2
+m.setObjective(2*x1 + 3*x2, GRB.MINIMIZE)
+m.addConstr(x1 + x2 &gt;= 8, name=&quot;Energy&quot;)
+m.addConstr(x1 + 3*x2 &gt;= 12, name=&quot;Protein&quot;)
+m.addConstr(x1 &lt;= 10, name=&quot;Supply&quot;)
+m.optimize()
+print(x1.X, x2.X, m.ObjVal)
+for c in m.getConstrs():
+    print(c.ConstrName, c.Slack, c.Pi)</pre><p class="part"><b>(b)</b>&nbsp; The optimum is at the intersection of the energy and protein constraints: <span class="nw">\(x_1 = 6\),</span> <span class="nw">\(x_2 = 2\),</span> cost <span class="nw">\(Z = 2(6) + 3(2) = 18\).</span> Slacks (right-hand side minus left-hand side): Energy <span class="nw">\(8 - 8 = 0\),</span> Protein <span class="nw">\(12 - 12 = 0\),</span> Supply <span class="nw">\(10 - 6 = 4\).</span> Shadow prices: Energy 1.5 and Protein 0.5 (requiring one more unit raises the cost by $1.50 or $0.50), Supply 0 (it is not binding). They solve \(y_1 + y_2 = 2\) and <span class="nw">\(y_1 + 3y_2 = 3\).</span> For a \(\ge\) constraint with extra units, Gurobi&rsquo;s slack would be negative.</p><p class="part"><b>(c)</b>&nbsp; Maximizing cost over a region that extends without limit (more of either ingredient is always allowed) gives <i>Unbounded model</i>.</p><p class="part"><b>(d)</b>&nbsp; Create the variables with <code>vtype=GRB.INTEGER</code>. The LP optimum \((6, 2)\) is already integer, so the answer stays the same.</p>
+</details>
+</div>
+</div>
+~~~
+
+== Quick Check
+~~~
+{}{raw}
+<details><summary>Which Solver method should you choose for a linear program?</summary>
+<p>Simplex LP. It guarantees a global optimum for an LP and produces the LP Sensitivity report; GRG Nonlinear does not.</p>
+</details>
+<details><summary>Why does the formula in D7 use $B$11:$C$11?</summary>
+<p>The dollar signs lock the variable cells, so the formula still points at them after it is copied to D8 and D9.</p>
+</details>
+<details><summary>What does Gurobi do if you leave out the objective sense?</summary>
+<p>It minimizes, which is the default. A profit model would then return the trivial solution with zero profit.</p>
+</details>
+<details><summary>What do <code>x.X</code>, <code>m.ObjVal</code>, and <code>c.Pi</code> return?</summary>
+<p>The optimal value of a variable, the optimal objective value, and the shadow price (dual value) of a constraint.</p>
+</details>
+<details><summary>Can the shadow prices of an integer program be read the same way as for an LP?</summary>
+<p>No. The shadow prices and allowable ranges of the standard sensitivity report are valid only for continuous LPs.</p>
+</details>
+~~~
