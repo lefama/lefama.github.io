@@ -1,0 +1,171 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+# jemdoc: addcss{../topic.css}
+= Metaheuristics
+IE 425: Industrial Systems Optimization
+
+{{&larr;}} [/teaching/ie425/index.html Back to IE 425]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Some optimization problems are too large, too nonconvex, or too expensive to solve exactly in the time available. <b>Heuristics</b> find good feasible solutions quickly, without a guarantee of optimality; <b>metaheuristics</b> are general search strategies that help heuristics escape local optima. This topic covers construction and improvement heuristics for the traveling salesman problem (nearest neighbor and 2-opt), the main ideas of metaheuristics, and genetic algorithms in detail, with binary and permutation encodings.</p>
+</div>
+</div>
+~~~
+
+== Why Heuristics?
+~~~
+{}{raw}
+<p>Many important problems are hard to solve to global optimality: large integer and combinatorial models, nonconvex functions with many local optima, and problems whose objective is expensive to evaluate. Often a good solution is needed before an exact algorithm would finish. The goal then is a high-quality feasible solution with reasonable computational effort.</p>
+<dl class="terms">
+<dt>Heuristic</dt>
+<dd>A practical procedure designed to find a good solution. It may find an optimal solution, but generally cannot certify it; it may also perform poorly or fail to find a feasible solution.</dd>
+<dt>Construction heuristic</dt>
+<dd>Builds one solution step by step, for example city by city.</dd>
+<dt>Improvement heuristic (local search)</dt>
+<dd>Starts from a complete solution and repeatedly makes small changes that improve it, until no small change helps. The result is a <i>local optimum</i>, which need not be a global optimum.</dd>
+</dl>
+~~~
+
+== Construction and Improvement: The Traveling Salesman Problem
+~~~
+{}{raw}
+<p>The traveling salesman problem asks for the shortest tour that visits every city exactly once and returns to the start. With \(N\) cities and a fixed start there are \((N - 1)!\) ordered tours, or \((N - 1)!/2\) distinct tours when distances are symmetric. The distances (in miles) between five cities are:</p>
+<div class="tw"><table class="cp">
+<tr><th>City</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>1</td><td>&ndash;</td><td>132</td><td>217</td><td>164</td><td>58</td></tr>
+<tr><td>2</td><td>132</td><td>&ndash;</td><td>290</td><td>201</td><td>79</td></tr>
+<tr><td>3</td><td>217</td><td>290</td><td>&ndash;</td><td>113</td><td>303</td></tr>
+<tr><td>4</td><td>164</td><td>201</td><td>113</td><td>&ndash;</td><td>196</td></tr>
+<tr><td>5</td><td>58</td><td>79</td><td>303</td><td>196</td><td>&ndash;</td></tr>
+</table></div><dl class="terms">
+<dt>Nearest neighbor (construction)</dt>
+<dd>Start at a city; repeatedly move to the closest city not yet visited; when all are visited, return to the start. From city 1: 1 &rarr; 5 (58) &rarr; 2 (79) &rarr; 4 (201) &rarr; 3 (113) &rarr; 1 (217), a tour of 668 miles. Starting from city 3 instead gives 3 &rarr; 4 &rarr; 1 &rarr; 5 &rarr; 2 &rarr; 3 = 704: the result depends on the starting city.</dd>
+<dt>2-opt (improvement)</dt>
+<dd>Remove two edges of the tour, reverse the cities between them, and reconnect with two new edges; keep the change if the tour gets shorter. Repeat until no such move helps.</dd>
+</dl>
+<p><b>Example of a 2-opt move.</b> In the tour 1&ndash;2&ndash;3&ndash;4&ndash;5&ndash;1 (789 miles), remove edges 1&ndash;2 (132) and 4&ndash;5 (196), reverse 2&ndash;3&ndash;4 into 4&ndash;3&ndash;2, and reconnect with 1&ndash;4 (164) and 2&ndash;5 (79). The new tour 1&ndash;4&ndash;3&ndash;2&ndash;5&ndash;1 is \(328 - 243 = 85\) miles shorter: 704 miles. Applied to the nearest-neighbor tour from city 3, a 2-opt move (remove 4&ndash;1 and 2&ndash;3, add 4&ndash;2 and 1&ndash;3) shortens it from 704 to 668 miles.</p>
+<p>With only 12 distinct tours we can check that 668 is optimal here, but in general neither construction nor improvement proves optimality: construction gives a first answer quickly, and improvement refines it until it reaches a local optimum.</p>
+~~~
+
+== From Heuristics to Metaheuristics
+~~~
+{}{raw}
+<p>Problem-specific rules tend to settle into local optima. A <b>metaheuristic</b> is a general-purpose search framework, adaptable to many problems, that explores new regions of the solution space, sometimes accepting moves that temporarily make the objective worse. It balances <i>exploration</i> (searching new regions) and <i>exploitation</i> (refining good solutions), often through randomness, memory, or a population of solutions. It can escape local optima, but it does not guarantee a global optimum, and it needs a problem-specific encoding, operators, and tuned parameters.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Approach</th><th class="l">Typical feature</th><th class="l">Global optimality guarantee?</th></tr>
+<tr><td class="l">Exact optimization</td><td class="l">Mathematical proof or certified bounds</td><td class="l">Yes, under its assumptions</td></tr>
+<tr><td class="l">Heuristic</td><td class="l">Problem-specific construction or local rules</td><td class="l">Generally no</td></tr>
+<tr><td class="l">Metaheuristic</td><td class="l">General exploratory search framework</td><td class="l">No</td></tr>
+</table></div>
+<p>Common metaheuristics include <b>genetic algorithms</b> (a population evolved by crossover and mutation), <b>simulated annealing</b> (occasionally accepts uphill moves), <b>tabu search</b> (remembers recent moves to avoid cycling), <b>ant colony optimization</b> (pheromone trails guide exploration), <b>artificial bee colony</b> (swarm-inspired neighborhood search), and <b>scatter search</b> (systematic combination of solutions).</p>
+~~~
+
+== Genetic Algorithms
+~~~
+{}{raw}
+<p>A genetic algorithm (GA) imitates natural selection. It keeps a <b>population</b> of solutions, each encoded as a <b>chromosome</b> made of <b>genes</b>. Fitter solutions are more likely to become parents; <b>crossover</b> combines two parents into children, and <b>mutation</b> randomly changes genes to keep the population diverse. The main loop is:</p>
+<ol class="steps">
+<li>Create an initial population (often at random) and evaluate the fitness of each member.</li>
+<li>Select parents, favoring fitter members but keeping some diversity.</li>
+<li>Create children by crossover, then apply mutation.</li>
+<li>Choose the survivors that form the next population.</li>
+<li>Check the stopping rule; if it is not met, return to step 2.</li>
+</ol>
+<p><b>Example.</b> Find the integer \(x \in \{0, 1, \ldots, 31\}\) that maximizes the function in Figure 1. It has two peaks: \(f(5) \approx 3.30\) million and the global maximum \(f(20) = 4.40\) million.</p>
+<div class="fig"><svg width="420" height="210" viewBox="0 0 420 210" class="plot" role="img" aria-label="Graph of f(x)"><line x1="52.0" y1="177.2" x2="404.0" y2="177.2" class="ax"/><line x1="52.0" y1="177.2" x2="52.0" y2="14.0" class="ax"/><line x1="52.0" y1="143.2" x2="393.0" y2="143.2" class="gr"/><text x="47.0" y="147.2" class="e">1M</text><line x1="52.0" y1="109.19999999999999" x2="393.0" y2="109.19999999999999" class="gr"/><text x="47.0" y="113.19999999999999" class="e">2M</text><line x1="52.0" y1="75.19999999999999" x2="393.0" y2="75.19999999999999" class="gr"/><text x="47.0" y="79.19999999999999" class="e">3M</text><line x1="52.0" y1="41.199999999999996" x2="393.0" y2="41.199999999999996" class="gr"/><text x="47.0" y="45.199999999999996" class="e">4M</text><text x="52.0" y="192.2" class="m">0</text><text x="107.0" y="192.2" class="m">5</text><text x="162.0" y="192.2" class="m">10</text><text x="217.0" y="192.2" class="m">15</text><text x="272.0" y="192.2" class="m">20</text><text x="327.0" y="192.2" class="m">25</text><text x="382.0" y="192.2" class="m">30</text><polyline points="52.0,177.2 54.8,162.6 57.5,149.4 60.2,137.5 63.0,126.8 65.8,117.2 68.5,108.7 71.2,101.2 74.0,94.6 76.8,88.9 79.5,83.9 82.2,79.6 85.0,76.1 87.8,73.1 90.5,70.6 93.2,68.7 96.0,67.2 98.8,66.1 101.5,65.4 104.2,65.0 107.0,64.9 109.8,65.0 112.5,65.3 115.2,65.8 118.0,66.4 120.8,67.2 123.5,68.0 126.2,68.9 129.0,69.8 131.8,70.7 134.5,71.6 137.2,72.5 140.0,73.3 142.8,74.1 145.5,74.8 148.2,75.4 151.0,75.9 153.8,76.3 156.5,76.7 159.2,76.8 162.0,76.9 164.8,76.8 167.5,76.6 170.2,76.3 173.0,75.9 175.8,75.3 178.5,74.6 181.2,73.7 184.0,72.7 186.8,71.7 189.5,70.5 192.2,69.1 195.0,67.7 197.8,66.2 200.5,64.6 203.2,63.0 206.0,61.3 208.8,59.5 211.5,57.6 214.2,55.7 217.0,53.8 219.8,51.9 222.5,50.0 225.2,48.1 228.0,46.2 230.8,44.3 233.5,42.5 236.2,40.7 239.0,39.0 241.8,37.4 244.5,35.8 247.2,34.4 250.0,33.1 252.8,31.9 255.5,30.8 258.2,29.8 261.0,29.1 263.8,28.4 266.5,28.0 269.2,27.7 272.0,27.6 274.8,27.7 277.5,28.0 280.2,28.5 283.0,29.2 285.8,30.1 288.5,31.2 291.2,32.6 294.0,34.1 296.8,35.9 299.5,37.9 302.2,40.1 305.0,42.5 307.8,45.1 310.5,47.9 313.2,50.9 316.0,54.1 318.8,57.4 321.5,60.9 324.2,64.5 327.0,68.3 329.8,72.2 332.5,76.1 335.2,80.2 338.0,84.3 340.8,88.4 343.5,92.5 346.2,96.6 349.0,100.7 351.8,104.6 354.5,108.5 357.2,112.1 360.0,115.6 362.8,118.9 365.5,121.9 368.2,124.5 371.0,126.8 373.8,128.7 376.5,130.1 379.2,131.0 382.0,131.3 384.8,131.0 387.5,129.9 390.2,128.1 393.0,125.5" class="cv"/><circle cx="107.0" cy="64.9" r="4"/><text x="111.0" y="55.9" class="m">local max, x = 5</text><circle cx="272.0" cy="27.6" r="4"/><text x="272.0" y="18.6" class="m">global max, x = 20</text><text x="408.0" y="181.2">x</text></svg></div>
+<p class="cap">Figure 1. \(f(x) = 12x^5 - 975x^4 + 28{,}000x^3 - 345{,}000x^2 + 1{,}800{,}000x\) on <span class="nw">\(0 \le x \le 31\).</span> A search that only climbs uphill from \(x = 5\) is stuck at the local maximum.</p>
+<p><b>Encoding.</b> Write \(x\) in base 2 with 5 genes, since \(2^5 = 32\) covers every value: <span class="nw">\(20 = 16 + 4 = 10100\),</span> <span class="nw">\(6 = 00110\),</span> <span class="nw">\(17 = 10001\),</span> <span class="nw">\(29 = 11101\).</span> Every 5-bit string is a valid <span class="nw">\(x\),</span> so crossover and mutation always produce feasible children.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Component</th><th class="l">Rule in the example</th><th class="l">Purpose</th></tr>
+<tr><td class="l">Population</td><td class="l">10 chromosomes, each gene 0 or 1 at random</td><td class="l">Enough variety, cheap to evaluate</td></tr>
+<tr><td class="l">Parents</td><td class="l">4 of the best 5 and 2 of the worst 5, chosen with random numbers</td><td class="l">Pass on good genes and keep diversity</td></tr>
+<tr><td class="l">Crossover</td><td class="l">A gene shared by both parents is copied; a gene where they differ is drawn at random</td><td class="l">Keep what the parents agree on, explore the rest</td></tr>
+<tr><td class="l">Mutation</td><td class="l">Flip each gene of each child with probability 0.1</td><td class="l">Create values that no parent had</td></tr>
+<tr><td class="l">Survivors</td><td class="l">The 6 children plus the 4 fittest current members</td><td class="l">Never lose the best solution found</td></tr>
+<tr><td class="l">Stopping rule</td><td class="l">5 generations in a row without improvement</td><td class="l">Limit the run time (no optimality guarantee)</td></tr>
+</table></div>
+<p><b>Why several runs matter.</b> Random numbers drive every step, so different runs give different answers. In one run the best member was \(x = 19\) (10011) from the start, and no generation improved on it: reaching \(20 = 10100\) would need three genes to change at once, so the GA stopped 1% below the optimum. In another run, \(x = 21\) (10101) appeared, one gene away from 20, and the GA found the global maximum in the second generation. If one run finds the optimum with probability <span class="nw">\(p\),</span> then \(k\) independent runs find it with probability <span class="nw">\(1 - (1 - p)^k\);</span> with \(p = 0.5\) and <span class="nw">\(k = 5\),</span> that is about 97%. In practice, run a GA several times with different random seeds and keep the best solution.</p>
+~~~
+
+== Permutation Encoding: Sequencing Jobs
+~~~
+{}{raw}
+<p>When a solution is an order, flipping bits could repeat or lose an element, so the chromosome is the order itself. Five jobs wait for one machine, which starts at hour 0 and runs one job at a time; the goal is to minimize the total delay, where the delay of a job is how many hours it finishes after its due time (0 if on time).</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Job</th><th>Processing time (h)</th><th>Due at (h)</th></tr>
+<tr><td class="l">1</td><td>4</td><td>6</td></tr>
+<tr><td class="l">2</td><td>2</td><td>4</td></tr>
+<tr><td class="l">3</td><td>6</td><td>18</td></tr>
+<tr><td class="l">4</td><td>3</td><td>9</td></tr>
+<tr><td class="l">5</td><td>5</td><td>12</td></tr>
+</table></div><dl class="terms">
+<dt>Chromosome and fitness</dt>
+<dd>An order such as 2&ndash;1&ndash;5&ndash;4&ndash;3. Its jobs finish at hours 2, 6, 11, 14, 20, so jobs 4 and 3 are 5 and 2 hours late: total delay 7 hours. Lower is better. There are \(5! = 120\) orders; with 20 jobs there would be more than <span class="nw">\(10^{18}\).</span></dd>
+<dt>Crossover that keeps a block</dt>
+<dd>Copy a block of positions from one parent, then fill the empty positions with the remaining jobs in the order they appear in the other parent. From parents 2&ndash;1&ndash;5&ndash;4&ndash;3 (7 h) and 4&ndash;1&ndash;2&ndash;3&ndash;5 (14 h), with the block in positions 1&ndash;2, the children are 2&ndash;1&ndash;4&ndash;3&ndash;5 (8 h) and 4&ndash;1&ndash;2&ndash;5&ndash;3 (10 h). No job is repeated or lost.</dd>
+<dt>Swap mutation</dt>
+<dd>With some probability, exchange the jobs in two random positions. Swapping positions 4 and 5 of 2&ndash;1&ndash;4&ndash;3&ndash;5 gives 2&ndash;1&ndash;4&ndash;5&ndash;3, with a total delay of only 4 hours.</dd>
+</dl>
+<p>Checking all 120 orders shows that 4 hours is the minimum, reached only by 2&ndash;1&ndash;4&ndash;5&ndash;3, which is simply the jobs sorted by due time. With five jobs a simple rule works; a GA helps when there are many jobs or many machines.</p>
+~~~
+
+== Practice Problems
+~~~
+{}{raw}
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A van must visit five cities and return to the start; the distances are symmetric.<div class="tw"><table class="cp">
+<tr><th>City</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>1</td><td>&ndash;</td><td>12</td><td>10</td><td>19</td><td>8</td></tr>
+<tr><td>2</td><td>12</td><td>&ndash;</td><td>3</td><td>7</td><td>2</td></tr>
+<tr><td>3</td><td>10</td><td>3</td><td>&ndash;</td><td>6</td><td>20</td></tr>
+<tr><td>4</td><td>19</td><td>7</td><td>6</td><td>&ndash;</td><td>4</td></tr>
+<tr><td>5</td><td>8</td><td>2</td><td>20</td><td>4</td><td>&ndash;</td></tr>
+</table></div></p>
+<p class="part">(a)&nbsp; Apply the nearest neighbor heuristic starting at city 1. What is the tour length?</p>
+<p class="part">(b)&nbsp; Find the best 2-opt move for that tour and the new length.</p>
+<p class="part">(c)&nbsp; Apply 2-opt again. Can the tour be improved further?</p>
+<p class="part">(d)&nbsp; How many distinct tours are there? Is your final tour optimal?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; 1 &rarr; 5 (8) &rarr; 2 (2) &rarr; 3 (3) &rarr; 4 (6) &rarr; 1 (19): 38.</p><p class="part"><b>(b)</b>&nbsp; Remove edges 5&ndash;2 (2) and 4&ndash;1 (19), reverse 2&ndash;3&ndash;4, and add 5&ndash;4 (4) and 2&ndash;1 (12): the tour 1&ndash;5&ndash;4&ndash;3&ndash;2&ndash;1 has length <span class="nw">\(38 - 21 + 16 = 33\).</span></p><p class="part"><b>(c)</b>&nbsp; Yes. Remove 4&ndash;3 (6) and 2&ndash;1 (12), add 4&ndash;2 (7) and 3&ndash;1 (10): the tour 1&ndash;5&ndash;4&ndash;2&ndash;3&ndash;1 has length <span class="nw">\(33 - 18 + 17 = 32\).</span> No further 2-opt move shortens it, so it is a local optimum.</p><p class="part"><b>(d)</b>&nbsp; \((5 - 1)!/2 = 12\) tours. Checking all of them shows that 32 is the minimum, so this tour is optimal; the heuristics alone could not have proved it.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> A GA minimizes \(f(x) = (x - 11)^2\) over the integers <span class="nw">\(0 \le x \le 15\),</span> with 4 genes per chromosome. Two parents are \(x = 9\) and <span class="nw">\(x = 14\).</span> Crossover copies shared genes and sets a differing gene to 0 if the random number (RN) is below 0.5, and to 1 otherwise; mutation flips a gene if its RN is below 0.1.</p>
+<p class="part">(a)&nbsp; Encode both parents and compute their fitness.</p>
+<p class="part">(b)&nbsp; Create two children. The RNs for the differing genes are 0.62, 0.31, 0.85 (child 1) and 0.12, 0.77, 0.58 (child 2).</p>
+<p class="part">(c)&nbsp; Apply mutation with RNs 0.45, 0.08, 0.66, 0.91 (child 1) and 0.52, 0.37, 0.19, 0.74 (child 2).</p>
+<p class="part">(d)&nbsp; Keep the best 2 of parents and children. What is the new population, and does the GA know it has found the optimum?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; \(9 = 1001\) with <span class="nw">\(f = 4\),</span> and \(14 = 1110\) with <span class="nw">\(f = 9\).</span></p><p class="part"><b>(b)</b>&nbsp; Only gene 1 is shared (1). Genes 2, 3, 4 differ. Child 1: 0.62 &rarr; 1, 0.31 &rarr; 0, 0.85 &rarr; 1, so <span class="nw">\(1101 = 13\),</span> <span class="nw">\(f = 4\).</span> Child 2: 0.12 &rarr; 0, 0.77 &rarr; 1, 0.58 &rarr; 1, so <span class="nw">\(1011 = 11\),</span> <span class="nw">\(f = 0\).</span></p><p class="part"><b>(c)</b>&nbsp; Child 1: gene 2 has RN 0.08 &lt; 0.1, so it flips: <span class="nw">\(1101 \to 1001 = 9\),</span> <span class="nw">\(f = 4\).</span> Child 2: no RN is below 0.1, so it stays <span class="nw">\(1011 = 11\).</span></p><p class="part"><b>(d)</b>&nbsp; The candidates are 9 (\(f = 4\)), 14 (9), 9 (4), and 11 (0); the best two are 11 and 9. The population now contains <span class="nw">\(x = 11\),</span> the true minimum with <span class="nw">\(f = 0\),</span> but the GA cannot tell that it is optimal: it keeps running until its stopping rule is met.</p>
+</details>
+</div>
+</div>
+~~~
+
+== Quick Check
+~~~
+{}{raw}
+<details><summary>Does a heuristic ever obtain the global optimum of a hard problem?</summary>
+<p>Sometimes. It may find an optimal solution, but in general it cannot certify that the solution is optimal.</p>
+</details>
+<details><summary>What is the difference between a construction heuristic and an improvement heuristic?</summary>
+<p>A construction heuristic builds one solution step by step; an improvement heuristic starts from a complete solution and makes small changes that improve it.</p>
+</details>
+<details><summary>Why do metaheuristics sometimes accept a worse solution?</summary>
+<p>To escape a local optimum and explore other regions of the solution space.</p>
+</details>
+<details><summary>Does a genetic algorithm always return the same solution for the same problem?</summary>
+<p>No. Random numbers drive initialization, selection, crossover, and mutation, so different seeds can give different results.</p>
+</details>
+<details><summary>What does good metaheuristic performance usually require?</summary>
+<p>Careful tuning of parameters, such as the population size, mutation rate, and stopping rule, and comparing several runs.</p>
+</details>
+~~~
