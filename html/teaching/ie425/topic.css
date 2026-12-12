@@ -1,5 +1,6 @@
 /* Shared styles for the IE 425 topic pages */
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+#layout-content > mjx-container[display="true"], #layout-content > .tw, #layout-content > pre.code, #layout-content > pre.out { width: 0; min-width: 100%; box-sizing: border-box; }
 h3 { font-size: 105%; margin-top: 1.2em; }
 ol.steps li { margin-bottom: 0.45em; }
 dl.terms dt { font-weight: bold; margin-top: 0.5em; }
