@@ -14,8 +14,12 @@ SOFTWARE_DOCS= \
 RESEARCH_DOCS= \
 	research/topic1/index research/topic2/index research/topic3/index
 
+# Math Olympiad problems
+OLYMPIAD_DOCS= \
+	matholympiad/algebra1/index
+
 # All Jemdoc files
-DOCS=index teaching members research service matholympiad publications software news talks contacts $(TEACHING_DOCS) $(MEMBER_DOCS) $(RESEARCH_DOCS) $(SOFTWARE_DOCS)
+DOCS=index teaching members research service matholympiad publications software news talks contacts $(TEACHING_DOCS) $(MEMBER_DOCS) $(RESEARCH_DOCS) $(SOFTWARE_DOCS) $(OLYMPIAD_DOCS)
 
 ## HTML Files
 HDOCS=$(addsuffix .html, $(DOCS))
