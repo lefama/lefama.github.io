@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../course.css" type="text/css" />
+<link rel="stylesheet" href="../topic.css" type="text/css" />
+<title>Integer and Nonlinear Programming Formulations</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Integer and Nonlinear Programming Formulations</h1>
+<div id="subtitle">IE 425: Industrial Systems Optimization</div>
+</div>
+<p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Many decisions are yes-or-no, or come in whole units, and many relationships are not linear. This topic extends linear programming in two directions: <b>integer programs</b>, where some or all variables must be integers (often binary), and <b>nonlinear programs</b>, where the objective or some constraints are nonlinear. It covers the standard binary models, the modeling tricks that use binary variables (fixed charges, either-or constraints, and more), what changes geometrically when linearity is lost, and why these models are harder to solve.</p>
+</div>
+</div>
+<h2>Integer Programs</h2>
+<p>An <b>integer program</b> is a mathematical program in which some or all of the decision variables must take integer values. We focus on <i>integer linear programs</i>: without the integer requirements, the model would be an LP.</p>
+<dl class="terms">
+<dt>Pure integer program (IP)</dt>
+<dd>All variables must be integers.</dd>
+<dt>Mixed integer program (MIP)</dt>
+<dd>Some variables are integer and the others are continuous.</dd>
+<dt>Binary integer program (BIP)</dt>
+<dd>The integer variables are restricted to 0 or 1, typically to represent yes-or-no decisions: \(x_j = 1\) if decision \(j\) is yes, and 0 otherwise.</dd>
+<dt>LP relaxation</dt>
+<dd>The LP obtained by dropping the integer requirements.</dd>
+</dl>
+<p><b>Why not just round the LP solution?</b> Rounding can give an infeasible point, or a point far from the integer optimum. For example,</p>
+\[
+\max\; Z = x_2 \quad \text{s.t.} \quad -x_1 + x_2 \le \tfrac{1}{2}, \quad x_1 + x_2 \le \tfrac{7}{2}, \quad x_1, x_2 \ge 0 \text{ and integer}.
+\]
+<p>The LP relaxation is optimal at \((\tfrac{3}{2}, 2)\) with <span class="nw">\(Z = 2\),</span> but both roundings, \((1, 2)\) and <span class="nw">\((2, 2)\),</span> violate a constraint; the integer optimum has <span class="nw">\(Z = 1\),</span> for example at <span class="nw">\((1, 1)\).</span> One relation always holds: every feasible solution of the IP is feasible for its LP relaxation, so for a maximization problem the LP optimal value is an <b>upper bound</b> on the IP optimal value (a lower bound when minimizing).</p>
+<h2>Binary Decisions: Capital Budgeting</h2>
+<div class="key"><p>A company is considering building a new factory in city A, city B, or both. It is also considering building at most one new warehouse, but only in a city where a new factory is built. The net present value (NPV) and the capital required by each option are below, and $10 million of capital is available. Which options maximize the total NPV?</p></div>
+<div class="tw"><table class="cp">
+<tr><th class="l">Decision</th><th>Variable</th><th>NPV ($M)</th><th>Capital ($M)</th></tr>
+<tr><td class="l">Build a factory in city A</td><td>\(x_1\)</td><td>9</td><td>6</td></tr>
+<tr><td class="l">Build a factory in city B</td><td>\(x_2\)</td><td>5</td><td>3</td></tr>
+<tr><td class="l">Build a warehouse in city A</td><td>\(x_3\)</td><td>6</td><td>5</td></tr>
+<tr><td class="l">Build a warehouse in city B</td><td>\(x_4\)</td><td>4</td><td>2</td></tr>
+</table></div>
+\[
+\begin{array}{l@{\quad}l@{\qquad}l}
+\max & Z = 9x_1 + 5x_2 + 6x_3 + 4x_4 & \text{total NPV} \\
+\text{s.t.} & 6x_1 + 3x_2 + 5x_3 + 2x_4 \le 10 & \text{capital} \\
+ & x_3 + x_4 \le 1 & \text{at most one warehouse (mutually exclusive)} \\
+ & x_3 \le x_1, \quad x_4 \le x_2 & \text{a warehouse only where a factory is built (contingent)} \\
+ & x_j \in \{0, 1\}, \; j = 1, \ldots, 4 &
+\end{array}
+\]
+<p>Writing the formulation follows the same steps as for an LP; the only change is the binary restriction in place of non-negativity. The optimal decision is to build both factories and no warehouse: <span class="nw">\(x_1 = x_2 = 1\),</span> <span class="nw">\(x_3 = x_4 = 0\),</span> with \(Z = \$14\) million, using $9 million of capital.</p>
+<p>Two patterns from this example appear everywhere: <b>mutually exclusive</b> alternatives (at most one of a group: \(\sum x_j \le 1\)) and <b>contingent</b> decisions (\(j\) only if <span class="nw">\(k\):</span> \(x_j \le x_k\)).</p>
+<h2>Common Binary Models</h2>
+<div class="tw"><table class="cp">
+<tr><th class="l">Model</th><th class="l">Binary variable</th><th class="l">Typical constraints</th></tr>
+<tr><td class="l">Assignment</td><td class="l">\(x_{ij} = 1\) if worker \(i\) does task \(j\)</td><td class="l">Each worker does one task: <span class="nw">\(\sum_j x_{ij} = 1\).</span> Each task gets one worker: <span class="nw">\(\sum_i x_{ij} = 1\).</span></td></tr>
+<tr><td class="l">Scheduling</td><td class="l">\(x_{jt} = 1\) if job \(j\) runs in time slot \(t\)</td><td class="l">Each job runs once: <span class="nw">\(\sum_t x_{jt} = 1\).</span> At most one job per slot: <span class="nw">\(\sum_j x_{jt} \le 1\).</span></td></tr>
+<tr><td class="l">Facility location (covering)</td><td class="l">\(y_i = 1\) if a facility opens at site \(i\)</td><td class="l">Every zone is served by an open site that can reach it: <span class="nw">\(\sum_{i \text{ serves } k} y_i \ge 1\).</span></td></tr>
+<tr><td class="l">Routing (traveling salesman)</td><td class="l">\(x_{ij} = 1\) if the route uses the road between \(i\) and \(j\)</td><td class="l">Each stop has one road in and one out: \(\sum_j x_{ij} = 2\) (plus constraints that rule out separate sub-tours).</td></tr>
+<tr><td class="l">Investment budgeting</td><td class="l">\(x_j = 1\) if we invest in option \(j\)</td><td class="l">Budget: <span class="nw">\(\sum_j c_j x_j \le B\);</span> limits on the number of investments: <span class="nw">\(\sum_j x_j \le K\).</span></td></tr>
+</table></div>
+<p><b>Example (assignment).</b> Three workers do three tasks, one each. The hours are: worker A 4, 6, 5; worker B 7, 3, 6; worker C 5, 8, 2 (tasks 1, 2, 3). Minimizing \(Z = \sum_i \sum_j h_{ij} x_{ij}\) subject to the assignment constraints gives A&rarr;1, B&rarr;2, C&rarr;3, for 9 hours.</p>
+<p><b>Example (covering).</b> Sites A, B, C cost $5M, $4M, $3M to open; site A serves zones 1 and 2, B serves 2 and 3, C serves 1 and 3. Minimize \(5y_A + 4y_B + 3y_C\) subject to \(y_A + y_C \ge 1\) (zone 1), \(y_A + y_B \ge 1\) (zone 2), \(y_B + y_C \ge 1\) (zone 3). Opening B and C covers every zone for $7M, the cheapest choice.</p>
+<h2>Modeling Logic with Binary Variables</h2>
+<p>Binary variables can switch constraints and costs on and off. In each pattern below, \(M\) is a number large enough to make a constraint redundant when it is switched off.</p>
+<dl class="terms">
+<dt>Fixed charges</dt>
+<dd>An activity \(x_j\) costs \(k_j\) to set up plus \(c_j\) per unit. Add a binary \(y_j\) and write \(\min \sum_j (c_j x_j + k_j y_j)\) with <span class="nw">\(x_j \le M y_j\):</span> if <span class="nw">\(y_j = 0\),</span> then <span class="nw">\(x_j = 0\);</span> if <span class="nw">\(x_j > 0\),</span> the set-up cost must be paid.</dd>
+<dt>Either-or constraints</dt>
+<dd>At least one of \(f_1(x) \le b_1\) and \(f_2(x) \le b_2\) must hold: \(f_1(x) \le b_1 + My\) and <span class="nw">\(f_2(x) \le b_2 + M(1 - y)\),</span> with \(y\) binary. If <span class="nw">\(y = 0\),</span> the first must hold; if <span class="nw">\(y = 1\),</span> the second must hold.</dd>
+<dt>K out of N constraints</dt>
+<dd>At least \(K\) of <span class="nw">\(f_i(x) \le b_i\),</span> <span class="nw">\(i = 1, \ldots, N\),</span> must hold: \(f_i(x) \le b_i + M y_i\) for all <span class="nw">\(i\),</span> and <span class="nw">\(\sum_i y_i = N - K\).</span> Exactly \(N - K\) constraints are relaxed.</dd>
+<dt>Functions with N possible values</dt>
+<dd>\(f(x)\) must equal one of <span class="nw">\(d_1, \ldots, d_N\):</span> \(f(x) = \sum_i d_i y_i\) and <span class="nw">\(\sum_i y_i = 1\),</span> with each \(y_i\) binary.</dd>
+</dl>
+<p>Applied to the <a href="/teaching/ie425/lp-formulations/index.html">running example</a> (\(\max 3x_1 + 5x_2\) with plant capacities 4, 12, 18):</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Variation</th><th class="l">Model change</th><th class="l">Result</th></tr>
+<tr><td class="l">Set-up costs of $2K (product 1) and $25K (product 2)</td><td class="l"><span class="nw">\(\max 3x_1 + 5x_2 - 2y_1 - 25y_2\),</span> with <span class="nw">\(x_1 \le My_1\),</span> \(x_2 \le My_2\)</td><td class="l">Make only product 1: <span class="nw">\(x_1 = 4\),</span> \(Z = 10\)</td></tr>
+<tr><td class="l">A new Plant 4 can replace Plant 3: either \(3x_1 + 2x_2 \le 18\) or \(x_1 + 4x_2 \le 16\)</td><td class="l"><span class="nw">\(3x_1 + 2x_2 \le 18 + My\),</span> \(x_1 + 4x_2 \le 16 + M(1 - y)\)</td><td class="l">Keep Plant 3 (\(y = 0\)): <span class="nw">\((2, 6)\),</span> \(Z = 36\)</td></tr>
+<tr><td class="l">New limits <span class="nw">\(x_1 + x_2 \le 7\),</span> <span class="nw">\(2x_1 + 3x_2 \le 18\),</span> <span class="nw">\(4x_1 + x_2 \le 12\);</span> any one may be waived</td><td class="l">Each limit gets <span class="nw">\(+My_i\),</span> and \(y_1 + y_2 + y_3 = 1\)</td><td class="l">Waive the second limit: <span class="nw">\((1, 6)\),</span> \(Z = 33\)</td></tr>
+<tr><td class="l">Plant 3 runs 1, 2, or 3 shifts: 6, 12, or 18 hours, costing $1K, $3K, $10K</td><td class="l"><span class="nw">\(3x_1 + 2x_2 \le 6y_1 + 12y_2 + 18y_3\),</span> <span class="nw">\(\sum y_i = 1\),</span> objective \(- y_1 - 3y_2 - 10y_3\)</td><td class="l">Two shifts: <span class="nw">\((0, 6)\),</span> \(Z = 27\)</td></tr>
+</table></div>
+<h2>Nonlinear Programs</h2>
+<p>A <b>nonlinear program</b> (NLP) has the same form as an LP, but no assumption is made about the functions: with <span class="nw">\(x = (x_1, \ldots, x_n)\),</span></p>
+\[
+\max\; f(x) \quad \text{subject to} \quad g_i(x) \le b_i, \;\; i = 1, \ldots, m, \qquad x \ge 0,
+\]
+<p>where the objective \(f\) or some of the constraint functions \(g_i\) are nonlinear. Typical sources of nonlinearity:</p>
+<ul>
+<li><b>Price elasticity.</b> To sell more units, a firm must charge a lower price <span class="nw">\(p(x)\),</span> so the profit from \(x\) units is <span class="nw">\(P(x) = x\,p(x) - cx\),</span> a nonlinear function. Costs can be nonlinear too: learning curves lower the marginal cost, and overtime raises it.</li>
+<li><b>Portfolio selection.</b> With \(x_j\) shares of stock <span class="nw">\(j\),</span> mean returns <span class="nw">\(\mu_j\),</span> and covariances <span class="nw">\(\sigma_{ij}\),</span> minimize the risk \(V(x) = \sum_i \sum_j \sigma_{ij} x_i x_j\) subject to an expected return of at least \(L\) (\(\sum_j \mu_j x_j \ge L\)) and a budget (\(\sum_j P_j x_j \le B\)). The risk is quadratic.</li>
+<li><b>Facility layout.</b> Assigning \(n\) departments to \(n\) locations, with \(x_{ih} = 1\) if department \(i\) goes to location <span class="nw">\(h\),</span> the material-handling cost is <span class="nw">\(\sum_{i,j,h,k} c_{ihjk}\, x_{ih} x_{jk}\),</span> where \(c_{ihjk}\) is flow &times; distance &times; unit cost. Products of variables make this an integer nonlinear program.</li>
+<li><b>Other nonlinear functions:</b> <span class="nw">\(\pi r^2\),</span> products such as <span class="nw">\(xy\),</span> absolute values <span class="nw">\(|x|\),</span> floors and ceilings. Some of them can be rewritten linearly, which usually makes the model much easier to solve.</li>
+</ul>
+<p><b>What changes geometrically.</b> In an LP the optimum is always at a corner point, which is what the simplex method exploits. In an NLP it need not be. For variations of the running example:</p>
+<ul>
+<li>Replacing two constraints by the curve <span class="nw">\(9x_1^2 + 5x_2^2 \le 216\),</span> the optimum \((2, 6)\) lies on the boundary, but not at a corner.</li>
+<li>With the objective <span class="nw">\(Z = 126x_1 - 9x_1^2 + 182x_2 - 13x_2^2\),</span> the optimum is \((\tfrac{8}{3}, 5)\) with <span class="nw">\(Z = 857\):</span> on the boundary, not at a corner.</li>
+<li>With <span class="nw">\(Z = 54x_1 - 9x_1^2 + 78x_2 - 13x_2^2\),</span> the optimum \((3, 3)\) with \(Z = 198\) is inside the feasible region: it is the unconstrained maximum, and it happens to be feasible.</li>
+<li>With a feasible region that is not convex, a point can be a <i>local</i> maximum (better than every nearby feasible point) without being the <i>global</i> maximum: in one such example \((4, 3)\) is a local maximum with <span class="nw">\(Z = 27\),</span> while \((0, 7)\) is the global maximum with <span class="nw">\(Z = 35\).</span></li>
+</ul>
+<p><b>Convexity.</b> A function is <i>convex</i> if every chord lies on or above its graph (for one variable, \(f''(x) \ge 0\)), and <i>concave</i> if every chord lies on or below it (\(f''(x) \le 0\)). In a <b>convex programming</b> problem we maximize a concave \(f\) subject to convex <span class="nw">\(g_i\);</span> then every local maximum is a global maximum. Without that structure, an algorithm may stop at a local optimum, and no single algorithm solves every NLP.</p>
+<div class="fig"><svg width="560" height="150" viewBox="0 0 560 150" class="plot" role="img" aria-label="Convex, concave and nonconvex functions"><line x1="20" y1="112" x2="180" y2="112" class="ax"/><line x1="20" y1="12" x2="20" y2="112" class="ax"/><polyline points="20.0,23.0 24.0,30.9 28.0,38.4 32.0,45.5 36.0,52.2 40.0,58.4 44.0,64.3 48.0,69.8 52.0,74.8 56.0,79.5 60.0,83.8 64.0,87.6 68.0,91.0 72.0,94.1 76.0,96.7 80.0,98.9 84.0,100.8 88.0,102.2 92.0,103.2 96.0,103.8 100.0,104.0 104.0,103.8 108.0,103.2 112.0,102.2 116.0,100.8 120.0,98.9 124.0,96.7 128.0,94.1 132.0,91.0 136.0,87.6 140.0,83.8 144.0,79.5 148.0,74.8 152.0,69.8 156.0,64.3 160.0,58.4 164.0,52.2 168.0,45.5 172.0,38.4 176.0,30.9 180.0,23.0" class="cv"/><line x1="39.2" y1="57.2" x2="160.8" y2="57.2" class="ob"/><circle cx="39.2" cy="57.2" r="3"/><circle cx="160.8" cy="57.2" r="3"/><text x="100.0" y="138" class="m">Convex</text><line x1="205" y1="112" x2="365" y2="112" class="ax"/><line x1="205" y1="12" x2="205" y2="112" class="ax"/><polyline points="205.0,100.0 209.0,92.2 213.0,84.8 217.0,77.8 221.0,71.2 225.0,65.0 229.0,59.2 233.0,53.8 237.0,48.8 241.0,44.2 245.0,40.0 249.0,36.2 253.0,32.8 257.0,29.8 261.0,27.2 265.0,25.0 269.0,23.2 273.0,21.8 277.0,20.8 281.0,20.2 285.0,20.0 289.0,20.2 293.0,20.8 297.0,21.8 301.0,23.2 305.0,25.0 309.0,27.2 313.0,29.8 317.0,32.8 321.0,36.2 325.0,40.0 329.0,44.2 333.0,48.8 337.0,53.8 341.0,59.2 345.0,65.0 349.0,71.2 353.0,77.8 357.0,84.8 361.0,92.2 365.0,100.0" class="cv"/><line x1="224.2" y1="66.2" x2="345.8" y2="66.2" class="ob"/><circle cx="224.2" cy="66.2" r="3"/><circle cx="345.8" cy="66.2" r="3"/><text x="285.0" y="138" class="m">Concave</text><line x1="390" y1="112" x2="550" y2="112" class="ax"/><line x1="390" y1="12" x2="390" y2="112" class="ax"/><polyline points="390.0,49.5 394.0,43.0 398.0,37.5 402.0,33.4 406.0,30.8 410.0,30.0 414.0,30.9 418.0,33.6 422.0,37.8 426.0,43.4 430.0,50.0 434.0,57.2 438.0,64.7 442.0,72.1 446.0,78.9 450.0,84.8 454.0,89.4 458.0,92.5 462.0,93.9 466.0,93.6 470.0,91.5 474.0,87.8 478.0,82.6 482.0,76.3 486.0,69.2 490.0,61.8 494.0,54.3 498.0,47.3 502.0,41.0 506.0,36.0 510.0,32.3 514.0,30.4 518.0,30.1 522.0,31.6 526.0,34.8 530.0,39.5 534.0,45.5 538.0,52.3 542.0,59.7 546.0,67.2 550.0,74.5" class="cv"/><line x1="406.0" y1="30.8" x2="534.0" y2="45.5" class="ob"/><circle cx="406.0" cy="30.8" r="3"/><circle cx="534.0" cy="45.5" r="3"/><text x="470.0" y="138" class="m">Nonconvex</text></svg></div>
+<p class="cap">Figure 1. The dashed chord lies above a convex function, below a concave function, and crosses a nonconvex function.</p>
+<h2>Solving Nonlinear Programs</h2>
+<p>NLP algorithms use derivatives to find directions in which \(f\) improves. For a concave \(f\) without constraints, \(x^*\) is optimal when \(\partial f / \partial x_j = 0\) for all <span class="nw">\(j\).</span> These equations are usually nonlinear too, so the algorithms generate a sequence of trial solutions that approach <span class="nw">\(x^*\).</span> With <span class="nw">\(x_j \ge 0\),</span> the optimum can also sit at \(x_j = 0\) with <span class="nw">\(\partial f / \partial x_j \le 0\).</span></p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Method</th><th class="l">Uses</th><th class="l">Next trial solution (maximizing)</th><th>Stop when</th></tr>
+<tr><td class="l">Bisection (one variable)</td><td class="l">\(f'(x)\) only; \(f\) concave</td><td class="l">Midpoint <span class="nw">\(x' = (\underline{x} + \overline{x})/2\).</span> If <span class="nw">\(f'(x') \ge 0\),</span> set <span class="nw">\(\underline{x} = x'\);</span> otherwise set <span class="nw">\(\overline{x} = x'\).</span></td><td>\(\overline{x} - \underline{x} \le 2\varepsilon\)</td></tr>
+<tr><td class="l">Newton&rsquo;s method (one variable)</td><td class="l">\(f'(x)\) and \(f''(x)\)</td><td class="l"><span class="nw">\(x_{i+1} = x_i - f'(x_i)/f''(x_i)\):</span> the maximum of the quadratic approximation at <span class="nw">\(x_i\).</span></td><td>\(|x_{i+1} - x_i| \le \varepsilon\)</td></tr>
+<tr><td class="l">Gradient search (many variables)</td><td class="l"><span class="nw">\(\nabla f(x)\);</span> \(f\) concave</td><td class="l"><span class="nw">\(x' + t^* \nabla f(x')\),</span> where \(t^* \ge 0\) maximizes <span class="nw">\(f(x' + t \nabla f(x'))\).</span></td><td>\(|\partial f / \partial x_j| \le \varepsilon\) for all \(j\)</td></tr>
+</table></div>
+<p>Bisection halves the interval at every iteration, so it is reliable but slow: maximizing \(f(x) = 12x - 3x^4 - 2x^6\) from the bounds 0 and 2 with \(\varepsilon = 0.01\) takes seven iterations to reach <span class="nw">\(x^* \approx 0.836\).</span> Newton&rsquo;s method uses curvature as well and usually converges in a few iterations. To minimize, every method moves downhill instead.</p>
+<h2>Tractability and Classification</h2>
+<p>A problem can be modeled in several correct ways, and all of them have the same optimal solution, but some are much easier to solve. <b>Tractability</b> (how easy a model is to solve) depends on the number of variables and constraints, on whether the variables are continuous or integer, and on whether the functions are linear. Solving an IP or MIP typically requires solving a whole series of LPs, and NLPs need gradient-type methods. So, whenever possible, <b>linearize</b> the objective and the constraints.</p>
+<div class="tw"><table class="cp">
+<tr><th class="l">Type</th><th class="l">Objective and constraints</th><th class="l">Variables</th></tr>
+<tr><td class="l">LP</td><td class="l">All linear</td><td class="l">All continuous</td></tr>
+<tr><td class="l">IP (pure integer)</td><td class="l">All linear</td><td class="l">All integer</td></tr>
+<tr><td class="l">MIP (mixed integer)</td><td class="l">All linear</td><td class="l">Some integer, some continuous</td></tr>
+<tr><td class="l">NLP</td><td class="l">At least one nonlinear function</td><td class="l">Continuous</td></tr>
+<tr><td class="l">INLP</td><td class="l">At least one nonlinear function</td><td class="l">Some or all integer</td></tr>
+</table></div>
+<h2>Practice Problems</h2>
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A firm can fund any of five projects. Their NPVs are $4M, $6M, $5M, $3M, and $7M, and they need $5M, $8M, $6M, $3M, and $9M of capital, from a budget of $18M. Projects 2 and 3 are mutually exclusive, project 4 can be chosen only if project 1 is chosen, and at least two projects must be funded.</p>
+<p class="part">(a)&nbsp; Define the variables and write the objective.</p>
+<p class="part">(b)&nbsp; Write the constraints.</p>
+<p class="part">(c)&nbsp; Find the optimal selection by checking the candidates. What does the LP relaxation tell you?</p>
+<p class="part">(d)&nbsp; Add the rule &ldquo;if project 5 is funded, project 2 must be funded too.&rdquo;</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; \(x_j = 1\) if project \(j\) is funded and 0 otherwise, <span class="nw">\(j = 1, \ldots, 5\).</span> Maximize \(Z = 4x_1 + 6x_2 + 5x_3 + 3x_4 + 7x_5\) ($M).</p><p class="part"><b>(b)</b>&nbsp; Budget: <span class="nw">\(5x_1 + 8x_2 + 6x_3 + 3x_4 + 9x_5 \le 18\).</span> Mutually exclusive: <span class="nw">\(x_2 + x_3 \le 1\).</span> Contingent: <span class="nw">\(x_4 \le x_1\).</span> At least two: <span class="nw">\(x_1 + x_2 + x_3 + x_4 + x_5 \ge 2\).</span> Binary: <span class="nw">\(x_j \in \{0, 1\}\).</span></p><p class="part"><b>(c)</b>&nbsp; The best selection is projects 1, 4, and 5: capital <span class="nw">\(5 + 3 + 9 = 17 \le 18\),</span> \(Z = 4 + 3 + 7 = \$14\)M. The next best selections earn $13M (projects 1, 2, 4, or projects 2 and 5). The LP relaxation (each \(0 \le x_j \le 1\)) has optimal value about 15.1, so no selection can earn more than $15.1M; the integer optimum of $14M is below this bound, as it must be.</p><p class="part"><b>(d)</b>&nbsp; <span class="nw">\(x_5 \le x_2\).</span> With this rule, projects 1, 4, 5 are no longer allowed; the best selection becomes projects 2 and 5 (\(8 + 9 = 17\)), still $13M, tied with projects 1, 2, 4.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> Consider \(\max f(x) = 8x - x^4\) for <span class="nw">\(x \ge 0\).</span></p>
+<p class="part">(a)&nbsp; Is \(f\) concave? What does that imply about a point where \(f'(x) = 0\)?</p>
+<p class="part">(b)&nbsp; Starting from the bounds \(\underline{x} = 0\) and <span class="nw">\(\overline{x} = 2\),</span> carry out three iterations of the bisection method.</p>
+<p class="part">(c)&nbsp; Starting from <span class="nw">\(x_0 = 1\),</span> carry out two iterations of Newton&rsquo;s method, and compare with the exact maximizer.</p>
+<p class="part">(d)&nbsp; Classify the model \(\max\, 3x_1 + 2x_2\) s.t. <span class="nw">\(x_1 x_2 \le 8\),</span> <span class="nw">\(x_1 + x_2 \le 6\),</span> \(x_1, x_2 \ge 0\) and integer.</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; \(f'(x) = 8 - 4x^3\) and <span class="nw">\(f''(x) = -12x^2 \le 0\),</span> so \(f\) is concave. A point with \(f'(x) = 0\) is therefore a global maximum: <span class="nw">\(x^* = 2^{1/3} \approx 1.2599\).</span></p><p class="part"><b>(b)</b>&nbsp; Iteration 1: <span class="nw">\(x' = 1\),</span> <span class="nw">\(f'(1) = 4 > 0\),</span> so <span class="nw">\(\underline{x} = 1\).</span> Iteration 2: <span class="nw">\(x' = 1.5\),</span> <span class="nw">\(f'(1.5) = 8 - 13.5 = -5.5 < 0\),</span> so <span class="nw">\(\overline{x} = 1.5\).</span> Iteration 3: <span class="nw">\(x' = 1.25\),</span> <span class="nw">\(f'(1.25) = 8 - 7.8125 = 0.1875 > 0\),</span> so <span class="nw">\(\underline{x} = 1.25\).</span> The maximizer is now known to lie in <span class="nw">\([1.25, 1.5]\).</span></p><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(x_1 = 1 - \frac{f'(1)}{f''(1)} = 1 - \frac{4}{-12} \approx 1.3333\).</span> Then \(f'(1.3333) \approx -1.4815\) and <span class="nw">\(f''(1.3333) \approx -21.333\),</span> so <span class="nw">\(x_2 \approx 1.3333 - 0.0694 = 1.2639\),</span> already within 0.004 of <span class="nw">\(x^* \approx 1.2599\).</span> Newton&rsquo;s method gets much closer than bisection with the same number of iterations.</p><p class="part"><b>(d)</b>&nbsp; The objective is linear, but the constraint \(x_1 x_2 \le 8\) is nonlinear and the variables are integer, so it is an integer nonlinear program (INLP).</p>
+</details>
+</div>
+</div>
+<h2>Quick Check</h2>
+<details><summary>A mixed integer program mixes which two kinds of variables?</summary>
+<p>Integer and continuous variables.</p>
+</details>
+<details><summary>Is the optimal solution of the LP relaxation always the same as the integer optimal solution?</summary>
+<p>No. It may be fractional, and rounding it may be infeasible or far from optimal. For a maximization problem, its value is an upper bound on the integer optimal value.</p>
+</details>
+<details><summary>What does \(x_2 + x_3 \le 1\) model when the variables are binary?</summary>
+<p>Mutually exclusive decisions: at most one of the two can be chosen.</p>
+</details>
+<details><summary>Why is the constraint \(x_j \le M y_j\) needed in a fixed-charge model?</summary>
+<p>It links the activity to its set-up decision: if \(y_j = 0\) the activity must be 0, so any positive \(x_j\) forces \(y_j = 1\) and the set-up cost is paid.</p>
+</details>
+<details><summary>Must the optimal solution of an NLP be at a corner point?</summary>
+<p>No. It can be on the boundary between corners or even inside the feasible region, so methods that search only corner points, like the simplex method, do not apply.</p>
+</details>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 03:27:58 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
