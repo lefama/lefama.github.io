@@ -1,0 +1,53 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../jemdoc.css}
+# jemdoc: addcss{course.css}
+= IE 521: Industrial Systems Optimization I
+Oregon State University, School of Mechanical, Industrial, and Manufacturing Engineering
+
+{{&larr;}} [/teaching.html Back to Teaching]
+
+== Offerings
+- *Winter 2027* --- upcoming
+- [/teaching/ie521/spring2026/index.html *Spring 2026*] --- schedule, grading, project, and exams
+
+== Course Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Level:* graduate
+- *Credits:* 3
+- *Meetings:* two 80-minute lectures per week
+- *Recommended prerequisite:* MTH 341 (Linear Algebra) or equivalent
+- *Software:* Python and Gurobi
+
+== Course Description
+Techniques for analyzing and solving optimization problems in industrial and management systems. Emphasis on mathematical modeling, theory, and computational methods for linear programming and integer programming, together with selected extensions. Topics include formulation of optimization models, geometric and algebraic foundations, duality theory, simplex, sensitivity analysis, and discrete optimization methods, with applications to engineering, logistics, operations, and management systems.
+
+== Learning Outcomes
+Operations research (OR) techniques are widely used to model complex decision problems and identify an optimal or near-optimal solution for implementation. This course focuses on a classical optimization technique, linear programming (LP), to solve decision problems. After taking this course, a successful student will be able to:
+. Formulate linear programming models for industrial systems optimization problems.
+. Point out the geometric and algorithmic foundations of the simplex method.
+. Outline the theory of duality and determine the engineering interpretations of the dual of linear programs.
+. Apply sensitivity analysis to linear programming solutions as parameters change.
+. Recommend applications where linear programming can be used as a solution technique.
+. Differentiate between linear programs and integer programs and apply integer programming modeling tricks.
+. Implement mathematical programming models in optimization software.
+
+== Topics
+- Introduction to linear programming and mathematical preliminaries
+- The geometry of linear programming
+- The simplex method
+- Duality theory
+- Sensitivity analysis
+- Integer programming modeling
+- Implementation in Python with Gurobi; extensions and applications
+
+== Textbook and References
+- *Main text:* R.J. Vanderbei, /Linear Programming: Foundations and Extensions/, 4th edition, Springer, 2014.
+- M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, /Linear Programming and Network Flows/, 4th edition, Wiley, 2010.
+- D. Bertsimas and J.N. Tsitsiklis, /Introduction to Linear Optimization/, Athena Scientific, 1997.
+
+== Course Format
+- *Lectures* are delivered with PDF slides.
+- *Homework:* group work on homework and studying for exams is encouraged.
+- *Project:* students work in teams of 2--3 on a project that is due in parts throughout the term and ends with a final presentation.
+- *Exams:* one midterm and one final.
+- *Optional challenge problems* are offered for students who want to go deeper.

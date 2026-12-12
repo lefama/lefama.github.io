@@ -4,7 +4,7 @@ MEMBER_DOCS= \
 
 # Teaching
 TEACHING_DOCS= \
-	teaching/engr103/index teaching/engr103/spring2026/index teaching/course1/index teaching/course2/index teaching/course3/index
+	teaching/engr103/index teaching/engr103/spring2026/index teaching/ie521/index teaching/ie521/spring2026/index teaching/course1/index teaching/course2/index teaching/course3/index
 
 # Software
 SOFTWARE_DOCS= \

@@ -1,0 +1,42 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+= IE 521: Industrial Systems Optimization I
+Spring 2026 --- Oregon State University
+
+{{&larr;}} [/teaching/ie521/index.html Back to the IE 521 course page]
+
+== Term Information
+- *Instructor:* Dr. Leandro F. Maia
+- *Term:* March 30 -- June 12, 2026
+- *Lectures:* Tuesdays and Thursdays, 10:00 AM -- 11:20 AM, Batcheller Hall 150
+
+== Grading
+- Homework: 20%
+- Project: 25%
+- Midterm: 20%
+- Final exam: 30%
+- Participation: 5%
+
+== Homework, Project, and Exams
+- *Homework:* six assignments, submitted on Canvas. Late assignments are not accepted.
+- *Challenge problems:* some assignments include optional challenge problems. Solving all of them correctly can add up to 1 point to the final course average. Solutions are written in LaTeX, and one or two are presented orally to the instructor.
+- *Project:* teams of 2--3 build the project in parts during the term. Final presentations are on Tuesday, June 2, and Thursday, June 4.
+- *Midterm:* Thursday, April 30, in person.
+- *Final exam:* Tuesday, June 9, in person.
+- For each exam, students may bring one 8.5 x 11 sheet of notes (both sides).
+
+== Schedule
+~~~
+{}{table}{SCHEDULE}
+Weeks | Module | Topic | Reading ||
+1 -- 2 | 1 | Introduction to linear programming and mathematical preliminaries | Vanderbei, Ch. 1 ||
+2 -- 3 | 2 | The geometry of linear programming | Bertsimas and Tsitsiklis, Ch. 2 ||
+3 -- 5 | 3 | Development of the simplex method | Vanderbei, Ch. 2 and 6 ||
+5 | | *Midterm (Thursday, April 30)* | ||
+6 -- 7 | 4 | Python, Gurobi, extensions, and applications | Vanderbei, Ch. 14 and 23 ||
+7 -- 8 | 5 | Duality theory | Vanderbei, Ch. 5 ||
+8 -- 9 | 6 | Sensitivity analysis | Vanderbei, Ch. 7 ||
+10 | | *Project presentations (Tuesday, June 2, and Thursday, June 4)* | ||
+Finals | | *Final exam (Tuesday, June 9)* |
+~~~
