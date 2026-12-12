@@ -1,0 +1,203 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../course.css}
+# jemdoc: addcss{../topic.css}
+= Linear Programming Formulations
+IE 425: Industrial Systems Optimization
+
+{{&larr;}} [/teaching/ie425/index.html Back to IE 425]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>A linear program (LP) is the most widely used kind of mathematical program. This topic reviews the bits of linear algebra the course relies on, then shows how to turn a decision problem described in words into a linear programming model: choosing decision variables, writing the objective and the constraints, checking the assumptions behind linearity, and writing models compactly in abstract notation so that one model fits any data set.</p>
+</div>
+</div>
+~~~
+
+== Linear Algebra You Will Use
+~~~
+{}{raw}
+<p>A <b>vector</b> \(x = (x_1, \ldots, x_n)\) is an ordered list of \(n\) real numbers, and \(\mathbb{R}^n\) is the set of all of them. Vectors are added entry by entry and multiplied by scalars entry by entry. A few ideas come up again and again in optimization:</p>
+<dl class="terms">
+<dt>Linear independence</dt>
+<dd>Vectors \(v_1, \ldots, v_k\) are linearly independent if \(\alpha_1 v_1 + \cdots + \alpha_k v_k = 0\) only when every <span class="nw">\(\alpha_i = 0\).</span> For example, \((1, 2)\) and \((3, 1)\) are independent, but \((1, 2)\) and \((2, 4)\) are not, since <span class="nw">\(2(1, 2) - (2, 4) = 0\).</span> Any \(n + 1\) vectors in \(\mathbb{R}^n\) are dependent.</dd>
+<dt>Inner product</dt>
+<dd><span class="nw">\(a^T x = a_1 x_1 + \cdots + a_n x_n\).</span> For example, <span class="nw">\((3, 2)^T (1, 4) = 3 + 8 = 11\).</span> A linear objective is an inner product, <span class="nw">\(Z = c^T x\),</span> and two vectors are orthogonal when their inner product is 0.</dd>
+<dt>Matrices</dt>
+<dd>An \(m \times n\) matrix \(A\) has \(m\) rows and \(n\) columns. The product \(AB\) exists when the number of columns of \(A\) equals the number of rows of <span class="nw">\(B\);</span> entry \((i, j)\) is the inner product of row \(i\) of \(A\) with column \(j\) of <span class="nw">\(B\).</span> In general <span class="nw">\(AB \ne BA\).</span></dd>
+<dt>Systems of linear constraints</dt>
+<dd>Entry \(i\) of \(Ax\) is the inner product of row \(i\) of \(A\) with <span class="nw">\(x\),</span> so a list of \(m\) linear constraints is written compactly as <span class="nw">\(Ax \le b\).</span> A system \(Ax = b\) can have one solution, none, or infinitely many; it is solved by Gaussian elimination.</dd>
+</dl>
+<p><b>Hyperplanes and half-spaces.</b> For a vector \(a \ne 0\) and a number <span class="nw">\(b\),</span> the set \(\{x : a^T x = b\}\) is a <i>hyperplane</i> (a line in <span class="nw">\(\mathbb{R}^2\),</span> a plane in \(\mathbb{R}^3\)), and \(\{x : a^T x \le b\}\) is a <i>half-space</i>: the hyperplane plus everything on one side of it. Every linear inequality constraint is a half-space, so the feasible region of an LP is an intersection of half-spaces, a <i>polyhedron</i>. To see which side of a line a constraint keeps, test a point not on the line: for <span class="nw">\(3x_1 + 2x_2 \le 18\),</span> the origin gives <span class="nw">\(0 \le 18\),</span> so the origin&rsquo;s side is feasible. The vector \(a = (3, 2)\) points toward larger values of <span class="nw">\(3x_1 + 2x_2\),</span> away from the feasible side.</p>
+~~~
+
+== Parts of a Formulation
+~~~
+{}{raw}
+<p>A <b>formulation</b> (or <b>model</b>) is a mathematical description of an optimization problem that, when solved, meets the goals of the decision maker. It has four parts:</p>
+<dl class="terms">
+<dt>Sets and parameters</dt>
+<dd>The data: products, plants, periods, costs, capacities, demands. Parameters are known numbers, not decisions.</dd>
+<dt>Decision variables</dt>
+<dd>The quantities we choose. Define each one in words, with units and the time period it refers to.</dd>
+<dt>Objective function</dt>
+<dd>The quantity to maximize or minimize, written as a function of the decision variables.</dd>
+<dt>Constraints</dt>
+<dd>The rules, written as equations or inequalities in the decision variables, including the type of each variable (for example, continuous and non-negative).</dd>
+</dl>
+<p>A practical way to build a model:</p>
+<ol class="steps">
+<li>Describe the problem in words: the data, the decisions, the goal, and the rules.</li>
+<li>Choose clear notation for the data (parameters) and the decisions (variables).</li>
+<li>Translate the goal and each rule into mathematics, as functions of the decision variables.</li>
+<li>Add the variable-type constraints, such as non-negativity.</li>
+<li>Add helper variables or constraints when they make the model easier to write, for example an inventory variable that links two time periods.</li>
+</ol>
+<p>The same problem can often be modeled in several correct ways, and some models are much easier to solve than others.</p>
+~~~
+
+== Running Example: Production Planning
+~~~
+{}{raw}
+<p>A company makes two products in batches in three plants. One batch of product 1 uses 1 hour in Plant 1 and 3 hours in Plant 3; one batch of product 2 uses 2 hours in Plant 2 and 2 hours in Plant 3. Each week Plants 1, 2, and 3 have 4, 12, and 18 hours available, and each batch earns $3,000 (product 1) or $5,000 (product 2). The company can sell everything it makes.</p>
+<dl class="terms">
+<dt>Goal</dt>
+<dd>Maximize the total weekly profit.</dd>
+<dt>Decisions</dt>
+<dd><span class="nw">\(x_1\),</span> \(x_2\) = number of batches of products 1 and 2 produced per week.</dd>
+<dt>Rules</dt>
+<dd>The hours used in each plant cannot exceed the hours available; production cannot be negative.</dd>
+</dl>
+\[
+\begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l@{\qquad}l}
+\text{maximize} & Z = & 3x_1 & + & 5x_2 & & & \text{weekly profit (\$1,000s)} \\
+\text{subject to} & & x_1 & & & \le & 4 & \text{Plant 1 hours} \\
+ & & & & 2x_2 & \le & 12 & \text{Plant 2 hours} \\
+ & & 3x_1 & + & 2x_2 & \le & 18 & \text{Plant 3 hours} \\
+ & & x_1, & & x_2 & \ge & 0 & \text{non-negativity}
+\end{array}
+\]
+<p>The optimal plan is <span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> with <span class="nw">\(Z = 36\);</span> the <a href="/teaching/ie425/graphical/index.html">graphical solution method</a> shows how to find it.</p>
+~~~
+
+== Assumptions of Linear Programming
+~~~
+{}{raw}
+<p>A model is a linear program when the objective and every constraint are linear functions of continuous decision variables. This amounts to four assumptions about the real problem:</p>
+<dl class="terms">
+<dt>Proportionality</dt>
+<dd>Each variable contributes in direct proportion to its value: if \(x_2\) doubles, its profit and its use of every resource double. Fixed start-up costs or volume discounts violate it.</dd>
+<dt>Additivity</dt>
+<dd>The objective and each constraint are the sum of the separate contributions of the variables; there are no interaction terms such as <span class="nw">\(x_1 x_2\).</span></dd>
+<dt>Divisibility</dt>
+<dd>Variables may take any real value, including fractions such as <span class="nw">\(x_1 = 1.5\).</span> If they must be whole numbers, the model becomes an integer program.</dd>
+<dt>Certainty</dt>
+<dd>All parameters are known constants. Real data are estimates, so LP is a deterministic technique; sensitivity analysis studies what happens when the data change.</dd>
+</dl>
+~~~
+
+== Worked Example: Production and Inventory over Time
+~~~
+{}{raw}
+<div class="key"><p>A manufacturer must deliver a product over the next 6 months. The demands are 100, 250, 190, 140, 220, and 110 units, and the production cost per unit is $15, $10, $20, $8, $18, and $15 in months 1 to 6. The company may produce more than needed in a month and store the extra units for later months, at $1.50 per unit held at the end of a month. There is no inventory at the start, and none should remain at the end. Find the production schedule with the lowest total cost.</p></div>
+<p><b>In words.</b> The goal is to minimize production plus storage cost. The decisions are how many units to produce each month and how many to hold at the end of each month. The rule is an inventory balance: what we had, plus what we make, minus what we ship, is what we keep.</p>
+<p><b>Variables.</b> \(x_t\) = units produced in month <span class="nw">\(t\),</span> and \(I_t\) = units in inventory at the end of month <span class="nw">\(t\),</span> for <span class="nw">\(t = 1, \ldots, 6\).</span> The inventory variables are helper variables: they make the balance constraints easy to write.</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{minimize} & Z = 15x_1 + 10x_2 + 20x_3 + 8x_4 + 18x_5 + 15x_6 + 1.5\,(I_1 + I_2 + I_3 + I_4 + I_5 + I_6) \\[4pt]
+\text{subject to} & x_1 - I_1 = 100, \quad I_1 + x_2 - I_2 = 250, \quad I_2 + x_3 - I_3 = 190, \\
+ & I_3 + x_4 - I_4 = 140, \quad I_4 + x_5 - I_5 = 220, \quad I_5 + x_6 - I_6 = 110, \\
+ & I_6 = 0, \qquad x_t \ge 0, \; I_t \ge 0 \quad (t = 1, \ldots, 6).
+\end{array}
+\]
+<p>Solving this LP with software gives the schedule: produce 100 units in month 1, 440 in month 2 (for months 2 and 3), and 470 in month 4 (for months 4, 5, and 6), at a total cost of $10,605. Production happens only in the cheap months, and storage is worth paying for because it costs less than the difference in production costs.</p>
+~~~
+
+== Standard Form and Other Forms
+~~~
+{}{raw}
+<p>An LP with \(n\) variables and \(m\) functional constraints is in <b>standard form</b> when it maximizes, all functional constraints are <span class="nw">\(\le\),</span> and all variables are non-negative:</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{maximize} & Z = c_1 x_1 + c_2 x_2 + \cdots + c_n x_n \\
+\text{subject to} & a_{i1} x_1 + a_{i2} x_2 + \cdots + a_{in} x_n \le b_i, \quad i = 1, \ldots, m, \\
+ & x_1, x_2, \ldots, x_n \ge 0,
+\end{array}
+\qquad\text{or, in matrix form,}\qquad
+\max \{\, c^T x : Ax \le b,\; x \ge 0 \,\}.
+\]
+<p>Standard form matters for the simplex method, which starts from it. Other LPs are just as legitimate: they may minimize, have \(\ge\) or \(=\) constraints, or have variables that can be negative. The <a href="/teaching/ie425/simplex/index.html">simplex method</a> topic shows how to convert them.</p>
+~~~
+
+== Abstract Notation
+~~~
+{}{raw}
+<p>If the profits change, a plant gains capacity, or a new product is added, we do not want to rewrite the model. <b>Abstract</b> (or generic) notation uses symbols for the data, so one formulation fits every data set; plugging in numbers gives an <i>instance</i> of the model.</p>
+<dl class="terms">
+<dt>Summation</dt>
+<dd>\(\sum_{j=1}^{n} c_j x_j\) means <span class="nw">\(c_1 x_1 + c_2 x_2 + \cdots + c_n x_n\):</span> the index \(j\) runs from the value below the sign to the value above it.</dd>
+<dt>For all</dt>
+<dd>\(\sum_{j=1}^{n} a_{ij} x_j \le b_i \;\; \forall i \in \{1, \ldots, m\}\) writes one constraint for each value of <span class="nw">\(i\),</span> so this single line stands for \(m\) constraints.</dd>
+</dl>
+<p>For \(n\) products and \(m\) plants, with profit \(p_j\) per batch of product <span class="nw">\(j\),</span> \(b_i\) hours available in plant <span class="nw">\(i\),</span> and \(a_{ij}\) hours per batch of product \(j\) in plant <span class="nw">\(i\),</span> the running example becomes</p>
+\[
+\max \; Z = \sum_{j=1}^{n} p_j x_j \quad \text{subject to} \quad \sum_{j=1}^{n} a_{ij} x_j \le b_i \;\; (i = 1, \ldots, m), \qquad x_j \ge 0 \;\; (j = 1, \ldots, n).
+\]
+<p>Likewise, with demand <span class="nw">\(d_t\),</span> production cost <span class="nw">\(c_t\),</span> and holding cost \(h_t\) in month \(t\) of a horizon of \(T\) months, the production and inventory model is</p>
+\[
+\min \; Z = \sum_{t=1}^{T} \left( c_t x_t + h_t I_t \right) \quad \text{subject to} \quad I_{t-1} + x_t - I_t = d_t \;\; (t = 1, \ldots, T), \quad I_0 = I_T = 0, \quad x_t, I_t \ge 0.
+\]
+<p>Double sums work the same way: \(\sum_{i=1}^{3} \sum_{j=1}^{2} x_{ij}\) adds the 6 variables <span class="nw">\(x_{11}, x_{12}, x_{21}, x_{22}, x_{31}, x_{32}\).</span></p>
+~~~
+
+== Practice Problems
+~~~
+{}{raw}
+<p>Try each problem on your own first, then open the answer to check your work.</p>
+<div class="pp-row">
+<div class="pp-col">
+<p class="prob"><b>Problem 1.</b> A furniture shop makes tables, chairs, and bookcases. A table needs 4 hours of carpentry and 2 hours of finishing, a chair needs 2 and 1, and a bookcase needs 3 and 3. Each week there are 240 carpentry hours and 120 finishing hours. The profits are $70 per table, $30 per chair, and $50 per bookcase. Tables are sold with chairs, so at least two chairs must be made for every table, and the market can absorb at most 20 bookcases per week.</p>
+<p class="part">(a)&nbsp; Define the decision variables.</p>
+<p class="part">(b)&nbsp; Write the objective function.</p>
+<p class="part">(c)&nbsp; Write the constraints.</p>
+<p class="part">(d)&nbsp; Is the plan of 20 tables, 40 chairs, and no bookcases feasible? What profit does it earn?</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; <span class="nw">\(x_1\),</span> <span class="nw">\(x_2\),</span> \(x_3\) = number of tables, chairs, and bookcases made per week.</p><p class="part"><b>(b)</b>&nbsp; Maximize the weekly profit <span class="nw">\(Z = 70x_1 + 30x_2 + 50x_3\).</span></p><p class="part"><b>(c)</b>&nbsp; Carpentry: <span class="nw">\(4x_1 + 2x_2 + 3x_3 \le 240\).</span> Finishing: <span class="nw">\(2x_1 + x_2 + 3x_3 \le 120\).</span> Chairs per table: <span class="nw">\(x_2 \ge 2x_1\),</span> or <span class="nw">\(2x_1 - x_2 \le 0\).</span> Market: <span class="nw">\(x_3 \le 20\).</span> Non-negativity: <span class="nw">\(x_1, x_2, x_3 \ge 0\).</span></p><p class="part"><b>(d)</b>&nbsp; Yes. Carpentry uses \(4(20) + 2(40) = 160 \le 240\) hours, finishing uses \(2(20) + 40 = 80 \le 120\) hours, <span class="nw">\(40 \ge 2(20)\),</span> and no bookcases are made. The profit is <span class="nw">\(70(20) + 30(40) = \$2{,}600\).</span> It is feasible but not optimal: solving the LP gives 30 tables, 60 chairs, and no bookcases, for \$3,900, which uses all carpentry and finishing hours.</p>
+</details>
+</div>
+<div class="pp-col">
+<p class="prob"><b>Problem 2.</b> A company ships a product from \(m\) plants to \(n\) customers. Plant \(i\) can supply at most \(s_i\) units, customer \(j\) needs exactly \(d_j\) units, and shipping one unit from plant \(i\) to customer \(j\) costs <span class="nw">\(c_{ij}\).</span></p>
+<p class="part">(a)&nbsp; Define the decision variables.</p>
+<p class="part">(b)&nbsp; Write the model in abstract notation.</p>
+<p class="part">(c)&nbsp; With 3 plants and 4 customers, how many decision variables and how many functional constraints does the model have?</p>
+<p class="part">(d)&nbsp; Write out the constraint for customer 2 in that instance.</p>
+<details><summary>Show answer</summary>
+<p class="part"><b>(a)</b>&nbsp; \(x_{ij}\) = units shipped from plant \(i\) to customer <span class="nw">\(j\),</span> for \(i = 1, \ldots, m\) and <span class="nw">\(j = 1, \ldots, n\).</span></p><p class="part"><b>(b)</b>&nbsp; \[\begin{aligned} \min\; & Z = \sum_{i=1}^{m} \sum_{j=1}^{n} c_{ij} x_{ij} \\ \text{s.t.}\; & \sum_{j=1}^{n} x_{ij} \le s_i, \quad i = 1, \ldots, m, \\ & \sum_{i=1}^{m} x_{ij} = d_j, \quad j = 1, \ldots, n, \\ & x_{ij} \ge 0 \;\; \forall i, j. \end{aligned}\]</p><p class="part"><b>(c)</b>&nbsp; There are \(3 \times 4 = 12\) variables and \(3 + 4 = 7\) functional constraints (3 supply and 4 demand), plus the 12 non-negativity constraints.</p><p class="part"><b>(d)</b>&nbsp; <span class="nw">\(x_{12} + x_{22} + x_{32} = d_2\):</span> the units arriving at customer 2 from the three plants add up to its demand.</p>
+</details>
+</div>
+</div>
+~~~
+
+== Quick Check
+~~~
+{}{raw}
+<details><summary>In an LP, are the decision variables always non-negative?</summary>
+<p>No. They are always continuous (divisibility), but a variable can be unrestricted in sign. Non-negativity is a constraint we add when it makes sense.</p>
+</details>
+<details><summary>Are the constraints of an LP always linear?</summary>
+<p>Yes. Every constraint, like the objective, is a linear function of the decision variables. A nonlinear constraint makes the model a nonlinear program.</p>
+</details>
+<details><summary>Which kind of constraint does standard form use?</summary>
+<p>\(\le\) constraints, together with a maximization objective and non-negative variables. Other forms can be converted to standard form.</p>
+</details>
+<details><summary>Which assumption fails if each product has a fixed set-up cost?</summary>
+<p>Proportionality: the cost of the first unit is no longer the same as the cost of each additional unit. Fixed charges are modeled with binary variables in an integer program.</p>
+</details>
+<details><summary>What does it mean that a model in abstract notation is data independent?</summary>
+<p>The model uses symbols for the data, so the same formulation works for any data set; substituting numbers gives an instance-based model.</p>
+</details>
+~~~
