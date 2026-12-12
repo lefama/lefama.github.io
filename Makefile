@@ -16,7 +16,8 @@ RESEARCH_DOCS= \
 
 # Math Olympiad problems
 OLYMPIAD_DOCS= \
-	matholympiad/algebra1/index
+	matholympiad/algebra1/index \
+	matholympiad/geometry1/index
 
 # All Jemdoc files
 DOCS=index teaching members research service matholympiad publications software news talks contacts $(TEACHING_DOCS) $(MEMBER_DOCS) $(RESEARCH_DOCS) $(SOFTWARE_DOCS) $(OLYMPIAD_DOCS)
