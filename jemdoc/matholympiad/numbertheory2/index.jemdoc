@@ -10,6 +10,14 @@ IMO Shortlist
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <style>
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+details.sol { margin: 0.9em 0 0.4em 0; }
+details.sol > summary { display: inline-block; cursor: pointer; list-style: none; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; user-select: none; }
+details.sol > summary::-webkit-details-marker { display: none; }
+details.sol > summary:hover { background: #e6edf8; }
+details.sol > summary .so { display: none; }
+details.sol[open] > summary .sc { display: none; }
+details.sol[open] > summary .so { display: inline; }
+details.sol[open] > summary { margin-bottom: 0.9em; }
 </style>
 <div class="infoblock">
 <div class="blocktitle">Problem</div>
@@ -20,9 +28,9 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 </div>
 ~~~
 
-== Solution
 ~~~
 {}{raw}
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
 <h3>(a)</h3>
 <p>Write \(n = 2^a b\) with \(b\) odd, and suppose that \(b \ge 3\). Then \(2^b - 1 \equiv -1 \pmod 4\), so \(2^b - 1\) has a prime divisor \(p \equiv -1 \pmod 4\) (a product of primes that are all \(\equiv 1 \pmod 4\) would itself be \(\equiv 1 \pmod 4\)). Since \(b \mid n\), we have \(2^b - 1 \mid 2^n - 1\), and so</p>
 \[
@@ -88,4 +96,5 @@ m_{a+1} \equiv n_{p_i} \pmod{p_i^{k_i}}, \quad 1 \le i \le r.
 f(x_k + t\,p^k) \equiv f(x_k) + t\,p^k f'(x_k) \pmod{p^{k+1}} ,
 \]
 <p>and because \(f'(x_k) \equiv f'(x_1) \not\equiv 0 \pmod p\), we can choose \(t\) so that \(\frac{f(x_k)}{p^k} + t\,f'(x_k) \equiv 0 \pmod p\). Then \(f(x_{k+1}) \equiv 0 \pmod{p^{k+1}}\). In part (b) we apply this to \(f(x) = x^2 + 9\), for which \(f'(n_p) = 2n_p\) is not divisible by \(p\).</p>
+</details>
 ~~~

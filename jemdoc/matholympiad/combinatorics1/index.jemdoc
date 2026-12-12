@@ -24,6 +24,14 @@ p.geo-cap { text-align: center; font-size: 92%; color: #444; margin-bottom: 1.2e
 .geo-fig .gv { fill: #224b8d; stroke: none; }
 p.cond { margin: 0.2em 0 0.5em 1.6em; }
 .geo-fig .gcap { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 14px; color: #444; }
+details.sol { margin: 0.9em 0 0.4em 0; }
+details.sol > summary { display: inline-block; cursor: pointer; list-style: none; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; user-select: none; }
+details.sol > summary::-webkit-details-marker { display: none; }
+details.sol > summary:hover { background: #e6edf8; }
+details.sol > summary .so { display: none; }
+details.sol[open] > summary .sc { display: none; }
+details.sol[open] > summary .so { display: inline; }
+details.sol[open] > summary { margin-bottom: 0.9em; }
 </style>
 <div class="infoblock">
 <div class="blocktitle">Problem</div>
@@ -37,9 +45,9 @@ p.cond { margin: 0.2em 0 0.5em 1.6em; }
 </div>
 ~~~
 
-== Solution
 ~~~
 {}{raw}
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
 <p>Build a graph \(G\) with one vertex inside each small triangle and one extra vertex outside the large triangle. For each segment of the triangulation whose endpoints have different colors, join the two vertices of \(G\) that lie in the regions on either side of that segment. (This graph is a subgraph of the dual graph of the triangulation.)</p>
 <p>We have to prove that some vertex of \(G\) inside the large triangle has degree \(3\). First, notice that no such vertex has degree \(1\): the degree of the vertex inside a small triangle is the number of sides of that triangle whose endpoints have different colors, which is \(0\) if the triangle uses one color, \(2\) if it uses exactly two colors, and \(3\) if it uses all three (Figure&nbsp;1).</p>
 <div class="geo-wrap"><div class="geo-fig" id="geo-figc1" style="width:708px;height:234px"><svg width="708" height="234" viewBox="0 0 708 234" role="img" aria-label="Figure 1"><polygon points="119,34 39,170 199,170"/><circle cx="119" cy="124.7" r="3.2" class="gv"/><polygon points="354,34 274,170 434,170"/><line x1="354" y1="124.7" x2="420.1" y2="87.2" class="ge"/><line x1="354" y1="124.7" x2="354" y2="200" class="ge"/><circle cx="354" cy="124.7" r="3.2" class="gv"/><polygon points="589,34 509,170 669,170"/><line x1="589" y1="124.7" x2="522.9" y2="87.2" class="ge"/><line x1="589" y1="124.7" x2="655.1" y2="87.2" class="ge"/><line x1="589" y1="124.7" x2="589" y2="200" class="ge"/><circle cx="589" cy="124.7" r="3.2" class="gv"/></svg>
@@ -60,4 +68,5 @@ p.cond { margin: 0.2em 0 0.5em 1.6em; }
 <p>So the problem is equivalent to showing that some vertex of \(G\) inside the large triangle has odd degree. Since the sum of the degrees of all the vertices of \(G\) is even (it is twice the number of edges), it suffices to show that the degree of the outer vertex is odd.</p>
 <p>The outer vertex is joined to \(G\) once for each segment on the boundary of the large triangle whose endpoints have different colors. Along the side from \(V_1\) to \(V_2\), only the colors \(1\) and \(2\) appear, starting with \(1\) and ending with \(2\), so the color changes an odd number of times. The same happens on the sides \(V_2V_3\) and \(V_1V_3\), and the sum of three odd numbers is odd.</p>
 <p>Hence the outer vertex has odd degree, so some vertex inside the large triangle also has odd degree. That vertex must have degree \(3\), and its small triangle has three different colors. \(\blacksquare\)</p>
+</details>
 ~~~
