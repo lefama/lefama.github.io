@@ -30,10 +30,11 @@ Students successfully completing this course should be able to:
 . Apply sensitivity analysis to deal with uncertainty in linear programs, and identify different techniques that can be used to solve optimization problems under uncertainty.
 
 == Topics
+Linked topics have a study page with a summary, worked examples, and practice problems.
 - Introduction to operations research
 - Mathematical programming formulations: linear, integer, and nonlinear programming
 - Computer solution of mathematical programs
-- Graphical solution method for linear programs
+- [/teaching/ie425/graphical/index.html Graphical solution method for linear programs]
 - The simplex method
 - Sensitivity analysis and linear programming under uncertainty
 - Network optimization algorithms
