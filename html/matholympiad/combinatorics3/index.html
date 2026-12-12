@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../jemdoc.css" type="text/css" />
+<title>Combinatorics: Problem 3</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Combinatorics: Problem 3</h1>
+<div id="subtitle">Romanian District Olympiad</div>
+</div>
+<p>&larr; <a href="/matholympiad.html">Back to Math Olympiad</a></p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+p.cond { margin: 0.2em 0 0.5em 1.6em; }
+</style>
+<div class="infoblock">
+<div class="blocktitle">Problem</div>
+<div class="blockcontent">
+<p>For each positive integer \(n\), let \(f(n)\) be the smallest number of elements of a set \(S\) of positive integers such that:</p>
+<p class="cond">(i)&nbsp; \(1 \in S\) and \(n \in S\);</p>
+<p class="cond">(ii)&nbsp; every element of \(S\) other than \(1\) is the sum of two (not necessarily distinct) elements of \(S\).</p>
+<p>Prove that:</p>
+<p class="cond">(a)&nbsp; \(f(n) \ge \lfloor \log_2 n \rfloor + 1\);</p>
+<p class="cond">(b)&nbsp; \(f(n) = f(n+1)\) for infinitely many \(n\).</p>
+</div>
+</div>
+<h2>Solution</h2>
+<h3>(a)</h3>
+<p>We use induction on \(n\). For example, \(f(1) = 1\), \(f(2) = 2\), \(f(3) = 3\), \(f(4) = 3\), and \(f(5) = 4\); in particular, the inequality holds for \(n = 1\). Suppose that it holds for \(1, 2, \ldots, n\), and consider \(f(n+1)\).</p>
+<p>Let \(S = \{x_1 &lt; x_2 &lt; \cdots &lt; x_k\}\) be a set satisfying (i) and (ii) for \(n + 1\), with \(k = f(n+1)\). Then \(x_1 = 1\) and \(x_k = n + 1\). Since all elements are positive, each element of \(S\) other than \(1\) is the sum of two elements of \(S\) that are smaller than it. In particular, \(n + 1 = x_i + x_j \le 2x_{k-1}\), so</p>
+\[
+x_{k-1} \ge \frac{n+1}{2} \quad\Longrightarrow\quad x_{k-1} \ge \left\lceil \frac{n+1}{2} \right\rceil .
+\]
+<p>Also, the set \(S' = \{x_1 &lt; \cdots &lt; x_{k-1}\}\) satisfies</p>
+<p class="cond">(i)&nbsp; \(1 \in S'\) and \(x_{k-1} \in S'\);</p>
+<p class="cond">(ii)&nbsp; every element of \(S'\) other than \(1\) is the sum of two elements of \(S'\), because the two summands are smaller than it.</p>
+<p>Since \(x_{k-1} \le n\), the definition of \(f\) and the induction hypothesis give</p>
+\[
+k - 1 \;\ge\; f(x_{k-1}) \;\ge\; \lfloor \log_2 x_{k-1} \rfloor + 1 \;\ge\; \left\lfloor \log_2 \left\lceil \tfrac{n+1}{2} \right\rceil \right\rfloor + 1 .
+\]
+<p>Therefore</p>
+\[
+f(n+1) = k \;\ge\; \left\lfloor \log_2 \left\lceil \tfrac{n+1}{2} \right\rceil \right\rfloor + 2
+\;\ge\; \left\lfloor \log_2 \tfrac{n+1}{2} \right\rfloor + 2
+= \left\lfloor \log_2 (n+1) - 1 \right\rfloor + 2
+= \lfloor \log_2 (n+1) \rfloor + 1 ,
+\]
+<p>which completes the induction.</p>
+
+<h3>(b)</h3>
+<p>We show that \(f(2^k + 1) = f(2^k + 2) = k + 2\) for every \(k \ge 1\).</p>
+<p>First, the set \(S = \{1, 2, 2^2, \ldots, 2^k\}\) satisfies (i) and (ii) for \(n = 2^k\), so \(f(2^k) \le k + 1\), and by (a), \(f(2^k) = k + 1\). Also by (a), \(f(2^k + 1) \ge k + 1\) and \(f(2^k + 2) \ge k + 1\).</p>
+<p>Now observe the following. If \(S = \{x_1 &lt; x_2 &lt; \cdots &lt; x_j\}\) satisfies (ii) with \(x_1 = 1\), then each element is the sum of two smaller elements, so</p>
+\[
+x_2 = 2x_1 = 2, \qquad x_3 \le 2x_2 = 4, \qquad x_4 \le 2x_3 \le 8, \qquad \ldots, \qquad x_j \le 2^{j-1} .
+\]
+<p>So if \(S = \{x_1, x_2, \ldots, x_{k+1}\}\) has \(k + 1\) elements, then \(x_{k+1} \le 2^k\), and \(S\) cannot contain \(2^k + 1\) or \(2^k + 2\). Hence</p>
+\[
+f(2^k + 1) \ge k + 2 \qquad\text{and}\qquad f(2^k + 2) \ge k + 2 .
+\]
+<p>Finally, the sets</p>
+\[
+\lbrace 2^0, 2^1, \ldots, 2^k, 2^k + 1 \rbrace \qquad\text{and}\qquad \lbrace 2^0, 2^1, \ldots, 2^k, 2^k + 2 \rbrace
+\]
+<p>satisfy (i) and (ii) for \(n = 2^k + 1\) and \(n = 2^k + 2\), respectively, and both have \(k + 2\) elements. Therefore \(f(2^k + 1) = f(2^k + 2) = k + 2\), so \(f(n) = f(n+1)\) for \(n = 2^k + 1\), \(k = 1, 2, 3, \ldots\) \(\blacksquare\)</p>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 00:46:50 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>

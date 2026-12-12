@@ -1,0 +1,56 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../jemdoc.css}
+= Combinatorics: Problem 2
+A classical binomial identity
+
+{{&larr;}} [/matholympiad.html Back to Math Olympiad]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+</style>
+<div class="infoblock">
+<div class="blocktitle">Problem</div>
+<div class="blockcontent">
+<p>Let \(m\), \(n\), and \(k\) be nonnegative integers. Show that</p>
+\[
+\sum_{i=0}^{n} (-1)^i \binom{n}{i} \binom{m+n-i}{k-i} =
+\begin{cases}
+\dbinom{m}{k}, & \text{if } m \ge k, \\[6pt]
+0, & \text{if } m < k,
+\end{cases}
+\]
+<p>where \(\binom{a}{b} = 0\) when \(b < 0\).</p>
+</div>
+</div>
+~~~
+
+== Solution
+~~~
+{}{raw}
+<p>We will consider \(Z = X \cup Y\), where \(X = \{x_1, \ldots, x_n\}\) is a set of \(n\) blue points and \(Y\) is a set of \(m\) red points, and count in two ways the \(k\)-element subsets of \(Z\) that contain only red points.</p>
+<p>On one hand, such a subset is a choice of \(k\) of the \(m\) red points, so there are \(\binom{m}{k}\) of them if \(m \ge k\); if \(m &lt; k\), there are no \(k\)-element subsets containing only red points.</p>
+<p>On the other hand, this number equals the number of \(k\)-element subsets of \(Z\) minus the number of those that contain some blue point. For \(1 \le i \le n\), let \(A_i\) be the family of subsets \(K \subseteq Z\) such that \(|K| = k\) and \(x_i \in K\). Then the number of \(k\)-element subsets of \(Z\) that contain only red points is</p>
+\[
+\underbrace{\binom{m+n}{k}}_{\text{all $k$-subsets of $Z$}} - \; |A_1 \cup A_2 \cup \cdots \cup A_n| .
+\]
+<p>By the inclusion&ndash;exclusion principle,</p>
+\[
+|A_1 \cup A_2 \cup \cdots \cup A_n|
+= \sum_{i=1}^{n} (-1)^{i+1} \sum_{\{l_1, \ldots, l_i\} \subseteq \{1, \ldots, n\}} |A_{l_1} \cap A_{l_2} \cap \cdots \cap A_{l_i}| .
+\]
+<p>A set in \(A_{l_1} \cap \cdots \cap A_{l_i}\) contains the \(i\) points \(x_{l_1}, \ldots, x_{l_i}\), and its other \(k - i\) elements can be any of the remaining \(m + n - i\) points of \(Z\). Hence</p>
+\[
+|A_{l_1} \cap \cdots \cap A_{l_i}| = \binom{m+n-i}{k-i}
+\quad\Longrightarrow\quad
+|A_1 \cup A_2 \cup \cdots \cup A_n| = \sum_{i=1}^{n} (-1)^{i+1} \binom{n}{i} \binom{m+n-i}{k-i} .
+\]
+<p>Therefore the number of \(k\)-element subsets of \(Z\) that contain only red points is</p>
+\[
+\binom{m+n}{k} - \sum_{i=1}^{n} (-1)^{i+1} \binom{n}{i} \binom{m+n-i}{k-i}
+= \sum_{i=0}^{n} (-1)^i \binom{n}{i} \binom{m+n-i}{k-i} ,
+\]
+<p>and comparing with the first count gives the identity. \(\blacksquare\)</p>
+~~~

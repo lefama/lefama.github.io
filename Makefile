@@ -19,7 +19,10 @@ OLYMPIAD_DOCS= \
 	matholympiad/algebra1/index \
 	matholympiad/geometry1/index \
 	matholympiad/numbertheory1/index \
-	matholympiad/numbertheory2/index
+	matholympiad/numbertheory2/index \
+	matholympiad/combinatorics1/index \
+	matholympiad/combinatorics2/index \
+	matholympiad/combinatorics3/index
 
 # All Jemdoc files
 DOCS=index teaching members research service matholympiad publications software news talks contacts $(TEACHING_DOCS) $(MEMBER_DOCS) $(RESEARCH_DOCS) $(SOFTWARE_DOCS) $(OLYMPIAD_DOCS)
