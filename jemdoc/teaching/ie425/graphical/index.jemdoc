@@ -543,7 +543,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p>No. A linear program has no optimal solution when it is infeasible (no feasible solutions) or unbounded (the objective improves without limit).</p>
 </details>
 <details><summary>With \(n\) decision variables, how many constraint boundaries meet at a corner point?</summary>
-<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraint boundaries are binding at a corner point.</p>
+<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraints are binding at a corner point.</p>
 </details>
 ~~~
 
