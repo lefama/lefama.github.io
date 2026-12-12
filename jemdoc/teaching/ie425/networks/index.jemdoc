@@ -45,207 +45,139 @@ IE 425: Industrial Systems Optimization
 \min\; Z = \sum_{(i,j)} c_{ij} x_{ij} \quad \text{s.t.} \quad \sum_{j} x_{ij} - \sum_{j} x_{ji} = b_i \;\; \text{for each node } i, \qquad 0 \le x_{ij} \le u_{ij} \;\; \text{for each arc},
 \]
 <p>where \(x_{ij}\) is the flow on arc <span class="nw">\((i, j)\).</span> Each <b>flow-balance</b> constraint says that flow out minus flow in equals the net supply of the node. A feasible solution needs total supply equal to total demand (\(\sum_i b_i = 0\)); a dummy node can absorb any excess. When all \(b_i\) and \(u_{ij}\) are integers, the problem has an optimal solution with integer flows, even though it is solved as an LP.</p>
-<p><b>Example.</b> In the network of Figure 1, plants A and B supply 50 and 40 units, customers D and E need 30 and 60, and C is a transshipment point. Try to find a cheap shipping plan yourself: type a flow for each arc in the model below the figure, and the page checks every constraint and adds up the cost as you go.</p>
+<p><b>Example.</b> Figure 1 shows a distribution network: plants A and B supply 50 and 40 units, customers D and E need 30 and 60, and C is a transshipment point. Its model is below the network. Click each node to see which constraint it gives, and click an arc to see its variable.</p>
 <style>
 .mcf { margin: 0.8em 0 0.2em 0; width: 0; min-width: 100%; }
 .mcf-top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6em 26px; }
 .mcf-net { flex: none; max-width: 100%; overflow-x: auto; }
 .mcf-net svg { display: block; overflow: visible; }
 .mcf-side { flex: 1 1 260px; max-width: 340px; }
-.mcf-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.45em; }
-.mcf button { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
-.mcf button:hover { background: #f0f4fa; }
-.mcf button.go { background: #224b8d; border-color: #224b8d; color: #fff; }
-.mcf button.go:hover { background: #1b3d73; }
-p.mcf-status { margin: 0; padding: 0.45em 0.7em; min-height: 9.5em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; box-sizing: border-box; }
+p.mcf-status { margin: 0; padding: 0.45em 0.7em; min-height: 8.5em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; box-sizing: border-box; }
 .mcf .tw { margin: 0.8em 0 0 0; }
 table.mcf-lp { border: none; border-collapse: collapse; margin: 0 auto; }
-table.mcf-lp th, table.mcf-lp td { border: none; padding: 2px 4px; text-align: center; white-space: nowrap; }
-table.mcf-lp th.v { color: #224b8d; cursor: pointer; padding-bottom: 0; }
-table.mcf-lp th.nowh { color: #527bbd; font-weight: normal; font-size: 90%; padding-left: 12px; }
-table.mcf-lp td.lab { text-align: right; color: #444; padding-right: 10px; font-size: 92%; }
+table.mcf-lp td { border: none; padding: 2px 4px; text-align: center; white-space: nowrap; }
+table.mcf-lp td.lab { text-align: right; color: #555; padding-right: 10px; font-size: 92%; }
 table.mcf-lp td.lab[data-n] { cursor: pointer; }
+table.mcf-lp td.lab[data-n]:hover { color: #224b8d; text-decoration: underline; }
+table.mcf-lp td.t[data-a]:not(:empty) { cursor: pointer; }
 table.mcf-lp td.o { padding: 2px 1px; }
-table.mcf-lp tr.inp td { padding-bottom: 6px; border-bottom: 1px solid #ccd5e3; }
-table.mcf-lp tr.obj td { padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid #e3e8f0; }
+table.mcf-lp tr.obj td { padding-bottom: 6px; border-bottom: 1px solid #e3e8f0; }
+table.mcf-lp tr.obj + tr td { padding-top: 6px; }
 table.mcf-lp tr.capr td { padding-top: 6px; border-top: 1px solid #e3e8f0; }
-table.mcf-lp input { width: 3.6em; font: inherit; font-size: 92%; text-align: right; padding: 1px 3px; border: 1px solid #9fb3d6; border-radius: 3px; }
-table.mcf-lp td.now { text-align: left; padding-left: 12px; min-width: 4.5em; }
-table.mcf-lp .ok { color: #2f7a2f; }
-table.mcf-lp .bad { color: #c8462b; }
-table.mcf-lp td.cap.bad { background: #fbe3dc; }
 table.mcf-lp .col { background: #eef3fa; }
 table.mcf-lp tr.sel td { background: #fff7e3; }
 table.mcf-lp td.hp, table.mcf-lp tr.sel td.hp { background: #d9eed9; }
 table.mcf-lp td.hn, table.mcf-lp tr.sel td.hn { background: #fbe0c8; }
-@media (max-width: 900px) { table.mcf-lp th, table.mcf-lp td { padding-left: 2px; padding-right: 2px; } table.mcf-lp input { width: 3em; } table.mcf-lp td.now { padding-left: 6px; min-width: 3.5em; } table.mcf-lp td.lab { padding-right: 5px; } }
+table.mcf-lp td.hc, table.mcf-lp td.col.hc { background: #dbe5f2; }
+@media (max-width: 900px) { table.mcf-lp td { padding-left: 2px; padding-right: 2px; } table.mcf-lp td.lab { padding-right: 5px; } }
 p.mcf-note { text-align: center; font-size: 88%; color: #555; margin: 0.3em 0 0 0; }
 .mcf .net .arc { cursor: pointer; outline: none; }
 .mcf .net .arc .hit { stroke: transparent; stroke-width: 14; fill: none; }
-.mcf .net .arc .ln { fill: none; }
-.mcf .net .arc.fl .ln { stroke: #2f6bc0; }
-.mcf .net .arc.over .ln { stroke: #c8462b; }
-.mcf .net .arc.out .ln { stroke: #2f8a2f; }
-.mcf .net .arc.in .ln { stroke: #d9822b; }
-.mcf .net .arc.sel .ln { stroke: #224b8d; }
-.mcf .net .arc:focus-visible .ln { stroke: #224b8d; }
-.mcf .net .fb rect { fill: #fff; stroke: #2f6bc0; stroke-width: 1.3; }
-.mcf .net .fb text { font-size: 12px; font-weight: bold; fill: #2f6bc0; }
-.mcf .net .arc.over .fb rect { stroke: #c8462b; }
-.mcf .net .arc.over .fb text { fill: #c8462b; }
-.mcf .net .fb.off { display: none; }
+.mcf .net .arc .ln { fill: none; stroke: #444; stroke-width: 1.4; }
+.mcf .net .arc.out .ln { stroke: #2f8a2f; stroke-width: 2.8; }
+.mcf .net .arc.in .ln { stroke: #d9822b; stroke-width: 2.8; }
+.mcf .net .arc.sel .ln { stroke: #224b8d; stroke-width: 3.6; }
+.mcf .net .arc:hover .ln, .mcf .net .arc:focus-visible .ln { stroke-width: 2.6; }
 .mcf .net .nd { cursor: pointer; outline: none; }
-.mcf .net .nd circle.c { stroke: #888; stroke-width: 1.6; stroke-dasharray: 4 3; }
-.mcf .net .nd.ok circle.c { stroke: #2f8a2f; stroke-width: 3; stroke-dasharray: none; }
-.mcf .net .nd circle.halo { fill: none; stroke: none; stroke-width: 2.2; }
+.mcf .net .nd circle.halo { fill: none; stroke: none; stroke-width: 2.4; }
+.mcf .net .nd:hover circle.halo, .mcf .net .nd:focus-visible circle.halo { stroke: #9fb3d6; }
 .mcf .net .nd.hs circle.halo { stroke: #224b8d; }
 .mcf .net .nd.ht circle.halo { stroke: #2f8a2f; }
 .mcf .net .nd.hh circle.halo { stroke: #d9822b; }
-.mcf .net .nd:focus-visible circle.halo { stroke: #224b8d; }
-.mcf .net path.mk { stroke: none; }
 </style>
 <div class="mcf" id="mcf">
 <div class="mcf-top">
-<div class="mcf-net"><svg width="440" height="240" viewBox="0 0 440 240" class="net" role="img" aria-label="Distribution network for the minimum cost flow example"><defs><marker id="mcf-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#444"/></marker><marker id="mcf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#2f6bc0"/></marker><marker id="mcf-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#c8462b"/></marker><marker id="mcf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#2f8a2f"/></marker><marker id="mcf-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#d9822b"/></marker><marker id="mcf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="mk" fill="#224b8d"/></marker></defs><g class="arc" data-a="AB" tabindex="0" role="button" aria-label="Arc A to B"><path d="M70.0,70.0 L70.0,188.0" class="hit"/><path d="M70.0,70.0 L70.0,188.0" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="70.0" data-y="148.0"><rect x="58.0" y="139.0" width="24" height="18" rx="4"/><text x="70.0" y="148.0">0</text></g></g><g class="arc" data-a="AC" tabindex="0" role="button" aria-label="Arc A to C"><path d="M83.3,61.9 L199.9,122.2" class="hit"/><path d="M83.3,61.9 L199.9,122.2" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="159.9" data-y="101.5"><rect x="147.9" y="92.5" width="24" height="18" rx="4"/><text x="159.9" y="101.5">0</text></g></g><g class="arc" data-a="AD" tabindex="0" role="button" aria-label="Arc A to D"><path d="M85.0,55.0 L343.0,55.0" class="hit"/><path d="M85.0,55.0 L343.0,55.0" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="249.8" data-y="55.0"><rect x="237.8" y="46.0" width="24" height="18" rx="4"/><text x="249.8" y="55.0">0</text></g></g><g class="arc" data-a="BC" tabindex="0" role="button" aria-label="Arc B to C"><path d="M83.3,198.1 L199.9,137.8" class="hit"/><path d="M83.3,198.1 L199.9,137.8" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="159.9" data-y="158.5"><rect x="147.9" y="149.5" width="24" height="18" rx="4"/><text x="159.9" y="158.5">0</text></g></g><g class="arc" data-a="CE" tabindex="0" role="button" aria-label="Arc C to E"><path d="M228.3,136.9 L344.9,197.2" class="hit"/><path d="M228.3,136.9 L344.9,197.2" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="304.9" data-y="176.5"><rect x="292.9" y="167.5" width="24" height="18" rx="4"/><text x="304.9" y="176.5">0</text></g></g><g class="arc" data-a="DE" tabindex="0" role="button" aria-label="Arc D to E"><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="hit"/><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="348.0" data-y="153.3"><rect x="336.0" y="144.3" width="24" height="18" rx="4"/><text x="348.0" y="153.3">0</text></g></g><g class="arc" data-a="ED" tabindex="0" role="button" aria-label="Arc E to D"><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="hit"/><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="ln" marker-end="url(#mcf-k)"/><g class="fb off" data-x="372.0" data-y="106.7"><rect x="360.0" y="97.7" width="24" height="18" rx="4"/><text x="372.0" y="106.7">0</text></g></g><g class="nd" data-n="A" tabindex="0" role="button" aria-label="Node A"><circle cx="70" cy="55" r="20" class="halo"/><circle cx="70" cy="55" r="15" class="c s"/><text x="70" y="55">A</text></g><g class="nd" data-n="B" tabindex="0" role="button" aria-label="Node B"><circle cx="70" cy="205" r="20" class="halo"/><circle cx="70" cy="205" r="15" class="c s"/><text x="70" y="205">B</text></g><g class="nd" data-n="C" tabindex="0" role="button" aria-label="Node C"><circle cx="215" cy="130" r="20" class="halo"/><circle cx="215" cy="130" r="15" class="c"/><text x="215" y="130">C</text></g><g class="nd" data-n="D" tabindex="0" role="button" aria-label="Node D"><circle cx="360" cy="55" r="20" class="halo"/><circle cx="360" cy="55" r="15" class="c d"/><text x="360" y="55">D</text></g><g class="nd" data-n="E" tabindex="0" role="button" aria-label="Node E"><circle cx="360" cy="205" r="20" class="halo"/><circle cx="360" cy="205" r="15" class="c d"/><text x="360" y="205">E</text></g><text x="28.0" y="130.0" class="w">2 (cap 10)</text><text x="137.4" y="102.3" class="w">4</text><text x="215.0" y="66.0" class="w">9</text><text x="137.4" y="157.7" class="w">3</text><text x="301.3" y="140.9" class="w">1 (cap 80)</text><text x="337.0" y="130.0" class="w">3</text><text x="383.0" y="130.0" class="w">2</text><text x="28" y="55" class="x">[50]</text><text x="28" y="205" class="x">[40]</text><text x="215" y="160" class="x">[0]</text><text x="408" y="55" class="x">[&minus;30]</text><text x="408" y="205" class="x">[&minus;60]</text></svg></div>
-<div class="mcf-side"><div class="mcf-btns"><button type="button" class="go" id="mcf-opt">Show optimal</button><button type="button" id="mcf-reset">Reset</button></div>
-<p class="mcf-status" id="mcf-status" aria-live="polite">Every flow starts at 0. Type a flow for each arc in the model below and watch the nodes: a node&rsquo;s ring turns green when its flow-balance constraint holds. Click a node or an arc to see its constraint or its variable in the model.</p></div>
+<div class="mcf-net"><svg width="440" height="240" viewBox="0 0 440 240" class="net" role="img" aria-label="Distribution network for the minimum cost flow example"><defs><marker id="mcf-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill: #444; stroke: none;"/></marker><marker id="mcf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill: #2f8a2f; stroke: none;"/></marker><marker id="mcf-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill: #d9822b; stroke: none;"/></marker><marker id="mcf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill: #224b8d; stroke: none;"/></marker></defs><g class="arc" data-a="AB" tabindex="0" role="button" aria-label="Arc A to B"><path d="M70.0,70.0 L70.0,188.0" class="hit"/><path d="M70.0,70.0 L70.0,188.0" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="AC" tabindex="0" role="button" aria-label="Arc A to C"><path d="M83.3,61.9 L199.9,122.2" class="hit"/><path d="M83.3,61.9 L199.9,122.2" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="AD" tabindex="0" role="button" aria-label="Arc A to D"><path d="M85.0,55.0 L343.0,55.0" class="hit"/><path d="M85.0,55.0 L343.0,55.0" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="BC" tabindex="0" role="button" aria-label="Arc B to C"><path d="M83.3,198.1 L199.9,137.8" class="hit"/><path d="M83.3,198.1 L199.9,137.8" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="CE" tabindex="0" role="button" aria-label="Arc C to E"><path d="M228.3,136.9 L344.9,197.2" class="hit"/><path d="M228.3,136.9 L344.9,197.2" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="DE" tabindex="0" role="button" aria-label="Arc D to E"><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="hit"/><path d="M355.8,69.4 Q338.0,130.0 355.2,188.7" class="ln" marker-end="url(#mcf-k)"/></g><g class="arc" data-a="ED" tabindex="0" role="button" aria-label="Arc E to D"><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="hit"/><path d="M364.2,190.6 Q382.0,130.0 364.8,71.3" class="ln" marker-end="url(#mcf-k)"/></g><g class="nd" data-n="A" tabindex="0" role="button" aria-label="Node A"><circle cx="70" cy="55" r="20" class="halo"/><circle cx="70" cy="55" r="15" class="c s"/><text x="70" y="55">A</text></g><g class="nd" data-n="B" tabindex="0" role="button" aria-label="Node B"><circle cx="70" cy="205" r="20" class="halo"/><circle cx="70" cy="205" r="15" class="c s"/><text x="70" y="205">B</text></g><g class="nd" data-n="C" tabindex="0" role="button" aria-label="Node C"><circle cx="215" cy="130" r="20" class="halo"/><circle cx="215" cy="130" r="15" class="c"/><text x="215" y="130">C</text></g><g class="nd" data-n="D" tabindex="0" role="button" aria-label="Node D"><circle cx="360" cy="55" r="20" class="halo"/><circle cx="360" cy="55" r="15" class="c d"/><text x="360" y="55">D</text></g><g class="nd" data-n="E" tabindex="0" role="button" aria-label="Node E"><circle cx="360" cy="205" r="20" class="halo"/><circle cx="360" cy="205" r="15" class="c d"/><text x="360" y="205">E</text></g><text x="28.0" y="130.0" class="w">2 (cap 10)</text><text x="137.4" y="102.3" class="w">4</text><text x="215.0" y="66.0" class="w">9</text><text x="137.4" y="157.7" class="w">3</text><text x="301.3" y="140.9" class="w">1 (cap 80)</text><text x="337.0" y="130.0" class="w">3</text><text x="383.0" y="130.0" class="w">2</text><text x="28" y="55" class="x">[50]</text><text x="28" y="205" class="x">[40]</text><text x="215" y="160" class="x">[0]</text><text x="408" y="55" class="x">[&minus;30]</text><text x="408" y="205" class="x">[&minus;60]</text></svg></div>
+<div class="mcf-side"><p class="mcf-status" id="mcf-status" aria-live="polite">Click a node to see its flow-balance constraint in the model below: arcs leaving the node are green and arcs entering it are orange. Click an arc to see its variable and every place it appears in the model.</p></div>
 </div>
 <div class="tw"><table class="mcf-lp">
-<tr><th></th><th colspan="2" class="v" data-a="AB" tabindex="0" role="button">\(x_{AB}\)</th><th colspan="2" class="v" data-a="AC" tabindex="0" role="button">\(x_{AC}\)</th><th colspan="2" class="v" data-a="AD" tabindex="0" role="button">\(x_{AD}\)</th><th colspan="2" class="v" data-a="BC" tabindex="0" role="button">\(x_{BC}\)</th><th colspan="2" class="v" data-a="CE" tabindex="0" role="button">\(x_{CE}\)</th><th colspan="2" class="v" data-a="DE" tabindex="0" role="button">\(x_{DE}\)</th><th colspan="2" class="v" data-a="ED" tabindex="0" role="button">\(x_{ED}\)</th><th></th><th></th><th class="nowh">now</th></tr>
-<tr class="inp"><td class="lab">flow</td><td colspan="2" data-a="AB"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AB" aria-label="Flow on arc A to B"></td><td colspan="2" data-a="AC"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AC" aria-label="Flow on arc A to C"></td><td colspan="2" data-a="AD"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="AD" aria-label="Flow on arc A to D"></td><td colspan="2" data-a="BC"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="BC" aria-label="Flow on arc B to C"></td><td colspan="2" data-a="CE"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="CE" aria-label="Flow on arc C to E"></td><td colspan="2" data-a="DE"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="DE" aria-label="Flow on arc D to E"></td><td colspan="2" data-a="ED"><input type="number" min="0" step="5" value="0" class="mcf-in" data-a="ED" aria-label="Flow on arc E to D"></td><td></td><td></td><td></td></tr>
-<tr class="obj"><td class="lab">\(\min\; Z =\)</td><td class="o" data-a="AB"></td><td class="t" data-a="AB">\(2x_{AB}\)</td><td class="o" data-a="AC">\(+\)</td><td class="t" data-a="AC">\(4x_{AC}\)</td><td class="o" data-a="AD">\(+\)</td><td class="t" data-a="AD">\(9x_{AD}\)</td><td class="o" data-a="BC">\(+\)</td><td class="t" data-a="BC">\(3x_{BC}\)</td><td class="o" data-a="CE">\(+\)</td><td class="t" data-a="CE">\(x_{CE}\)</td><td class="o" data-a="DE">\(+\)</td><td class="t" data-a="DE">\(3x_{DE}\)</td><td class="o" data-a="ED">\(+\)</td><td class="t" data-a="ED">\(2x_{ED}\)</td><td></td><td></td><td class="now" id="mcf-z">0</td></tr>
-<tr data-n="A"><td class="lab" data-n="A">node A</td><td class="o" data-a="AB" data-n="A" data-s="1"></td><td class="t" data-a="AB" data-n="A" data-s="1">\(x_{AB}\)</td><td class="o" data-a="AC" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AC" data-n="A" data-s="1">\(x_{AC}\)</td><td class="o" data-a="AD" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AD" data-n="A" data-s="1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(50\)</td><td class="now" data-n="A"></td></tr>
-<tr data-n="B"><td class="lab" data-n="B">node B</td><td class="o" data-a="AB" data-n="B" data-s="-1">\(-\)</td><td class="t" data-a="AB" data-n="B" data-s="-1">\(x_{AB}\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="B" data-s="1">\(+\)</td><td class="t" data-a="BC" data-n="B" data-s="1">\(x_{BC}\)</td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(40\)</td><td class="now" data-n="B"></td></tr>
-<tr data-n="C"><td class="lab" data-n="C">node C</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="AC" data-n="C" data-s="-1">\(x_{AC}\)</td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="BC" data-n="C" data-s="-1">\(x_{BC}\)</td><td class="o" data-a="CE" data-n="C" data-s="1">\(+\)</td><td class="t" data-a="CE" data-n="C" data-s="1">\(x_{CE}\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(0\)</td><td class="now" data-n="C"></td></tr>
-<tr data-n="D"><td class="lab" data-n="D">node D</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="AD" data-n="D" data-s="-1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE" data-n="D" data-s="1">\(+\)</td><td class="t" data-a="DE" data-n="D" data-s="1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="ED" data-n="D" data-s="-1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-30\)</td><td class="now" data-n="D"></td></tr>
-<tr data-n="E"><td class="lab" data-n="E">node E</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="CE" data-n="E" data-s="-1">\(x_{CE}\)</td><td class="o" data-a="DE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="DE" data-n="E" data-s="-1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="E" data-s="1">\(+\)</td><td class="t" data-a="ED" data-n="E" data-s="1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-60\)</td><td class="now" data-n="E"></td></tr>
-<tr class="capr"><td class="lab">capacity</td><td class="o" data-a="AB"></td><td class="t cap" data-a="AB">\(\le 10\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t cap" data-a="CE">\(\le 80\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td></td><td></td><td class="now" id="mcf-cap"></td></tr>
+<tr class="obj"><td class="lab">\(\min\; Z =\)</td><td class="o" data-a="AB"></td><td class="t" data-a="AB">\(2x_{AB}\)</td><td class="o" data-a="AC">\(+\)</td><td class="t" data-a="AC">\(4x_{AC}\)</td><td class="o" data-a="AD">\(+\)</td><td class="t" data-a="AD">\(9x_{AD}\)</td><td class="o" data-a="BC">\(+\)</td><td class="t" data-a="BC">\(3x_{BC}\)</td><td class="o" data-a="CE">\(+\)</td><td class="t" data-a="CE">\(x_{CE}\)</td><td class="o" data-a="DE">\(+\)</td><td class="t" data-a="DE">\(3x_{DE}\)</td><td class="o" data-a="ED">\(+\)</td><td class="t" data-a="ED">\(2x_{ED}\)</td><td></td><td></td></tr>
+<tr data-n="A"><td class="lab" data-n="A">node A</td><td class="o" data-a="AB" data-n="A" data-s="1"></td><td class="t" data-a="AB" data-n="A" data-s="1">\(x_{AB}\)</td><td class="o" data-a="AC" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AC" data-n="A" data-s="1">\(x_{AC}\)</td><td class="o" data-a="AD" data-n="A" data-s="1">\(+\)</td><td class="t" data-a="AD" data-n="A" data-s="1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(50\)</td></tr>
+<tr data-n="B"><td class="lab" data-n="B">node B</td><td class="o" data-a="AB" data-n="B" data-s="-1">\(-\)</td><td class="t" data-a="AB" data-n="B" data-s="-1">\(x_{AB}\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="B" data-s="1">\(+\)</td><td class="t" data-a="BC" data-n="B" data-s="1">\(x_{BC}\)</td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(40\)</td></tr>
+<tr data-n="C"><td class="lab" data-n="C">node C</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="AC" data-n="C" data-s="-1">\(x_{AC}\)</td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC" data-n="C" data-s="-1">\(-\)</td><td class="t" data-a="BC" data-n="C" data-s="-1">\(x_{BC}\)</td><td class="o" data-a="CE" data-n="C" data-s="1">\(+\)</td><td class="t" data-a="CE" data-n="C" data-s="1">\(x_{CE}\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(=\)</td><td>\(0\)</td></tr>
+<tr data-n="D"><td class="lab" data-n="D">node D</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="AD" data-n="D" data-s="-1">\(x_{AD}\)</td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE" data-n="D" data-s="1">\(+\)</td><td class="t" data-a="DE" data-n="D" data-s="1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="D" data-s="-1">\(-\)</td><td class="t" data-a="ED" data-n="D" data-s="-1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-30\)</td></tr>
+<tr data-n="E"><td class="lab" data-n="E">node E</td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="CE" data-n="E" data-s="-1">\(x_{CE}\)</td><td class="o" data-a="DE" data-n="E" data-s="-1">\(-\)</td><td class="t" data-a="DE" data-n="E" data-s="-1">\(x_{DE}\)</td><td class="o" data-a="ED" data-n="E" data-s="1">\(+\)</td><td class="t" data-a="ED" data-n="E" data-s="1">\(x_{ED}\)</td><td>\(=\)</td><td>\(-60\)</td></tr>
+<tr class="cap capr" data-cap="AB"><td class="lab">capacity</td><td class="o" data-a="AB"></td><td class="t" data-a="AB">\(x_{AB}\)</td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE"></td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(\le\)</td><td>\(10\)</td></tr>
+<tr class="cap" data-cap="CE"><td class="lab"></td><td class="o" data-a="AB"></td><td class="t" data-a="AB"></td><td class="o" data-a="AC"></td><td class="t" data-a="AC"></td><td class="o" data-a="AD"></td><td class="t" data-a="AD"></td><td class="o" data-a="BC"></td><td class="t" data-a="BC"></td><td class="o" data-a="CE"></td><td class="t" data-a="CE">\(x_{CE}\)</td><td class="o" data-a="DE"></td><td class="t" data-a="DE"></td><td class="o" data-a="ED"></td><td class="t" data-a="ED"></td><td>\(\le\)</td><td>\(80\)</td></tr>
 </table></div>
-<p class="mcf-note">All flows are nonnegative, <span class="nw">\(x_{ij} \ge 0\).</span></p>
+<p class="mcf-note">and all flows are nonnegative, <span class="nw">\(x_{ij} \ge 0\).</span></p>
 </div>
 <script>
 (function () {
   var root = document.getElementById("mcf"); if (!root) return;
-  var D = {"arcs": [{"id": "AB", "u": "A", "v": "B", "c": 2, "cap": 10}, {"id": "AC", "u": "A", "v": "C", "c": 4, "cap": null}, {"id": "AD", "u": "A", "v": "D", "c": 9, "cap": null}, {"id": "BC", "u": "B", "v": "C", "c": 3, "cap": null}, {"id": "CE", "u": "C", "v": "E", "c": 1, "cap": 80}, {"id": "DE", "u": "D", "v": "E", "c": 3, "cap": null}, {"id": "ED", "u": "E", "v": "D", "c": 2, "cap": null}], "b": {"A": 50, "B": 40, "C": 0, "D": -30, "E": -60}, "opt": {"AB": 0, "AC": 40, "AD": 10, "BC": 40, "CE": 80, "DE": 0, "ED": 20}, "best": 490, "msg": {"start": "Every flow starts at 0. Type a flow for each arc in the model below and watch the nodes: a node&rsquo;s ring turns green when its flow-balance constraint holds. Click a node or an arc to see its constraint or its variable in the model.", "opt": "<b>Optimal plan</b>, with cost <i>Z</i> = 490. A ships 40 to C and 10 directly to D, B ships 40 to C, C sends all 80 on to E (the most C&rarr;E can carry), and E keeps 60 and passes 20 on to D. Since C&rarr;E is full, the last 10 units for D cannot take the cheap route A&rarr;C&rarr;E&rarr;D (4 + 1 + 2 = 7 per unit) and go directly from A, at 9."}};
+  var D = {"arcs": [{"id": "AB", "u": "A", "v": "B", "c": 2, "cap": 10}, {"id": "AC", "u": "A", "v": "C", "c": 4, "cap": null}, {"id": "AD", "u": "A", "v": "D", "c": 9, "cap": null}, {"id": "BC", "u": "B", "v": "C", "c": 3, "cap": null}, {"id": "CE", "u": "C", "v": "E", "c": 1, "cap": 80}, {"id": "DE", "u": "D", "v": "E", "c": 3, "cap": null}, {"id": "ED", "u": "E", "v": "D", "c": 2, "cap": null}], "b": {"A": 50, "B": 40, "C": 0, "D": -30, "E": -60}, "start": "Click a node to see its flow-balance constraint in the model below: arcs leaving the node are green and arcs entering it are orange. Click an arc to see its variable and every place it appears in the model."};
   var ARC = {}; D.arcs.forEach(function (a) { ARC[a.id] = a; });
-  var svg = root.querySelector("svg"), status = document.getElementById("mcf-status");
-  var sel = null, f = {}, MK = {sel: "d", out: "g", "in": "o", over: "r", fl: "b", "": "k"};
+  var svg = root.querySelector("svg"), status = document.getElementById("mcf-status"), sel = null;
+  var MK = {sel: "d", out: "g", "in": "o", "": "k"};
   function q(s) { return root.querySelectorAll(s); }
   function X(id) { return "<i>x</i><sub>" + id + "</sub>"; }
   function nm(a) { return a.u + "&rarr;" + a.v; }
-  function fmt(v) { var r = Math.round(v * 100) / 100; if (Math.abs(r) < 1e-9) r = 0; return r < 0 ? "&minus;" + (-r) : String(r); }
+  function num(v) { return v < 0 ? "&minus;" + (-v) : String(v); }
   function andj(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
-  function read() {
-    q("input.mcf-in").forEach(function (i) { var v = parseFloat(i.value); f[i.getAttribute("data-a")] = v > 0 ? v : 0; });
-  }
-  function io(n) {
-    var o = 0, ii = 0;
-    D.arcs.forEach(function (a) { if (a.u === n) o += f[a.id]; if (a.v === n) ii += f[a.id]; });
-    return [o, ii];
-  }
-  function okNode(n) { var t = io(n); return Math.abs(t[0] - t[1] - D.b[n]) < 1e-9; }
-  function over(a) { return a.cap !== null && f[a.id] > a.cap + 1e-9; }
-  function cost() { var z = 0; D.arcs.forEach(function (a) { z += a.c * f[a.id]; }); return z; }
-  function allZero() { return D.arcs.every(function (a) { return f[a.id] === 0; }); }
-
   function render() {
     D.arcs.forEach(function (a) {
-      var g = svg.querySelector('.arc[data-a="' + a.id + '"]'), v = f[a.id], st = "";
+      var g = svg.querySelector('.arc[data-a="' + a.id + '"]'), st = "";
       if (sel && sel.t === "a" && sel.id === a.id) st = "sel";
       else if (sel && sel.t === "n" && a.u === sel.id) st = "out";
       else if (sel && sel.t === "n" && a.v === sel.id) st = "in";
-      else if (over(a)) st = "over";
-      else if (v > 0) st = "fl";
-      g.setAttribute("class", "arc " + st + (over(a) ? " over" : ""));
-      var w = v > 0 ? 1.6 + Math.min(v, 90) / 90 * 3.4 : 1.3;
-      if (st === "out" || st === "in") w = Math.max(w, 2.6);
-      if (st === "sel") w = Math.max(w + 1.2, 4);
-      var ln = g.querySelector(".ln");
-      ln.style.strokeWidth = w.toFixed(2); ln.setAttribute("marker-end", "url(#mcf-" + MK[st] + ")");
-      var fb = g.querySelector(".fb");
-      fb.classList.toggle("off", !(v > 0));
-      var txt = fmt(v).replace("&minus;", "-"), bw = 10 + 7 * txt.length, bx = +fb.getAttribute("data-x");
-      fb.querySelector("text").textContent = txt;
-      var r = fb.querySelector("rect"); r.setAttribute("width", bw); r.setAttribute("x", (bx - bw / 2).toFixed(1));
+      g.setAttribute("class", "arc " + st);
+      g.querySelector(".ln").setAttribute("marker-end", "url(#mcf-" + MK[st] + ")");
     });
     Object.keys(D.b).forEach(function (n) {
-      var g = svg.querySelector('.nd[data-n="' + n + '"]'), cl = "nd" + (okNode(n) ? " ok" : "");
+      var cl = "nd";
       if (sel && sel.t === "n" && sel.id === n) cl += " hs";
       if (sel && sel.t === "a" && ARC[sel.id].u === n) cl += " ht";
       if (sel && sel.t === "a" && ARC[sel.id].v === n) cl += " hh";
-      g.setAttribute("class", cl);
-      var t = io(n), c = root.querySelector('td.now[data-n="' + n + '"]'), ok = okNode(n);
-      c.innerHTML = fmt(t[0] - t[1]) + (ok ? " &#10003;" : " &#10007;");
-      c.className = "now " + (ok ? "ok" : "bad");
+      svg.querySelector('.nd[data-n="' + n + '"]').setAttribute("class", cl);
     });
-    document.getElementById("mcf-z").innerHTML = "<b>" + fmt(cost()) + "</b>";
-    var capOk = true;
-    q("td.cap").forEach(function (c) { var a = ARC[c.getAttribute("data-a")], b = over(a); c.classList.toggle("bad", b); if (b) capOk = false; });
-    var cc = document.getElementById("mcf-cap"); cc.innerHTML = capOk ? "&#10003;" : "&#10007;"; cc.className = "now " + (capOk ? "ok" : "bad");
-    q(".col, .hp, .hn").forEach(function (e) { e.classList.remove("col", "hp", "hn"); });
+    q(".col, .hp, .hn, .hc").forEach(function (e) { e.classList.remove("col", "hp", "hn", "hc"); });
     q("tr.sel").forEach(function (e) { e.classList.remove("sel"); });
     if (sel && sel.t === "n") {
       root.querySelector('tr[data-n="' + sel.id + '"]').classList.add("sel");
       q('td[data-n="' + sel.id + '"][data-s]').forEach(function (e) { e.classList.add(e.getAttribute("data-s") === "1" ? "hp" : "hn"); });
     }
     if (sel && sel.t === "a") {
-      q('[data-a="' + sel.id + '"]').forEach(function (e) { if (e.tagName === "TD" || e.tagName === "TH") e.classList.add("col"); });
+      q('td[data-a="' + sel.id + '"]').forEach(function (e) { e.classList.add("col"); });
       q('td[data-a="' + sel.id + '"][data-s]').forEach(function (e) { e.classList.add(e.getAttribute("data-s") === "1" ? "hp" : "hn"); });
+      q('tr[data-cap="' + sel.id + '"] td:not(.lab)').forEach(function (e) { e.classList.add("hc"); });
     }
   }
-  function say(h) { status.innerHTML = h; }
-  function summary() {
-    if (allZero()) { say(D.msg.start); return; }
-    var bad = [], ov = [], z = cost();
-    Object.keys(D.b).forEach(function (n) { if (!okNode(n)) { var t = io(n); bad.push(n + " (out &minus; in = " + fmt(t[0] - t[1]) + ", needs " + fmt(D.b[n]) + ")"); } });
-    D.arcs.forEach(function (a) { if (over(a)) ov.push(nm(a) + " carries " + fmt(f[a.id]) + ", over its capacity of " + a.cap); });
-    var ovs = ov.length ? " " + andj(ov).charAt(0).toUpperCase() + andj(ov).slice(1) + "." : "";
-    if (bad.length) say("<b>Not feasible yet.</b> Flow balance fails at " + andj(bad) + "." + ovs + " Cost so far: <i>Z</i> = " + fmt(z) + ".");
-    else if (ov.length) say("<b>Not feasible.</b> Every node balances, but " + andj(ov) + ".");
-    else if (Math.abs(z - D.best) < 1e-9) say("<b>Optimal!</b> Every flow-balance constraint holds, no capacity is exceeded, and the cost, <i>Z</i> = " + fmt(z) + ", is the minimum.");
-    else say("<b>Feasible plan</b> with cost <i>Z</i> = " + fmt(z) + ", which is " + fmt(z - D.best) + " more than the minimum, " + D.best + ". Can you find a cheaper route?");
-  }
   function nodeMsg(n) {
-    var outs = [], ins = [], t = io(n), b = D.b[n];
-    D.arcs.forEach(function (a) { if (a.u === n) outs.push(X(a.id)); if (a.v === n) ins.push(X(a.id)); });
-    var kind = b > 0 ? "a supply node" : (b < 0 ? "a demand node" : "a transshipment node");
-    var h = "<b>Node " + n + "</b> is " + kind + ", with net supply <i>b</i><sub>" + n + "</sub> = " + fmt(b) + ". Its flow-balance constraint: flow out (" +
-      (outs.length ? outs.join(" + ") : "none") + ", green) minus flow in (" + (ins.length ? ins.join(" + ") : "none") + ", orange) equals " + fmt(b) + ".";
-    if (b === 0) h += " What comes in must go out.";
-    h += " Now: " + fmt(t[0]) + " &minus; " + fmt(t[1]) + " = " + fmt(t[0] - t[1]) + (okNode(n) ? ", so it holds." : ", so it does not hold yet.");
+    var outs = [], ins = [], b = D.b[n];
+    D.arcs.forEach(function (a) { if (a.u === n) outs.push(a); if (a.v === n) ins.push(a); });
+    var kind = b > 0 ? "a supply node: it sends out " + b + " more units than it receives"
+      : (b < 0 ? "a demand node: it receives " + (-b) + " more units than it sends out" : "a transshipment node: everything that enters it must leave");
+    var h = "<b>Node " + n + "</b> is " + kind + ", so <i>b</i><sub>" + n + "</sub> = " + num(b) + ". Its flow-balance constraint is flow out minus flow in = " + num(b) + ".";
+    h += " Flow out: " + (outs.length ? andj(outs.map(function (a) { return X(a.id) + " (" + nm(a) + ")"; })) + ", green, with a + sign" : "none") + ".";
+    h += " Flow in: " + (ins.length ? andj(ins.map(function (a) { return X(a.id) + " (" + nm(a) + ")"; })) + ", orange, with a &minus; sign" : "none") + ".";
     return h;
   }
   function arcMsg(id) {
     var a = ARC[id];
-    var h = "<b>Arc " + nm(a) + "</b>: variable " + X(id) + ", cost " + a.c + " per unit. It appears in exactly two flow-balance constraints: +" + X(id) +
-      " at node " + a.u + ", where it starts (green), and &minus;" + X(id) + " at node " + a.v + ", where it ends (orange).";
-    if (a.cap !== null) h += " It also has a capacity, " + X(id) + " &le; " + a.cap + ".";
-    return h + " Every column of the model has this +1/&minus;1 pattern, the structure that network algorithms exploit.";
+    var h = "<b>Arc " + nm(a) + "</b> is the variable " + X(id) + ", the number of units shipped from " + a.u + " to " + a.v +
+      ". In the objective it costs " + a.c + " per unit. It appears in exactly two flow-balance constraints: with + at node " + a.u +
+      ", where it starts (green), and with &minus; at node " + a.v + ", where it ends (orange).";
+    if (a.cap !== null) h += " It also has a capacity, the inequality " + X(id) + " &le; " + a.cap + " (blue).";
+    else h += " It has no capacity, so its only bound is " + X(id) + " &ge; 0.";
+    return h;
   }
   function pick(t, id) {
-    if (sel && sel.t === t && sel.id === id) { sel = null; render(); summary(); return; }
-    sel = {t: t, id: id}; render(); say(t === "n" ? nodeMsg(id) : arcMsg(id));
+    if (sel && sel.t === t && sel.id === id) { sel = null; render(); status.innerHTML = D.start; return; }
+    sel = {t: t, id: id}; render(); status.innerHTML = t === "n" ? nodeMsg(id) : arcMsg(id);
   }
-  function setAll(vals) { q("input.mcf-in").forEach(function (i) { i.value = vals[i.getAttribute("data-a")]; }); read(); render(); }
-
-  q("input.mcf-in").forEach(function (i) {
-    i.addEventListener("input", function () { read(); render(); summary(); });
-    i.addEventListener("change", function () { var v = parseFloat(i.value); if (!(v > 0)) i.value = 0; });
-  });
   function bindKey(e, fn) {
     e.addEventListener("click", fn);
     e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(); } });
   }
   q(".arc").forEach(function (g) { bindKey(g, function () { pick("a", g.getAttribute("data-a")); }); });
-  q("th.v").forEach(function (h) { bindKey(h, function () { pick("a", h.getAttribute("data-a")); }); });
   q(".nd").forEach(function (g) { bindKey(g, function () { pick("n", g.getAttribute("data-n")); }); });
   q("td.lab[data-n]").forEach(function (c) { c.addEventListener("click", function () { pick("n", c.getAttribute("data-n")); }); });
-  document.getElementById("mcf-opt").addEventListener("click", function () { setAll(D.opt); say(D.msg.opt); });
-  document.getElementById("mcf-reset").addEventListener("click", function () { var z = {}; D.arcs.forEach(function (a) { z[a.id] = 0; }); sel = null; setAll(z); say(D.msg.start); });
-  read(); render();
+  q("td.t[data-a]").forEach(function (c) { c.addEventListener("click", function () { if (c.textContent.trim()) pick("a", c.getAttribute("data-a")); }); });
+  render();
 })();
 </script>
-<p class="cap">Figure 1. A distribution network and its model. Green nodes supply goods and red nodes demand them; the number in brackets is the net supply <span class="nw">\(b_i\).</span> Each arc shows its cost per unit, and two arcs have capacities. A node&rsquo;s ring turns green when its flow-balance constraint holds, and each arc shows its flow. Click a node or an arc to see its constraint or its variable in the model.</p>
+<p class="cap">Figure 1. A distribution network and its model. Green nodes supply goods and red nodes demand them; the number in brackets is the net supply <span class="nw">\(b_i\).</span> Each arc shows its cost per unit, and two arcs have capacities. Click a node to see its flow-balance constraint, or an arc to see its variable.</p>
+<p>Solving it gives <span class="nw">\(x_{AC} = 40\),</span> <span class="nw">\(x_{AD} = 10\),</span> <span class="nw">\(x_{BC} = 40\),</span> <span class="nw">\(x_{CE} = 80\),</span> <span class="nw">\(x_{ED} = 20\),</span> and 0 on the other arcs, at a cost of 490. Both supplies go mostly through the cheap arc C&rarr;E, which is used to capacity; the rest of D&rsquo;s demand arrives directly from A and through E.</p>
 ~~~
 
 == Special Cases
