@@ -1,0 +1,351 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../prelim.css" type="text/css" />
+<title>Real Analysis for Linear Programming</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Real Analysis for Linear Programming</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I &middot; Mathematical Preliminaries</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a> &nbsp;&middot;&nbsp; <a href="/teaching/ie521/index.html">IE 521 course page</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="prev">&larr; Previous: Linear Algebra for Linear Programming</a></span>
+<span><a href="/teaching/ie521/preliminaries/index.html">Back to the overview &rarr;</a></span>
+</nav>
+<div class="infoblock">
+<div class="blocktitle">Why this matters for LP and IP</div>
+<div class="blockcontent">
+<p>Before asking how to find a best point, we must ask whether one exists. An optimization problem can be infeasible, can have an objective that improves without limit, can have a finite optimal value that no feasible point reaches, or can have an optimal solution. Real analysis gives the precise language (infimum, closed set, continuity, compactness) to tell these situations apart and to prove that an optimal solution exists. Everything here is in finite-dimensional space <span class="nw">\(\mathbb{R}^n\),</span> and the examples are linear or integer problems.</p>
+</div>
+</div>
+<div class="lo">
+<p><b>After working through this page, you should be able to:</b></p>
+<ol>
+<li>distinguish bounds, supremum and infimum, maximum and minimum, and attainment, and describe the set of optimal solutions;</li>
+<li>classify a problem as infeasible, unbounded, optimal with an attained value, or finite but unattained, and separate an unbounded feasible region from an unbounded objective;</li>
+<li>use the \(\varepsilon\)&ndash;\(N\) definition of convergence and the sequential descriptions of closed sets and continuity;</li>
+<li>prove that sets defined by linear equations and non-strict linear inequalities are closed;</li>
+<li>state the extreme value theorem with all its assumptions and apply it to bounded polyhedra and to bounded pure-integer feasible sets.</li>
+</ol>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#bounds">Bounds, supremum, infimum, and attainment</a></li>
+<li><a href="#outcomes">The possible outcomes of an optimization problem</a></li>
+<li><a href="#sets">Balls, open and closed sets, and boundedness</a></li>
+<li><a href="#sequences">Sequences and convergence</a></li>
+<li><a href="#continuity">Continuity</a></li>
+<li><a href="#closed-linear">Linear constraint sets are closed</a></li>
+<li><a href="#compactness">Compactness and the extreme value theorem</a></li>
+<li><a href="#lp-ip">Consequences for LP and IP</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this appears later in IE 521</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="bounds">1. Bounds, supremum, infimum, and attainment</h2>
+<div class="blk def" id="def-sup">
+<p><span class="bl">Definition 1 (Bounds, supremum, infimum).</span> Let \(T \subseteq \mathbb{R}\) be nonempty.</p>
+<ul>
+<li>\(u\) is an <b>upper bound</b> of \(T\) if \(s \le u\) for every <span class="nw">\(s \in T\);</span> \(T\) is <b>bounded above</b> if it has one. Lower bounds are defined symmetrically.</li>
+<li>The <b>supremum</b> \(\sup T\) is the least upper bound: it is an upper bound, and for every \(\varepsilon &gt; 0\) some \(s \in T\) has <span class="nw">\(s &gt; \sup T - \varepsilon\).</span> The <b>infimum</b> <span class="nw">\(\inf T\),</span> the greatest lower bound, is defined symmetrically.</li>
+<li>If <span class="nw">\(\sup T \in T\),</span> it is the <b>maximum</b> <span class="nw">\(\max T\);</span> if <span class="nw">\(\inf T \in T\),</span> it is the <b>minimum</b> <span class="nw">\(\min T\).</span></li>
+</ul>
+<p>The <b>completeness</b> of \(\mathbb{R}\) guarantees that every nonempty set that is bounded above has a supremum in <span class="nw">\(\mathbb{R}\).</span> If \(T\) is not bounded above, we write <span class="nw">\(\sup T = +\infty\),</span> and if it is not bounded below, <span class="nw">\(\inf T = -\infty\).</span></p>
+</div>
+<p>A supremum always exists (possibly \(+\infty\)), but a maximum need not. For a minimization problem with objective \(f\) and feasible set <span class="nw">\(X\),</span> these notions give the vocabulary of optimization:</p>
+<ul>
+<li>the <b>optimal value</b> is <span class="nw">\(v = \inf\{f(x) : x \in X\}\),</span> a number or <span class="nw">\(\pm\infty\);</span> by convention \(v = +\infty\) when <span class="nw">\(X = \emptyset\);</span></li>
+<li>the value is <b>attained</b> if some \(x^* \in X\) has <span class="nw">\(f(x^*) = v\);</span> such an \(x^*\) is an <b>optimal solution</b> (minimizer);</li>
+<li>the set of all minimizers is \[ \operatorname{argmin}\{f(x) : x \in X\} = \{x \in X : f(x) = v\}. \] It is a <i>set</i>: it may be empty, contain one point, or contain many.</li>
+</ul>
+<p>For a maximization problem, use <span class="nw">\(\sup\),</span> <span class="nw">\(\max\),</span> and <span class="nw">\(\operatorname{argmax}\).</span> Keep the value \(v\) (a number) separate from the optimal solutions (points).</p>
+<div class="blk ex" id="ex-four">
+<p><span class="bl">Example 1 (Four one-variable problems).</span> (a) <span class="nw">\(\inf\{x : 0 &lt; x &lt; 1\} = 0\),</span> and there is no minimizer. Indeed, \(0\) is a lower bound. For any <span class="nw">\(\varepsilon &gt; 0\),</span> the point \(x = \min\{\varepsilon/2, 1/2\}\) satisfies \(0 &lt; x &lt; 1\) and <span class="nw">\(x &lt; \varepsilon\),</span> so no number \(\varepsilon &gt; 0\) is a lower bound, and the infimum is <span class="nw">\(0\).</span> It is not attained, because \(0\) is not in the set; equivalently, every feasible \(x\) is beaten by the feasible point <span class="nw">\(x/2\).</span> This problem uses <i>strict</i> inequalities, so it is not a standard linear program over a closed polyhedron, and it is not a counterexample to anything proved about LPs.</p>
+<p>(b) <span class="nw">\(\min\{x : 0 \le x \le 1\} = 0\),</span> attained at <span class="nw">\(x^* = 0\):</span> \(0\) is feasible and every feasible \(x\) satisfies <span class="nw">\(x \ge 0\).</span></p>
+<p>(c) <span class="nw">\(\min\{x : x \ge 0\} = 0\),</span> attained at <span class="nw">\(x^* = 0\),</span> even though the feasible region \([0, \infty)\) is unbounded.</p>
+<p>(d) \(\max\{x : x \ge 0\}\) does not exist: the objective is unbounded above, <span class="nw">\(\sup\{x : x \ge 0\} = +\infty\),</span> because \(x = k\) is feasible for every <span class="nw">\(k\).</span></p>
+</div>
+<div class="fig"><svg width="420" height="196" viewBox="0 0 420 196" class="plot" role="img" aria-label="Three sets on the real line: the open interval (0,1) with hollow endpoints, the closed interval [0,1] with filled endpoints, and the closed ray [0, infinity)" aria-describedby="cap-intervals"><defs><marker id="fiak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fiab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="fiar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><text x="28.0" y="20.0">0 < x < 1: infimum 0, no minimum</text><line x1="28.0" y1="34" x2="352.0" y2="34" class="ax"/><line x1="46.0" y1="30" x2="46.0" y2="38" class="ax"/><text x="46.0" y="53" class="m">0</text><line x1="166.0" y1="30" x2="166.0" y2="38" class="ax"/><text x="166.0" y="53" class="m">1</text><line x1="286.0" y1="30" x2="286.0" y2="38" class="ax"/><text x="286.0" y="53" class="m">2</text><line x1="51.0" y1="34" x2="161.0" y2="34" class="hl"/><circle cx="46.0" cy="34" r="4.5" class="op"/><circle cx="166.0" cy="34" r="4.5" class="op"/><text x="28.0" y="86.0">0 ≤ x ≤ 1: minimum 0 at x = 0</text><line x1="28.0" y1="100" x2="352.0" y2="100" class="ax"/><line x1="46.0" y1="96" x2="46.0" y2="104" class="ax"/><text x="46.0" y="119" class="m">0</text><line x1="166.0" y1="96" x2="166.0" y2="104" class="ax"/><text x="166.0" y="119" class="m">1</text><line x1="286.0" y1="96" x2="286.0" y2="104" class="ax"/><text x="286.0" y="119" class="m">2</text><line x1="46.0" y1="100" x2="166.0" y2="100" class="hl"/><circle cx="46.0" cy="100" r="4.5" class="cp"/><circle cx="166.0" cy="100" r="4.5" class="cp"/><text x="28.0" y="152.0">x ≥ 0: minimum 0 at x = 0, no maximum</text><line x1="28.0" y1="166" x2="352.0" y2="166" class="ax"/><line x1="46.0" y1="162" x2="46.0" y2="170" class="ax"/><text x="46.0" y="185" class="m">0</text><line x1="166.0" y1="162" x2="166.0" y2="170" class="ax"/><text x="166.0" y="185" class="m">1</text><line x1="286.0" y1="162" x2="286.0" y2="170" class="ax"/><text x="286.0" y="185" class="m">2</text><line x1="46.0" y1="166" x2="346.0" y2="166" class="hl" marker-end="url(#fiar)"/><circle cx="46.0" cy="166" r="4.5" class="cp"/></svg></div>
+<p class="cap" id="cap-intervals">Figure 1. Hollow endpoints are not in the set; filled endpoints are. The open interval \((0, 1)\) has infimum \(0\) but no minimum. The closed interval \([0, 1]\) attains its minimum at <span class="nw">\(0\).</span> The closed ray \([0, \infty)\) is unbounded, yet it still attains its minimum at <span class="nw">\(0\);</span> it has no maximum.</p>
+<h2 id="outcomes">2. The possible outcomes of an optimization problem</h2>
+<p>The examples separate five ideas that are easy to blur. For a minimization problem:</p>
+<div class="tw"><table class="cp">
+<tr><th>Situation</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Infeasible</td><td>The feasible set is empty; <span class="nw">\(v = +\infty\).</span></td><td>\(\min\{x : x \ge 0,\ x \le -1\}\)</td></tr>
+<tr><td>Unbounded objective</td><td>Feasible values decrease without limit; <span class="nw">\(v = -\infty\).</span></td><td><span class="nw">\(\min\{-x : x \ge 0\}\),</span> or (d) above as a maximization</td></tr>
+<tr><td>Finite value, not attained</td><td>\(v\) is a real number, but no feasible point reaches it.</td><td>(a) above; strict inequality, not an LP</td></tr>
+<tr><td>Optimal solution exists</td><td>Some feasible \(x^*\) has <span class="nw">\(f(x^*) = v\).</span></td><td>(b) and (c) above</td></tr>
+<tr><td>Unbounded feasible region</td><td>A property of the <i>set</i>: it contains points of arbitrarily large norm. It says nothing by itself about the objective.</td><td>\([0, \infty)\) in (c) and (d)</td></tr>
+</table></div>
+<p>The first four rows describe the <i>problem</i>; the last describes only its feasible region, and it is compatible with different outcomes. In (c) the region \([0, \infty)\) is unbounded and the minimum is attained; in (d) the same region gives an unbounded objective. For a linear objective, an unbounded objective requires an unbounded feasible region (if \(\lVert x \rVert \le R\) on the region, then \(|c^\mathsf{T} x| \le \lVert c \rVert R\) by the Cauchy&ndash;Schwarz inequality), but an unbounded region does not force an unbounded objective.</p>
+<h2 id="sets">3. Balls, open and closed sets, and boundedness</h2>
+<p>Distances in \(\mathbb{R}^n\) are measured with the Euclidean norm <span class="nw">\(\lVert \cdot \rVert_2\),</span> written \(\lVert \cdot \rVert\) below. Because of the norm comparison \(\lVert x \rVert_\infty \le \lVert x \rVert_2 \le \sqrt{n}\, \lVert x \rVert_\infty\) on the <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#norms">linear algebra page</a>, the \(\infty\)-norm would give the same open sets, closed sets, bounded sets, and limits.</p>
+<div class="blk def" id="def-open">
+<p><span class="bl">Definition 2 (Balls, open and closed sets, boundedness).</span> For \(\bar x \in \mathbb{R}^n\) and <span class="nw">\(r &gt; 0\),</span> the <b>open ball</b> is \(B(\bar x, r) = \{x : \lVert x - \bar x \rVert &lt; r\}\) and the <b>closed ball</b> is <span class="nw">\(\bar B(\bar x, r) = \{x : \lVert x - \bar x \rVert \le r\}\).</span> For a set <span class="nw">\(S \subseteq \mathbb{R}^n\):</span></p>
+<ul>
+<li>\(\bar x\) is an <b>interior point</b> of \(S\) if some ball \(B(\bar x, r)\) lies inside <span class="nw">\(S\);</span> \(\bar x\) is a <b>boundary point</b> if every ball around \(\bar x\) meets both \(S\) and its complement;</li>
+<li>\(S\) is <b>open</b> if every point of \(S\) is an interior point, and <b>closed</b> if its complement \(\mathbb{R}^n \setminus S\) is open;</li>
+<li>\(S\) is <b>bounded</b> if \(S \subseteq \bar B(0, R)\) for some <span class="nw">\(R\).</span></li>
+</ul>
+</div>
+<p>Examples in <span class="nw">\(\mathbb{R}\):</span> \((0, 1)\) is open, \([0, 1]\) is closed, \([0, 1)\) is neither, \([0, \infty)\) is closed but unbounded, and \(\mathbb{R}\) and \(\emptyset\) are both open and closed. So &ldquo;closed&rdquo; does not mean &ldquo;not open.&rdquo; In <span class="nw">\(\mathbb{R}^n\),</span> a halfspace \(\{x : a^\mathsf{T} x \le \beta\}\) is closed and \(\{x : a^\mathsf{T} x &lt; \beta\}\) is open (<a href="#closed-linear">Section 6</a>).</p>
+<h2 id="sequences">4. Sequences and convergence</h2>
+<div class="blk def" id="def-conv">
+<p><span class="bl">Definition 3 (Convergence).</span> A sequence \((x^k)_{k \ge 1}\) in \(\mathbb{R}^n\) <b>converges</b> to <span class="nw">\(\bar x\),</span> written <span class="nw">\(x^k \to \bar x\),</span> if for every \(\varepsilon &gt; 0\) there is an index \(N\) such that \(\lVert x^k - \bar x \rVert &lt; \varepsilon\) for every <span class="nw">\(k \ge N\).</span> A limit, when it exists, is unique. A <b>subsequence</b> is \((x^{k_j})_{j \ge 1}\) with <span class="nw">\(k_1 &lt; k_2 &lt; \cdots\);</span> every subsequence of a convergent sequence converges to the same limit.</p>
+</div>
+<p>Read the definition as a challenge and response: whatever tolerance \(\varepsilon\) is given, the sequence eventually stays within \(\varepsilon\) of <span class="nw">\(\bar x\).</span> In <span class="nw">\(\mathbb{R}^n\),</span> \(x^k \to \bar x\) holds exactly when each component converges, <span class="nw">\(x^k_j \to \bar x_j\),</span> again by the norm comparison.</p>
+<div class="blk prop" id="prop-1k">
+<p><span class="bl">Proposition 1 (A first limit).</span> <span class="nw">\(1/k \to 0\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let \(\varepsilon &gt; 0\) be given. Choose an integer <span class="nw">\(N &gt; 1/\varepsilon\),</span> which exists because the integers are unbounded. For every <span class="nw">\(k \ge N\),</span>
+\[ \Big|\frac{1}{k} - 0\Big| = \frac{1}{k} \le \frac{1}{N} &lt; \varepsilon. \]
+Since \(\varepsilon &gt; 0\) was arbitrary, <span class="nw">\(1/k \to 0\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk ex" id="ex-alt">
+<p><span class="bl">Example 2 (A bounded sequence that does not converge).</span> The sequence <span class="nw">\(a_k = (-1)^k\),</span> that is, <span class="nw">\(-1, 1, -1, 1, \dots\),</span> is bounded (\(|a_k| \le 1\)) but does not converge. Its subsequence of even terms is <span class="nw">\(a_{2j} = 1 \to 1\),</span> and its subsequence of odd terms is <span class="nw">\(a_{2j-1} = -1 \to -1\).</span> If \((a_k)\) converged to some <span class="nw">\(L\),</span> both subsequences would converge to <span class="nw">\(L\),</span> which would force <span class="nw">\(1 = L = -1\).</span></p>
+</div>
+<p>Two standard theorems, stated without proof:</p>
+<ul>
+<li><b>Monotone convergence.</b> A nondecreasing sequence of real numbers that is bounded above converges (to the supremum of its terms); similarly for nonincreasing sequences bounded below.</li>
+<li><b>Bolzano&ndash;Weierstrass.</b> Every bounded sequence in \(\mathbb{R}^n\) has a convergent subsequence. In <a href="#ex-alt">Example 2</a>, the even terms form one.</li>
+</ul>
+<p>Convergence is not the same as reaching the limit: \(1 - 1/k\) increases toward \(1\) and never equals <span class="nw">\(1\).</span> In particular, a sequence of objective values that improves at every step need not reach the optimal value, and monotone improvement alone does not show that an algorithm stops after finitely many steps.</p>
+<p id="seq-closed">Closedness has a sequential description, which is the form used in proofs: <b>a set \(S \subseteq \mathbb{R}^n\) is closed if and only if, whenever \(x^k \in S\) for all \(k\) and <span class="nw">\(x^k \to \bar x\),</span> the limit \(\bar x\) is also in <span class="nw">\(S\).</span></b> For example, \((0, 1)\) is not closed: \(x^k = 1/(k + 1)\) lies in \((0, 1)\) and converges to <span class="nw">\(0 \notin (0, 1)\).</span></p>
+<h2 id="continuity">5. Continuity</h2>
+<div class="blk def" id="def-cont">
+<p><span class="bl">Definition 4 (Continuity).</span> A function \(f : X \to \mathbb{R}\) with \(X \subseteq \mathbb{R}^n\) is <b>continuous</b> at \(\bar x \in X\) if for every \(\varepsilon &gt; 0\) there is \(\delta &gt; 0\) such that \(|f(x) - f(\bar x)| &lt; \varepsilon\) for every \(x \in X\) with <span class="nw">\(\lVert x - \bar x \rVert &lt; \delta\).</span> It is continuous on \(X\) if it is continuous at every point of <span class="nw">\(X\).</span> For maps into <span class="nw">\(\mathbb{R}^m\),</span> replace \(|\cdot|\) by a norm.</p>
+<p><i>Sequential form:</i> \(f\) is continuous at \(\bar x\) if and only if \(f(x^k) \to f(\bar x)\) for every sequence \(x^k \in X\) with <span class="nw">\(x^k \to \bar x\).</span></p>
+</div>
+<div class="blk prop" id="prop-lincont">
+<p><span class="bl">Proposition 2 (Linear maps are continuous).</span> Let \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(M = \big(\sum_{i,j} a_{ij}^2\big)^{1/2}\).</span> Then \(\lVert Ax - Ay \rVert \le M\, \lVert x - y \rVert\) for all <span class="nw">\(x, y \in \mathbb{R}^n\).</span> In particular, \(x \mapsto Ax\) is continuous, and so are \(x \mapsto c^\mathsf{T} x\) and every affine map <span class="nw">\(x \mapsto Ax + d\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let <span class="nw">\(w = x - y\).</span> The \(i\)th component of \(Aw\) is <span class="nw">\(a_i^\mathsf{T} w\),</span> and by the Cauchy&ndash;Schwarz inequality <span class="nw">\(|a_i^\mathsf{T} w| \le \lVert a_i \rVert\, \lVert w \rVert\).</span> Hence
+\[ \lVert Aw \rVert^2 = \sum_{i=1}^m (a_i^\mathsf{T} w)^2 \le \sum_{i=1}^m \lVert a_i \rVert^2\, \lVert w \rVert^2 = M^2 \lVert w \rVert^2. \]
+For continuity at any point <span class="nw">\(\bar x\):</span> if <span class="nw">\(M = 0\),</span> then \(A = 0\) and the map is constant. Otherwise, given <span class="nw">\(\varepsilon &gt; 0\),</span> take <span class="nw">\(\delta = \varepsilon / M\);</span> then \(\lVert x - \bar x \rVert &lt; \delta\) implies <span class="nw">\(\lVert Ax - A\bar x \rVert \le M \lVert x - \bar x \rVert &lt; M\delta = \varepsilon\).</span> Adding a constant vector \(d\) changes no differences, and \(c^\mathsf{T} x\) is the case <span class="nw">\(m = 1\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<h2 id="closed-linear">6. Linear constraint sets are closed</h2>
+<p>The key fact is that limits preserve non-strict inequalities: if \(\alpha_k \le \beta\) for every \(k\) and <span class="nw">\(\alpha_k \to \alpha\),</span> then <span class="nw">\(\alpha \le \beta\).</span> (If instead <span class="nw">\(\alpha &gt; \beta\),</span> take <span class="nw">\(\varepsilon = \alpha - \beta\);</span> for large <span class="nw">\(k\),</span> <span class="nw">\(\alpha_k &gt; \alpha - \varepsilon = \beta\),</span> a contradiction.)</p>
+<div class="blk prop" id="prop-closed">
+<p><span class="bl">Proposition 3 (Linear constraint sets are closed).</span> For \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(b \in \mathbb{R}^m\),</span> the sets \(\{x : Ax = b\}\) and \(\{x : Ax \le b\}\) are closed. So is every set of the form <span class="nw">\(\{x : Ax \le b,\ x \ge 0\}\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let <span class="nw">\(P = \{x : Ax \le b\}\),</span> and let \(x^k \in P\) with <span class="nw">\(x^k \to \bar x\).</span> By <a href="#prop-lincont">Proposition 2</a>, <span class="nw">\(Ax^k \to A\bar x\),</span> so each component converges: <span class="nw">\(a_i^\mathsf{T} x^k \to a_i^\mathsf{T} \bar x\).</span> Since \(a_i^\mathsf{T} x^k \le b_i\) for every <span class="nw">\(k\),</span> the limit satisfies <span class="nw">\(a_i^\mathsf{T} \bar x \le b_i\).</span> This holds for each <span class="nw">\(i\),</span> so <span class="nw">\(\bar x \in P\),</span> and \(P\) is closed by the sequential description. An equation \(a_i^\mathsf{T} x = b_i\) is the pair <span class="nw">\(a_i^\mathsf{T} x \le b_i\),</span> <span class="nw">\(-a_i^\mathsf{T} x \le -b_i\),</span> and \(x \ge 0\) is <span class="nw">\(-x \le 0\);</span> so the other sets are also of the form <span class="nw">\(\{x : A'x \le b'\}\),</span> and the same argument applies. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Strict inequalities behave differently. Limits do not preserve them: \(1/k &gt; 0\) for every <span class="nw">\(k\),</span> but the limit \(0\) is not <span class="nw">\(&gt; 0\).</span> So \(\{x : Ax &lt; b\}\) is in general not closed (it is open), and a minimum over it can fail to exist, as in <a href="#ex-four">Example 1</a>(a). This is one reason linear programs use <span class="nw">\(\le\),</span> <span class="nw">\(\ge\),</span> and <span class="nw">\(=\),</span> never \(&lt;\) or <span class="nw">\(&gt;\).</span></p>
+<h2 id="compactness">7. Compactness and the extreme value theorem</h2>
+<div class="blk def" id="def-compact">
+<p><span class="bl">Definition 5 (Compact set in \(\mathbb{R}^n\)).</span> A set \(K \subseteq \mathbb{R}^n\) is <b>compact</b> if it is closed and bounded.</p>
+</div>
+<p>In \(\mathbb{R}^n\) this agrees with the general definition of compactness (the Heine&ndash;Borel theorem). It also has a sequential form, which follows from Bolzano&ndash;Weierstrass and the sequential description of closedness: <b>\(K \subseteq \mathbb{R}^n\) is compact if and only if every sequence in \(K\) has a subsequence that converges to a point of <span class="nw">\(K\).</span></b> We use these facts without proving them.</p>
+<div class="blk prop" id="prop-evt">
+<p><span class="bl">Proposition 4 (Extreme value theorem).</span> Let \(K \subseteq \mathbb{R}^n\) be nonempty and compact, and let \(f : K \to \mathbb{R}\) be continuous. Then \(f\) attains a minimum and a maximum on <span class="nw">\(K\):</span> there are points \(x_{\min}, x_{\max} \in K\) with \(f(x_{\min}) \le f(x) \le f(x_{\max})\) for every <span class="nw">\(x \in K\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> We prove that a minimum is attained; applying this to \(-f\) gives the maximum.</p>
+<p><i>Step 1: \(f\) is bounded below on <span class="nw">\(K\).</span></i> Suppose not. Then for every \(k\) there is \(x^k \in K\) with <span class="nw">\(f(x^k) &lt; -k\).</span> By compactness, a subsequence \(x^{k_j}\) converges to some <span class="nw">\(\bar x \in K\),</span> and by continuity <span class="nw">\(f(x^{k_j}) \to f(\bar x)\),</span> a real number. A convergent sequence of reals is bounded, yet <span class="nw">\(f(x^{k_j}) &lt; -k_j\),</span> and <span class="nw">\(k_j \to \infty\).</span> This contradiction shows that \(f\) is bounded below. Since \(K\) is nonempty, \(v = \inf\{f(x) : x \in K\}\) is a finite real number.</p>
+<p><i>Step 2: a minimizing sequence.</i> By the definition of the infimum, for every \(k\) there is \(x^k \in K\) with <span class="nw">\(v \le f(x^k) &lt; v + 1/k\).</span> Hence <span class="nw">\(f(x^k) \to v\).</span></p>
+<p><i>Step 3: its limit is a minimizer.</i> By compactness, a subsequence \(x^{k_j}\) converges to some <span class="nw">\(x^* \in K\).</span> By continuity, <span class="nw">\(f(x^{k_j}) \to f(x^*)\).</span> The values \(f(x^{k_j})\) also converge to <span class="nw">\(v\),</span> as a subsequence of <span class="nw">\(f(x^k)\).</span> Limits are unique, so <span class="nw">\(f(x^*) = v\),</span> and \(f(x^*) \le f(x)\) for every <span class="nw">\(x \in K\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Every assumption is needed. On <span class="nw">\((0, 1]\),</span> which is not closed, \(f(x) = x\) has infimum \(0\) and no minimum. On <span class="nw">\([0, \infty)\),</span> which is not bounded, \(f(x) = -x\) has no minimum. On <span class="nw">\([0, 1]\),</span> the discontinuous function with \(f(0) = 1\) and \(f(x) = x\) for \(0 &lt; x \le 1\) has infimum \(0\) and no minimum. And on the empty set there is nothing to attain.</p>
+<h2 id="lp-ip">8. Consequences for LP and IP</h2>
+<div class="blk prop" id="prop-bddlp">
+<p><span class="bl">Proposition 5 (Bounded polyhedra).</span> Let \(P = \{x \in \mathbb{R}^n : Ax \le b\}\) be nonempty and bounded, and let <span class="nw">\(c \in \mathbb{R}^n\).</span> Then \(c^\mathsf{T} x\) attains both its minimum and its maximum over <span class="nw">\(P\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> \(P\) is closed by <a href="#prop-closed">Proposition 3</a> and bounded by assumption, so it is compact; it is nonempty; and \(x \mapsto c^\mathsf{T} x\) is continuous by <a href="#prop-lincont">Proposition 2</a>. The extreme value theorem applies. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Compactness is a <i>sufficient</i> condition, inherited from a theorem about all continuous functions; it is not <i>necessary</i> for an LP to have an optimal solution. Example (c) has an unbounded feasible region and an attained minimum.</p>
+<div class="blk prop" id="preview-lp"><p><span class="bl">Preview (proved later in the course).</span> Let \(P = \{x : Ax \le b\}\) be nonempty and suppose \(c^\mathsf{T} x\) is bounded below on <span class="nw">\(P\),</span> so that \(v = \inf\{c^\mathsf{T} x : x \in P\}\) is finite. Then some \(x^* \in P\) has <span class="nw">\(c^\mathsf{T} x^* = v\),</span> even if \(P\) is unbounded. Consequently every linear program is infeasible, unbounded, or has an optimal solution; the &ldquo;finite but not attained&rdquo; case of <a href="#ex-four">Example 1</a>(a) cannot occur. The proof uses the structure of polyhedra and is given later in the course; it is not a consequence of the extreme value theorem.</p></div>
+<p>Integer problems need a different argument, because the set \(\mathbb{Z}^n\) has no points between integers to approach.</p>
+<div class="blk prop" id="prop-finite">
+<p><span class="bl">Proposition 6 (Bounded sets of integer vectors are finite).</span> Every bounded set \(X \subseteq \mathbb{Z}^n\) is finite. Consequently, if \(X \subseteq \mathbb{Z}^n\) is nonempty and bounded, every function \(f : X \to \mathbb{R}\) attains a minimum and a maximum on <span class="nw">\(X\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Since \(X\) is bounded, there is \(R\) with \(\lVert x \rVert \le R\) for every <span class="nw">\(x \in X\),</span> and then \(|x_j| \le R\) for each component. Each component of a point of \(X\) is therefore an integer in <span class="nw">\([-R, R]\),</span> and there are at most \(2\lfloor R \rfloor + 1\) such integers. So \(X\) has at most \((2\lfloor R \rfloor + 1)^n\) elements. A real-valued function on a nonempty finite set takes finitely many values, and the smallest and largest of them are attained. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>So a pure integer program whose feasible set \(\{x \in \mathbb{Z}^n : Ax \le b\}\) is nonempty and bounded has an optimal solution, whatever real-valued objective it has. Two cautions. Integer feasible sets need not be finite: \(\{x \in \mathbb{Z} : x \ge 0\}\) is infinite. And the finiteness argument does not apply to <i>mixed</i>-integer feasible sets: \(\{(x, y) : x \in \{0, 1\},\ 0 \le y \le 1\}\) is bounded but infinite, because the continuous variable \(y\) takes infinitely many values. (The optional challenge below shows how existence can still be proved in that case.)</p>
+<h2 id="mistakes">9. Common mistakes</h2>
+<ul class="mist">
+<li><b>Writing \(\min\) for an infimum that is not attained</b>, as in &ldquo;<span class="nw">\(\min\{x : 0 &lt; x &lt; 1\} = 0\).</span>&rdquo; Write <span class="nw">\(\inf\),</span> and say whether it is attained.</li>
+<li><b>Confusing the optimal value with an optimal solution.</b> \(v\) is a number; \(x^*\) is a point; \(\operatorname{argmin}\) is a set of points.</li>
+<li><b>&ldquo;The feasible region is unbounded, so the LP is unbounded.&rdquo;</b> False: see <a href="#ex-four">Example 1</a>(c).</li>
+<li><b>&ldquo;An LP needs a compact feasible region to have an optimum.&rdquo;</b> False: compactness is sufficient, not necessary.</li>
+<li><b>Using strict inequalities in an LP model.</b> The feasible set may not be closed, and the optimum may not be attained.</li>
+<li><b>&ldquo;Closed means not open.&rdquo;</b> Sets can be both, or neither.</li>
+<li><b>Treating monotone improvement as finite termination.</b> Improving objective values can converge without ever reaching the optimal value.</li>
+<li><b>Assuming integer feasible sets are finite.</b> Only bounded pure-integer sets are guaranteed to be finite.</li>
+<li><b>Dropping a hypothesis of the extreme value theorem</b>: nonempty, closed, bounded, continuous, real-valued.</li>
+</ul>
+<h2 id="practice">10. Practice exercises</h2>
+<p>These exercises are for self-study and are not graded. Try each one before opening the hint, and open the solution only after you have written your own answer.</p><p class="sa"><button type="button" class="tgl" data-target="practice-set" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="practice-set">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Supremum and infimum).</b> Let <span class="nw">\(T = \{1 - 1/k : k = 1, 2, 3, \dots\}\).</span> Find <span class="nw">\(\inf T\),</span> <span class="nw">\(\sup T\),</span> <span class="nw">\(\min T\),</span> and <span class="nw">\(\max T\),</span> or explain why one does not exist.</p>
+<details class="hint"><summary>Hint</summary>
+<p>List the first few elements. For the supremum, use the \(\varepsilon\) characterization in <a href="#def-sup">Definition 1</a>.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>The elements are <span class="nw">\(0, \tfrac12, \tfrac23, \tfrac34, \dots\),</span> increasing in <span class="nw">\(k\).</span> The smallest is \(0\) (at \(k = 1\)), so <span class="nw">\(\min T = \inf T = 0\).</span></p>
+<p><span class="nw">\(\sup T = 1\):</span> every element satisfies <span class="nw">\(1 - 1/k &lt; 1\),</span> so \(1\) is an upper bound; and for any <span class="nw">\(\varepsilon &gt; 0\),</span> choosing an integer \(k &gt; 1/\varepsilon\) gives an element <span class="nw">\(1 - 1/k &gt; 1 - \varepsilon\).</span> So no smaller number is an upper bound. \(\max T\) does not exist, because <span class="nw">\(1 \notin T\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Classify the outcome).</b> For each problem, say whether it is infeasible, unbounded, has an attained optimum, or has a finite value that is not attained. Give the optimal value and the set of optimal solutions when they exist.</p>
+<p>(a) Minimize \(x_1 + x_2\) subject to <span class="nw">\(x_1 + x_2 \ge 2\),</span> <span class="nw">\(x \ge 0\).</span> (b) Maximize \(x_1\) subject to <span class="nw">\(x_1 - x_2 \le 1\),</span> <span class="nw">\(x \ge 0\).</span> (c) Minimize \(x_1\) subject to <span class="nw">\(x_1 + x_2 \le -1\),</span> <span class="nw">\(x \ge 0\).</span> (d) Minimize \(x_2\) subject to <span class="nw">\(x_1 - x_2 \le 1\),</span> <span class="nw">\(x \ge 0\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Sketch each feasible region. For (b), look for a direction along which you can move forever while staying feasible.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Attained. Every feasible point has <span class="nw">\(x_1 + x_2 \ge 2\),</span> and \((2, 0)\) gives <span class="nw">\(2\).</span> The value is <span class="nw">\(2\),</span> and the optimal set is the segment <span class="nw">\(\{(t, 2 - t) : 0 \le t \le 2\}\).</span> The feasible region is unbounded.</p>
+<p>(b) Unbounded. The points \((1 + s, s)\) with \(s \ge 0\) are feasible (\(1 + s - s = 1 \le 1\)), and \(x_1 = 1 + s\) grows without limit.</p>
+<p>(c) Infeasible. With <span class="nw">\(x \ge 0\),</span> <span class="nw">\(x_1 + x_2 \ge 0 &gt; -1\).</span></p>
+<p>(d) Attained, on an unbounded region. Every feasible point has <span class="nw">\(x_2 \ge 0\),</span> and \((0, 0)\) gives <span class="nw">\(0\).</span> The optimal set is <span class="nw">\(\{(x_1, 0) : 0 \le x_1 \le 1\}\),</span> since \(x_2 = 0\) requires <span class="nw">\(x_1 \le 1\).</span></p>
+<p>None of these LPs has a finite value that is not attained, as the preview in <a href="#lp-ip">Section 8</a> predicts.</p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (An \(\varepsilon\)&ndash;\(N\) proof).</b> Prove from the definition that \(a_k = \dfrac{3k}{k + 2}\) converges to <span class="nw">\(3\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Compute \(|a_k - 3|\) exactly, then bound it by a simpler expression such as <span class="nw">\(6/k\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>For every <span class="nw">\(k \ge 1\),</span> <span class="nw">\(|a_k - 3| = \Big|\dfrac{3k - 3(k + 2)}{k + 2}\Big| = \dfrac{6}{k + 2} &lt; \dfrac{6}{k}\).</span> Let \(\varepsilon &gt; 0\) and choose an integer <span class="nw">\(N &gt; 6/\varepsilon\).</span> For every <span class="nw">\(k \ge N\),</span> <span class="nw">\(|a_k - 3| &lt; 6/k \le 6/N &lt; \varepsilon\).</span> Hence <span class="nw">\(a_k \to 3\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Closed, bounded, compact).</b> Decide whether each set is closed, bounded, and compact, and justify each answer: (a) <span class="nw">\(\{x \in \mathbb{R}^2 : x_1 + x_2 \le 1,\ x \ge 0\}\);</span> (b) <span class="nw">\(\{x \in \mathbb{R}^2 : x_1 - x_2 \le 0,\ x \ge 0\}\);</span> (c) <span class="nw">\(\{x \in \mathbb{R} : 0 \le x &lt; 1\}\);</span> (d) <span class="nw">\(\{x \in \mathbb{Z}^2 : 0 \le x_1 \le 3,\ 0 \le x_2 \le 3\}\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Use <a href="#prop-closed">Proposition 3</a> for closedness of linear constraint sets, a sequence to show that a set is not closed, and a sequence of points of growing norm to show that a set is unbounded.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Closed by <a href="#prop-closed">Proposition 3</a>; bounded, since <span class="nw">\(0 \le x_1, x_2 \le 1\);</span> so compact.</p>
+<p>(b) Closed by <a href="#prop-closed">Proposition 3</a>; unbounded, since \((t, t)\) is in the set for every <span class="nw">\(t \ge 0\);</span> so not compact.</p>
+<p>(c) Bounded, but not closed: \(x^k = 1 - 1/(k + 1)\) lies in the set and converges to <span class="nw">\(1\),</span> which is not in it. Not compact.</p>
+<p>(d) A finite set of \(16\) points. It is bounded, and it is closed (a convergent sequence in it must eventually be constant, so its limit is one of the points). Compact.</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Limits and inequalities).</b> (a) Prove: if \(\alpha_k \ge 0\) for every \(k\) and <span class="nw">\(\alpha_k \to \alpha\),</span> then <span class="nw">\(\alpha \ge 0\).</span> (b) Show by example that &ldquo;\(\alpha_k &gt; 0\) for every \(k\)&rdquo; does not imply <span class="nw">\(\alpha &gt; 0\).</span> (c) Explain how (a) and (b) relate to the difference between the feasible sets \(\{x : x \ge 0\}\) and <span class="nw">\(\{x : x &gt; 0\}\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>For (a), argue by contradiction with <span class="nw">\(\varepsilon = -\alpha\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Suppose \(\alpha &lt; 0\) and take <span class="nw">\(\varepsilon = -\alpha &gt; 0\).</span> For large <span class="nw">\(k\),</span> <span class="nw">\(|\alpha_k - \alpha| &lt; \varepsilon\),</span> so <span class="nw">\(\alpha_k &lt; \alpha + \varepsilon = 0\),</span> contradicting <span class="nw">\(\alpha_k \ge 0\).</span> Hence <span class="nw">\(\alpha \ge 0\).</span></p>
+<p>(b) <span class="nw">\(\alpha_k = 1/k &gt; 0\),</span> but <span class="nw">\(\alpha = 0\).</span></p>
+<p>(c) By (a), limits of points with \(x \ge 0\) still satisfy <span class="nw">\(x \ge 0\),</span> so that set is closed. By (b), points with \(x &gt; 0\) can converge to <span class="nw">\(0\),</span> which is outside the set; so \(\{x : x &gt; 0\}\) is not closed, and \(\min\{x : x &gt; 0\}\) does not exist.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (Which hypothesis fails?).</b> For each problem, say which hypothesis of the extreme value theorem fails and whether the minimum is attained anyway: (a) \(f(x) = x\) on <span class="nw">\((0, 1]\);</span> (b) \(f(x) = x\) on <span class="nw">\([0, \infty)\);</span> (c) \(f(x) = -x\) on <span class="nw">\([0, \infty)\);</span> (d) on <span class="nw">\([0, 1]\),</span> \(f(0) = 1\) and \(f(x) = x\) for <span class="nw">\(0 &lt; x \le 1\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Check nonempty, closed, bounded, continuous, one at a time.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) The set is not closed; the infimum \(0\) is not attained. (b) The set is not bounded; the minimum is attained anyway, at <span class="nw">\(0\),</span> so the theorem's conclusion can hold without its hypotheses. (c) The set is not bounded; there is no minimum, since \(f\) is unbounded below. (d) \(f\) is not continuous at <span class="nw">\(0\);</span> the infimum is <span class="nw">\(0\),</span> but \(f(x) = 0\) has no solution in <span class="nw">\([0, 1]\),</span> so it is not attained.</p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (Integer feasible sets).</b> (a) List the points of \(X = \{x \in \mathbb{Z}^2 : x_1 + x_2 \le 2,\ x \ge 0\}\) and find the maximum of \(2x_1 + 3x_2\) over <span class="nw">\(X\).</span> (b) Give an integer feasible set that is infinite, and a bounded mixed-integer set that is infinite. (c) Why does (b) not contradict <a href="#prop-finite">Proposition 6</a>?</p>
+<details class="hint"><summary>Hint</summary>
+<p>In (a), there are six points. In (b), drop boundedness for the first set and the integrality of one variable for the second.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) \[ X = \{(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (0, 2)\}, \] with objective values <span class="nw">\(0, 2, 4, 3, 5, 6\).</span> The maximum is <span class="nw">\(6\),</span> at <span class="nw">\((0, 2)\).</span></p>
+<p>(b) \(\{x \in \mathbb{Z} : x \ge 0\} = \{0, 1, 2, \dots\}\) is infinite (and unbounded). \(\{(x, y) : x \in \{0, 1\},\ 0 \le y \le 1\}\) is bounded and infinite.</p>
+<p>(c) <a href="#prop-finite">Proposition 6</a> requires the set to be bounded <i>and</i> to consist of integer vectors. The first set is unbounded; the second has a continuous component.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Bounded mixed-integer problems).</b> Let \(X = \{(x, y) \in \mathbb{Z}^p \times \mathbb{R}^q : Ax + Gy \le b\}\) be nonempty and bounded, and let <span class="nw">\(c \in \mathbb{R}^p\),</span> <span class="nw">\(h \in \mathbb{R}^q\).</span> Prove that \(c^\mathsf{T} x + h^\mathsf{T} y\) attains its minimum over <span class="nw">\(X\),</span> even though \(X\) may be infinite.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Only finitely many integer vectors \(x\) occur in points of <span class="nw">\(X\).</span> For each of them, the set of matching \(y\) is a bounded polyhedron.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Since \(X\) is bounded, the integer parts \(x\) of its points form a bounded subset of <span class="nw">\(\mathbb{Z}^p\),</span> which is finite by <a href="#prop-finite">Proposition 6</a>; call its elements \(x^1, \dots, x^r\) (\(r \ge 1\) because \(X \ne \emptyset\)). For each <span class="nw">\(x^i\),</span> let <span class="nw">\(Y_i = \{y \in \mathbb{R}^q : Gy \le b - Ax^i\}\).</span> It is nonempty (because \(x^i\) comes from a point of \(X\)), closed (<a href="#prop-closed">Proposition 3</a>), and bounded (because \(\{x^i\} \times Y_i \subseteq X\)). So \(Y_i\) is compact, and by the extreme value theorem \(h^\mathsf{T} y\) attains its minimum on \(Y_i\) at some <span class="nw">\(y^i\).</span> Every point of \(X\) has the form \((x^i, y)\) with <span class="nw">\(y \in Y_i\),</span> so
+\[ c^\mathsf{T} x + h^\mathsf{T} y \ \ge\ c^\mathsf{T} x^i + h^\mathsf{T} y^i \ \ge\ \min_{1 \le l \le r} \big(c^\mathsf{T} x^l + h^\mathsf{T} y^l\big), \]
+and the right side is attained at the best of the finitely many points <span class="nw">\((x^l, y^l)\).</span> That point is a minimizer.</p>
+</details>
+</div>
+</div>
+<h2 id="later">11. Where this appears later in IE 521</h2>
+<ul>
+<li><b>Geometry of LP.</b> Polyhedra are closed (<a href="#closed-linear">Section 6</a>), and bounded ones are compact; the unit proves when optimal values are attained over polyhedra that need not be bounded.</li>
+<li><b>Simplex method.</b> The method ends by reporting one of the outcomes in <a href="#outcomes">Section 2</a>: infeasible, unbounded, or optimal. Showing that it stops after finitely many steps takes an argument beyond monotone improvement.</li>
+<li><b>Duality.</b> Optimal values are infima and suprema, with the conventions \(\pm\infty\) for infeasible and unbounded problems; weak duality compares such values.</li>
+<li><b>Sensitivity analysis.</b> The optimal value is studied as a function of the data \(b\) and <span class="nw">\(c\).</span></li>
+<li><b>Integer programming.</b> Bounded pure-integer problems have optimal solutions (<a href="#prop-finite">Proposition 6</a>), and relaxations give bounds on their optimal values.</li>
+</ul>
+<h2 id="references">12. References and further reading</h2>
+<ul>
+<li>S. Abbott, <i>Understanding Analysis</i>, 2nd edition, Springer, 2015, Chapters 1&ndash;4 (the real numbers, sequences and series, basic topology of <span class="nw">\(\mathbb{R}\),</span> functional limits and continuity), for the one-variable versions of these ideas.</li>
+<li>W. Rudin, <i>Principles of Mathematical Analysis</i>, 3rd edition, McGraw-Hill, 1976, Chapters 2&ndash;4, for open, closed, and compact sets, sequences, and continuity in <span class="nw">\(\mathbb{R}^n\).</span></li>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Chapter 2, where existence results for linear programs are proved.</li>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014 (the course textbook).</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="prev">&larr; Previous: Linear Algebra for Linear Programming</a></span>
+<span><a href="/teaching/ie521/preliminaries/index.html">Back to the overview &rarr;</a></span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 16:59:05 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
