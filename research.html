@@ -111,50 +111,50 @@
 </ul>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Diagram: a big problem split into four colored blocks; four processors each improve one block in parallel; a coordinator checks agreement, updates prices, and sends them back, and the loop repeats." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Diagram: a big problem split into four blocks; four processors each improve one block in parallel; a coordinator checks agreement, updates prices, and sends them back, and the loop repeats." xmlns="http://www.w3.org/2000/svg">
 <text x="90" y="38" class="m b">One big problem</text>
-<rect x="30" y="60" width="120" height="50" rx="0" fill="#527bbd" stroke="#fff" stroke-width="2"/>
-<text x="90" y="90" class="m w b">block 1</text>
-<rect x="30" y="110" width="120" height="50" rx="0" fill="#c8462b" stroke="#fff" stroke-width="2"/>
-<text x="90" y="140" class="m w b">block 2</text>
-<rect x="30" y="160" width="120" height="50" rx="0" fill="#3f8f5f" stroke="#fff" stroke-width="2"/>
-<text x="90" y="190" class="m w b">block 3</text>
-<rect x="30" y="210" width="120" height="50" rx="0" fill="#c9971c" stroke="#fff" stroke-width="2"/>
-<text x="90" y="240" class="m w b">block 4</text>
-<rect x="30" y="60" width="120" height="200" rx="3" fill="none" stroke="#555" stroke-width="1.2"/>
+<rect x="30" y="60" width="120" height="50" rx="0" fill="#c9d7ec" stroke="#fff" stroke-width="2"/>
+<text x="90" y="90" class="m b" style="fill:#224b8d">block 1</text>
+<rect x="30" y="110" width="120" height="50" rx="0" fill="#d5e0f0" stroke="#fff" stroke-width="2"/>
+<text x="90" y="140" class="m b" style="fill:#224b8d">block 2</text>
+<rect x="30" y="160" width="120" height="50" rx="0" fill="#e1e9f5" stroke="#fff" stroke-width="2"/>
+<text x="90" y="190" class="m b" style="fill:#224b8d">block 3</text>
+<rect x="30" y="210" width="120" height="50" rx="0" fill="#ecf1f9" stroke="#fff" stroke-width="2"/>
+<text x="90" y="240" class="m b" style="fill:#224b8d">block 4</text>
+<rect x="30" y="60" width="120" height="200" rx="3" fill="none" stroke="#9fb3d6" stroke-width="1.2"/>
 <text x="335" y="38" class="m b">Work in parallel</text>
-<line x1="156" y1="85" x2="236.8" y2="85" stroke="#777" stroke-width="1.5"/><polygon points="244,85 235,81 235,89" fill="#777" stroke="none" stroke-width="1"/>
-<rect x="250" y="66" width="170" height="38" rx="6" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<line x1="156" y1="85" x2="237.6" y2="85" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="244,85 236,81.4 236,88.6" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<rect x="250" y="66" width="170" height="38" rx="6" fill="#fff" stroke="#9fb3d6" stroke-width="1.4"/>
 <text x="335" y="82" class="m b">processor 1</text>
 <text x="335" y="97" class="m s g">improves block 1</text>
-<line x1="156" y1="135" x2="236.8" y2="135" stroke="#777" stroke-width="1.5"/><polygon points="244,135 235,130.9 235,139.1" fill="#777" stroke="none" stroke-width="1"/>
-<rect x="250" y="116" width="170" height="38" rx="6" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<line x1="156" y1="135" x2="237.6" y2="135" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="244,135 236,131.4 236,138.6" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<rect x="250" y="116" width="170" height="38" rx="6" fill="#fff" stroke="#9fb3d6" stroke-width="1.4"/>
 <text x="335" y="132" class="m b">processor 2</text>
 <text x="335" y="147" class="m s g">improves block 2</text>
-<line x1="156" y1="185" x2="236.8" y2="185" stroke="#777" stroke-width="1.5"/><polygon points="244,185 235,180.9 235,189.1" fill="#777" stroke="none" stroke-width="1"/>
-<rect x="250" y="166" width="170" height="38" rx="6" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<line x1="156" y1="185" x2="237.6" y2="185" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="244,185 236,181.4 236,188.6" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<rect x="250" y="166" width="170" height="38" rx="6" fill="#fff" stroke="#9fb3d6" stroke-width="1.4"/>
 <text x="335" y="182" class="m b">processor 3</text>
 <text x="335" y="197" class="m s g">improves block 3</text>
-<line x1="156" y1="235" x2="236.8" y2="235" stroke="#777" stroke-width="1.5"/><polygon points="244,235 235,230.9 235,239.1" fill="#777" stroke="none" stroke-width="1"/>
-<rect x="250" y="216" width="170" height="38" rx="6" fill="#fff" stroke="#c9971c" stroke-width="2.2"/>
+<line x1="156" y1="235" x2="237.6" y2="235" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="244,235 236,231.4 236,238.6" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<rect x="250" y="216" width="170" height="38" rx="6" fill="#fff" stroke="#9fb3d6" stroke-width="1.4"/>
 <text x="335" y="232" class="m b">processor 4</text>
 <text x="335" y="247" class="m s g">improves block 4</text>
 <text x="610" y="38" class="m b">Coordinate</text>
-<line x1="426" y1="85" x2="512.7" y2="132.5" stroke="#777" stroke-width="1.5"/><polygon points="519,136 513.1,128.1 509.2,135.2" fill="#777" stroke="none" stroke-width="1"/>
-<line x1="426" y1="135" x2="511.9" y2="150.7" stroke="#777" stroke-width="1.5"/><polygon points="519,152 510.9,146.4 509.4,154.4" fill="#777" stroke="none" stroke-width="1"/>
-<line x1="426" y1="185" x2="511.9" y2="169.3" stroke="#777" stroke-width="1.5"/><polygon points="519,168 509.4,165.6 510.9,173.6" fill="#777" stroke="none" stroke-width="1"/>
-<line x1="426" y1="235" x2="512.7" y2="187.5" stroke="#777" stroke-width="1.5"/><polygon points="519,184 509.2,184.8 513.1,191.9" fill="#777" stroke="none" stroke-width="1"/>
-<rect x="525" y="110" width="170" height="100" rx="8" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.6"/>
+<line x1="426" y1="85" x2="513.4" y2="132.9" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="519,136 513.7,129 510.3,135.3" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<line x1="426" y1="135" x2="512.7" y2="150.8" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="519,152 511.8,147 510.5,154.1" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<line x1="426" y1="185" x2="512.7" y2="169.2" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="519,168 510.5,165.9 511.8,173" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<line x1="426" y1="235" x2="513.4" y2="187.1" stroke="#9aa5b5" stroke-width="1.4"/><polygon points="519,184 510.3,184.7 513.7,191" fill="#9aa5b5" stroke="none" stroke-width="1"/>
+<rect x="525" y="110" width="170" height="100" rx="8" fill="#f4f7fb" stroke="#224b8d" stroke-width="1.4"/>
 <text x="610" y="140" class="m t">coordinator</text>
 <text x="610" y="162" class="m s">checks that the</text>
 <text x="610" y="177" class="m s">blocks agree and</text>
 <text x="610" y="192" class="m s">updates the prices</text>
-<path d="M610 214 C 610 292, 375 292, 355 266" fill="none" stroke="#224b8d" stroke-width="1.8"/><polygon points="355,266 354.8,275.9 362.3,272.7" fill="#224b8d" stroke="none" stroke-width="1"/>
+<path d="M610 214 C 610 292, 375 292, 355 266" fill="none" stroke="#224b8d" stroke-width="1.6"/><polygon points="355,266 354.8,275.9 362.3,272.7" fill="#224b8d" stroke="none" stroke-width="1"/>
 <text x="620" y="244" class="s" style="fill:#224b8d">new prices,</text>
 <text x="620" y="259" class="s" style="fill:#224b8d">repeat</text>
 </svg>
 </div>
-<p class="cap">Divide and conquer. The unknowns are split into blocks (colors). Each processor improves its own block using local information, and a light coordination step, which sets prices on disagreement, keeps the blocks consistent. The loop repeats until the pieces fit together.</p>
+<p class="cap">Divide and conquer. The unknowns are split into blocks. Each processor improves its own block using local information, and a light coordination step, which sets prices on disagreement, keeps the blocks consistent. The loop repeats until the pieces fit together.</p>
 
 <h2 id="inexact">Idea 2: compute only what you need</h2>
 <p>Algorithms are often described as if every quantity were computed exactly. In practice, a single step of an algorithm can itself be a hard problem: a small optimization subproblem, a physics simulation, or curvature information for millions of variables. Solving each of these exactly is wasteful, especially early on, when the current guess is still far from the answer. It is like a navigation app that recomputes the perfect route, to the meter, at every intersection, even while you are still hundreds of miles from your destination.</p>
@@ -211,12 +211,12 @@
 </div>
 <p class="cap">Inexact steps on a bowl-shaped function. At each step, the white circle marks where an exact step would go, and the new point (red) may land anywhere in the shaded circle around it. The allowed error shrinks as the method approaches the solution (star), so the final answer is accurate while the early steps are cheap.</p>
 
-<h2 id="guarantees">What a guarantee means</h2>
+<h2 id="guarantees">What I look for in a method</h2>
 <div class="tc"><div class="tx">
 <p>A method is only useful if we can trust it. For the algorithms I develop, I prove two kinds of results. A <i>convergence</i> result says that the method eventually reaches a solution or, for hard nonconvex problems, a <i>stationary point</i>, where no small move improves the objective. A <i>complexity</i> result, whenever one can be proved, says how fast: the largest number of steps the method can need to reach a given accuracy.</p>
-<p>The difference between rates is large. If the error after k steps is about 1/k, making the error 100 times smaller takes 100 times more steps. If the error is about 1/k&sup2;, it takes only 10 times more steps. And if each step shrinks the error by a fixed factor, every additional correct digit costs the same small number of steps. These results also tell us, before running a single experiment, how inexact each step may be and how the work can be divided among processors.</p>
+<p>The difference between rates is large. Suppose we measure progress by the <i>distance to the optimum</i>, how far the current guess is from the best answer. If this distance after k steps is about 1/k, making it 100 times smaller takes 100 times more steps. If it is about 1/k&sup2;, it takes only 10 times more steps. And if each step shrinks it by a fixed factor, every additional correct digit costs the same small number of steps. These results also tell us, before running a single experiment, how inexact each step may be and how the work can be divided among processors.</p>
 </div><div class="fg"><div class="fig">
-<svg class="sv" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Plot of error versus number of steps on a logarithmic scale for three rates: one over k, one over k squared, and a geometric rate that shrinks the error by a fixed factor each step." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Plot of the distance to the optimum versus the number of steps on a logarithmic scale for three rates: one over k, one over k squared, and a geometric rate that shrinks the distance by a fixed factor each step." xmlns="http://www.w3.org/2000/svg">
 <line x1="62" y1="18" x2="62" y2="248" stroke="#555" stroke-width="1.2"/>
 <line x1="62" y1="248" x2="392" y2="248" stroke="#555" stroke-width="1.2"/>
 <line x1="58" y1="18" x2="392" y2="18" stroke="#e3e3e3" stroke-width="1"/>
@@ -244,18 +244,18 @@
 <line x1="392" y1="248" x2="392" y2="252" stroke="#555" stroke-width="1.2"/>
 <text x="392" y="265" class="m s">100</text>
 <text x="227" y="286" class="m">number of steps k</text>
-<text x="16" y="133" class="m" transform="rotate(-90 16 133)">error</text>
+<text x="16" y="133" class="m" transform="rotate(-90 16 133)">distance to optimum</text>
 <polyline points="62,18 65.3,29.5 68.7,36.3 72,41.1 75.3,44.8 82,50.4 92,56.3 102,60.7 115.3,65.2 132,69.5 152,73.5 175.3,77.2 202,80.6 232,83.8 302,89.4 392,94.7" fill="none" stroke="#6f7d91" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="62,18 65.3,41.1 68.7,54.6 72,64.2 75.3,71.6 82,82.8 85.3,87.2 92,94.7 102,103.4 115.3,112.3 132,120.9 152,128.9 175.3,136.4 202,143.2 232,149.6 265.3,155.4 302,160.9 345.3,166.3 392,171.3" fill="none" stroke="#527bbd" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="62,18 392,247.5" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="400" y="98.7" style="fill:#555">error ≈ 1/k</text>
-<text x="400" y="175.3" style="fill:#527bbd">error ≈ 1/k²</text>
-<text x="390" y="218" style="fill:#c8462b">error shrinks by a</text>
+<text x="400" y="98.7" style="fill:#555">distance ≈ 1/k</text>
+<text x="400" y="175.3" style="fill:#527bbd">distance ≈ 1/k²</text>
+<text x="390" y="218" style="fill:#c8462b">distance shrinks by a</text>
 <text x="390" y="234" style="fill:#c8462b">fixed factor per step</text>
 </svg>
 </div>
 </div></div>
-<p class="cap">How fast the error can shrink. The vertical axis is logarithmic: each grid line is ten times smaller than the one above it.</p>
+<p class="cap">How fast the distance to the optimum can shrink. The vertical axis is logarithmic: each grid line is ten times smaller than the one above it.</p>
 
 <h2 id="uses">Where these ideas are used</h2>
 <p>The same two ideas apply across very different fields. The <a href="/research/applications/index.html">Applications page</a> explains each one with pictures, data sets, and references.</p>
@@ -280,8 +280,6 @@
 
 <h2 id="explore">Explore my research</h2>
 <div class="cards big">
-<div class="card"><p class="ct"><a href="/research/applications/index.html"><b>Applications</b></a></p>
-<p>Machine learning, consensus and distributed optimization, energy systems, and simulation-based design: what the problems look like, why they are large, and which public data sets researchers use to test new methods.</p></div>
 <div class="card"><p class="ct"><a href="/research/my-work/index.html"><b>My work</b></a></p>
 <p>A short tour of my results: first decomposition methods (cyclic, randomized, and parallel block methods, and ADMM), then inexact second-order methods (trust-region methods and a Hessian-free regularized Newton method).</p></div>
 </div>
@@ -295,7 +293,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-12 19:58:40 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-12 20:15:10 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
