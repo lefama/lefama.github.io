@@ -1,0 +1,65 @@
+# Rebuilds every page with jemdoc and publishes html/ to the gh-pages branch.
+# Runs when MENU changes (every page embeds the menu) or when started by hand
+# from the Actions tab ("Rebuild all pages" -> "Run workflow").
+name: Rebuild all pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - MENU
+      - .github/workflows/rebuild-site.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build every page
+        env:
+          TZ: America/Los_Angeles
+        run: |
+          make -B
+          rm -f html/*.jemdoc
+
+      - name: Commit the built pages to master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A html
+          if git diff --cached --quiet; then
+            echo "No changes in html/"
+          else
+            git commit -m "Rebuild all pages (automatic)"
+            git push origin HEAD:master
+          fi
+
+      - name: Publish html/ to gh-pages
+        run: |
+          git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          git worktree add -B gh-pages "$RUNNER_TEMP/site" origin/gh-pages
+          cd "$RUNNER_TEMP/site"
+          git rm -rq .
+          cp -R "$GITHUB_WORKSPACE/html/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages is already up to date"
+          else
+            git commit -m "Rebuild all pages (automatic)"
+            git push origin gh-pages
+          fi
