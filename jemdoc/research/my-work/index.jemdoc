@@ -1,0 +1,386 @@
+# jemdoc: menu{MENU}{research.html}
+# jemdoc: addcss{../../jemdoc.css}
+# jemdoc: addcss{../../research.css}
+= My Work
+Decomposition methods and inexact second-order methods
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="rw">
+<nav class="pager" aria-label="Research pages">
+<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
+<span><a href="/research.html">Research overview &rarr;</a></span>
+</nav>
+<div class="lead">
+<p>This page is a short tour of my results, in the order in which they developed: first <b>decomposition methods</b> (block coordinate methods and ADMM), then <b>inexact second-order methods</b> (trust-region and regularized Newton methods). A few formulas appear for readers who want them, and the text around each one says the same thing in words. The papers themselves, with all the details, are on the <a href="/publications.html">Publications page</a>.</p>
+</div>
+
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#template">The common problem</a></li>
+<li><a href="#part1">Part I. Decomposition methods</a>: <a href="#bcd">block coordinate methods</a> and <a href="#admm">ADMM</a></li>
+<li><a href="#part2">Part II. Inexact second-order methods</a>: <a href="#second">why curvature helps</a>, <a href="#tr">trust regions</a>, and <a href="#newton">a Hessian-free Newton method</a></li>
+<li><a href="#collab">Collaborators</a></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</nav>
+
+<h2 id="template">The common problem</h2>
+<p>Most of my work concerns problems of the form</p>
+\[ \min_{x = (x_1, \dots, x_B)} \; f(x) + h(x) \quad \text{subject to} \quad Ax = b . \]
+<ul>
+<li>The unknowns are split into \(B\) blocks <span class="nw">\(x_1, \dots, x_B\):</span> user tastes and movie traits, the generators of each region, or the model copy held by each device.</li>
+<li>\(f\) is the <i>smooth</i> part, for example how well a model fits the data. It may be <i>nonconvex</i>, so its landscape can have many valleys.</li>
+<li>\(h\) is the <i>nonsmooth</i> part, for example a sparsity penalty or bounds on the variables. It is convex and splits across the blocks.</li>
+<li>The linear constraint \(Ax = b\) ties the blocks together, for example &ldquo;all copies must agree&rdquo; or &ldquo;the power leaving one region enters the next.&rdquo; Some of the methods below are for problems without this constraint.</li>
+</ul>
+<p>Many of my methods use <i>proximal steps</i>: a step that decreases the smooth part <span class="nw">\(f\),</span> followed by a small cleanup problem for <span class="nw">\(h\).</span> For the lasso, the cleanup simply shrinks every weight toward zero and sets the small ones exactly to zero. Computing the cleanup step exactly is easy for simple penalties and hard for complicated ones, which is one reason inexact computations appear throughout this page.</p>
+
+<h2 id="part1" class="part">Part I. Decomposition methods</h2>
+
+<h3 id="bcd">Block coordinate methods: cyclic, randomized, and parallel</h3>
+<p>Block coordinate descent improves the objective one block at a time while the other blocks stay fixed. The order matters. <i>Cyclic</i> methods sweep through the blocks in a fixed order; <i>randomized</i> methods pick a block at random at every step [<a href="#ref-nesterov2012">6</a>]; and <i>parallel</i> (Jacobi-type) methods update many blocks at the same time from the same information, which suits multicore and distributed computers. Wright [<a href="#ref-wright2015">7</a>] surveys the area.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 690 250" width="690" height="250" role="img" aria-label="Three contour plots of the same bowl-shaped function. Left: cyclic coordinate descent moves in a staircase, alternating directions. Middle: randomized coordinate descent picks directions at random. Right: a parallel method moves all coordinates at once, along diagonal steps." xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="30" width="210" height="190" rx="4" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<defs><clipPath id="bcdc"><rect x="10" y="30" width="210" height="190" rx="4"/></clipPath></defs>
+<g clip-path="url(#bcdc)"><ellipse cx="115" cy="125" rx="29.3" ry="10.1" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="56.7" ry="19.6" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="86.6" ry="30" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="118" ry="40.9" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="149.9" ry="52" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="182.2" ry="63.2" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="115" cy="125" rx="214.6" ry="74.4" transform="rotate(136.6 115 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/></g>
+<polyline points="31,59.4 168.8,59.4 168.8,84.6 148.2,84.6 148.2,100.1 135.4,100.1 135.4,109.7 127.6,109.7 127.6,115.5 122.8,115.5 122.8,119.2" fill="none" stroke="#527bbd" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="31" cy="59.4" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="168.8" cy="59.4" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="168.8" cy="84.6" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="148.2" cy="84.6" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="148.2" cy="100.1" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="100.1" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="109.7" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="127.6" cy="109.7" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="127.6" cy="115.5" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="122.8" cy="115.5" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="122.8" cy="119.2" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="31" cy="59.4" r="5" fill="#fff" stroke="#527bbd" stroke-width="2"/>
+<circle cx="115" cy="125" r="4" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="115" y="20" class="m b s">cyclic: blocks in a fixed order</text>
+<rect x="240" y="30" width="210" height="190" rx="4" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<defs><clipPath id="bcdr"><rect x="240" y="30" width="210" height="190" rx="4"/></clipPath></defs>
+<g clip-path="url(#bcdr)"><ellipse cx="345" cy="125" rx="29.3" ry="10.1" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="56.7" ry="19.6" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="86.6" ry="30" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="118" ry="40.9" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="149.9" ry="52" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="182.2" ry="63.2" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="345" cy="125" rx="214.6" ry="74.4" transform="rotate(136.6 345 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/></g>
+<polyline points="261,59.4 261,188.1 293.2,188.1 293.2,163.9 313.1,163.9 313.1,149 325.3,149 325.3,139.8 332.9,139.8 332.9,134.1 337.5,134.1" fill="none" stroke="#c8462b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="261" cy="59.4" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="261" cy="188.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="261" cy="188.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="293.2" cy="188.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="293.2" cy="163.9" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="313.1" cy="163.9" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="313.1" cy="163.9" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="313.1" cy="163.9" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="313.1" cy="149" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="313.1" cy="149" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="325.3" cy="149" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="325.3" cy="139.8" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="332.9" cy="139.8" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="332.9" cy="134.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="332.9" cy="134.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="337.5" cy="134.1" r="2.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="261" cy="59.4" r="5" fill="#fff" stroke="#c8462b" stroke-width="2"/>
+<circle cx="345" cy="125" r="4" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="345" y="20" class="m b s">randomized: a random block</text>
+<rect x="470" y="30" width="210" height="190" rx="4" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<defs><clipPath id="bcdp"><rect x="470" y="30" width="210" height="190" rx="4"/></clipPath></defs>
+<g clip-path="url(#bcdp)"><ellipse cx="575" cy="125" rx="29.3" ry="10.1" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="56.7" ry="19.6" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="86.6" ry="30" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="118" ry="40.9" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="149.9" ry="52" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="182.2" ry="63.2" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="575" cy="125" rx="214.6" ry="74.4" transform="rotate(136.6 575 125)" fill="none" stroke="#b9c8e0" stroke-width="1"/></g>
+<polyline points="491,59.4 559.9,123.8 568,130 569.4,130.2 570.1,129.7 570.6,129.2 571.1,128.7 571.5,128.3 571.9,128 572.2,127.7 572.5,127.4" fill="none" stroke="#3f8f5f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="491" cy="59.4" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="559.9" cy="123.8" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="568" cy="130" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="569.4" cy="130.2" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="570.1" cy="129.7" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="570.6" cy="129.2" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="571.1" cy="128.7" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="571.5" cy="128.3" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="571.9" cy="128" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="572.2" cy="127.7" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="572.5" cy="127.4" r="2.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<circle cx="491" cy="59.4" r="5" fill="#fff" stroke="#3f8f5f" stroke-width="2"/>
+<circle cx="575" cy="125" r="4" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="575" y="20" class="m b s">parallel: all blocks at once</text>
+<text x="345" y="244" class="m s g">each colored path starts at the white dot; the dark dot is the solution</text>
+</svg>
+</div>
+<p class="cap">Three ways to update two blocks (the horizontal and the vertical coordinate). Cyclic and randomized methods move along one coordinate at a time; the parallel method moves along both at once.</p>
+
+<div class="paper">
+<p class="pt"><a href="https://link.springer.com/article/10.1007/s10957-024-02404-7">The Inexact Cyclic Block Proximal Gradient Method and Properties of Inexact Proximal Maps</a></p>
+<p class="pv">with D.H. Gutman and R.C. Hughes<br/><i>Journal of Optimization Theory and Applications</i> 201(2), 2024</p>
+<p><span class="lab">The question.</span> In a cyclic block method, every block update needs a gradient and a proximal step. What happens if these are only computed approximately, for example by an inner iterative solver that is stopped early?</p>
+<p><span class="lab">What we showed.</span> The inexact cyclic block proximal gradient (I-CBPG) method converges at the same rate as its exact counterpart, provided that the errors are small enough or decrease fast enough. A key tool is a new link between approximate proximal steps and \(\delta\)-subgradients, a relaxed notion of slope for nonsmooth functions. This link places several kinds of error, including inexact gradients, in a single framework.</p>
+<p><span class="lab">In practice.</span> In experiments on the lasso, allowing inexact steps reduced the computing time. A tolerance that decreases over the iterations gave the largest savings, mostly in the early iterations.</p>
+</div>
+
+<div class="paper">
+<p class="pt"><a href="https://doi.org/10.1007/s11590-024-02161-6">The Randomized Block Coordinate Descent Method in the H&ouml;lder Smooth Setting</a></p>
+<p class="pv">with D.H. Gutman<br/><i>Optimization Letters</i> 19, 2025</p>
+<p><span class="lab">The question.</span> Classical analyses of randomized block coordinate descent assume that the gradient is <i>Lipschitz continuous</i>: it cannot change faster than a fixed rate. Many functions are smoother than a function with a kink but not that smooth; their gradients are only <i>H&ouml;lder continuous</i>, with an exponent \(\gamma\) between 0 and 1, where \(\gamma = 1\) is the Lipschitz case.</p>
+<p><span class="lab">What we showed.</span> The first convergence analysis of randomized block coordinate descent for functions that are H&ouml;lder smooth and block H&ouml;lder smooth, with rates for nonconvex, convex, and strongly convex problems. In the convex case, for example, the expected optimality gap after \(k\) steps decreases like <span class="nw">\(k^{-\gamma}\).</span> When <span class="nw">\(\gamma = 1\),</span> the rates reduce to those known for the Lipschitz case.</p>
+</div>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 600 230" width="600" height="230" role="img" aria-label="Three curves near zero: the smooth parabola, absolute value of x squared; the kinked absolute value of x; and an in-between curve, absolute value of x to the power 1.3, whose slope changes quickly near zero but which has no kink." xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="205" x2="350" y2="205" stroke="#999" stroke-width="1"/>
+<line x1="185" y1="15" x2="185" y2="205" stroke="#ccc" stroke-width="1"/>
+<polyline points="20,21.1 39.5,62 50,81.9 60.5,100.3 71,117.2 81.5,132.6 92,146.6 102.5,159 113,170 123.5,179.4 132.5,186.4 143,193.1 153.5,198.3 164,202 174.5,204.3 185,205 195.5,204.3 206,202 216.5,198.3 227,193.1 237.5,186.4 248,178.2 258.5,168.5 267.5,159 278,146.6 288.5,132.6 299,117.2 308,102.8 318.5,84.6 329,64.9 339.5,43.7 350,21.1" fill="none" stroke="#527bbd" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="372" y1="70" x2="400" y2="70" stroke="#527bbd" stroke-width="2.6"/>
+<text x="408" y="74" class="s">|x|²: smooth gradient (γ = 1)</text>
+<polyline points="20,33 45.5,66.7 71,98.6 93.5,125.1 116,149.6 137,170.4 156.5,187.5 165.5,194.3 173,199.3 180.5,203.4 185,205 189.5,203.4 197,199.3 204.5,194.3 213.5,187.5 233,170.4 254,149.6 276.5,125.1 299,98.6 324.5,66.7 350,33" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="372" y1="100" x2="400" y2="100" stroke="#3f8f5f" stroke-width="2.6"/>
+<text x="408" y="104" class="s">|x|¹·³: Hölder gradient (γ = 0.3)</text>
+<polyline points="20,37.8 185,205 350,37.8" fill="none" stroke="#c8462b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="372" y1="130" x2="400" y2="130" stroke="#c8462b" stroke-width="2.6"/>
+<text x="408" y="134" class="s">|x|: a kink, no gradient at 0</text>
+</svg>
+</div>
+<p class="cap">H&ouml;lder smoothness sits between smooth and kinked: near zero, the slope of the green curve changes faster than that of the parabola, but the curve has no corner.</p>
+
+<h3 id="admm">ADMM: coordinating blocks through prices</h3>
+<p>When the blocks are coupled by a constraint <span class="nw">\(Ax = b\),</span> improving each block on its own is not enough: the blocks must also agree. The alternating direction method of multipliers (ADMM) [<a href="#ref-boyd2011">2</a>] handles this with two ingredients. <i>Lagrange multipliers</i> \(\lambda\) act like prices for violating the constraint, and a <i>penalty parameter</i> \(\rho\) sets how strongly disagreement is punished. Together they form the augmented Lagrangian</p>
+\[ \mathcal{L}_\rho(x, \lambda) = f(x) + h(x) + \lambda^\top (Ax - b) + \frac{\rho}{2}\, \|Ax - b\|^2 . \]
+<p>Each iteration lets every block decrease \(\mathcal{L}_\rho\) over its own variables (a small problem that includes the current prices), and then moves the prices in the direction of the remaining disagreement. For nonconvex problems, two practical difficulties arise: good choices of \(\rho\) and of the step sizes depend on constants, such as smoothness constants, that are rarely known in practice; and many existing analyses require rank conditions on the constraint matrix that real problems may not satisfy. My work with Renato Monteiro and coauthors removes both requirements.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="Diagram of two ADMM variants. Top: blocks 1, 2 and 3 are updated one after another, then an adaptive test decides whether to update the prices (multipliers) and the penalty. Bottom: the three blocks are updated at the same time, followed by the same adaptive test and update." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="30" class="s b">Sequential (Gauss–Seidel): each block uses the newest values of the blocks before it</text>
+<rect x="20" y="50" width="90" height="44" rx="6" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<text x="65" y="77" class="m b">block 1</text>
+<line x1="112" y1="72" x2="123.8" y2="72" stroke="#777" stroke-width="1.5"/><polygon points="131,72 122,68 122,76" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="135" y="50" width="90" height="44" rx="6" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<text x="180" y="77" class="m b">block 2</text>
+<line x1="227" y1="72" x2="238.8" y2="72" stroke="#777" stroke-width="1.5"/><polygon points="246,72 237,68 237,76" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="250" y="50" width="90" height="44" rx="6" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<text x="295" y="77" class="m b">block 3</text>
+<line x1="342" y1="72" x2="392.8" y2="72" stroke="#777" stroke-width="1.5"/><polygon points="400,72 391,68 391,76" fill="#777" stroke="none" stroke-width="1"/>
+<text x="20" y="150" class="s b">Parallel (Jacobi): all blocks are updated at the same time</text>
+<rect x="135" y="168" width="90" height="32" rx="6" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<text x="180" y="189" class="m b">block 1</text>
+<line x1="229" y1="184" x2="388.9" y2="207" stroke="#777" stroke-width="1.5"/><polygon points="396,208 387.7,202.7 386.5,210.7" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="135" y="208" width="90" height="32" rx="6" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<text x="180" y="229" class="m b">block 2</text>
+<line x1="229" y1="224" x2="388.8" y2="218.3" stroke="#777" stroke-width="1.5"/><polygon points="396,218 386.9,214.3 387.2,222.4" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="135" y="248" width="90" height="32" rx="6" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<text x="180" y="269" class="m b">block 3</text>
+<line x1="229" y1="264" x2="389" y2="229.5" stroke="#777" stroke-width="1.5"/><polygon points="396,228 386.3,225.9 388.1,233.9" fill="#777" stroke="none" stroke-width="1"/>
+<line x1="90" y1="224" x2="123.8" y2="224" stroke="#777" stroke-width="1.5"/><polygon points="131,224 122,219.9 122,228.1" fill="#777" stroke="none" stroke-width="1"/>
+<text x="52" y="228" class="m s g">start</text>
+<polygon points="400,72 470,38 540,72 470,106" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.6"/>
+<text x="470" y="69" class="m s b" style="fill:#224b8d">adaptive</text>
+<text x="470" y="84" class="m s b" style="fill:#224b8d">test</text>
+<line x1="540" y1="72" x2="558.8" y2="72" stroke="#777" stroke-width="1.5"/><polygon points="566,72 557,68 557,76" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="570" y="46" width="116" height="52" rx="6" fill="#fff8e8" stroke="#c9971c" stroke-width="1.8"/>
+<text x="628" y="67" class="m s b">update prices</text>
+<text x="628" y="83" class="m s b">and/or penalty</text>
+<text x="628" y="116" class="m s g">then repeat</text>
+<polygon points="400,222 470,188 540,222 470,256" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.6"/>
+<text x="470" y="219" class="m s b" style="fill:#224b8d">adaptive</text>
+<text x="470" y="234" class="m s b" style="fill:#224b8d">test</text>
+<line x1="540" y1="222" x2="558.8" y2="222" stroke="#777" stroke-width="1.5"/><polygon points="566,222 557,217.9 557,226.1" fill="#777" stroke="none" stroke-width="1"/>
+<rect x="570" y="196" width="116" height="52" rx="6" fill="#fff8e8" stroke="#c9971c" stroke-width="1.8"/>
+<text x="628" y="217" class="m s b">update prices</text>
+<text x="628" y="233" class="m s b">and/or penalty</text>
+<text x="628" y="266" class="m s g">then repeat</text>
+</svg>
+</div>
+<p class="cap">Two ways to organize an ADMM iteration. Sequential: each block uses the newest values of the blocks before it. Parallel: all blocks are updated at the same time, for example on different processors. In both of our methods, an adaptive test then decides whether to update the prices, the penalty, or both.</p>
+
+<div class="paper">
+<p class="pt"><a href="https://doi.org/10.1007/s10107-026-02366-w">An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs</a></p>
+<p class="pv">with D.H. Gutman, R.D.C. Monteiro and G.N. Silva<br/><i>Mathematical Programming</i>, 2026</p>
+<p><span class="lab">What it does.</span> The blocks are updated one after another (sequential, or Gauss&ndash;Seidel, order), and each block subproblem may be solved inexactly. The method needs no knowledge of the problem constants: at every iteration, adaptive tests decide whether to update the multipliers, the penalty parameter, or both.</p>
+<p><span class="lab">What we showed.</span> For problems whose smooth part is weakly convex (nonconvex, but with limited negative curvature) and whose nonsmooth part is convex and block-separable, the method finds an approximate stationary point within an iteration bound that matches the best known for proximal ADMM methods, without any rank assumption on the constraint matrices. Proof-of-concept experiments show significant computational benefits.</p>
+</div>
+
+<div class="paper">
+<p class="pt"><a href="https://arxiv.org/abs/2611.00570">A Parallel Adaptive Proximal ADMM for Linearly Constrained Separable Composite Optimization Problems</a></p>
+<p class="pv">with R.D.C. Monteiro and G.N. Silva<br/>Submitted to <i>Mathematics of Operations Research</i>, 2026</p>
+<p><span class="lab">What it does.</span> All blocks are updated at the same time (parallel, or Jacobi, order), so each block can live on its own processor. Subproblems can be solved inexactly, the method adapts to the problem parameters, and a new test decides when to update the multipliers and the penalty parameter.</p>
+<p><span class="lab">What we showed.</span> The method reaches an \(\varepsilon\)-approximate stationary point in \(\mathcal{O}(\varepsilon^{-3})\) iterations, again without rank assumptions. This matches the best known bound for sequential (Gauss&ndash;Seidel) proximal ADMM and improves the existing bounds for Jacobi-type methods in this general nonconvex setting. Experiments on nonconvex quadratic programs show computational benefits.</p>
+</div>
+
+<p>These results on block coordinate methods and ADMM form my Ph.D. dissertation, <a href="https://oaktrust.library.tamu.edu/items/df202d32-971a-4166-89f4-4e295bb6f6f9">Block Decomposable Methods for Large-Scale Optimization Problems</a> (Texas A&amp;M University, 2025), written under the supervision of David H. Gutman.</p>
+
+<h2 id="part2" class="part">Part II. Inexact second-order methods</h2>
+
+<h3 id="second">Why second-order methods?</h3>
+<p>First-order methods use only the slope. Second-order methods also use the <i>curvature</i>, described by the Hessian <span class="nw">\(\nabla^2 f(x)\),</span> the matrix of second derivatives, which says how the slope changes. Newton&rsquo;s method, the classical second-order method, fits a quadratic model to the function and jumps to the model&rsquo;s minimizer. Near a solution it is extremely fast, and in long, narrow valleys it avoids the zigzagging of gradient steps.</p>
+<p>Far from a solution, however, the quadratic model can be misleading, and for a problem with millions of variables the Hessian can be too expensive to compute or even to store. My work addresses both issues: trust regions and regularization make second-order steps safe far from the solution, and inexact computations make them affordable.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="Contour lines of a long, narrow valley. Gradient steps (gray) zigzag across the valley and are still short of the solution after 40 steps; regularized Newton steps (red) arrive in four." xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="580" height="280" rx="6" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<defs><clipPath id="ntclip"><rect x="10" y="10" width="580" height="280" rx="6"/></clipPath></defs>
+<g clip-path="url(#ntclip)"><ellipse cx="300" cy="150" rx="63.9" ry="10.1" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="143" ry="22.6" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="226.1" ry="35.8" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="319.7" ry="50.6" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="429" ry="67.9" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="553.8" ry="87.7" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="685.8" ry="108.6" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<ellipse cx="300" cy="150" rx="808.9" ry="128.1" transform="rotate(166.2 300 150)" fill="none" stroke="#b9c8e0" stroke-width="1"/></g>
+<polyline points="46.3,237.5 47.6,190.8 69.8,225.2 72.9,190.1 91.3,215.1 95.5,188.7 110.9,206.7 115.8,186.7 128.8,199.7 134,184.5 145.1,193.7 150.3,182.2 159.8,188.6 165,179.8 173.2,184.3 178.2,177.4 185.4,180.5 190.1,175.2 196.4,177.2 200.8,173 206.3,174.3 210.4,171 215.3,171.8 219.1,169.2 223.5,169.5 227,167.4 230.9,167.5 234.1,165.8 237.5,165.8 240.5,164.4 243.6,164.2 246.2,163 249,162.8 251.5,161.8 266,158.4" fill="none" stroke="#6f7d91" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.3" cy="237.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="47.6" cy="190.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="69.8" cy="225.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="72.9" cy="190.1" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="91.3" cy="215.1" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="188.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="110.9" cy="206.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="115.8" cy="186.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="128.8" cy="199.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="134" cy="184.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="145.1" cy="193.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="150.3" cy="182.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="159.8" cy="188.6" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="165" cy="179.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="173.2" cy="184.3" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="178.2" cy="177.4" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="185.4" cy="180.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="190.1" cy="175.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="196.4" cy="177.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="200.8" cy="173" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="206.3" cy="174.3" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="210.4" cy="171" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="215.3" cy="171.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="219.1" cy="169.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="223.5" cy="169.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="227" cy="167.4" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="230.9" cy="167.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="234.1" cy="165.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="237.5" cy="165.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="240.5" cy="164.4" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="243.6" cy="164.2" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="246.2" cy="163" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="249" cy="162.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="251.5" cy="161.8" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="253.9" cy="161.5" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="256.2" cy="160.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="258.4" cy="160.4" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="260.4" cy="159.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="262.4" cy="159.3" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="264.2" cy="158.7" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<circle cx="266" cy="158.4" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<polyline points="46.3,237.5 204.7,173.9 285.1,153.7 299,150.2 300,150" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.3" cy="237.5" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="204.7" cy="173.9" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="285.1" cy="153.7" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="299" cy="150.2" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="300" cy="150" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="46.3" cy="237.5" r="6" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<circle cx="300" cy="150" r="4.5" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="46.3" y="259.5" class="m s b">start</text>
+<rect x="368" y="220" width="210" height="56" rx="4" fill="#fff" stroke="#d5deec" stroke-width="1"/>
+<line x1="380" y1="238" x2="404" y2="238" stroke="#6f7d91" stroke-width="2"/><circle cx="392" cy="238" r="2.2" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<text x="412" y="242" class="s">40 gradient steps</text>
+<line x1="380" y1="260" x2="404" y2="260" stroke="#c8462b" stroke-width="2.6"/><circle cx="392" cy="260" r="4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<text x="412" y="264" class="s">4 regularized Newton steps</text>
+</svg>
+</div>
+<p class="cap">In a long, narrow valley, gradient steps (gray) zigzag from side to side, while regularized Newton steps (red), which use curvature, follow the valley to the solution in a few steps.</p>
+
+<h3 id="tr">Inexact proximal trust-region methods</h3>
+<p>A trust-region method builds a model of the function around the current point, but trusts the model only inside a region of radius <span class="nw">\(\Delta\).</span> It computes a trial step inside the region and compares the decrease that the model predicted with the decrease that actually happened. If they agree, the step is accepted and the region may grow; if not, the step is rejected and the region shrinks [<a href="#ref-conn2000">3</a>]. This simple safeguard makes the method reliable even on nonconvex problems.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Contour lines of a curved valley. A dashed circle, the trust region, surrounds the current point; a red arrow shows a trial step that stays inside the circle. A larger dotted circle shows how the region grows after a successful step." xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="580" height="310" rx="6" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<path d="M419 158L417 156L419 149L439 124L477 86L493 75L496 77L497 79L493 90L484 106L466 129L450 144L435 154L427 158L419 158" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M364 191L361 189L361 185L369 174L421 129L500 51L507 45L516 40L521 41L522 47L517 64L497 102L477 129L451 156L427 174L425 174L410 183L380 192L364 191" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M552 10L545 31L537 47L537 50L521 81L497 119L495 120L488 131L470 151L467 156L458 165L440 181L423 193L396 208L376 216L349 223L333 225L310 224L294 220L282 215L270 203L268 199L269 189L273 185L290 177L325 168L352 158L376 145L400 129L430 104L436 97L450 85L523 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M568 10L563 23L544 62L519 106L497 138L486 151L485 154L454 187L419 215L391 231L358 243L325 249L302 249L290 247L271 241L252 231L229 210L220 197L215 187L213 179L213 170L216 164L220 160L228 156L240 153L256 151L286 150L321 145L345 138L371 127L374 124L388 117L404 106L437 79L445 70L467 50L504 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M581 10L575 25L559 57L543 87L519 127L494 162L462 199L423 232L395 249L381 256L353 266L325 271L298 271L267 264L240 250L218 233L194 206L179 183L173 171L167 154L166 147L166 137L170 129L176 124L189 121L220 122L259 126L298 126L325 122L353 114L384 99L416 77L418 74L427 68L430 64L445 52L486 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M590 19L567 67L562 74L548 102L535 122L532 129L496 181L458 224L446 235L415 259L400 268L369 283L337 292L321 294L294 294L264 287L247 280L244 277L232 271L214 258L188 233L180 222L177 220L148 179L136 158L122 129L114 106L111 91L111 85L115 75L123 71L138 72L220 95L262 102L294 103L321 100L349 93L384 77L423 50L425 47L447 29L466 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M590 45L571 84L546 129L543 132L528 158L516 174L514 179L481 221L462 242L445 258L406 287L380 301L363 308L325 317L310 318L290 317L255 308L227 293L215 285L193 266L164 235L143 208L141 203L138 201L138 199L126 183L92 124L72 84L59 54L49 27L45 10M102 10L142 36L181 55L220 69L256 77L274 79L306 79L322 77L349 70L364 64L388 52L403 42L424 27L443 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<path d="M228 320L209 308L207 305L189 291L172 274L150 249L122 212L100 179L100 177L86 156L82 147L68 124L68 122L64 117L29 47L13 10M590 73L562 127L539 164L536 171L534 172L524 189L490 235L475 251L472 256L442 285L412 308L391 320M154 10L188 29L220 42L250 50L282 54L314 53L349 45L385 29L413 10" fill="none" stroke="#b9c8e0" stroke-width="1"/>
+<defs><clipPath id="trclip"><rect x="10" y="10" width="580" height="310" rx="6"/></clipPath></defs>
+<g clip-path="url(#trclip)">
+<circle cx="149.4" cy="85.3" r="106" fill="none" stroke="#6f7d91" stroke-width="1.2" stroke-dasharray="3 5"/>
+<circle cx="149.4" cy="85.3" r="55.8" fill="#527bbd" stroke="#224b8d" stroke-width="1.6" fill-opacity="0.12" stroke-dasharray="6 4"/>
+</g>
+<line x1="149.4" y1="85.3" x2="144.8" y2="130.2" stroke="#c8462b" stroke-width="2.4"/><polygon points="144,138.2 149.5,128.7 140.6,127.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="149.4" cy="85.3" r="5" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="137.4" y="76.3" class="e s b" style="fill:#224b8d">current point</text>
+<text x="144" y="158.2" class="m s r b">trial step</text>
+<text x="194.7" y="40" class="s b" style="fill:#224b8d">trust region</text>
+<text x="229.7" y="167.6" class="s g">larger region after a successful step</text>
+<circle cx="461.2" cy="117.3" r="4.5" fill="#224b8d" stroke="none" stroke-width="1"/>
+<text x="461.2" y="137.3" class="m s b" style="fill:#224b8d">solution</text>
+<circle cx="411.5" cy="165" r="4" fill="none" stroke="none" stroke-width="1"/>
+</svg>
+</div>
+<p class="cap">A trust-region step. The method trusts its model only inside the dashed circle around the current point, takes a trial step inside it, and enlarges the region after a successful step or shrinks it after a poor one.</p>
+
+<p>Together with Robert Baraldi and Drew Kouri at Sandia National Laboratories, I work on trust-region methods for the sum of a smooth nonconvex function and a nonsmooth convex function. Our starting point is the method of Baraldi and Kouri [<a href="#ref-baraldi2023">1</a>], which already allows inexact values and gradients of the smooth part, as is typical when they come from simulations.</p>
+
+<div class="paper">
+<p class="pt"><a href="https://www.sandia.gov/app/uploads/sites/210/2024/12/CSRI-2024-proceedings_Final.pdf">An Inexact Weighted Proximal Trust-Region Method</a></p>
+<p class="pv">with R.J. Baraldi and D.P. Kouri<br/>Computer Science Research Institute Summer Proceedings, Sandia National Laboratories, 2024 (also <a href="https://arxiv.org/abs/2601.09024">arXiv:2601.09024</a>)</p>
+<p><span class="lab">The question.</span> The earlier method required the proximity operator of the nonsmooth term (the cleanup step) to be available in closed form, which rules out many useful penalties.</p>
+<p><span class="lab">What we did.</span> We defined an inexact proximity operator using the \(\delta\)-Fr&eacute;chet subdifferential, extended the trust-region convergence theory to allow this inexactness together with weighted inner products, and gave an algorithm that computes a point of the inexact proximity operator. We applied the method to an optimal control problem constrained by Burgers&rsquo; equation.</p>
+</div>
+
+<div class="paper">
+<p class="pt"><a href="https://arxiv.org/abs/2609.26747">Convergence Analysis of an Inexact Proximal Trust-Region Method</a></p>
+<p class="pv">R.J. Baraldi, D.P. Kouri and L.F. Maia<br/>Submitted to <i>INFORMS Journal on Optimization</i>, 2026</p>
+<p><span class="lab">What we showed.</span> The method measures progress against the proximal gradient, but evaluates the proximity operator only approximately. We proved that our inexactness conditions still give descent properties similar to those of the exact proximal gradient, which yields global convergence. We also described practical ways to compute approximate proximity operators in two common cases: when the nonsmooth term is a sum of convex functions, one of them composed with a linear map, and when a different inner product makes the computation easier.</p>
+<p><span class="lab">In practice.</span> Two experiments from PDE-constrained optimization demonstrate the method and illustrate the theory.</p>
+</div>
+
+<h3 id="newton">A Hessian-free regularized Newton method</h3>
+<p><i>Regularized Newton methods</i> add a multiple of the identity to the Hessian and compute the step \(s\) from</p>
+\[ \bigl(\nabla^2 f(x_k) + \lambda_k I\bigr)\, s = -\nabla f(x_k), \]
+<p>which shortens the step when the quadratic model is not trustworthy. Cubic regularization [<a href="#ref-nesterov2006">5</a>] and the regularized Newton method of Mishchenko [<a href="#ref-mishchenko2023">4</a>] showed that, for convex functions whose Hessian is Lipschitz continuous, such methods reduce the optimality gap like \(1/k^2\) after \(k\) steps, faster than the \(1/k\) of gradient descent. Both, however, use the exact Hessian.</p>
+
+<div class="paper">
+<p class="pt"><a href="https://arxiv.org/abs/2604.27406">A Regularized Hessian-Free Inexact Newton-Type Method with Global O(k<sup>&minus;2</sup>) Convergence</a></p>
+<p class="pv">with A.V.B. Nascimento, P.S.M. Santos and G.N. Silva<br/><i>Computational Optimization and Applications</i>, minor revision requested, 2026</p>
+<p><span class="lab">What it does.</span> The method never forms the exact Hessian. Column \(i\) is approximated by a finite difference of gradients, <span class="nw">\(\bigl(\nabla f(x + h e_i) - \nabla f(x)\bigr)/h\),</span> and the regularized Newton system is solved only approximately with the conjugate gradient method, which stops as soon as the residual is small compared with the gradient and the step. The regularization \(\lambda_k\) and the difference step \(h\) are chosen automatically by a backtracking procedure, so no constants need to be known.</p>
+<p><span class="lab">What we showed.</span> For convex functions with a Lipschitz-continuous Hessian, the method achieves a global \(\mathcal{O}(k^{-2})\) rate, the same as the regularized Newton methods that use the exact Hessian. Under strong convexity, it also converges superlinearly near the solution.</p>
+<p><span class="lab">In practice.</span> On log-sum-exp problems and on logistic regression with the mushrooms and w8a data sets, the Hessian-free variants ran much faster than a finite-difference cubic-regularization method and were competitive with an exact-Hessian regularized Newton method.</p>
+</div>
+
+<h2 id="collab">Collaborators</h2>
+<p>I am grateful to work with David H. Gutman (my Ph.D. advisor), Renato D.C. Monteiro (Georgia Tech), Gilson N. Silva, Robert J. Baraldi and Drew P. Kouri (Sandia National Laboratories), Antonio Victor B. Nascimento, P.S.M. Santos, and R.C. Hughes.</p>
+
+<h2 id="refs">References</h2>
+<p>My own papers are linked in the summaries above and listed on the <a href="/publications.html">Publications page</a>. Other works cited on this page:</p>
+<ol class="refs">
+<li id="ref-baraldi2023">R.J. Baraldi and D.P. Kouri, A Proximal Trust-Region Method for Nonsmooth Optimization with Inexact Function and Gradient Evaluations, <i>Mathematical Programming</i> 201(1), 559&ndash;598, 2023.</li>
+<li id="ref-boyd2011">S. Boyd, N. Parikh, E. Chu, B. Peleato and J. Eckstein, <a href="https://doi.org/10.1561/2200000016">Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers</a>, <i>Foundations and Trends in Machine Learning</i> 3(1), 1&ndash;122, 2011.</li>
+<li id="ref-conn2000">A.R. Conn, N.I.M. Gould and Ph.L. Toint, <a href="https://doi.org/10.1137/1.9780898719857">Trust-Region Methods</a>, MPS/SIAM Series on Optimization, SIAM, 2000.</li>
+<li id="ref-mishchenko2023">K. Mishchenko, <a href="https://arxiv.org/abs/2112.02089">Regularized Newton Method with Global O(1/k&sup2;) Convergence</a>, <i>SIAM Journal on Optimization</i>, 2023.</li>
+<li id="ref-nesterov2006">Yu. Nesterov and B.T. Polyak, <a href="https://doi.org/10.1007/s10107-006-0706-8">Cubic Regularization of Newton Method and Its Global Performance</a>, <i>Mathematical Programming</i> 108(1), 177&ndash;205, 2006.</li>
+<li id="ref-nesterov2012">Yu. Nesterov, <a href="https://optimization-online.org/2010/01/2527/">Efficiency of Coordinate Descent Methods on Huge-Scale Optimization Problems</a>, <i>SIAM Journal on Optimization</i> 22(2), 341&ndash;362, 2012.</li>
+<li id="ref-wright2015">S.J. Wright, <a href="https://doi.org/10.1007/s10107-015-0892-3">Coordinate Descent Algorithms</a>, <i>Mathematical Programming</i> 151(1), 3&ndash;34, 2015.</li>
+</ol>
+<nav class="pager bottom" aria-label="Research pages">
+<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
+<span><a href="/research.html">Research overview &rarr;</a></span>
+</nav>
+</div>
+~~~
