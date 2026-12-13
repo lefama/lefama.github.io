@@ -1,6 +1,6 @@
 /* IE 521 Mathematical Preliminaries: reading notes (used only by the pages in this folder) */
 .pnw { width: 0; min-width: 100%; }
-.pn { max-width: 48em; }
+.pn { max-width: none; }
 .pn p, .pn li { line-height: 1.4; }
 .pn li { margin-bottom: 0.3em; }
 .pn h2 { scroll-margin-top: 0.6em; }
