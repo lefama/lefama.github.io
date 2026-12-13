@@ -437,6 +437,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p>Here no point satisfies all of the constraints: the points with \(x_1 \ge 4\) and \(x_2 \ge 2\) all satisfy \(3x_1 + 5x_2 \ge 22 > 15\), so the two shaded sets never meet.</p>
 </div>
 </div>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/intro-lp/index.html#outcomes">Introduction to Linear Programming</a> has an interactive figure that produces every one of these outcomes on a single feasible region, just by turning the direction of the objective.</p>
 ~~~
 
 == Beyond Two Variables
@@ -543,7 +544,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p>No. A linear program has no optimal solution when it is infeasible (no feasible solutions) or unbounded (the objective improves without limit).</p>
 </details>
 <details><summary>With \(n\) decision variables, how many constraint boundaries meet at a corner point?</summary>
-<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraints are binding at a corner point.</p>
+<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraint boundaries are binding at a corner point.</p>
 </details>
 ~~~
 
