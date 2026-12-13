@@ -32,7 +32,8 @@ Operations research (OR) techniques are widely used to model complex decision pr
 . Implement mathematical programming models in optimization software.
 
 == Topics
-- Introduction to linear programming and mathematical preliminaries
+- Mathematical preliminaries (real analysis, linear algebra and types of proofs)
+- Introduction to linear programming
 - The geometry of linear programming
 - The simplex method
 - Duality theory
