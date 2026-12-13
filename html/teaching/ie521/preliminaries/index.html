@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="prelim.css" type="text/css" />
+<title>Mathematical Preliminaries</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Mathematical Preliminaries</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/index.html">Back to IE 521</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+
+<p>Linear and integer optimization is a mathematical subject: a model is a precise statement, and claims such as &ldquo;this point is optimal,&rdquo; &ldquo;this problem has no solution,&rdquo; or &ldquo;an optimal solution exists&rdquo; are proved, not observed. This module collects the mathematics that IE 521 uses from the first week on: the language of mathematical statements and proofs, the linear algebra of systems <span class="nw">\(Ax = b\),</span> and the real analysis behind the existence of optimal solutions.</p>
+<p>These are reusable reference notes. Read them in the opening part of the course, and come back to them whenever a later topic uses an idea you want to review. Each page explains its ideas with examples, proves a few key facts, lists common mistakes, and ends with self-study exercises with hints and solutions. The exercises are for practice and are not graded. The later units on LP geometry, the simplex method, and duality develop the specialized theory (polyhedra, basic solutions, and duality results) on top of this foundation.</p>
+<h2 id="notation">Notation used throughout</h2>
+<ul>
+<li>Vectors are columns: <span class="nw">\(x, y \in \mathbb{R}^n\),</span> with components <span class="nw">\(x_1, \dots, x_n\),</span> and \(x^\mathsf{T}\) is the transpose of <span class="nw">\(x\).</span></li>
+<li>A constraint matrix is \(A \in \mathbb{R}^{m \times n}\) (\(m\) constraints, \(n\) variables), a right-hand side is <span class="nw">\(b \in \mathbb{R}^m\),</span> and an objective vector is <span class="nw">\(c \in \mathbb{R}^n\).</span></li>
+<li>Inequalities between vectors are componentwise: \(x \le y\) means \(x_j \le y_j\) for every <span class="nw">\(j\),</span> and \(x \ge 0\) means every component is nonnegative.</li>
+<li>\(x^*\) denotes an optimal solution (a point), while \(c^\mathsf{T} x^*\) is the optimal value (a number).</li>
+</ul>
+<h2 id="topics">The three topics, in reading order</h2>
+<p>The pages build on each other, so the recommended order is proofs, then linear algebra, then real analysis. Each page also stands on its own for review.</p>
+<div class="cards">
+<div class="card">
+<p><span class="no">1.</span> <a href="/teaching/ie521/preliminaries/proofs/index.html"><b>Mathematical Language and Proof Techniques</b></a></p>
+<p>Sets, quantifiers, and negation; implications and necessary versus sufficient conditions; direct proof, contrapositive, contradiction, induction, cases, equivalence, and counterexamples. Ends by proving that a point is optimal with a simple bound.</p>
+</div>
+<div class="card">
+<p><span class="no">2.</span> <a href="/teaching/ie521/preliminaries/linear-algebra/index.html"><b>Linear Algebra for Linear Programming</b></a></p>
+<p>Matrix&ndash;vector products and dimensions, norms and the Cauchy&ndash;Schwarz inequality, independence and bases, Gaussian elimination, rank and null space, the solution set of <span class="nw">\(Ax = b\),</span> and hyperplanes and halfspaces.</p>
+</div>
+<div class="card">
+<p><span class="no">3.</span> <a href="/teaching/ie521/preliminaries/real-analysis/index.html"><b>Real Analysis for Linear Programming</b></a></p>
+<p>Infimum versus attained minimum, the possible outcomes of an optimization problem, open and closed sets, sequences and continuity, compactness and the extreme value theorem, and existence of optimal solutions for bounded LPs and pure IPs.</p>
+</div>
+</div>
+<h2 id="skills">Checklist of expected skills</h2>
+<p>After working through the module, you should be able to do each of the following. The links point to the sections that cover each skill.</p>
+<ul class="chk">
+<li>Read and negate a quantified mathematical statement (<a href="/teaching/ie521/preliminaries/proofs/index.html#quantifiers">quantifiers and negation</a>).</li>
+<li>Distinguish necessary and sufficient conditions (<a href="/teaching/ie521/preliminaries/proofs/index.html#implications">implications</a>).</li>
+<li>Write a short direct proof, contradiction argument, or induction proof (<a href="/teaching/ie521/preliminaries/proofs/index.html#methods">proof methods</a>).</li>
+<li>Use matrix dimensions, rank, bases, and null spaces correctly (<a href="/teaching/ie521/preliminaries/linear-algebra/index.html#matrices">dimensions</a>, <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#rank">rank and null space</a>).</li>
+<li>Interpret linear equations and inequalities geometrically (<a href="/teaching/ie521/preliminaries/linear-algebra/index.html#affine">hyperplanes and halfspaces</a>).</li>
+<li>Distinguish an infimum from an attained minimum (<a href="/teaching/ie521/preliminaries/real-analysis/index.html#bounds">bounds and attainment</a>).</li>
+<li>Use closedness, boundedness, continuity, and compactness correctly in finite-dimensional space (<a href="/teaching/ie521/preliminaries/real-analysis/index.html#compactness">compactness and the extreme value theorem</a>).</li>
+<li>Distinguish an unbounded feasible region from an unbounded objective (<a href="/teaching/ie521/preliminaries/real-analysis/index.html#outcomes">outcomes of an optimization problem</a>).</li>
+</ul>
+<h2 id="readiness">Readiness check</h2>
+<p>Five short questions, ungraded and for your own use. If an answer surprises you, follow its review link.</p>
+<div class="rc" id="check-1">
+<p><b>Question 1.</b> Let \(P \subseteq \mathbb{R}^n\) and <span class="nw">\(x^* \in P\).</span> Write the negation of the statement &ldquo;\(c^\mathsf{T} x^* \le c^\mathsf{T} x\) for every <span class="nw">\(x \in P\).</span>&rdquo;</p>
+<details><summary>Answer</summary>
+<p>There exists \(y \in P\) with <span class="nw">\(c^\mathsf{T} y &lt; c^\mathsf{T} x^*\).</span> The universal quantifier &ldquo;for every \(x\)&rdquo; becomes the existential &ldquo;there exists <span class="nw">\(y\),</span>&rdquo; and the inequality \(c^\mathsf{T} x^* \le c^\mathsf{T} y\) is replaced by its negation <span class="nw">\(c^\mathsf{T} x^* &gt; c^\mathsf{T} y\).</span> In words: \(x^*\) is not a minimizer exactly when some feasible point is strictly better.</p>
+<p><i>Review:</i> <a href="/teaching/ie521/preliminaries/proofs/index.html#quantifiers">quantifiers and negation</a>.</p>
+</details>
+</div>
+<div class="rc" id="check-2">
+<p><b>Question 2.</b> Let <span class="nw">\(P = \{x \in \mathbb{R}^2 : x_1 + x_2 \le 4,\ x \ge 0\}\).</span> Is the condition \(x \ge 0\) necessary for <span class="nw">\(x \in P\),</span> sufficient for <span class="nw">\(x \in P\),</span> both, or neither?</p>
+<details><summary>Answer</summary>
+<p>Necessary but not sufficient. Every point of \(P\) satisfies <span class="nw">\(x \ge 0\),</span> so <span class="nw">\(x \in P \Rightarrow x \ge 0\).</span> But \((5, 0) \ge 0\) and <span class="nw">\(5 + 0 &gt; 4\),</span> so <span class="nw">\((5, 0) \notin P\):</span> the implication \(x \ge 0 \Rightarrow x \in P\) fails, and one counterexample is enough to show it.</p>
+<p><i>Review:</i> <a href="/teaching/ie521/preliminaries/proofs/index.html#implications">necessary and sufficient conditions</a>.</p>
+</details>
+</div>
+<div class="rc" id="check-3">
+<p><b>Question 3.</b> Does the system <span class="nw">\(x_1 + 2x_2 = 1\),</span> \(2x_1 + 4x_2 = 3\) have a solution? Answer with ranks.</p>
+<details><summary>Answer</summary>
+<p>No. The coefficient matrix \(\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}\) has rank <span class="nw">\(1\),</span> because its second row is twice the first. The augmented matrix \(\left[\begin{array}{cc|c} 1 & 2 & 1 \\ 2 & 4 & 3 \end{array}\right]\) has rank <span class="nw">\(2\):</span> subtracting twice the first row from the second leaves <span class="nw">\((0, 0 \mid 1)\),</span> that is, <span class="nw">\(0 = 1\).</span> Since the ranks differ, <span class="nw">\(b \notin \operatorname{Range}(A)\).</span> The rows are dependent, but the second equation is not redundant, because <span class="nw">\(3 \ne 2 \cdot 1\).</span></p>
+<p><i>Review:</i> <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#rank">rank, range, and null space</a> and <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#systems">dependent rows</a>.</p>
+</details>
+</div>
+<div class="rc" id="check-4">
+<p><b>Question 4.</b> For the halfspace <span class="nw">\(H = \{x \in \mathbb{R}^2 : x_1 + 2x_2 \le 4\}\),</span> does the normal vector \(a = (1, 2)\) point into \(H\) or out of it? Is the origin in \(H\)?</p>
+<details><summary>Answer</summary>
+<p>Out of <span class="nw">\(H\).</span> Moving from a point \(x\) on the line \(x_1 + 2x_2 = 4\) to \(x + \lambda a\) with \(\lambda &gt; 0\) changes the left side to <span class="nw">\(4 + \lambda(1^2 + 2^2) = 4 + 5\lambda &gt; 4\),</span> which violates the inequality. The origin is in <span class="nw">\(H\),</span> since <span class="nw">\(0 + 0 \le 4\);</span> it lies on the side opposite to <span class="nw">\(a\).</span></p>
+<p><i>Review:</i> <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#affine">hyperplanes and halfspaces</a>.</p>
+</details>
+</div>
+<div class="rc" id="check-5">
+<p><b>Question 5.</b> Compare the problems &ldquo;minimize \(x\) subject to \(0 &lt; x &lt; 1\)&rdquo; and &ldquo;minimize \(x\) subject to <span class="nw">\(x \ge 0\).</span>&rdquo; Which has an optimal solution? Which has an unbounded feasible region?</p>
+<details><summary>Answer</summary>
+<p>The first has infimum <span class="nw">\(0\),</span> but no optimal solution: \(0\) is not feasible, and every feasible \(x\) is beaten by <span class="nw">\(x/2\).</span> (It uses strict inequalities, so it is not a linear program over a closed polyhedron.) The second has the optimal solution \(x^* = 0\) with optimal value <span class="nw">\(0\),</span> even though its feasible region \([0, \infty)\) is unbounded. An unbounded feasible region does not make the objective unbounded.</p>
+<p><i>Review:</i> <a href="/teaching/ie521/preliminaries/real-analysis/index.html#bounds">bounds and attainment</a> and <a href="/teaching/ie521/preliminaries/real-analysis/index.html#outcomes">possible outcomes</a>.</p>
+</details>
+</div>
+<h2 id="later">How the module connects to the rest of IE 521</h2>
+<p>The proofs page prepares you to read and write the arguments used throughout the course. The linear algebra page supports the geometry of linear programming and the simplex method, which work with systems \(Ax = b\) and with linearly independent columns of <span class="nw">\(A\).</span> The real analysis page explains when optimal solutions exist, a question that returns in the LP geometry unit, in duality, and in integer programming. Each topic page ends with a short section on where its ideas appear later.</p>
+<nav class="pager bottom" aria-label="Start reading">
+<span></span>
+<span><a href="/teaching/ie521/preliminaries/proofs/index.html" rel="next">Start reading: Mathematical Language and Proof Techniques &rarr;</a></span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 16:59:05 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
