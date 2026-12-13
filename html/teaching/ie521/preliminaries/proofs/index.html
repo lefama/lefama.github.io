@@ -1,0 +1,386 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../prelim.css" type="text/css" />
+<title>Mathematical Language and Proof Techniques</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Mathematical Language and Proof Techniques</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I &middot; Mathematical Preliminaries</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a> &nbsp;&middot;&nbsp; <a href="/teaching/ie521/index.html">IE 521 course page</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/index.html">&larr; Overview: Mathematical Preliminaries</a></span>
+<span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="next">Next: Linear Algebra for Linear Programming &rarr;</a></span>
+</nav>
+<div class="infoblock">
+<div class="blocktitle">Why this matters for LP and IP</div>
+<div class="blockcontent">
+<p>Almost every result in this course is a precise statement about <i>all</i> feasible points, or about the <i>existence</i> of a point with some property. The claim &ldquo;\(x^*\) is optimal&rdquo; is a statement about infinitely many feasible points at once, so checking examples can never establish it; it needs an argument. This page sets out the language used to state such claims and the standard ways to prove or disprove them, using small LP and IP statements as examples.</p>
+</div>
+</div>
+<div class="lo">
+<p><b>After working through this page, you should be able to:</b></p>
+<ol>
+<li>read and write statements with set notation, quantifiers, implications, and componentwise vector inequalities;</li>
+<li>negate quantified statements, in particular statements about feasibility and optimality;</li>
+<li>distinguish an implication from its converse and contrapositive, and a necessary condition from a sufficient one;</li>
+<li>choose a proof method (direct, contrapositive, contradiction, induction, cases, equivalence) and write the proof in a clear structure;</li>
+<li>disprove a universal claim with a counterexample, and prove that a feasible point is optimal with a valid bound.</li>
+</ol>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#sets">Sets, functions, and vector inequalities</a></li>
+<li><a href="#quantifiers">Quantifiers and negation</a></li>
+<li><a href="#implications">Implications, necessary and sufficient conditions</a></li>
+<li><a href="#methods">Proof methods</a></li>
+<li><a href="#certificate">Closing example: proving optimality with a bound</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this appears later in IE 521</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="sets">1. Sets, functions, and vector inequalities</h2>
+<p>A <b>set</b> is a collection of objects, called its <b>elements</b>. We write \(x \in S\) when \(x\) is an element of <span class="nw">\(S\),</span> and \(x \notin S\) otherwise. The sets used most in this course are \(\mathbb{R}\) (the real numbers), \(\mathbb{Z}\) (the integers), \(\mathbb{R}^n\) (column vectors with \(n\) real components), \(\mathbb{Z}^n\) (vectors with integer components), and feasible sets written in <b>set-builder notation</b>, such as <span class="nw">\(\{x \in \mathbb{R}^n : Ax \le b\}\),</span> read &ldquo;the set of all \(x\) in \(\mathbb{R}^n\) such that <span class="nw">\(Ax \le b\).</span>&rdquo;</p>
+<div class="blk def" id="def-sets">
+<p><span class="bl">Definition 1 (Inclusion and set operations).</span> Let \(S\) and \(T\) be sets.</p>
+<ul>
+<li>\(S \subseteq T\) (\(S\) is a <b>subset</b> of \(T\)) if every element of \(S\) is an element of <span class="nw">\(T\).</span></li>
+<li>\(S = T\) if \(S \subseteq T\) and <span class="nw">\(T \subseteq S\).</span></li>
+<li>The <b>union</b> is <span class="nw">\(S \cup T = \{x : x \in S \text{ or } x \in T\}\),</span> the <b>intersection</b> is <span class="nw">\(S \cap T = \{x : x \in S \text{ and } x \in T\}\),</span> and the <b>difference</b> is <span class="nw">\(S \setminus T = \{x \in S : x \notin T\}\).</span></li>
+<li>The <b>empty set</b> \(\emptyset\) has no elements. A problem whose feasible set is \(\emptyset\) is <b>infeasible</b>.</li>
+</ul>
+</div>
+<p>These definitions are also proof recipes. To show <span class="nw">\(S \subseteq T\),</span> take an arbitrary element \(x \in S\) and show that <span class="nw">\(x \in T\).</span> To show <span class="nw">\(S = T\),</span> prove both inclusions.</p>
+<div class="blk def" id="def-vecineq">
+<p><span class="bl">Definition 2 (Componentwise inequality).</span> For <span class="nw">\(u, v \in \mathbb{R}^n\),</span> \(u \le v\) means \(u_j \le v_j\) for every <span class="nw">\(j = 1, \dots, n\),</span> and \(u \ge v\) means <span class="nw">\(v \le u\).</span> In particular \(x \ge 0\) says that every component of \(x\) is nonnegative. For \(A \in \mathbb{R}^{m \times n}\) with rows \(a_1^\mathsf{T}, \dots, a_m^\mathsf{T}\) and <span class="nw">\(b \in \mathbb{R}^m\),</span> the inequality \(Ax \le b\) is the list of \(m\) scalar inequalities <span class="nw">\(a_i^\mathsf{T} x \le b_i\),</span> <span class="nw">\(i = 1, \dots, m\).</span></p>
+</div>
+<p>Two vectors need not be comparable: neither \((1, 0) \le (0, 1)\) nor \((0, 1) \le (1, 0)\) holds. So &ldquo;\(u \le v\) is false&rdquo; does not mean &ldquo;\(u &gt; v\)&rdquo;; it means that \(u_j &gt; v_j\) for at least one <span class="nw">\(j\).</span></p>
+<div class="blk ex" id="ex-feasible">
+<p><span class="bl">Example 1 (A feasible set as an intersection).</span> Let \[ P = \{x \in \mathbb{R}^2 : x_1 + x_2 \le 4,\ x_1 \le 3,\ x_1 \ge 0,\ x_2 \ge 0\}. \] Each inequality describes a set, for instance <span class="nw">\(H_1 = \{x : x_1 + x_2 \le 4\}\),</span> and <span class="nw">\(P = H_1 \cap H_2 \cap H_3 \cap H_4\):</span> a point is feasible exactly when it satisfies every constraint.</p>
+<ul>
+<li><span class="nw">\((2, 1) \in P\),</span> because <span class="nw">\(2 + 1 = 3 \le 4\),</span> <span class="nw">\(2 \le 3\),</span> <span class="nw">\(2 \ge 0\),</span> and <span class="nw">\(1 \ge 0\).</span></li>
+<li><span class="nw">\((3, 2) \notin P\),</span> because <span class="nw">\(3 + 2 = 5 &gt; 4\).</span> One violated constraint is enough.</li>
+<li>The feasible set of the corresponding pure integer program is <span class="nw">\(P \cap \mathbb{Z}^2\),</span> and <span class="nw">\(P \cap \mathbb{Z}^2 \subseteq P\).</span></li>
+</ul>
+</div>
+<p>A <b>function</b> \(f : D \to \mathbb{R}\) assigns to each point \(x\) of its <b>domain</b> \(D\) exactly one real number <span class="nw">\(f(x)\).</span> In a linear program the objective is the linear function \(f(x) = c^\mathsf{T} x\) for a fixed <span class="nw">\(c \in \mathbb{R}^n\).</span> Keep three things apart: the function <span class="nw">\(f\),</span> a point <span class="nw">\(x\),</span> and the value <span class="nw">\(f(x)\).</span> An optimal solution \(x^*\) is a point; the optimal value \(f(x^*)\) is a number.</p>
+<h2 id="quantifiers">2. Quantifiers and negation</h2>
+<p>Statements about feasible sets almost always contain a quantifier. The <b>universal quantifier</b> \(\forall\) means &ldquo;for every,&rdquo; and the <b>existential quantifier</b> \(\exists\) means &ldquo;there exists at least one.&rdquo; Their order matters. &ldquo;\(\exists\, x^* \in P\ \forall\, x \in P: c^\mathsf{T} x^* \le c^\mathsf{T} x\)&rdquo; says that a minimizer exists; &ldquo;\(\forall\, x \in P\ \exists\, y \in P: c^\mathsf{T} y \le c^\mathsf{T} x\)&rdquo; is always true (take \(y = x\)) and says nothing.</p>
+<div class="blk prop" id="prop-negation">
+<p><span class="bl">Proposition 1 (Negation rules).</span> For a set \(S\) and a property <span class="nw">\(Q(x)\):</span></p>
+<ul>
+<li>&ldquo;not (<span class="nw">\(\forall\, x \in S\):</span> \(Q(x)\))&rdquo; is equivalent to &ldquo;<span class="nw">\(\exists\, x \in S\):</span> not \(Q(x)\)&rdquo;;</li>
+<li>&ldquo;not (<span class="nw">\(\exists\, x \in S\):</span> \(Q(x)\))&rdquo; is equivalent to &ldquo;<span class="nw">\(\forall\, x \in S\):</span> not \(Q(x)\)&rdquo;;</li>
+<li>&ldquo;not (\(A\) and \(B\))&rdquo; is &ldquo;(not \(A\)) or (not \(B\))&rdquo;, and &ldquo;not (\(A\) or \(B\))&rdquo; is &ldquo;(not \(A\)) and (not \(B\))&rdquo;;</li>
+<li>for real numbers, the negation of \(\alpha \le \beta\) is <span class="nw">\(\alpha &gt; \beta\).</span></li>
+</ul>
+<p>Each rule just restates what it means for the original statement to fail: a &ldquo;for every&rdquo; statement fails when one case fails.</p>
+</div>
+<div class="blk ex" id="ex-negfeas">
+<p><span class="bl">Example 2 (Negating feasibility).</span> Let <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(b \in \mathbb{R}^m\),</span> and <span class="nw">\(x \in \mathbb{R}^n\).</span> The statement &ldquo;\(x\) satisfies \(Ax \le b\)&rdquo; means: for every <span class="nw">\(i \in \{1, \dots, m\}\),</span> <span class="nw">\(a_i^\mathsf{T} x \le b_i\).</span> By <a href="#prop-negation">Proposition 1</a>, its negation is: there exists \(i\) with <span class="nw">\(a_i^\mathsf{T} x &gt; b_i\).</span> To show that a point is infeasible, exhibit one violated row; to show that it is feasible, check every row. The statement &ldquo;for every <span class="nw">\(i\),</span> \(a_i^\mathsf{T} x &gt; b_i\)&rdquo; is <i>not</i> the negation: it says that every row is violated.</p>
+</div>
+<div class="blk ex" id="ex-negopt">
+<p><span class="bl">Example 3 (Negating optimality).</span> Let \(P \subseteq \mathbb{R}^n\) be a feasible set, <span class="nw">\(c \in \mathbb{R}^n\),</span> and fix a feasible point <span class="nw">\(x^* \in P\).</span> The statement &ldquo;\(x^*\) minimizes \(c^\mathsf{T} x\) over \(P\)&rdquo; means
+\[ c^\mathsf{T} x^* \le c^\mathsf{T} x \quad \text{for every } x \in P. \]
+Its negation is: there exists \(y \in P\) with <span class="nw">\(c^\mathsf{T} y &lt; c^\mathsf{T} x^*\).</span> So one better feasible point shows that \(x^*\) is not optimal, while showing that \(x^*\) <i>is</i> optimal requires an argument that covers every <span class="nw">\(x \in P\).</span> For a maximization problem, reverse the inequalities.</p>
+<p>For instance, take \(P\) from <a href="#ex-feasible">Example 1</a> and the objective <span class="nw">\(3x_1 + 2x_2\),</span> to be maximized. Is \((2, 2)\) optimal? It is feasible (<span class="nw">\(2 + 2 = 4 \le 4\),</span> \(2 \le 3\)), with value <span class="nw">\(10\).</span> The negation is witnessed by <span class="nw">\(y = (3, 1)\):</span> it is feasible and <span class="nw">\(3 \cdot 3 + 2 \cdot 1 = 11 &gt; 10\).</span> So \((2, 2)\) is not optimal.</p>
+</div>
+<p><b>Examples versus proof.</b> When \(S\) is infinite, a statement &ldquo;<span class="nw">\(\forall\, x \in S\):</span> \(Q(x)\)&rdquo; cannot be established by checking examples, however many: an unchecked point might fail. Examples are still useful, because they suggest what to prove and reveal false claims. A single <b>counterexample</b>, one \(x \in S\) for which \(Q(x)\) fails, disproves the statement, since that is exactly its negation.</p>
+<h2 id="implications">3. Implications, necessary and sufficient conditions</h2>
+<div class="blk def" id="def-implication">
+<p><span class="bl">Definition 3 (Implication, converse, contrapositive, equivalence).</span> For statements \(A\) and <span class="nw">\(B\),</span> the implication &ldquo;if <span class="nw">\(A\),</span> then \(B\)&rdquo; (\(A \Rightarrow B\)) is false only when \(A\) holds and \(B\) fails.</p>
+<ul>
+<li>Its <b>converse</b> is <span class="nw">\(B \Rightarrow A\),</span> and its <b>contrapositive</b> is (not \(B\)) \(\Rightarrow\) (not \(A\)).</li>
+<li>\(A \Leftrightarrow B\) (&ldquo;\(A\) if and only if \(B\)&rdquo;) means that both \(A \Rightarrow B\) and \(B \Rightarrow A\) hold.</li>
+<li>In <span class="nw">\(A \Rightarrow B\),</span> \(A\) is a <b>sufficient</b> condition for <span class="nw">\(B\),</span> and \(B\) is a <b>necessary</b> condition for <span class="nw">\(A\).</span></li>
+</ul>
+</div>
+<p>An implication and its contrapositive are equivalent: each fails exactly when \(A\) holds and \(B\) fails. The converse is a different statement and may be false even when the implication is true.</p>
+<div class="blk ex" id="ex-relax">
+<p><span class="bl">Example 4 (Relaxations: necessary but not sufficient).</span> Let \(P = \{x \in \mathbb{R}^n : Ax \le b,\ x \ge 0\}\) and let \(X = P \cap \mathbb{Z}^n\) be the feasible set of a pure integer program, whose LP relaxation has feasible set <span class="nw">\(P\).</span></p>
+<ul>
+<li><i>Implication</i>: if <span class="nw">\(x \in X\),</span> then <span class="nw">\(x \in P\).</span> True, because <span class="nw">\(X \subseteq P\).</span> So LP feasibility is <b>necessary</b> for IP feasibility.</li>
+<li><i>Converse</i>: if <span class="nw">\(x \in P\),</span> then <span class="nw">\(x \in X\).</span> False: with \(n = 1\) and constraints <span class="nw">\(2x \le 1\),</span> <span class="nw">\(x \ge 0\),</span> the point \(x = \tfrac12\) lies in \(P\) but not in <span class="nw">\(X\).</span> So LP feasibility is not <b>sufficient</b>.</li>
+<li><i>Contrapositive</i>: if <span class="nw">\(x \notin P\),</span> then <span class="nw">\(x \notin X\).</span> True, as is any contrapositive of a true implication.</li>
+</ul>
+<p>The same reasoning works for whole problems: if the LP relaxation is infeasible (\(P = \emptyset\)), then the IP is infeasible (\(X = \emptyset\)). The converse fails: \(\{x \in \mathbb{R} : \tfrac14 \le x \le \tfrac34\}\) is nonempty but contains no integer.</p>
+</div>
+<h2 id="methods">4. Proof methods</h2>
+<p>A proof is a finite chain of justified steps from the assumptions to the claim. The structure below fits every method on this page; the methods differ only in what is assumed at the start.</p>
+<div class="tmpl" id="template">
+<p><b>A template for short proofs</b></p>
+<ol>
+<li><b>Claim.</b> State exactly what will be proved, including its quantifiers.</li>
+<li><b>Assumptions and arbitrary objects.</b> List the hypotheses. For a &ldquo;for every&rdquo; claim, introduce an arbitrary object (&ldquo;let \(x \in P\) be arbitrary&rdquo;) and use only what the hypotheses say about it.</li>
+<li><b>Justified steps.</b> Each step follows from a hypothesis, a definition, an earlier result, or algebra. Name the reason when it is not obvious.</li>
+<li><b>Conclusion.</b> Say what has been shown and mark the end of the proof (&#8718;).</li>
+</ol>
+</div>
+<h3 id="direct">Direct proof</h3>
+<p>Start from the hypotheses and derive the conclusion. Introduce every object before using it.</p>
+<div class="blk prop" id="prop-direct">
+<p><span class="bl">Proposition 2 (Combinations of solutions).</span> Let <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(b \in \mathbb{R}^m\),</span> and \(x, y \in \mathbb{R}^n\) with \(Ax = b\) and <span class="nw">\(Ay = b\).</span> Let \(0 \le t \le 1\) and define <span class="nw">\(z = (1 - t)x + ty\).</span> Then <span class="nw">\(Az = b\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> By the distributive property of matrix&ndash;vector multiplication and the two hypotheses,
+\[ Az = A\big((1 - t)x + ty\big) = (1 - t)Ax + tAy = (1 - t)b + tb = b. \]
+Hence <span class="nw">\(Az = b\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Read against the template: the claim is <span class="nw">\(Az = b\);</span> the assumptions are <span class="nw">\(Ax = b\),</span> <span class="nw">\(Ay = b\),</span> and the definition of <span class="nw">\(z\);</span> each equality is justified by algebra or a hypothesis. Notice that the argument never used <span class="nw">\(0 \le t \le 1\),</span> so \(z\) solves \(Ax = b\) for every real <span class="nw">\(t\):</span> the solution set contains the entire line through \(x\) and <span class="nw">\(y\).</span> For inequalities \(Ax \le b\) the restriction \(0 \le t \le 1\) is genuinely needed (<a href="#exercise-3">Exercise 3</a>).</p>
+<h3 id="contrapositive">Proof by contrapositive</h3>
+<p>To prove <span class="nw">\(A \Rightarrow B\),</span> prove the equivalent statement (not \(B\)) \(\Rightarrow\) (not \(A\)). This helps when &ldquo;not \(B\)&rdquo; gives something concrete to work with.</p>
+<div class="blk prop" id="prop-contra">
+<p><span class="bl">Proposition 3 (A nonzero null vector rules out an inverse).</span> Let <span class="nw">\(A \in \mathbb{R}^{n \times n}\).</span> If there is a vector \(v \ne 0\) with <span class="nw">\(Av = 0\),</span> then \(A\) is not invertible.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> We prove the contrapositive: if \(A\) is invertible, then the only vector \(v\) with \(Av = 0\) is <span class="nw">\(v = 0\).</span> Suppose \(A\) is invertible, with inverse <span class="nw">\(A^{-1}\),</span> so that <span class="nw">\(A^{-1}A = I\).</span> Let \(v\) satisfy <span class="nw">\(Av = 0\).</span> Then <span class="nw">\(v = Iv = A^{-1}(Av) = A^{-1}0 = 0\).</span> So no nonzero vector satisfies <span class="nw">\(Av = 0\),</span> which is the contrapositive of the claim. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<h3 id="contradiction">Proof by contradiction</h3>
+<p>Assume that the claim is false and derive something impossible, such as a statement and its negation.</p>
+<div class="blk prop" id="prop-unique">
+<p><span class="bl">Proposition 4 (Square nonsingular systems).</span> Let \(A \in \mathbb{R}^{n \times n}\) be invertible and <span class="nw">\(b \in \mathbb{R}^n\).</span> Then the system \(Ax = b\) cannot have two distinct solutions.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Suppose, for contradiction, that \(x\) and \(y\) both solve \(Ax = b\) and <span class="nw">\(x \ne y\).</span> Let <span class="nw">\(v = x - y\).</span> Then \(v \ne 0\) and <span class="nw">\(Av = Ax - Ay = b - b = 0\).</span> By <a href="#prop-contra">Proposition 3</a>, \(A\) is not invertible, which contradicts the hypothesis. Therefore \(Ax = b\) has at most one solution. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p id="existence"><b>Existence and uniqueness.</b> &ldquo;There is exactly one \(x\) with property \(Q\)&rdquo; contains two claims, proved separately: <i>existence</i> (at least one \(x\)) and <i>uniqueness</i> (at most one). For invertible <span class="nw">\(A\),</span> existence holds because \(x = A^{-1}b\) satisfies <span class="nw">\(Ax = AA^{-1}b = b\),</span> and uniqueness is <a href="#prop-unique">Proposition 4</a>. Many LP statements assert existence only, for example that an optimal solution exists; uniqueness is a separate question and is often false (<a href="#exercise-4">Exercise 4</a>).</p>
+<h3 id="induction">Proof by induction</h3>
+<p>To prove a statement \(S(n)\) for every integer <span class="nw">\(n \ge 1\),</span> prove the <b>base case</b> <span class="nw">\(S(1)\),</span> and then the <b>induction step</b>: for an arbitrary <span class="nw">\(k \ge 1\),</span> assume \(S(k)\) (the induction hypothesis) and prove <span class="nw">\(S(k + 1)\).</span></p>
+<div class="blk prop" id="prop-induction">
+<p><span class="bl">Proposition 5 (A finite sum).</span> For every integer <span class="nw">\(n \ge 1\),</span> <span class="nw">\(1 + 2 + \dots + n = \dfrac{n(n + 1)}{2}\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>Base case</i> (\(n = 1\)): the left side is \(1\) and the right side is <span class="nw">\(1 \cdot 2 / 2 = 1\).</span></p>
+<p><i>Induction step</i>: let \(k \ge 1\) and assume <span class="nw">\(1 + 2 + \dots + k = k(k + 1)/2\).</span> Then
+\[ 1 + 2 + \dots + k + (k + 1) = \frac{k(k + 1)}{2} + (k + 1) = (k + 1)\Big(\frac{k}{2} + 1\Big) = \frac{(k + 1)(k + 2)}{2}, \]
+which is the formula for <span class="nw">\(n = k + 1\).</span> By induction, the formula holds for every <span class="nw">\(n \ge 1\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>In this course, induction appears in counting arguments (<a href="#exercise-5">Exercise 5</a> counts the possible values of \(n\) binary variables) and in showing that a property holds after every iteration of an algorithm. Such a statement says nothing, by itself, about whether the algorithm stops.</p>
+<h3 id="cases">Proof by cases</h3>
+<p>Split the situation into cases that together cover every possibility, and prove the claim in each case.</p>
+<div class="blk prop" id="prop-cases">
+<p><span class="bl">Proposition 6 (Absolute values).</span> For every <span class="nw">\(a \in \mathbb{R}\),</span> <span class="nw">\(|a| = \max\{a, -a\}\).</span> Consequently, for every <span class="nw">\(\beta \in \mathbb{R}\),</span> \(|a| \le \beta\) if and only if \(a \le \beta\) and <span class="nw">\(-a \le \beta\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>Case 1</i>: <span class="nw">\(a \ge 0\).</span> Then <span class="nw">\(|a| = a\),</span> and <span class="nw">\(-a \le 0 \le a\),</span> so <span class="nw">\(\max\{a, -a\} = a = |a|\).</span></p>
+<p><i>Case 2</i>: <span class="nw">\(a &lt; 0\).</span> Then <span class="nw">\(|a| = -a\),</span> and <span class="nw">\(a &lt; 0 &lt; -a\),</span> so <span class="nw">\(\max\{a, -a\} = -a = |a|\).</span></p>
+<p>Every real number is either nonnegative or negative, so the two cases are exhaustive and the identity holds for every <span class="nw">\(a\).</span> For the consequence: the larger of two numbers is at most \(\beta\) exactly when both numbers are at most <span class="nw">\(\beta\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>This is why a constraint such as \(|x_1 - x_2| \le 2\) can appear in a linear program: it is equivalent to the two linear inequalities \(x_1 - x_2 \le 2\) and <span class="nw">\(-x_1 + x_2 \le 2\).</span></p>
+<h3 id="equivalence">Proving an equivalence; constructive proof</h3>
+<p>To prove <span class="nw">\(A \Leftrightarrow B\),</span> prove \(A \Rightarrow B\) and \(B \Rightarrow A\) separately. When a claim asserts that something exists, a <b>constructive proof</b> names the object explicitly.</p>
+<div class="blk prop" id="prop-slack">
+<p><span class="bl">Proposition 7 (Slack variables).</span> Let <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(b \in \mathbb{R}^m\),</span> and <span class="nw">\(x \in \mathbb{R}^n\).</span> Then \(Ax \le b\) if and only if there exists \(s \in \mathbb{R}^m\) with \(s \ge 0\) and <span class="nw">\(Ax + s = b\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (\(\Rightarrow\)) Assume <span class="nw">\(Ax \le b\).</span> Define <span class="nw">\(s = b - Ax\).</span> For each <span class="nw">\(i\),</span> \(s_i = b_i - a_i^\mathsf{T} x \ge 0\) because <span class="nw">\(a_i^\mathsf{T} x \le b_i\);</span> so <span class="nw">\(s \ge 0\).</span> Moreover <span class="nw">\(Ax + s = Ax + b - Ax = b\).</span></p>
+<p>(\(\Leftarrow\)) Assume \(s \ge 0\) and <span class="nw">\(Ax + s = b\).</span> For each <span class="nw">\(i\),</span> <span class="nw">\(a_i^\mathsf{T} x = b_i - s_i \le b_i\),</span> because <span class="nw">\(s_i \ge 0\).</span> So <span class="nw">\(Ax \le b\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>The forward direction is constructive: it names <span class="nw">\(s = b - Ax\),</span> the unused amount of each resource. Slack variables turn inequality constraints into equations; this is how problems are put in the standard form used by the simplex method.</p>
+<h3 id="counterexamples">Disproof by counterexample</h3>
+<p>A counterexample to &ldquo;for every object, if \(A\) then \(B\)&rdquo; is one object that satisfies <i>every</i> hypothesis in \(A\) and fails <span class="nw">\(B\).</span></p>
+<div class="blk ex" id="ex-counter">
+<p><span class="bl">Example 5 (An unbounded region with a bounded objective).</span> <i>False claim</i>: &ldquo;If the feasible region of a linear program is unbounded, then its objective value is unbounded.&rdquo;</p>
+<p><i>Counterexample</i>: minimize \(x_1 + x_2\) subject to <span class="nw">\(x_1 \ge 0\),</span> <span class="nw">\(x_2 \ge 0\).</span> The feasible region contains \((k, 0)\) for every <span class="nw">\(k = 1, 2, \dots\),</span> so it is unbounded. Yet every feasible point has <span class="nw">\(x_1 + x_2 \ge 0\),</span> and the feasible point \((0, 0)\) has value <span class="nw">\(0\).</span> So the optimal value is <span class="nw">\(0\),</span> attained at <span class="nw">\((0, 0)\):</span> the hypothesis holds and the conclusion fails. (Maximizing \(x_1 + x_2\) over the same region <i>is</i> unbounded; an unbounded region allows an unbounded objective but does not force one.)</p>
+</div>
+<h2 id="certificate">5. Closing example: proving optimality with a bound</h2>
+<p>We finish by proving, completely, that a point solves a small linear program:</p>
+\[ \begin{array}{ll} \text{maximize} & 3x + 2y \\ \text{subject to} & x + y \le 4, \\ & x \le 3, \\ & x \ge 0,\ y \ge 0. \end{array} \]
+<div class="fig"><svg width="321" height="310" viewBox="0 0 321 310" class="plot" role="img" aria-label="Feasible region of the example with vertices (0,0), (3,0), (3,1) and (0,4), and the line 3x + 2y = 11 touching it only at (3,1)" aria-describedby="cap-certificate"><defs><marker id="fcak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fcab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="fcar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="36.0,280.0 168.0,280.0 168.0,236.0 36.0,104.0" class="fr"/><line x1="36.0" y1="104.0" x2="212.0" y2="280.0" class="cl"/><line x1="168.0" y1="280.0" x2="168.0" y2="33.6" class="cl"/><line x1="36.0" y1="38.0" x2="197.3" y2="280.0" class="lv"/><line x1="36.0" y1="280.0" x2="251.6" y2="280.0" class="ax" marker-end="url(#fcak)"/><line x1="36.0" y1="280.0" x2="36.0" y2="16.0" class="ax" marker-end="url(#fcak)"/><line x1="80.0" y1="280.0" x2="80.0" y2="284.0" class="ax"/><text x="80.0" y="296.0" class="m">1</text><line x1="124.0" y1="280.0" x2="124.0" y2="284.0" class="ax"/><text x="124.0" y="296.0" class="m">2</text><line x1="168.0" y1="280.0" x2="168.0" y2="284.0" class="ax"/><text x="168.0" y="296.0" class="m">3</text><line x1="212.0" y1="280.0" x2="212.0" y2="284.0" class="ax"/><text x="212.0" y="296.0" class="m">4</text><line x1="32.0" y1="236.0" x2="36.0" y2="236.0" class="ax"/><text x="29.0" y="240.0" class="e">1</text><line x1="32.0" y1="192.0" x2="36.0" y2="192.0" class="ax"/><text x="29.0" y="196.0" class="e">2</text><line x1="32.0" y1="148.0" x2="36.0" y2="148.0" class="ax"/><text x="29.0" y="152.0" class="e">3</text><line x1="32.0" y1="104.0" x2="36.0" y2="104.0" class="ax"/><text x="29.0" y="108.0" class="e">4</text><line x1="32.0" y1="60.0" x2="36.0" y2="60.0" class="ax"/><text x="29.0" y="64.0" class="e">5</text><text x="255.6" y="295.0">x</text><text x="42.0" y="22.0">y</text><text x="212.9" y="265.9">x + y = 4</text><text x="168.0" y="27.7" class="m">x = 3</text><text x="77.8" y="75.4" class="r">3x + 2y = 11</text><text x="91.0" y="211.8" class="m b">feasible</text><text x="91.0" y="225.8" class="m b">region</text><circle cx="36.0" cy="104.0" r="3" class="pt"/><text x="43.0" y="98.0">(0, 4)</text><circle cx="168.0" cy="280.0" r="3" class="pt"/><text x="162.0" y="274.0" class="e">(3, 0)</text><circle cx="36.0" cy="280.0" r="3" class="pt"/><text x="42.0" y="274.0">(0, 0)</text><circle cx="168.0" cy="236.0" r="4.5" class="pt"/><text x="176.0" y="230.0" class="r">(3, 1)</text></svg></div>
+<p class="cap" id="cap-certificate">Figure 1. The feasible region is the quadrilateral with vertices <span class="nw">\((0, 0)\),</span> <span class="nw">\((3, 0)\),</span> <span class="nw">\((3, 1)\),</span> and <span class="nw">\((0, 4)\).</span> The dashed line \(3x + 2y = 11\) touches the region only at <span class="nw">\((3, 1)\);</span> every other feasible point lies strictly below it.</p>
+<div class="blk prop" id="prop-certificate">
+<p><span class="bl">Proposition 8 (Optimality by a bound).</span> The point \((3, 1)\) is an optimal solution of this problem, and the optimal value is <span class="nw">\(11\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>Step 1: an upper bound that holds for every feasible point.</i> Let \((x, y)\) be an arbitrary feasible point. Write the objective as a combination of the constraint expressions:
+\[ 3x + 2y = 2(x + y) + x. \]
+Since \(x + y \le 4\) and <span class="nw">\(2 \ge 0\),</span> multiplying gives <span class="nw">\(2(x + y) \le 8\).</span> Since <span class="nw">\(x \le 3\),</span> adding the two inequalities gives
+\[ 3x + 2y = 2(x + y) + x \le 2(4) + 3 = 11. \]
+Only nonnegative multiples of constraints were used; multiplying an inequality by a negative number would reverse it.</p>
+<p><i>Step 2: a feasible point attains the bound.</i> The point \((3, 1)\) satisfies <span class="nw">\(3 + 1 = 4 \le 4\),</span> <span class="nw">\(3 \le 3\),</span> <span class="nw">\(3 \ge 0\),</span> and <span class="nw">\(1 \ge 0\),</span> so it is feasible, and its value is <span class="nw">\(3 \cdot 3 + 2 \cdot 1 = 11\).</span></p>
+<p><i>Step 3: conclusion.</i> For every feasible <span class="nw">\((x, y)\),</span> <span class="nw">\(3x + 2y \le 11 = 3 \cdot 3 + 2 \cdot 1\).</span> This is exactly the definition of \((3, 1)\) being a maximizer, so \((x^*, y^*) = (3, 1)\) is optimal and the optimal value is <span class="nw">\(11\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Two further observations. First, the optimum is unique: equality \(3x + 2y = 11\) in Step 1 forces both inequalities that were used to hold with equality, \(x + y = 4\) and <span class="nw">\(x = 3\),</span> so <span class="nw">\(y = 1\).</span> Second, comparing the objective at the four corners (values <span class="nw">\(0\),</span> <span class="nw">\(9\),</span> <span class="nw">\(11\),</span> and \(8\)) points to the same answer, but turning that comparison into a proof requires a theorem about polyhedra, which the LP geometry unit states and proves with its exact hypotheses. The bound proves optimality directly.</p>
+<p>The multipliers \(2\) and \(1\) applied to the two constraints form a <b>certificate</b> of optimality: anyone can check it with a few multiplications, without knowing how it was found. Finding the best such multipliers systematically is the subject of duality theory, later in the course.</p>
+<h2 id="mistakes">6. Common mistakes</h2>
+<ul class="mist">
+<li><b>Proving a universal statement with examples.</b> Checking points shows only that those points work. Use an argument about an arbitrary point.</li>
+<li><b>Negating &ldquo;for every&rdquo; as &ldquo;for every &hellip; not.&rdquo;</b> The negation of &ldquo;every row satisfies \(a_i^\mathsf{T} x \le b_i\)&rdquo; is &ldquo;some row has <span class="nw">\(a_i^\mathsf{T} x &gt; b_i\).</span>&rdquo;</li>
+<li><b>Confusing the converse with the contrapositive.</b> The contrapositive is equivalent to the original; the converse is a new claim that needs its own proof.</li>
+<li><b>Assuming what is to be proved.</b> Starting from the conclusion and arriving at something true (such as \(11 \le 11\)) proves nothing unless every step can be reversed, and it usually checks a single point.</li>
+<li><b>Multiplying an inequality by a negative number</b> without reversing it, or adding inequalities that point in opposite directions.</li>
+<li><b>Checking only half of an optimality proof.</b> A valid bound needs a feasible point that attains it, and a good feasible point needs a bound.</li>
+<li><b>Mixing up existence and uniqueness.</b> Showing that a solution exists says nothing about how many there are, and the reverse.</li>
+<li><b>In induction, assuming the statement for \(k + 1\)</b> instead of proving it from the statement for <span class="nw">\(k\).</span></li>
+</ul>
+<h2 id="practice">7. Practice exercises</h2>
+<p>These exercises are for self-study and are not graded. Try each one before opening the hint, and open the solution only after you have written your own answer.</p><p class="sa"><button type="button" class="tgl" data-target="practice-set" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="practice-set">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Negation).</b> Write the negation of each statement without using the word &ldquo;not&rdquo; in front of a quantifier. Let <span class="nw">\(P \subseteq \mathbb{R}^n\),</span> <span class="nw">\(c \in \mathbb{R}^n\),</span> <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> and <span class="nw">\(b \in \mathbb{R}^m\).</span></p>
+<p>(a) For every <span class="nw">\(x \in P\),</span> <span class="nw">\(c^\mathsf{T} x \ge 5\).</span> (b) There exists \(x \in \mathbb{R}^n\) with \(Ax \le b\) and <span class="nw">\(x \ge 0\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Apply the rules of <a href="#prop-negation">Proposition 1</a> from the outside in. In (b), &ldquo;\(Ax \le b\) and \(x \ge 0\)&rdquo; is a conjunction of many scalar inequalities.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) There exists \(x \in P\) with <span class="nw">\(c^\mathsf{T} x &lt; 5\).</span></p>
+<p>(b) For every <span class="nw">\(x \in \mathbb{R}^n\),</span> either \(a_i^\mathsf{T} x &gt; b_i\) for some <span class="nw">\(i\),</span> or \(x_j &lt; 0\) for some <span class="nw">\(j\).</span> In words: the system <span class="nw">\(Ax \le b\),</span> \(x \ge 0\) is infeasible, because every point violates at least one constraint.</p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Converse and contrapositive).</b> Consider the statement: &ldquo;If the LP relaxation of a pure integer program has optimal value \(v\) (minimization), then every feasible solution of the integer program has objective value at least <span class="nw">\(v\).</span>&rdquo; State its converse and its contrapositive. Which of the three statements are true?</p>
+<details class="hint"><summary>Hint</summary>
+<p>Every IP-feasible point is LP-feasible (<a href="#ex-relax">Example 4</a>), and \(v\) is a lower bound on the objective over the LP-feasible set.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p><i>Original</i>: true. If \(x\) is IP-feasible, it is LP-feasible, and \(v \le c^\mathsf{T} x\) for every LP-feasible \(x\) by the definition of the optimal value.</p>
+<p><i>Converse</i>: &ldquo;If every IP-feasible solution has value at least <span class="nw">\(v\),</span> then the LP relaxation has optimal value <span class="nw">\(v\).</span>&rdquo; False in general. Minimize \(x\) over \(x \in \mathbb{Z}\) with \(2x \ge 1\) and <span class="nw">\(x \le 3\):</span> every IP-feasible solution (\(x = 1, 2, 3\)) has value at least <span class="nw">\(0\),</span> but the LP relaxation has optimal value <span class="nw">\(\tfrac12\),</span> not <span class="nw">\(0\).</span></p>
+<p><i>Contrapositive</i>: &ldquo;If some IP-feasible solution has value less than <span class="nw">\(v\),</span> then the LP relaxation does not have optimal value <span class="nw">\(v\).</span>&rdquo; True, because it is equivalent to the original.</p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (Convexity of an inequality system).</b> Let \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(b \in \mathbb{R}^m\).</span> Prove that if <span class="nw">\(Ax \le b\),</span> <span class="nw">\(Ay \le b\),</span> and <span class="nw">\(0 \le t \le 1\),</span> then <span class="nw">\(A\big((1 - t)x + ty\big) \le b\).</span> Point out exactly where \(0 \le t \le 1\) is used, and give values showing that the conclusion can fail for <span class="nw">\(t = 2\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Work row by row, and use the fact that an inequality may be multiplied by a nonnegative number.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Let \(z = (1 - t)x + ty\) and fix a row <span class="nw">\(i\).</span> Then <span class="nw">\(a_i^\mathsf{T} z = (1 - t)\,a_i^\mathsf{T} x + t\,a_i^\mathsf{T} y\).</span> Because \(1 - t \ge 0\) and \(t \ge 0\) (this is where \(0 \le t \le 1\) is used), we may multiply \(a_i^\mathsf{T} x \le b_i\) by \(1 - t\) and \(a_i^\mathsf{T} y \le b_i\) by \(t\) without reversing them, and add:
+\[ a_i^\mathsf{T} z \le (1 - t)b_i + t b_i = b_i. \]
+Since \(i\) was arbitrary, <span class="nw">\(Az \le b\).</span></p>
+<p>For <span class="nw">\(t = 2\):</span> take <span class="nw">\(n = m = 1\),</span> <span class="nw">\(A = 1\),</span> <span class="nw">\(b = 1\),</span> <span class="nw">\(x = 0\),</span> and <span class="nw">\(y = 1\).</span> Both satisfy the inequality, but <span class="nw">\(z = (1 - 2)(0) + 2(1) = 2 &gt; 1\).</span> Here the coefficient \(1 - t = -1\) is negative, which is exactly where the argument above breaks down.</p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Uniqueness can fail).</b> Give a linear program with an optimal solution that is not unique, and describe all of its optimal solutions. Then explain why your example is a counterexample to the claim &ldquo;if an LP has an optimal solution, it has exactly one.&rdquo;</p>
+<details class="hint"><summary>Hint</summary>
+<p>Choose an objective that is constant along a whole edge of the feasible region.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Maximize \(x_1 + x_2\) subject to <span class="nw">\(x_1 + x_2 \le 1\),</span> <span class="nw">\(x_1 \ge 0\),</span> <span class="nw">\(x_2 \ge 0\).</span> Every feasible point has value <span class="nw">\(x_1 + x_2 \le 1\),</span> and each point \((s, 1 - s)\) with \(0 \le s \le 1\) is feasible with value <span class="nw">\(1\).</span> So the optimal value is \(1\) and the set of optimal solutions is the whole segment <span class="nw">\(\{(s, 1 - s) : 0 \le s \le 1\}\).</span> The LP satisfies the hypothesis (it has an optimal solution), but the conclusion &ldquo;exactly one&rdquo; fails, because \((1, 0)\) and \((0, 1)\) are two different optimal solutions.</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Counting binary vectors).</b> Prove by induction that for every integer <span class="nw">\(n \ge 1\),</span> the set \(\{0, 1\}^n\) of vectors with \(n\) components, each equal to \(0\) or <span class="nw">\(1\),</span> has exactly \(2^n\) elements. What does this say about solving a pure binary program by listing all candidate solutions?</p>
+<details class="hint"><summary>Hint</summary>
+<p>A vector in \(\{0, 1\}^{k+1}\) is a vector in \(\{0, 1\}^k\) followed by one more component, which is \(0\) or <span class="nw">\(1\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p><i>Base case</i> (\(n = 1\)): \(\{0, 1\}^1 = \{0, 1\}\) has \(2 = 2^1\) elements.</p>
+<p><i>Induction step</i>: let \(k \ge 1\) and assume \(\{0, 1\}^k\) has \(2^k\) elements. Each vector in \(\{0, 1\}^{k+1}\) is obtained in exactly one way by choosing its first \(k\) components (a vector in <span class="nw">\(\{0, 1\}^k\),</span> \(2^k\) choices) and its last component (\(2\) choices). Hence \(\{0, 1\}^{k+1}\) has \(2 \cdot 2^k = 2^{k+1}\) elements, which completes the induction.</p>
+<p>Listing every candidate solution of a problem with \(n\) binary variables therefore means checking \(2^n\) vectors: about \(10^{6}\) for \(n = 20\) and about \(10^{30}\) for <span class="nw">\(n = 100\).</span> This is why integer programming relies on smarter methods than enumeration.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (Absolute values as linear constraints).</b> (a) Using <a href="#prop-cases">Proposition 6</a>, show that for real \(a\) and <span class="nw">\(\beta\),</span> \(|a| \le \beta\) if and only if <span class="nw">\(-\beta \le a \le \beta\).</span> (b) Rewrite the constraint \(|x_1 - 2x_2| \le 3\) as linear inequalities. (c) Can \(|x_1| \ge 1\) be rewritten in the same way as a pair of linear inequalities that must both hold? Explain.</p>
+<details class="hint"><summary>Hint</summary>
+<p>For (c), test the points <span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_1 = -2\),</span> and their midpoint.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) By <a href="#prop-cases">Proposition 6</a>, \(|a| \le \beta\) holds exactly when \(a \le \beta\) and <span class="nw">\(-a \le \beta\).</span> The second inequality is <span class="nw">\(a \ge -\beta\),</span> so together they say <span class="nw">\(-\beta \le a \le \beta\).</span></p>
+<p>(b) \(x_1 - 2x_2 \le 3\) and <span class="nw">\(-x_1 + 2x_2 \le 3\).</span></p>
+<p>(c) No. \(|x_1| \ge 1\) means \(x_1 \ge 1\) <i>or</i> <span class="nw">\(x_1 \le -1\),</span> an &ldquo;or&rdquo; rather than an &ldquo;and.&rdquo; Its solution set contains \(2\) and \(-2\) but not their midpoint <span class="nw">\(0\).</span> By <a href="#exercise-3">Exercise 3</a>, any set described by linear inequalities that must all hold contains the segment between two of its points, so no such description exists. Constraints of this kind are modeled with binary variables in integer programming.</p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (Repair a flawed proof).</b> A student wants to prove that every feasible point of the problem in <a href="#certificate">Section 5</a> satisfies <span class="nw">\(3x + 2y \le 11\),</span> and writes:</p>
+<p class="flaw">&ldquo;Suppose <span class="nw">\(3x + 2y \le 11\).</span> At the optimum, \(x \le 3\) and <span class="nw">\(y \le 1\),</span> so <span class="nw">\(3x + 2y \le 9 + 2 = 11\).</span> Therefore the claim holds.&rdquo;</p>
+<p>Identify every error, then write a correct proof.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Ask three questions: what is assumed at the start, is each inequality used actually a constraint, and does the argument cover every feasible point?</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Errors: (1) The first sentence assumes the conclusion. (2) \(y \le 1\) is not a constraint; the feasible point \((0, 4)\) has <span class="nw">\(y = 4\).</span> (3) The argument talks about &ldquo;the optimum,&rdquo; a single point, while the claim is about every feasible point, and it uses the optimum before proving which point it is.</p>
+<p>Correct proof: let \((x, y)\) be an arbitrary feasible point. Then <span class="nw">\(3x + 2y = 2(x + y) + x\).</span> From <span class="nw">\(x + y \le 4\),</span> multiplied by <span class="nw">\(2 \ge 0\),</span> we get <span class="nw">\(2(x + y) \le 8\);</span> from \(x \le 3\) we get <span class="nw">\(x \le 3\).</span> Adding, <span class="nw">\(3x + 2y \le 11\).</span> Since \((x, y)\) was arbitrary, the bound holds for every feasible point.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (The set of optimal solutions).</b> Let <span class="nw">\(P = \{x \in \mathbb{R}^n : Ax \le b\}\),</span> <span class="nw">\(c \in \mathbb{R}^n\),</span> and suppose the problem of minimizing \(c^\mathsf{T} x\) over \(P\) has optimal value <span class="nw">\(v\).</span> Prove that if \(x\) and \(y\) are both optimal solutions, then so is every point \((1 - t)x + ty\) with <span class="nw">\(0 \le t \le 1\).</span> Conclude that a linear program has no optimal solution, exactly one, or infinitely many.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Feasibility of the combination comes from <a href="#exercise-3">Exercise 3</a>; its objective value is a combination of two equal numbers. For the conclusion, show that different values of \(t\) give different points when <span class="nw">\(x \ne y\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Let \(z = (1 - t)x + ty\) with <span class="nw">\(0 \le t \le 1\).</span> By <a href="#exercise-3">Exercise 3</a>, <span class="nw">\(z \in P\).</span> Its value is \[ c^\mathsf{T} z = (1 - t)c^\mathsf{T} x + t\,c^\mathsf{T} y = (1 - t)v + tv = v. \] Every \(w \in P\) satisfies \(v \le c^\mathsf{T} w\) by the definition of the optimal value, so \(c^\mathsf{T} z \le c^\mathsf{T} w\) for every <span class="nw">\(w \in P\):</span> \(z\) is optimal.</p>
+<p>If there are two different optimal solutions <span class="nw">\(x \ne y\),</span> the points \(z(t) = x + t(y - x)\) for \(t \in [0, 1]\) are all optimal, and they are pairwise different: \(z(t) = z(s)\) gives <span class="nw">\((t - s)(y - x) = 0\),</span> so \(t = s\) because <span class="nw">\(y - x \ne 0\).</span> Hence there are infinitely many optimal solutions. So the number of optimal solutions is <span class="nw">\(0\),</span> <span class="nw">\(1\),</span> or infinite; it is never \(2\) or <span class="nw">\(17\).</span></p>
+</details>
+</div>
+</div>
+<h2 id="later">8. Where this appears later in IE 521</h2>
+<ul>
+<li><b>Geometry of LP.</b> Statements about polyhedra and their corner points are proved with the methods above; <a href="#exercise-3">Exercise 3</a> is the first step toward convexity.</li>
+<li><b>Simplex method.</b> Correctness arguments combine cases, contradiction, and statements that hold at every iteration; optimality is certified by a bound, as in <a href="#certificate">Section 5</a>.</li>
+<li><b>Duality.</b> Weak duality is a general version of the bound in <a href="#certificate">Section 5</a>, and the duality theorems are equivalences whose two directions are proved separately.</li>
+<li><b>Sensitivity analysis.</b> Conditions under which a solution stays optimal are stated as necessary and sufficient conditions.</li>
+<li><b>Integer programming.</b> The relaxation gives necessary conditions and bounds (<a href="#ex-relax">Example 4</a>), and counterexamples show why rounding an LP solution can fail.</li>
+</ul>
+<h2 id="references">9. References and further reading</h2>
+<ul>
+<li>R. Hammack, <i>Book of Proof</i>, 3rd edition, 2018; free PDF at <a href="https://www.people.vcu.edu/~rhammack/BookOfProof/">the author&rsquo;s website</a>. See the chapters on sets, logic, direct proof, contrapositive proof, proof by contradiction, disproof, and mathematical induction.</li>
+<li>D.J. Velleman, <i>How to Prove It: A Structured Approach</i>, 3rd edition, Cambridge University Press, 2019.</li>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Chapter 1, for how these statements are used in linear optimization.</li>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014 (the course textbook).</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/index.html">&larr; Overview: Mathematical Preliminaries</a></span>
+<span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="next">Next: Linear Algebra for Linear Programming &rarr;</a></span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 16:59:05 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
