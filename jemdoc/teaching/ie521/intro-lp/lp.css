@@ -1,0 +1,43 @@
+/* IE 521 Introduction to Linear Programming (additions to ../preliminaries/prelim.css) */
+.bk { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.45em 0.9em; margin: 0.9em 0 0.4em 0; }
+.bk p { margin: 0.2em 0; }
+.cards.why { grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); }
+.cards.why .card p:first-child { color: #1f3f73; }
+table.cp.nm td:first-child { min-width: 11em; }
+.pn mjx-container[display="true"][width="full"] { min-width: 0 !important; }
+
+/* history timeline */
+ol.tl { list-style: none; margin: 0.8em 0 1em 0; padding: 0 0 0 0; }
+ol.tl li { position: relative; margin: 0; padding: 0.15em 0 0.45em 6.4em; }
+ol.tl li::before { content: ""; position: absolute; left: 5.45em; top: 0; bottom: 0; border-left: 2px solid #c9d4e6; }
+ol.tl li:not(.era)::after { content: ""; position: absolute; left: 5.18em; top: 0.55em; width: 0.62em; height: 0.62em; border-radius: 50%; background: #fff; border: 2px solid #527bbd; box-sizing: border-box; }
+ol.tl li p { margin: 0; line-height: 1.4; }
+ol.tl .yr { position: absolute; left: 0; width: 4.7em; text-align: right; font-weight: bold; color: #1f3f73; top: 0.15em; }
+ol.tl li.era { padding-top: 0.7em; padding-bottom: 0.35em; font-weight: bold; color: #cd7b62; font-size: 95%; }
+ol.tl li.era:first-child { padding-top: 0.1em; }
+@media (max-width: 560px) {
+  ol.tl li { padding-left: 1.3em; }
+  ol.tl li::before { left: 0.3em; }
+  ol.tl li:not(.era)::after { left: 0.03em; }
+  ol.tl .yr { position: static; display: block; text-align: left; width: auto; }
+}
+
+/* outcomes widget */
+.ow { display: grid; grid-template-columns: auto minmax(15em, 1fr); gap: 0.6em 1.6em; align-items: start; margin: 0.9em 0 0.4em 0; }
+.ow-fig { display: flex; justify-content: center; }
+.ow-fig svg { max-width: 100%; height: auto; touch-action: none; }
+.ow-fig svg text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.ow-top { display: flex; align-items: center; gap: 0.9em; flex-wrap: wrap; }
+#ow-dial { flex: none; touch-action: none; cursor: pointer; }
+.ow-read { flex: 1 1 10em; }
+.ow-read p { margin: 0.15em 0; }
+.ow-read input[type=range] { width: 100%; accent-color: #c8462b; }
+.ow-c { font-size: 95%; color: #333; }
+.ow-pre { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.6em 0 0.5em 0; }
+.ow-pre button { font: inherit; font-size: 88%; padding: 3px 8px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.ow-pre button:hover { background: #f0f4fa; }
+.ow-pre button.on { background: #e8eef8; border-color: #224b8d; }
+.ow-pre button[aria-pressed="true"] { background: #f6dcd3; border-color: #c8462b; color: #8f2f1b; }
+.ow-st { border: 1px solid #d5deec; background: #f7f9fc; border-radius: 4px; padding: 0.45em 0.8em; min-height: 6.6em; }
+.ow-st p { margin: 0.2em 0; }
+@media (max-width: 1000px) { .ow { grid-template-columns: 1fr; } }
