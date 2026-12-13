@@ -1,0 +1,474 @@
+# jemdoc: menu{MENU}{research.html}
+# jemdoc: addcss{../../jemdoc.css}
+# jemdoc: addcss{../../research.css}
+= Applications
+Where large-scale optimization is used
+
+~~~
+{}{raw}
+<div class="rw">
+<nav class="pager" aria-label="Research pages">
+<span><a href="/research.html">&larr; Research overview</a></span>
+<span><a href="/research/my-work/index.html">Next: My work &rarr;</a></span>
+</nav>
+<div class="lead">
+<p>This page describes some of the problems that motivate my work. Each one is large, each one is important in practice, and each one splits naturally into blocks, which is exactly the setting where decomposition and inexact methods pay off. The list is not complete; the numbered references at the bottom of the page are good starting points for further reading.</p>
+</div>
+
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#ml">Machine learning and data science</a></li>
+<li><a href="#consensus">Consensus and distributed optimization</a></li>
+<li><a href="#energy">Energy systems</a></li>
+<li><a href="#pde">Engineering design with simulations</a></li>
+<li><a href="#data">Data sets and benchmarks</a></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</nav>
+
+<h2 id="ml">1. Machine learning and data science</h2>
+<h3 id="learning">Learning is optimization</h3>
+<div class="tc"><div class="tx">
+<p>A machine-learning model, from a spam filter to a large neural network, has adjustable numbers called <i>weights</i>. Training the model means choosing the weights so that its predictions agree as closely as possible with a collection of examples. That is an optimization problem: minimize the average prediction error over the training data, often plus a penalty that keeps the model simple. The review by Bottou, Curtis, and Nocedal [<a href="#ref-bottou2018">2</a>] explains how this point of view shapes the algorithms used in practice.</p>
+<p>In the picture, each email is described by two numbers, and training finds the line that best separates spam from regular email. Real models use thousands to billions of numbers instead of two, and the training data can fill many computers.</p>
+</div><div class="fg"><div class="fig">
+<svg class="sv" viewBox="0 0 330 268" width="330" height="268" role="img" aria-label="Scatter plot with blue dots for regular email and red triangles for spam, separated by a straight line." xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="15" width="280" height="210" rx="4" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<line x1="30" y1="33" x2="255.9" y2="225" stroke="#224b8d" stroke-width="2.2"/>
+<circle cx="55.6" cy="100.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="94.6" cy="202.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="119.8" cy="144.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="50.2" cy="144.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="112" cy="126.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="131.9" cy="167.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="122.7" cy="131.4" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="84.9" cy="112" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="49.3" cy="158.3" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="42.8" cy="79.1" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="146.4" cy="206" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="138.8" cy="209.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="48.8" cy="118.2" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="103.8" cy="216.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="70.3" cy="125.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<circle cx="47.7" cy="104.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<polygon points="257.4,114.7 252.8,122.9 262,122.9" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="102,58.4 97.4,66.6 106.6,66.6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="75.4,27.9 70.8,36.1 80,36.1" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="283,127.7 278.4,135.9 287.6,135.9" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="299.5,96.2 294.9,104.4 304.1,104.4" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="275.9,144.9 271.3,153.1 280.5,153.1" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="246.8,162.5 242.2,170.7 251.4,170.7" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="168.5,36 163.9,44.2 173.1,44.2" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="275.5,197.4 270.9,205.6 280.1,205.6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="249.1,142.6 244.5,150.8 253.7,150.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="253.1,120.4 248.5,128.6 257.7,128.6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="210.8,151.1 206.2,159.3 215.4,159.3" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="290.5,32.4 285.9,40.6 295.1,40.6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<polygon points="294.4,204.6 289.8,212.8 299,212.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<text x="170" y="243" class="m s g">word feature 1</text>
+<polygon points="82,256 77.4,264.2 86.6,264.2" fill="#c8462b" stroke="none" stroke-width="1"/>
+<text x="92" y="265" class="s">spam</text>
+<circle cx="152" cy="260.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
+<text x="162" y="265" class="s">regular email</text>
+<text x="16" y="120" class="m s g" transform="rotate(-90 16 120)">word feature 2</text>
+</svg>
+</div></div></div>
+
+<h3 id="sparse">Sparse models: keeping only what matters</h3>
+<p>In many data sets the number of candidate features is enormous. The news20 text data set has 1,355,191 features (words and word pairs) but only 19,996 documents. With more unknowns than examples, many models fit the data perfectly, and most of them are meaningless. The <i>lasso</i> [<a href="#ref-tibshirani1996">14</a>] adds a penalty on the sum of the absolute values of the weights. This penalty pushes most weights to exactly zero, so the model keeps only a few features and becomes easier to interpret.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 640 232" width="640" height="232" role="img" aria-label="Two bar charts of 24 feature weights. Left: an ordinary fit where every weight is nonzero. Right: a sparse fit where only four weights are nonzero and the rest are exactly zero." xmlns="http://www.w3.org/2000/svg">
+<text x="160" y="24" class="m s b">ordinary fit: every word gets a weight</text>
+<line x1="20" y1="120" x2="300" y2="120" stroke="#555" stroke-width="1.1"/>
+<rect x="26" y="120" width="8" height="3.2" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="37.4" y="120" width="8" height="47.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="48.8" y="120" width="8" height="48.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="60.2" y="96.9" width="8" height="23.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="71.6" y="114.1" width="8" height="5.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="83" y="120" width="8" height="39.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="94.4" y="101.1" width="8" height="18.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="105.8" y="105.3" width="8" height="14.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="117.2" y="120" width="8" height="15.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="128.6" y="119.1" width="8" height="0.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="140" y="108.9" width="8" height="11.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="151.4" y="120" width="8" height="14" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="162.8" y="120" width="8" height="30.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="174.2" y="99.4" width="8" height="20.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="185.6" y="120" width="8" height="4.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="197" y="120" width="8" height="16.3" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="208.4" y="120" width="8" height="27.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="219.8" y="120" width="8" height="40.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="231.2" y="98.9" width="8" height="21.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="242.6" y="120" width="8" height="11.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="254" y="120" width="8" height="43" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="265.4" y="95.3" width="8" height="24.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="276.8" y="114" width="8" height="6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="288.2" y="109.4" width="8" height="10.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<text x="160" y="226" class="m s g">24 candidate words (features)</text>
+<text x="480" y="24" class="m s b">sparse fit (lasso): most weights are exactly zero</text>
+<line x1="340" y1="120" x2="620" y2="120" stroke="#555" stroke-width="1.1"/>
+<circle cx="350" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="361.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<rect x="368.8" y="51.6" width="8" height="68.4" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="384.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="395.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="407" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="418.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<rect x="425.8" y="120" width="8" height="50.4" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="441.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="452.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="464" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="475.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="486.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<rect x="494.2" y="80.4" width="8" height="39.6" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="509.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="521" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="532.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="543.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="555.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<rect x="562.6" y="120" width="8" height="61.2" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="578" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="589.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="600.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<circle cx="612.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<text x="480" y="226" class="m s g">24 candidate words (features)</text>
+<text x="372.8" y="43.6" class="m s">“free”</text>
+<text x="429.8" y="186.4" class="m s">“meeting”</text>
+<text x="566.6" y="197.2" class="m s">“invoice”</text>
+</svg>
+</div>
+<p class="cap">An ordinary fit gives every candidate word some weight (left). The lasso sets most weights exactly to zero and keeps only the words that matter (right). The words and numbers are illustrative.</p>
+
+<p>Mathematically, the lasso objective is the sum of a smooth part (how well the model fits the data) and a nonsmooth part (the penalty, which has a corner at zero). This &ldquo;smooth plus nonsmooth&rdquo; structure, called <i>composite optimization</i>, is the main setting of my work, and coordinate descent methods are a standard tool for it [<a href="#ref-wright2015">15</a>].</p>
+
+<h3 id="recommend">Recommender systems</h3>
+<p>A table of movie ratings has one row per user and one column per movie, and most of its entries are missing, because nobody watches everything. The MovieLens 32M data set [<a href="#ref-harper2015">7</a>] contains 32 million ratings from about 200,000 users on about 87,600 movies, so more than 99.8% of the table is empty. <i>Matrix factorization</i> fills in the missing entries by assuming that tastes are driven by a few hidden traits: how much a movie is a comedy, and how much a user likes comedies. The rating table is approximated by the product of a tall matrix of user tastes and a wide matrix of movie traits, an approach that became popular during the Netflix Prize competition [<a href="#ref-koren2009">9</a>].</p>
+<p>The problem splits naturally into two blocks, the user tastes and the movie traits. With one block fixed, the best values of the other are easy to compute, so alternating between them is a block coordinate method.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 690 250" width="690" height="250" role="img" aria-label="A ratings table with many missing entries shown as question marks, approximated by the product of a tall user-taste matrix (block 1) and a wide movie-trait matrix (block 2)." xmlns="http://www.w3.org/2000/svg">
+<text x="144" y="28" class="m b s">ratings (users × movies)</text>
+<g fill="#fff" stroke="#c9d3e3"><rect x="40" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="52" width="26" height="26"/><rect x="118" y="52" width="26" height="26"/><rect x="144" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="52" width="26" height="26"/><rect x="222" y="52" width="26" height="26"/><rect x="40" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="78" width="26" height="26"/><rect x="92" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="78" width="26" height="26"/><rect x="222" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="104" width="26" height="26"/><rect x="118" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="104" width="26" height="26"/><rect x="222" y="104" width="26" height="26"/><rect x="40" y="130" width="26" height="26"/><rect x="66" y="130" width="26" height="26"/><rect x="92" y="130" width="26" height="26"/><rect x="118" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="130" width="26" height="26"/><rect x="170" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="156" width="26" height="26"/><rect x="118" y="156" width="26" height="26"/><rect x="144" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="182" width="26" height="26"/><rect x="144" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="182" width="26" height="26" fill="#f1f3f7"/></g>
+<text class="m n" x="105" y="70">1</text><text class="m n" x="131" y="70">2</text><text class="m n" x="209" y="70">5</text><text class="m n" x="235" y="70">1</text><text class="m n" x="79" y="96">4</text><text class="m n" x="209" y="96">4</text><text class="m n" x="105" y="122">3</text><text class="m n" x="209" y="122">2</text><text class="m n" x="235" y="122">1</text><text class="m n" x="53" y="148">2</text><text class="m n" x="79" y="148">5</text><text class="m n" x="105" y="148">5</text><text class="m n" x="157" y="148">4</text><text class="m n" x="105" y="174">4</text><text class="m n" x="131" y="174">4</text><text class="m n" x="131" y="200">4</text>
+<text class="m g" x="53" y="70">?</text><text class="m g" x="79" y="70">?</text><text class="m g" x="157" y="70">?</text><text class="m g" x="183" y="70">?</text><text class="m g" x="53" y="96">?</text><text class="m g" x="105" y="96">?</text><text class="m g" x="131" y="96">?</text><text class="m g" x="157" y="96">?</text><text class="m g" x="183" y="96">?</text><text class="m g" x="235" y="96">?</text><text class="m g" x="53" y="122">?</text><text class="m g" x="79" y="122">?</text><text class="m g" x="131" y="122">?</text><text class="m g" x="157" y="122">?</text><text class="m g" x="183" y="122">?</text><text class="m g" x="131" y="148">?</text><text class="m g" x="183" y="148">?</text><text class="m g" x="209" y="148">?</text><text class="m g" x="235" y="148">?</text><text class="m g" x="53" y="174">?</text><text class="m g" x="79" y="174">?</text><text class="m g" x="157" y="174">?</text><text class="m g" x="183" y="174">?</text><text class="m g" x="209" y="174">?</text><text class="m g" x="235" y="174">?</text><text class="m g" x="53" y="200">?</text><text class="m g" x="79" y="200">?</text><text class="m g" x="105" y="200">?</text><text class="m g" x="157" y="200">?</text><text class="m g" x="183" y="200">?</text><text class="m g" x="209" y="200">?</text><text class="m g" x="235" y="200">?</text>
+<text x="272" y="136" class="m" style="font-size:26px">≈</text>
+<text x="324" y="28" class="m b s">user tastes</text>
+<rect x="298" y="52" width="26" height="26" rx="0" fill="#bccce5" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="52" width="26" height="26" rx="0" fill="#a7bcde" stroke="#fff" stroke-width="1.5"/>
+<rect x="298" y="78" width="26" height="26" rx="0" fill="#90abd5" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="78" width="26" height="26" rx="0" fill="#99b1d8" stroke="#fff" stroke-width="1.5"/>
+<rect x="298" y="104" width="26" height="26" rx="0" fill="#bacae5" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="104" width="26" height="26" rx="0" fill="#8ca7d3" stroke="#fff" stroke-width="1.5"/>
+<rect x="298" y="130" width="26" height="26" rx="0" fill="#ccd8eb" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="130" width="26" height="26" rx="0" fill="#94aed6" stroke="#fff" stroke-width="1.5"/>
+<rect x="298" y="156" width="26" height="26" rx="0" fill="#ccd8ec" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="156" width="26" height="26" rx="0" fill="#98b0d8" stroke="#fff" stroke-width="1.5"/>
+<rect x="298" y="182" width="26" height="26" rx="0" fill="#d0dbed" stroke="#fff" stroke-width="1.5"/>
+<rect x="324" y="182" width="26" height="26" rx="0" fill="#bacbe5" stroke="#fff" stroke-width="1.5"/>
+<text x="372" y="136" class="m" style="font-size:22px">×</text>
+<text x="498" y="28" class="m b s">movie traits</text>
+<rect x="394" y="104" width="26" height="26" rx="0" fill="#e4a395" stroke="#fff" stroke-width="1.5"/>
+<rect x="420" y="104" width="26" height="26" rx="0" fill="#e4a497" stroke="#fff" stroke-width="1.5"/>
+<rect x="446" y="104" width="26" height="26" rx="0" fill="#e8b1a5" stroke="#fff" stroke-width="1.5"/>
+<rect x="472" y="104" width="26" height="26" rx="0" fill="#e6ab9e" stroke="#fff" stroke-width="1.5"/>
+<rect x="498" y="104" width="26" height="26" rx="0" fill="#de9181" stroke="#fff" stroke-width="1.5"/>
+<rect x="524" y="104" width="26" height="26" rx="0" fill="#db8776" stroke="#fff" stroke-width="1.5"/>
+<rect x="550" y="104" width="26" height="26" rx="0" fill="#e4a496" stroke="#fff" stroke-width="1.5"/>
+<rect x="576" y="104" width="26" height="26" rx="0" fill="#efcbc3" stroke="#fff" stroke-width="1.5"/>
+<rect x="394" y="130" width="26" height="26" rx="0" fill="#e7aea2" stroke="#fff" stroke-width="1.5"/>
+<rect x="420" y="130" width="26" height="26" rx="0" fill="#d87b68" stroke="#fff" stroke-width="1.5"/>
+<rect x="446" y="130" width="26" height="26" rx="0" fill="#ecc0b7" stroke="#fff" stroke-width="1.5"/>
+<rect x="472" y="130" width="26" height="26" rx="0" fill="#eab7ad" stroke="#fff" stroke-width="1.5"/>
+<rect x="498" y="130" width="26" height="26" rx="0" fill="#efc8c0" stroke="#fff" stroke-width="1.5"/>
+<rect x="524" y="130" width="26" height="26" rx="0" fill="#db8674" stroke="#fff" stroke-width="1.5"/>
+<rect x="550" y="130" width="26" height="26" rx="0" fill="#eab9af" stroke="#fff" stroke-width="1.5"/>
+<rect x="576" y="130" width="26" height="26" rx="0" fill="#d77a66" stroke="#fff" stroke-width="1.5"/>
+<text x="324" y="230" class="m s" style="fill:#527bbd">block 1</text>
+<text x="498" y="178" class="m s" style="fill:#c8462b">block 2</text>
+<text x="144" y="230" class="m s g">most entries are missing</text>
+</svg>
+</div>
+<p class="cap">Matrix factorization: the ratings table, with most entries missing, is approximated by the product of a user-taste block and a movie-trait block. The ratings shown are made up.</p>
+
+<h3 id="video">Separating background from motion</h3>
+<p><i>Robust principal component analysis</i> [<a href="#ref-candes2011">4</a>] splits a data matrix into a low-rank part and a sparse part. Store each frame of a surveillance video as one column of a matrix: the static background is nearly the same in every frame (low rank), while people and cars cover only a few pixels (sparse). The two parts are two blocks of unknowns linked by a single constraint, that they add up to the video, which is exactly the structure that ADMM handles well [<a href="#ref-boyd2011">3</a>].</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="A video frame of a street is split into a static background of buildings and a sparse foreground with two people and a car." xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="30" width="170" height="120" rx="0" fill="#eaf0f8" stroke="none" stroke-width="1"/>
+<rect x="10" y="116.4" width="170" height="33.6" rx="0" fill="#c9d1dc" stroke="none" stroke-width="1"/>
+<rect x="18.5" y="50.4" width="37.4" height="66" rx="0" fill="#8aa2c4" stroke="none" stroke-width="1"/>
+<rect x="25.3" y="62.4" width="9.3" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="61" y="70.8" width="27.2" height="45.6" rx="0" fill="#6f87ad" stroke="none" stroke-width="1"/>
+<rect x="95" y="42" width="34" height="74.4" rx="0" fill="#9fb3d6" stroke="none" stroke-width="1"/>
+<rect x="101.8" y="54" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="101.8" y="66" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="135.8" y="62.4" width="34" height="54" rx="0" fill="#7d93b8" stroke="none" stroke-width="1"/>
+<rect x="142.6" y="74.4" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<circle cx="61" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<rect x="56.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="115.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<rect x="110.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<rect x="142.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/>
+<circle cx="147.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<circle cx="164.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<rect x="10" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
+<text x="95" y="20" class="m s b">video frame</text>
+<rect x="235" y="30" width="170" height="120" rx="0" fill="#eaf0f8" stroke="none" stroke-width="1"/>
+<rect x="235" y="116.4" width="170" height="33.6" rx="0" fill="#c9d1dc" stroke="none" stroke-width="1"/>
+<rect x="243.5" y="50.4" width="37.4" height="66" rx="0" fill="#8aa2c4" stroke="none" stroke-width="1"/>
+<rect x="250.3" y="62.4" width="9.3" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="286" y="70.8" width="27.2" height="45.6" rx="0" fill="#6f87ad" stroke="none" stroke-width="1"/>
+<rect x="320" y="42" width="34" height="74.4" rx="0" fill="#9fb3d6" stroke="none" stroke-width="1"/>
+<rect x="326.8" y="54" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="326.8" y="66" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="360.8" y="62.4" width="34" height="54" rx="0" fill="#7d93b8" stroke="none" stroke-width="1"/>
+<rect x="367.6" y="74.4" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<rect x="235" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
+<text x="320" y="20" class="m s b">background (low rank)</text>
+<rect x="460" y="30" width="170" height="120" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<circle cx="511" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<rect x="506.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="565.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<rect x="560.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<rect x="592.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/>
+<circle cx="597.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<circle cx="614.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<rect x="460" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
+<text x="545" y="20" class="m s b">moving objects (sparse)</text>
+<text x="207" y="98" class="m" style="font-size:26px">=</text>
+<text x="432" y="98" class="m" style="font-size:26px">+</text>
+</svg>
+</div>
+<p class="cap">A video frame equals a static background plus a few moving objects; robust principal component analysis recovers both parts from the whole video.</p>
+
+<h2 id="consensus">2. Consensus and distributed optimization</h2>
+<p>Sometimes the data cannot be collected in one place, because it is too large to move or because it is private: medical records stay in hospitals and typing data stays on phones. In <i>federated learning</i> [<a href="#ref-mcmahan2017">11</a>], each device trains the model on its own data and sends only model updates to a server, which combines them into a shared model. In this setting the main cost is often communication rather than computation, so good methods reach an accurate model in few rounds.</p>
+<p>Mathematically, every agent keeps its own copy of the model, and a constraint requires all copies to be equal. This is the <i>consensus problem</i>. ADMM solves it naturally: each agent minimizes its own error plus a penalty for disagreeing with the current consensus, then the copies are averaged and the prices on disagreement are updated [<a href="#ref-boyd2011">3</a>]. When there is no central server, agents can instead average with their neighbors over a communication network [<a href="#ref-nedic2009">13</a>].</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="Two network diagrams. Left: a server connected to five phones, each training on its own data and sending updates. Right: eight agents, each holding a copy of the model, connected to their neighbors without a central server." xmlns="http://www.w3.org/2000/svg">
+<text x="160" y="18" class="m s b">with a coordinator (federated learning)</text>
+<rect x="108" y="32" width="104" height="40" rx="6" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.5"/>
+<text x="160" y="51" class="m b" style="fill:#224b8d">server</text>
+<text x="160" y="65" class="m s">averages models</text>
+<line x1="40" y1="178" x2="130" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<rect x="29" y="180" width="22" height="36" rx="4" fill="#fff" stroke="#527bbd" stroke-width="2"/>
+<rect x="33" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1"/>
+<circle cx="40" cy="212" r="1.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<line x1="100" y1="203" x2="145" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<rect x="89" y="205" width="22" height="36" rx="4" fill="#fff" stroke="#c8462b" stroke-width="2"/>
+<rect x="93" y="211" width="14" height="22" rx="0" fill="#eec8bf" stroke="none" stroke-width="1"/>
+<circle cx="100" cy="237" r="1.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<line x1="160" y1="210" x2="160" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<rect x="149" y="212" width="22" height="36" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="2"/>
+<rect x="153" y="218" width="14" height="22" rx="0" fill="#c5ddcf" stroke="none" stroke-width="1"/>
+<circle cx="160" cy="244" r="1.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
+<line x1="220" y1="203" x2="175" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<rect x="209" y="205" width="22" height="36" rx="4" fill="#fff" stroke="#c9971c" stroke-width="2"/>
+<rect x="213" y="211" width="14" height="22" rx="0" fill="#efe0bb" stroke="none" stroke-width="1"/>
+<circle cx="220" cy="237" r="1.8" fill="#c9971c" stroke="none" stroke-width="1"/>
+<line x1="280" y1="178" x2="190" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<rect x="269" y="180" width="22" height="36" rx="4" fill="#fff" stroke="#527bbd" stroke-width="2"/>
+<rect x="273" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1"/>
+<circle cx="280" cy="212" r="1.8" fill="#527bbd" stroke="none" stroke-width="1"/>
+<text x="160" y="280" class="m s g">each phone trains on its own data</text>
+<text x="14" y="100" class="s g">updates ↑</text>
+<text x="318" y="100" class="e s g">↓ shared model</text>
+<text x="520" y="18" class="m s b">without a coordinator (peer to peer)</text>
+<line x1="420" y1="70" x2="520" y2="50" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="520" y1="50" x2="625" y2="80" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="420" y1="70" x2="400" y2="170" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="420" y1="70" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="520" y1="50" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="625" y1="80" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="510" y1="140" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="400" y1="170" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="510" y1="140" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="480" y1="228" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="620" y1="180" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
+<line x1="510" y1="140" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
+<circle cx="420" cy="70" r="15" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<text x="420" y="75" class="m">x<tspan dy='4' font-size='10'>1</tspan></text>
+<circle cx="520" cy="50" r="15" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<text x="520" y="55" class="m">x<tspan dy='4' font-size='10'>2</tspan></text>
+<circle cx="625" cy="80" r="15" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<text x="625" y="85" class="m">x<tspan dy='4' font-size='10'>3</tspan></text>
+<circle cx="400" cy="170" r="15" fill="#fff" stroke="#c9971c" stroke-width="2.2"/>
+<text x="400" y="175" class="m">x<tspan dy='4' font-size='10'>4</tspan></text>
+<circle cx="510" cy="140" r="15" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<text x="510" y="145" class="m">x<tspan dy='4' font-size='10'>5</tspan></text>
+<circle cx="620" cy="180" r="15" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<text x="620" y="185" class="m">x<tspan dy='4' font-size='10'>6</tspan></text>
+<circle cx="480" cy="228" r="15" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<text x="480" y="233" class="m">x<tspan dy='4' font-size='10'>7</tspan></text>
+<circle cx="580" cy="240" r="15" fill="#fff" stroke="#c9971c" stroke-width="2.2"/>
+<text x="580" y="245" class="m">x<tspan dy='4' font-size='10'>8</tspan></text>
+<text x="520" y="280" class="m s g">neighbors exchange copies until all copies agree</text>
+</svg>
+</div>
+<p class="cap">Two ways to reach consensus. Left: a server averages the updates sent by devices that train on their own data. Right: agents exchange their copies with neighbors only, until every copy agrees.</p>
+
+<p>The same template covers sensor networks that estimate a quantity from local measurements and models trained on many processors in a data center. My work on <a href="/research/my-work/index.html#admm">parallel ADMM</a> targets this setting: all agents update at the same time, and the method decides automatically when to update the prices.</p>
+
+<h2 id="energy">3. Energy systems</h2>
+<h3 id="opf">Optimal power flow</h3>
+<p>Throughout the day, grid operators decide how much power each generator should produce so that demand is met at minimum cost, without overloading transmission lines or violating voltage limits. This is the <i>optimal power flow</i> (OPF) problem. Because the physics of alternating current is nonlinear, OPF is a nonconvex optimization problem, and realistic networks have thousands of buses (nodes). Researchers test new algorithms on standard network models, such as those distributed with MATPOWER [<a href="#ref-zimmerman2011">16</a>] and the PGLib-OPF benchmark library of an IEEE Power and Energy Society task force [<a href="#ref-babaeinejad2019">1</a>].</p>
+<h3 id="regions">Splitting the grid</h3>
+<p>As rooftop solar panels, batteries, and electric vehicles spread, the number of devices to coordinate grows quickly, and computing everything centrally becomes harder [<a href="#ref-molzahn2017">12</a>]. Decomposition splits the network into regions. Each region solves its own OPF, and neighboring regions agree on the power that flows across the lines they share. Erseghe [<a href="#ref-erseghe2014">5</a>] developed a fully distributed OPF algorithm of this kind based on ADMM, and Kraning and coauthors [<a href="#ref-kraning2014">10</a>] used a related method, proximal message passing, to coordinate very large numbers of devices over time.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="A power network of fifteen buses split into three regions. Generators are drawn as circles with a wave symbol and loads as dots with downward arrows; the lines that cross region borders are drawn in red." xmlns="http://www.w3.org/2000/svg">
+<rect x="15" y="25" width="195" height="290" rx="10" fill="#eaeff7" stroke="#527bbd" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="25" y="43" class="s b" style="fill:#3e5c8e">region 1</text>
+<rect x="225" y="25" width="195" height="290" rx="10" fill="#e8f2ec" stroke="#3f8f5f" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="235" y="43" class="s b" style="fill:#2f6b47">region 2</text>
+<rect x="435" y="25" width="190" height="290" rx="10" fill="#f9f3e4" stroke="#c9971c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="445" y="43" class="s b" style="fill:#977115">region 3</text>
+<line x1="70" y1="70" x2="150" y2="50" stroke="#555" stroke-width="1.6"/>
+<line x1="70" y1="70" x2="110" y2="150" stroke="#555" stroke-width="1.6"/>
+<line x1="150" y1="50" x2="110" y2="150" stroke="#555" stroke-width="1.6"/>
+<line x1="110" y1="150" x2="40" y2="200" stroke="#555" stroke-width="1.6"/>
+<line x1="40" y1="200" x2="150" y2="250" stroke="#555" stroke-width="1.6"/>
+<line x1="110" y1="150" x2="150" y2="250" stroke="#555" stroke-width="1.6"/>
+<line x1="300" y1="60" x2="380" y2="120" stroke="#555" stroke-width="1.6"/>
+<line x1="300" y1="60" x2="300" y2="170" stroke="#555" stroke-width="1.6"/>
+<line x1="380" y1="120" x2="300" y2="170" stroke="#555" stroke-width="1.6"/>
+<line x1="300" y1="170" x2="360" y2="250" stroke="#555" stroke-width="1.6"/>
+<line x1="300" y1="170" x2="250" y2="280" stroke="#555" stroke-width="1.6"/>
+<line x1="360" y1="250" x2="250" y2="280" stroke="#555" stroke-width="1.6"/>
+<line x1="480" y1="70" x2="580" y2="100" stroke="#555" stroke-width="1.6"/>
+<line x1="480" y1="70" x2="520" y2="190" stroke="#555" stroke-width="1.6"/>
+<line x1="580" y1="100" x2="520" y2="190" stroke="#555" stroke-width="1.6"/>
+<line x1="520" y1="190" x2="590" y2="270" stroke="#555" stroke-width="1.6"/>
+<line x1="520" y1="190" x2="470" y2="280" stroke="#555" stroke-width="1.6"/>
+<line x1="590" y1="270" x2="470" y2="280" stroke="#555" stroke-width="1.6"/>
+<line x1="150" y1="50" x2="300" y2="60" stroke="#c8462b" stroke-width="3"/>
+<line x1="150" y1="250" x2="250" y2="280" stroke="#c8462b" stroke-width="3"/>
+<line x1="380" y1="120" x2="480" y2="70" stroke="#c8462b" stroke-width="3"/>
+<line x1="360" y1="250" x2="470" y2="280" stroke="#c8462b" stroke-width="3"/>
+<circle cx="70" cy="70" r="12" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<path d="M63 70 q 3.5 -7 7 0 t 7 0" fill="none" stroke="#224b8d" stroke-width="1.8"/>
+<circle cx="150" cy="50" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="150" y1="57" x2="150" y2="68.4" stroke="#555" stroke-width="1.4"/><polygon points="150,74 153.2,67 146.8,67" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="110" cy="150" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="110" y1="157" x2="110" y2="168.4" stroke="#555" stroke-width="1.4"/><polygon points="110,174 113.2,167 106.8,167" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="40" cy="200" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="40" y1="207" x2="40" y2="218.4" stroke="#555" stroke-width="1.4"/><polygon points="40,224 43.1,217 36.9,217" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="150" cy="250" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="150" y1="257" x2="150" y2="268.4" stroke="#555" stroke-width="1.4"/><polygon points="150,274 153.2,267 146.8,267" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="300" cy="60" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="300" y1="67" x2="300" y2="78.4" stroke="#555" stroke-width="1.4"/><polygon points="300,84 303.1,77 296.9,77" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="380" cy="120" r="12" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<path d="M373 120 q 3.5 -7 7 0 t 7 0" fill="none" stroke="#224b8d" stroke-width="1.8"/>
+<circle cx="300" cy="170" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="300" y1="177" x2="300" y2="188.4" stroke="#555" stroke-width="1.4"/><polygon points="300,194 303.1,187 296.9,187" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="360" cy="250" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="360" y1="257" x2="360" y2="268.4" stroke="#555" stroke-width="1.4"/><polygon points="360,274 363.1,267 356.9,267" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="250" cy="280" r="12" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<path d="M243 280 q 3.5 -7 7 0 t 7 0" fill="none" stroke="#224b8d" stroke-width="1.8"/>
+<circle cx="480" cy="70" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="480" y1="77" x2="480" y2="88.4" stroke="#555" stroke-width="1.4"/><polygon points="480,94 483.1,87 476.9,87" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="580" cy="100" r="12" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<path d="M573 100 q 3.5 -7 7 0 t 7 0" fill="none" stroke="#224b8d" stroke-width="1.8"/>
+<circle cx="520" cy="190" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="520" y1="197" x2="520" y2="208.4" stroke="#555" stroke-width="1.4"/><polygon points="520,214 523.1,207 516.9,207" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="590" cy="270" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="590" y1="277" x2="590" y2="288.4" stroke="#555" stroke-width="1.4"/><polygon points="590,294 593.1,287 586.9,287" fill="#555" stroke="none" stroke-width="1"/>
+<circle cx="470" cy="280" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
+<line x1="470" y1="287" x2="470" y2="298.4" stroke="#555" stroke-width="1.4"/><polygon points="470,304 473.1,297 466.9,297" fill="#555" stroke="none" stroke-width="1"/>
+</svg>
+</div>
+<p class="cap">A power network split into three regions. Each region optimizes its own generators (circles with a wave) and loads (arrows); the red tie lines cross region borders, and neighboring regions must agree on the power flowing through them.</p>
+
+<h3 id="ev">Charging electric vehicles</h3>
+<div class="tc"><div class="tx">
+<p>Electricity demand has a valley at night. If many electric vehicles start charging at the same time after work, they create a new evening peak instead of filling that valley. Gan, Topcu, and Low [<a href="#ref-gan2013">6</a>] proposed a decentralized protocol: the utility broadcasts a signal, each vehicle plans its own charging schedule in response, and the exchange repeats until the total demand is as flat as possible. Each car is a block, and the broadcast signal plays the role of the coordinator.</p>
+</div><div class="fg"><div class="fig">
+<svg class="sv" viewBox="0 0 600 280" width="600" height="280" role="img" aria-label="Electricity demand over a day with a valley at night. Coordinated electric-vehicle charging, shown in green, fills the overnight valley so that the total demand is flat at night." xmlns="http://www.w3.org/2000/svg">
+<line x1="58" y1="20" x2="58" y2="220" stroke="#555" stroke-width="1.2"/>
+<line x1="58" y1="220" x2="558" y2="220" stroke="#555" stroke-width="1.2"/>
+<line x1="58" y1="220" x2="58" y2="224" stroke="#555" stroke-width="1.2"/>
+<text x="58" y="238" class="m s">midnight</text>
+<line x1="183" y1="220" x2="183" y2="224" stroke="#555" stroke-width="1.2"/>
+<text x="183" y="238" class="m s">6 am</text>
+<line x1="308" y1="220" x2="308" y2="224" stroke="#555" stroke-width="1.2"/>
+<text x="308" y="238" class="m s">noon</text>
+<line x1="433" y1="220" x2="433" y2="224" stroke="#555" stroke-width="1.2"/>
+<text x="433" y="238" class="m s">6 pm</text>
+<line x1="558" y1="220" x2="558" y2="224" stroke="#555" stroke-width="1.2"/>
+<text x="558" y="238" class="m s">midnight</text>
+<text x="16" y="120" class="m s" transform="rotate(-90 16 120)">demand</text>
+<polygon points="58,124 198.6,124 224.7,97.3 245.5,89.3 308,81.3 328.8,81.3 349.7,78.7 365.3,74.7 370.5,73.3 391.3,62.7 412.2,46.7 433,41.3 453.8,52 516.3,108 537.2,124 558,124 558,134.7 537.2,124 516.3,108 453.8,52 433,41.3 412.2,46.7 391.3,62.7 370.5,73.3 349.7,78.7 344.5,79.3 328.8,81.3 308,81.3 245.5,89.3 224.7,97.3 203.8,118.7 183,150.7 162.2,172 141.3,177.3 120.5,174.7 99.7,166.7 78.8,153.3 58,134.7" fill="#3f8f5f" stroke="none" stroke-width="1" fill-opacity="0.35"/>
+<polyline points="58,134.7 78.8,153.3 99.7,166.7 120.5,174.7 141.3,177.3 162.2,172 183,150.7 203.8,118.7 224.7,97.3 245.5,89.3 308,81.3 328.8,81.3 344.5,79.3 349.7,78.7 370.5,73.3 391.3,62.7 412.2,46.7 433,41.3 453.8,52 516.3,108 537.2,124 558,134.7" fill="none" stroke="#224b8d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="58,124 198.6,124" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
+<polyline points="542.4,124 547.6,124 552.8,124 558,124" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
+<text x="128.8" y="100" class="m s b" style="fill:#2d6b46">EV charging</text>
+<text x="128.8" y="115" class="m s" style="fill:#2d6b46">fills the valley</text>
+<text x="349.7" y="60" class="m s" style="fill:#224b8d">everyday demand</text>
+</svg>
+</div></div></div>
+<p class="cap">Coordinated charging (green) fills the overnight valley in demand. The curve is illustrative.</p>
+
+<h2 id="pde">4. Engineering design with simulations</h2>
+<p>Many engineering questions are optimization problems constrained by physics: where to place heaters in a room, how to shape a wing, how to steer a flow. The physics is described by partial differential equations (PDEs), so every evaluation of the objective requires running a simulation [<a href="#ref-hinze2009">8</a>]. Simulations are computed on a mesh, so their values and derivatives are only approximate: a finer mesh is more accurate but slower. Methods that accept inexact values, and that tell the simulation how accurate it needs to be at each step, can save a large amount of computing time.</p>
+<p>My work with Sandia National Laboratories on <a href="/research/my-work/index.html#tr">inexact trust-region methods</a> was tested on problems of this kind, including the control of a flow governed by Burgers&rsquo; equation, a classical model in which smooth waves steepen into shocks.</p>
+
+<div class="fig">
+<svg class="sv" viewBox="0 0 600 260" width="600" height="260" role="img" aria-label="Illustration of flow control: without control the velocity profile develops a steep front; with an optimized control applied in a shaded region, the profile stays close to a smooth desired state." xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="188.9" x2="560" y2="188.9" stroke="#aaa" stroke-width="1"/>
+<rect x="170" y="20" width="156" height="190" rx="0" fill="#c9971c" stroke="none" stroke-width="1" fill-opacity="0.14"/>
+<text x="248" y="36" class="m s b" style="fill:#8a6a12">control acts here</text>
+<polyline points="40,167.8 42.6,159.1 47.8,151 53,144.9 58.2,139.8 71.2,129.2 86.8,118.8 102.4,109.8 123.2,99.3 144,90.3 164.8,82.3 188.2,74.5 211.6,67.8 235,62.1 258.4,57.4 284.4,53.3 310.4,50.5 328.6,49.7 336.4,50.9 341.6,53.4 344.2,55.6 346.8,59 349.4,63.9 352,70.6 354.6,79.5 357.2,90.8 367.6,146.3 372.8,166.5 375.4,173.3 378,178.2 380.6,181.7 383.2,184 385.8,185.7 388.4,186.7 393.6,187.9 406.6,188.8 560,188.9" fill="none" stroke="#6f7d91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40,188.7 81.6,187.9 110.2,186.1 133.6,182.9 154.4,178 172.6,171.6 183,167.1 193.4,161.8 209,152.9 245.4,130.1 263.6,120.4 274,116.2 281.8,113.8 292.2,111.9 300,111.5 307.8,111.9 318.2,113.8 326,116.2 336.4,120.4 354.6,130.1 391,152.9 406.6,161.8 417,167.1 427.4,171.6 445.6,178 466.4,182.9 489.8,186.1 518.4,187.9 560,188.7" fill="none" stroke="#224b8d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="40,188.8 76.4,187.9 105,185.9 131,182.3 151.8,177.4 170,171.2 188.2,163 203.8,154.5 240.2,133 255.8,125.1 266.2,121.2 274,119 281.8,117.7 289.6,117.2 297.4,117.6 305.2,118.8 313,120.9 323.4,124.7 339,132.1 375.4,152.8 393.6,162.1 411.8,169.9 432.6,176.5 456,181.6 484.6,185.3 518.4,187.6 560,188.7" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="372.8" y="55.2" class="s" style="fill:#555">without control: a steep front (shock) forms</text>
+<text x="424.8" y="138.2" class="s" style="fill:#224b8d">desired state</text>
+<text x="424.8" y="157.9" class="s r">with optimized control</text>
+<text x="300" y="234" class="m s g">position x</text>
+<text x="14" y="115" class="m s g" transform="rotate(-90 14 115)">velocity</text>
+</svg>
+</div>
+<p class="cap">Flow control, illustrated. Without control, the velocity profile develops a steep front. An optimized control, applied in the shaded zone, keeps the flow close to a desired smooth state. Each evaluation of a candidate control requires a simulation.</p>
+
+<h2 id="data">5. Data sets and benchmarks</h2>
+<p>New methods are tested on public data, so that results can be reproduced and compared. The following collections are widely used for the problems on this page. The LIBSVM entries are maintained by Chih-Jen Lin&rsquo;s group at National Taiwan University; the sizes are those listed on each source page.</p>
+<div class="tw"><table class="ds">
+<tr><th>Data set</th><th>Contents</th><th>Size</th><th>Typical use</th></tr>
+<tr><td><a href="https://grouplens.org/datasets/movielens/32m/">MovieLens 32M</a></td><td>movie ratings</td><td>32,000,204 ratings; 200,948 users; 87,585 movies</td><td>recommendation, matrix completion</td></tr>
+<tr><td><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">news20.binary</a></td><td>newsgroup posts</td><td>19,996 documents; 1,355,191 features</td><td>sparse classification (lasso)</td></tr>
+<tr><td><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">rcv1.binary</a></td><td>Reuters news articles</td><td>20,242 training and 677,399 test documents; 47,236 features</td><td>text classification</td></tr>
+<tr><td><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">kdd2010 (algebra)</a></td><td>student performance (KDD Cup 2010)</td><td>8,407,752 training examples; 20,216,830 features</td><td>large-scale logistic regression</td></tr>
+<tr><td><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">criteo</a></td><td>display-advertising clicks</td><td>45,840,617 training examples; 1,000,000 features</td><td>click prediction</td></tr>
+<tr><td><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">mushrooms</a>, <a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">w8a</a></td><td>small classic benchmarks</td><td>8,124 examples with 112 features; 49,749 examples with 300 features</td><td>testing second-order methods</td></tr>
+<tr><td><a href="https://github.com/power-grid-lib/pglib-opf">PGLib-OPF</a></td><td>power networks</td><td>standardized AC optimal power flow cases</td><td>optimal power flow</td></tr>
+<tr><td><a href="https://matpower.org">MATPOWER</a></td><td>power-system software with test cases</td><td>MATLAB and Octave package</td><td>power flow and optimal power flow</td></tr>
+</table></div>
+
+<h2 id="refs">6. References</h2>
+<ol class="refs">
+<li id="ref-babaeinejad2019">S. Babaeinejadsarookolaee et al. (IEEE PES Task Force), <a href="https://arxiv.org/abs/1908.02788">The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms</a>, arXiv:1908.02788, 2019.</li>
+<li id="ref-bottou2018">L. Bottou, F.E. Curtis and J. Nocedal, <a href="https://doi.org/10.1137/16M1080173">Optimization Methods for Large-Scale Machine Learning</a>, <i>SIAM Review</i> 60(2), 223&ndash;311, 2018.</li>
+<li id="ref-boyd2011">S. Boyd, N. Parikh, E. Chu, B. Peleato and J. Eckstein, <a href="https://doi.org/10.1561/2200000016">Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers</a>, <i>Foundations and Trends in Machine Learning</i> 3(1), 1&ndash;122, 2011.</li>
+<li id="ref-candes2011">E.J. Cand&egrave;s, X. Li, Y. Ma and J. Wright, <a href="https://doi.org/10.1145/1970392.1970395">Robust Principal Component Analysis?</a>, <i>Journal of the ACM</i> 58(3), Article 11, 2011.</li>
+<li id="ref-erseghe2014">T. Erseghe, <a href="https://doi.org/10.1109/TPWRS.2014.2306495">Distributed Optimal Power Flow Using ADMM</a>, <i>IEEE Transactions on Power Systems</i> 29(5), 2370&ndash;2380, 2014.</li>
+<li id="ref-gan2013">L. Gan, U. Topcu and S.H. Low, <a href="https://doi.org/10.1109/TPWRS.2012.2210288">Optimal Decentralized Protocol for Electric Vehicle Charging</a>, <i>IEEE Transactions on Power Systems</i> 28(2), 940&ndash;951, 2013.</li>
+<li id="ref-harper2015">F.M. Harper and J.A. Konstan, <a href="https://doi.org/10.1145/2827872">The MovieLens Datasets: History and Context</a>, <i>ACM Transactions on Interactive Intelligent Systems</i> 5(4), 19:1&ndash;19:19, 2015.</li>
+<li id="ref-hinze2009">M. Hinze, R. Pinnau, M. Ulbrich and S. Ulbrich, <a href="https://doi.org/10.1007/978-1-4020-8839-1">Optimization with PDE Constraints</a>, Springer, 2009.</li>
+<li id="ref-koren2009">Y. Koren, R. Bell and C. Volinsky, <a href="https://doi.org/10.1109/MC.2009.263">Matrix Factorization Techniques for Recommender Systems</a>, <i>Computer</i> 42(8), 30&ndash;37, 2009.</li>
+<li id="ref-kraning2014">M. Kraning, E. Chu, J. Lavaei and S. Boyd, <a href="https://doi.org/10.1561/2400000002">Dynamic Network Energy Management via Proximal Message Passing</a>, <i>Foundations and Trends in Optimization</i> 1(2), 73&ndash;126, 2014.</li>
+<li id="ref-mcmahan2017">H.B. McMahan, E. Moore, D. Ramage, S. Hampson and B. Ag&uuml;era y Arcas, <a href="https://proceedings.mlr.press/v54/mcmahan17a.html">Communication-Efficient Learning of Deep Networks from Decentralized Data</a>, <i>Proceedings of AISTATS</i>, PMLR 54, 1273&ndash;1282, 2017.</li>
+<li id="ref-molzahn2017">D.K. Molzahn, F. D&ouml;rfler, H. Sandberg, S.H. Low, S. Chakrabarti, R. Baldick and J. Lavaei, <a href="https://doi.org/10.1109/TSG.2017.2720471">A Survey of Distributed Optimization and Control Algorithms for Electric Power Systems</a>, <i>IEEE Transactions on Smart Grid</i> 8(6), 2941&ndash;2962, 2017.</li>
+<li id="ref-nedic2009">A. Nedi&#263; and A. Ozdaglar, <a href="https://doi.org/10.1109/TAC.2008.2009515">Distributed Subgradient Methods for Multi-Agent Optimization</a>, <i>IEEE Transactions on Automatic Control</i> 54(1), 48&ndash;61, 2009.</li>
+<li id="ref-tibshirani1996">R. Tibshirani, <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x">Regression Shrinkage and Selection via the Lasso</a>, <i>Journal of the Royal Statistical Society, Series B</i> 58(1), 267&ndash;288, 1996.</li>
+<li id="ref-wright2015">S.J. Wright, <a href="https://doi.org/10.1007/s10107-015-0892-3">Coordinate Descent Algorithms</a>, <i>Mathematical Programming</i> 151(1), 3&ndash;34, 2015.</li>
+<li id="ref-zimmerman2011">R.D. Zimmerman, C.E. Murillo-S&aacute;nchez and R.J. Thomas, <a href="https://doi.org/10.1109/TPWRS.2010.2051168">MATPOWER: Steady-State Operations, Planning, and Analysis Tools for Power Systems Research and Education</a>, <i>IEEE Transactions on Power Systems</i> 26(1), 12&ndash;19, 2011.</li>
+</ol>
+<nav class="pager bottom" aria-label="Research pages">
+<span><a href="/research.html">&larr; Research overview</a></span>
+<span><a href="/research/my-work/index.html">Next: My work &rarr;</a></span>
+</nav>
+</div>
+~~~
