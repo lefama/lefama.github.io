@@ -98,58 +98,245 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 == The Simplex Tableau
 ~~~
 {}{raw}
-<p>The <b>tableau</b> keeps only the coefficients, one row per equation; each tableau is obtained from the previous one by the pivot of Step 3. Try each step yourself before opening it. Opening Step 1 shades the entering variable&rsquo;s column; opening Step 2 shows the ratio test and highlights the <b>pivot element</b>, where the entering column meets the leaving variable&rsquo;s row.</p>
-<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
+<p>The <b>tableau</b> keeps only the coefficients, one row per equation; each tableau is obtained from the previous one by the pivot of Step 3. In Figure 4 the tableau (left), the explanation (center), and the feasible region (right) move together, so each algebraic step can be seen as a move between corner points. Try each step yourself, then press the blue button (or click the step&rsquo;s name) to check it.</p>
+<style>
+.stw { margin: 0.9em 0 0.3em 0; }
+.stw-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.7em 0; }
+.stw button.b { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.stw button.b:hover { background: #f0f4fa; }
+.stw button.b:disabled { opacity: 0.45; cursor: default; background: #fff; }
+.stw button.go { background: #224b8d; border-color: #224b8d; color: #fff; min-width: 15.5em; }
+.stw button.go:hover { background: #1b3d73; }
+.stw button.go:disabled { background: #224b8d; }
+.stw-grid { display: grid; gap: 12px 22px; justify-content: center; align-items: start;
+  grid-template-columns: 498px 222px; grid-template-areas: "tab fig" "txt fig"; }
+@media (min-width: 1220px) { .stw-grid { grid-template-columns: 498px minmax(0, 330px) 222px; grid-template-areas: "tab txt fig"; } }
+@media (max-width: 939px) { .stw-grid { grid-template-columns: minmax(0, 1fr) 222px; grid-template-areas: "tab tab" "txt fig"; } }
+@media (max-width: 640px) { .stw-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tab" "fig" "txt"; } }
+.stw-tab { grid-area: tab; display: grid; justify-content: center; overflow-x: auto; min-width: 0; }
+.stw-tab > .stw-t { grid-area: 1 / 1; visibility: hidden; }
+.stw-tab > .stw-t.on { visibility: visible; }
+.stw-txt { grid-area: txt; display: grid; min-width: 0; font-size: 93%; }
+.stw-fig { grid-area: fig; display: flex; justify-content: center; }
+.stw-fig svg { display: block; overflow: visible; }
+.stw-txt > .stw-p { grid-area: 1 / 1; min-width: 0; }
+.stw-txt > .stw-p.sz { visibility: hidden; }
+.stw.ready .stw-txt > .stw-p.lv { display: none; }
+.stw.ready .stw-txt > .stw-p.lv.on { display: block; }
+.stw:not(.ready) .stw-p.lv:not(.on), .stw:not(.ready) .stw-p.lv .sa { visibility: hidden; }
+.stw:not(.ready) .stw-p.lv .sa { display: inline; }
+.stw-p p { margin: 0 0 0.25em 0; }
+.stw-p p.hd, .stw-p .st { padding: 1px 5px; border-radius: 3px; }
+.stw-p .st { margin: 0.2em 0 0 0; }
+.stw-p .sn { display: inline; font: inherit; font-weight: bold; color: #224b8d; background: none; border: none; padding: 0; cursor: pointer; text-align: left; }
+.stw-p .sn:hover { text-decoration: underline; }
+.stw-p .st:not(.on) .sn { color: #8494ad; font-weight: normal; }
+.stw-p.lv .st:not(.on) .sn::after { content: " \25B8"; }
+.stw-p .st.on .sn::after, .stw-p.sz .sn::after { content: "."; }
+.stw-p .sa { display: none; }
+.stw-p .st.on .sa, .stw-p.sz .sa { display: inline; }
+.stw-p p.hd.cur, .stw-p .st.cur { background: #fff7e3; }
+.stw table.tab { margin: 0; }
+.stw table.tab td.ec, .stw table.tab td.pv { background: none; font-weight: normal; }
+.stw table.tab td.rt { color: transparent; }
+.stw[data-k="h"] table.tab td.b, .stw[data-k="h"] table.tab td.r, .stw[data-k="r"] table.tab td.b, .stw[data-k="r"] table.tab td.r { background: #fff3cd; }
+.stw[data-k="t"] table.tab td.nb { background: #ececec; }
+.stw[data-k="t"] table.tab td.nb.ng { background: #d9eed9; font-weight: bold; }
+.stw[data-k="s1"] table.tab td.ec, .stw[data-k="s1"] table.tab td.pv, .stw[data-k="s2"] table.tab td.ec, .stw[data-k="s3"] table.tab td.ec { background: #eef3fa; }
+.stw[data-k="s1"] table.tab tr.z td.ec { font-weight: bold; }
+.stw[data-k="s2"] table.tab td.pv, .stw[data-k="s3"] table.tab td.pv { background: #f6d9cc; font-weight: bold; }
+.stw[data-k="s2"] table.tab td.rt, .stw[data-k="s3"] table.tab td.rt { color: #555; }
+.stw[data-k="s2"] table.tab tr.lr td.b, .stw[data-k="s3"] table.tab tr.lr td.b { background: #f6d9cc; font-weight: bold; }
+.stw[data-k="s3"] table.tab tr.lr td { background: #fbf1ec; }
+.stw .plot line.bd { stroke: #9a9a9a; stroke-width: 1.2; }
+.stw .plot line.bd.hl { stroke: #d9822b; stroke-width: 2.8; }
+.stw .plot line.tr { stroke: #c8462b; stroke-width: 2.6; }
+.stw .plot line.ed { stroke-width: 2.4; }
+.stw .plot g.ed.imp line { stroke: #2f8a2f; }
+.stw .plot g.ed.imp text { fill: #2f8a2f; font-weight: bold; }
+.stw .plot g.ed.non line { stroke: #9a9a9a; stroke-dasharray: 5 3; }
+.stw .plot g.ed.non text { fill: #777; }
+.stw .plot g.ed.ch line { stroke: #224b8d; stroke-dasharray: none; stroke-width: 3; }
+.stw .plot g.ed.ch text { fill: #224b8d; }
+.stw .plot line.ray { stroke: #224b8d; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.stw .plot text.bl { fill: #777; font-size: 11.5px; }
+.stw .plot text.bl.hl { fill: #b8641a; font-weight: bold; }
+.stw .plot text.zb { fill: #c8462b; font-weight: bold; font-size: 13px; }
+.stw .plot text.zc { fill: #555; }
+.stw .plot .off, .stw .plot g.ed.nl text { display: none; }
+</style>
+<div class="stw" id="stw" data-k="h" data-it="0">
+<div class="stw-bar"><button type="button" class="b" id="stw-back">&#9664; Back</button><button type="button" class="b go" id="stw-next">Optimality test &#9654;</button><button type="button" class="b" id="stw-run">Run to the optimum</button><button type="button" class="b" id="stw-reset">Reset</button></div>
+<div class="stw-grid">
+<div class="stw-tab">
+<div class="stw-t on" data-it="0"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>&minus;3</td><td class="ec">&minus;5</td><td>0</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="nb ng">&minus;3</td><td class="ec nb ng">&minus;5</td><td>0</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td>1</td><td class="ec">0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">&ndash;</td></tr>
-<tr><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>0</td><td class="pv">2</td><td>0</td><td>1</td><td>0</td><td class="r">12</td><td class="rt">\(12/2 = 6\) &larr; min</td></tr>
+<tr class="lr"><td class="b">\(x_4\)</td><td>(2)</td><td>0</td><td>0</td><td class="pv">2</td><td>0</td><td>1</td><td>0</td><td class="r">12</td><td class="rt">\(12/2 = 6\) &larr; min</td></tr>
 <tr><td class="b">\(x_5\)</td><td>(3)</td><td>0</td><td>3</td><td class="ec">2</td><td>0</td><td>0</td><td>1</td><td class="r">18</td><td class="rt">\(18/2 = 9\)</td></tr>
-</table></div><div class="sx"><p><b>Iteration 0.</b> Basis <span class="nw">\(\{x_3, x_4, x_5\}\);</span> BFS <span class="nw">\((0, 0, 4, 12, 18)\),</span> the corner <span class="nw">\((0, 0)\);</span> <span class="nw">\(Z = 0\).</span></p>
-<details><summary>Optimality test</summary>
-<p>\(x_1\) and \(x_2\) have negative coefficients in row (0), so the BFS is not optimal.</p>
-</details>
-<details class="s1"><summary>Step 1: entering variable</summary>
-<p>\(x_2\) enters: \(-5\) is the most negative coefficient.</p>
-</details>
-<details class="s2"><summary>Step 2: leaving variable</summary>
-<p>Ratios \(12/2 = 6\) and \(18/2 = 9\) (row 1 has a 0, so no ratio). The minimum is in row (2), so \(x_4\) leaves; the pivot element is 2.</p>
-</details>
-<details><summary>Step 3: pivot</summary>
-<p>Divide row (2) by 2; add 5 times the new row (2) to row (0); subtract 2 times it from row (3).</p>
-</details></div></div>
-<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
+</table></div>
+<div class="stw-t" data-it="1"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec">&minus;3</td><td>0</td><td>0</td><td>\(\tfrac{5}{2}\)</td><td>0</td><td class="r">30</td><td class="rt"></td></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec nb ng">&minus;3</td><td>0</td><td>0</td><td class="nb">\(\tfrac{5}{2}\)</td><td>0</td><td class="r">30</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td class="ec">1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">4</td><td class="rt">\(4/1 = 4\)</td></tr>
 <tr><td class="b">\(x_2\)</td><td>(2)</td><td>0</td><td class="ec">0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td><td class="rt">&ndash;</td></tr>
-<tr><td class="b">\(x_5\)</td><td>(3)</td><td>0</td><td class="pv">3</td><td>0</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">6</td><td class="rt">\(6/3 = 2\) &larr; min</td></tr>
-</table></div><div class="sx"><p><b>Iteration 1.</b> Basis <span class="nw">\(\{x_3, x_2, x_5\}\);</span> BFS <span class="nw">\((0, 6, 4, 0, 6)\),</span> the corner <span class="nw">\((0, 6)\);</span> <span class="nw">\(Z = 30\).</span></p>
-<details><summary>Optimality test</summary>
-<p>\(x_1\) still has a negative coefficient (\(-3\)), so the BFS is not optimal.</p>
-</details>
-<details class="s1"><summary>Step 1: entering variable</summary>
-<p>\(x_1\) enters (\(-3\)).</p>
-</details>
-<details class="s2"><summary>Step 2: leaving variable</summary>
-<p>Ratios \(4/1 = 4\) and <span class="nw">\(6/3 = 2\).</span> The minimum is in row (3), so \(x_5\) leaves; the pivot element is 3.</p>
-</details>
-<details><summary>Step 3: pivot</summary>
-<p>Divide row (3) by 3; add 3 times the new row (3) to row (0); subtract it from row (1).</p>
-</details></div></div>
-<div class="sbs q"><div class="tw"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
+<tr class="lr"><td class="b">\(x_5\)</td><td>(3)</td><td>0</td><td class="pv">3</td><td>0</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">6</td><td class="rt">\(6/3 = 2\) &larr; min</td></tr>
+</table></div>
+<div class="stw-t" data-it="2"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
-<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>\(\tfrac{3}{2}\)</td><td>1</td><td class="r">36</td><td class="rt"></td></tr>
+<tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="nb">\(\tfrac{3}{2}\)</td><td class="nb">1</td><td class="r">36</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_3\)</td><td>(1)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_2\)</td><td>(2)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
 <tr><td class="b">\(x_1\)</td><td>(3)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
-</table></div><div class="sx"><p><b>Iteration 2.</b> Basis <span class="nw">\(\{x_3, x_2, x_1\}\);</span> BFS <span class="nw">\((2, 6, 2, 0, 0)\),</span> the corner <span class="nw">\((2, 6)\);</span> <span class="nw">\(Z = 36\).</span></p>
-<details><summary>Optimality test</summary>
-<p>No coefficient in row (0) is negative, so this BFS is <b>optimal</b>.</p>
-</details>
-<details><summary>Reading the answer</summary>
-<p>The basic variables equal the right-hand sides (<span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> \(x_3 = 2\)), and the non-basic ones are 0 (<span class="nw">\(x_4 = x_5 = 0\):</span> Plants 2 and 3 are fully used).</p>
-</details></div></div>
+</table></div>
+</div>
+<div class="stw-txt" aria-live="polite">
+<div class="stw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 0.</b> Basis <span class="nw">\(\{x_3, x_4, x_5\}\);</span> BFS <span class="nw">\((0, 0, 4, 12, 18)\),</span> the corner <span class="nw">\((0, 0)\);</span> <span class="nw">\(Z = 0\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">\(x_1\) and \(x_2\) have negative coefficients in row (0), so the BFS is not optimal. In the picture, each edge leaving the corner increases one non-basic variable; both edges improve <span class="nw">\(Z\),</span> by 3 and 5 per unit.</span></div>
+<div class="st on" data-j="2"><button type="button" class="sn" tabindex="-1">Step 1: entering variable</button> <span class="sa">\(x_2\) enters: \(-5\) is the most negative coefficient. The method moves up the \(x_2\) axis.</span></div>
+<div class="st on" data-j="3"><button type="button" class="sn" tabindex="-1">Step 2: leaving variable</button> <span class="sa">Ratios \(12/2 = 6\) and \(18/2 = 9\) (row 1 has a 0, so no ratio). The minimum is in row (2), so \(x_4\) leaves; the pivot element is 2. Moving up, \(x_4\) reaches 0 at <span class="nw">\(x_2 = 6\),</span> before \(x_5\) does at <span class="nw">\(x_2 = 9\).</span></span></div>
+<div class="st on" data-j="4"><button type="button" class="sn" tabindex="-1">Step 3: pivot</button> <span class="sa">Divide row (2) by 2; add 5 times the new row (2) to row (0); subtract 2 times it from row (3). The result is the tableau of the adjacent corner <span class="nw">\((0, 6)\).</span></span></div>
+</div>
+<div class="stw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 1.</b> Basis <span class="nw">\(\{x_3, x_2, x_5\}\);</span> BFS <span class="nw">\((0, 6, 4, 0, 6)\),</span> the corner <span class="nw">\((0, 6)\);</span> <span class="nw">\(Z = 30\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">\(x_1\) still has a negative coefficient (\(-3\)), so the BFS is not optimal. Along the Plant 2 boundary \(Z\) grows by 3 per unit of <span class="nw">\(x_1\);</span> back down the \(x_2\) axis it would fall by \(\tfrac{5}{2}\) per unit of <span class="nw">\(x_4\).</span></span></div>
+<div class="st on" data-j="2"><button type="button" class="sn" tabindex="-1">Step 1: entering variable</button> <span class="sa">\(x_1\) enters (\(-3\)). The method moves right along the Plant 2 boundary.</span></div>
+<div class="st on" data-j="3"><button type="button" class="sn" tabindex="-1">Step 2: leaving variable</button> <span class="sa">Ratios \(4/1 = 4\) and <span class="nw">\(6/3 = 2\).</span> The minimum is in row (3), so \(x_5\) leaves; the pivot element is 3. Moving right, \(x_5\) reaches 0 at <span class="nw">\(x_1 = 2\),</span> before \(x_3\) does at <span class="nw">\(x_1 = 4\).</span></span></div>
+<div class="st on" data-j="4"><button type="button" class="sn" tabindex="-1">Step 3: pivot</button> <span class="sa">Divide row (3) by 3; add 3 times the new row (3) to row (0); subtract it from row (1). The result is the tableau of the adjacent corner <span class="nw">\((2, 6)\).</span></span></div>
+</div>
+<div class="stw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 2.</b> Basis <span class="nw">\(\{x_3, x_2, x_1\}\);</span> BFS <span class="nw">\((2, 6, 2, 0, 0)\),</span> the corner <span class="nw">\((2, 6)\);</span> <span class="nw">\(Z = 36\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">No coefficient in row (0) is negative, so this BFS is <b>optimal</b>. Both edges leaving \((2, 6)\) lower <span class="nw">\(Z\):</span> by \(\tfrac{3}{2}\) per unit of \(x_4\) and by 1 per unit of <span class="nw">\(x_5\).</span></span></div>
+<div class="st on" data-j="2"><button type="button" class="sn" tabindex="-1">Reading the answer</button> <span class="sa">The basic variables equal the right-hand sides (<span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> \(x_3 = 2\)), and the non-basic ones are 0 (<span class="nw">\(x_4 = x_5 = 0\):</span> Plants 2 and 3 are fully used).</span></div>
+</div>
+<div class="stw-p lv on" data-it="0">
+<p class="hd"><b>Iteration 0.</b> Basis <span class="nw">\(\{x_3, x_4, x_5\}\);</span> BFS <span class="nw">\((0, 0, 4, 12, 18)\),</span> the corner <span class="nw">\((0, 0)\);</span> <span class="nw">\(Z = 0\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">\(x_1\) and \(x_2\) have negative coefficients in row (0), so the BFS is not optimal. In the picture, each edge leaving the corner increases one non-basic variable; both edges improve <span class="nw">\(Z\),</span> by 3 and 5 per unit.</span></div>
+<div class="st" data-j="2"><button type="button" class="sn" data-j="2">Step 1: entering variable</button> <span class="sa">\(x_2\) enters: \(-5\) is the most negative coefficient. The method moves up the \(x_2\) axis.</span></div>
+<div class="st" data-j="3"><button type="button" class="sn" data-j="3">Step 2: leaving variable</button> <span class="sa">Ratios \(12/2 = 6\) and \(18/2 = 9\) (row 1 has a 0, so no ratio). The minimum is in row (2), so \(x_4\) leaves; the pivot element is 2. Moving up, \(x_4\) reaches 0 at <span class="nw">\(x_2 = 6\),</span> before \(x_5\) does at <span class="nw">\(x_2 = 9\).</span></span></div>
+<div class="st" data-j="4"><button type="button" class="sn" data-j="4">Step 3: pivot</button> <span class="sa">Divide row (2) by 2; add 5 times the new row (2) to row (0); subtract 2 times it from row (3). The result is the tableau of the adjacent corner <span class="nw">\((0, 6)\).</span></span></div>
+</div>
+<div class="stw-p lv" data-it="1">
+<p class="hd"><b>Iteration 1.</b> Basis <span class="nw">\(\{x_3, x_2, x_5\}\);</span> BFS <span class="nw">\((0, 6, 4, 0, 6)\),</span> the corner <span class="nw">\((0, 6)\);</span> <span class="nw">\(Z = 30\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">\(x_1\) still has a negative coefficient (\(-3\)), so the BFS is not optimal. Along the Plant 2 boundary \(Z\) grows by 3 per unit of <span class="nw">\(x_1\);</span> back down the \(x_2\) axis it would fall by \(\tfrac{5}{2}\) per unit of <span class="nw">\(x_4\).</span></span></div>
+<div class="st" data-j="2"><button type="button" class="sn" data-j="2">Step 1: entering variable</button> <span class="sa">\(x_1\) enters (\(-3\)). The method moves right along the Plant 2 boundary.</span></div>
+<div class="st" data-j="3"><button type="button" class="sn" data-j="3">Step 2: leaving variable</button> <span class="sa">Ratios \(4/1 = 4\) and <span class="nw">\(6/3 = 2\).</span> The minimum is in row (3), so \(x_5\) leaves; the pivot element is 3. Moving right, \(x_5\) reaches 0 at <span class="nw">\(x_1 = 2\),</span> before \(x_3\) does at <span class="nw">\(x_1 = 4\).</span></span></div>
+<div class="st" data-j="4"><button type="button" class="sn" data-j="4">Step 3: pivot</button> <span class="sa">Divide row (3) by 3; add 3 times the new row (3) to row (0); subtract it from row (1). The result is the tableau of the adjacent corner <span class="nw">\((2, 6)\).</span></span></div>
+</div>
+<div class="stw-p lv" data-it="2">
+<p class="hd"><b>Iteration 2.</b> Basis <span class="nw">\(\{x_3, x_2, x_1\}\);</span> BFS <span class="nw">\((2, 6, 2, 0, 0)\),</span> the corner <span class="nw">\((2, 6)\);</span> <span class="nw">\(Z = 36\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">No coefficient in row (0) is negative, so this BFS is <b>optimal</b>. Both edges leaving \((2, 6)\) lower <span class="nw">\(Z\):</span> by \(\tfrac{3}{2}\) per unit of \(x_4\) and by 1 per unit of <span class="nw">\(x_5\).</span></span></div>
+<div class="st" data-j="2"><button type="button" class="sn" data-j="2">Reading the answer</button> <span class="sa">The basic variables equal the right-hand sides (<span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> \(x_3 = 2\)), and the non-basic ones are 0 (<span class="nw">\(x_4 = x_5 = 0\):</span> Plants 2 and 3 are fully used).</span></div>
+</div>
+</div>
+<div class="stw-fig"><svg width="222" height="283" viewBox="0 0 222 283" class="plot" role="img" aria-label="Feasible region of the running example with the current corner point of the simplex method"><defs><marker id="stw-mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#2f8a2f;stroke:none"/></marker><marker id="stw-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#9a9a9a;stroke:none"/></marker><marker id="stw-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#224b8d;stroke:none"/></marker><marker id="stw-mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="30.0,261.0 130.0,261.0 130.0,186.0 80.0,111.0 30.0,111.0" class="fr"/><line x1="130.0" y1="261.0" x2="130.0" y2="26.0" class="bd" data-s="3"/><text x="135.0" y="35.0" class="bl" data-s="3">x<tspan baseline-shift="sub" font-size="9">3</tspan> = 0</text><line x1="30.0" y1="111.0" x2="195.0" y2="111.0" class="bd" data-s="4"/><text x="195.0" y="104.0" class="bl e" data-s="4">x<tspan baseline-shift="sub" font-size="9">4</tspan> = 0</text><line x1="30.0" y1="36.0" x2="180.0" y2="261.0" class="bd" data-s="5"/><text x="165.8" y="230.5" class="bl" data-s="5">x<tspan baseline-shift="sub" font-size="9">5</tspan> = 0</text><line x1="30.0" y1="261.0" x2="200.0" y2="261.0" class="ax"/><line x1="30.0" y1="261.0" x2="30.0" y2="16.0" class="ax"/><text x="80.0" y="275.0" class="m">2</text><text x="130.0" y="275.0" class="m">4</text><text x="180.0" y="275.0" class="m">6</text><text x="25.0" y="215.0" class="e">2</text><text x="25.0" y="165.0" class="e">4</text><text x="25.0" y="115.0" class="e">6</text><text x="25.0" y="65.0" class="e">8</text><text x="204.0" y="265.0">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="26.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="30.0" cy="261.0" r="2.8" style="fill:#8a97ab"/><circle cx="130.0" cy="261.0" r="2.8" style="fill:#8a97ab"/><circle cx="130.0" cy="186.0" r="2.8" style="fill:#8a97ab"/><circle cx="80.0" cy="111.0" r="2.8" style="fill:#8a97ab"/><circle cx="30.0" cy="111.0" r="2.8" style="fill:#8a97ab"/><line x1="30.0" y1="261.0" x2="30.0" y2="111.0" class="tr off" data-k="0" data-x2="30.0" data-y2="111.0"/><line x1="30.0" y1="111.0" x2="80.0" y2="111.0" class="tr off" data-k="1" data-x2="80.0" data-y2="111.0"/><g class="ed imp off" data-it="0" data-ch="0"><line x1="37.0" y1="255.0" x2="121.0" y2="255.0" class="ed" marker-end="url(#stw-mg)" data-mk="stw-mg"/><text x="80.0" y="249.0" class="m">x<tspan baseline-shift="sub" font-size="9">1</tspan>: +3</text></g><g class="ed imp off" data-it="0" data-ch="1"><line x1="36.0" y1="254.0" x2="36.0" y2="120.0" class="ed" marker-end="url(#stw-mg)" data-mk="stw-mg"/><text x="43.0" y="190.0" class="">x<tspan baseline-shift="sub" font-size="9">2</tspan>: +5</text></g><line x1="30.0" y1="261.0" x2="30.0" y2="23.5" class="ray off" data-it="0"/><g class="hit off" data-it="0" data-min="1"><circle cx="30.0" cy="111.0" r="4.5" style="fill:#d9822b;stroke:#fff;stroke-width:1.5"/><text x="36.0" y="102.0" style="fill:#d9822b;font-weight:bold">x<tspan baseline-shift="sub" font-size="9">2</tspan> = 6</text></g><g class="hit off" data-it="0" data-min="0"><circle cx="30.0" cy="36.0" r="3.8" style="fill:#fff;stroke:#9a9a9a;stroke-width:1.5"/><text x="38.0" y="33.0" style="fill:#777">x<tspan baseline-shift="sub" font-size="9">2</tspan> = 9</text></g><g class="ed imp off" data-it="1" data-ch="1"><line x1="37.0" y1="117.0" x2="71.0" y2="117.0" class="ed" marker-end="url(#stw-mg)" data-mk="stw-mg"/><text x="55.0" y="104.0" class="m">x<tspan baseline-shift="sub" font-size="9">1</tspan>: +3</text></g><g class="ed non off" data-it="1" data-ch="0"><line x1="36.0" y1="118.0" x2="36.0" y2="252.0" class="ed" marker-end="url(#stw-mk)" data-mk="stw-mk"/><text x="43.0" y="190.0" class="">x<tspan baseline-shift="sub" font-size="9">4</tspan>: −5/2</text></g><line x1="30.0" y1="111.0" x2="142.5" y2="111.0" class="ray off" data-it="1"/><g class="hit off" data-it="1" data-min="1"><circle cx="80.0" cy="111.0" r="4.5" style="fill:#d9822b;stroke:#fff;stroke-width:1.5"/><text x="86.0" y="104.0" style="fill:#d9822b;font-weight:bold">x<tspan baseline-shift="sub" font-size="9">1</tspan> = 2</text></g><g class="hit off" data-it="1" data-min="0"><circle cx="130.0" cy="111.0" r="3.8" style="fill:#fff;stroke:#9a9a9a;stroke-width:1.5"/><text x="136.0" y="125.0" style="fill:#777">x<tspan baseline-shift="sub" font-size="9">1</tspan> = 4</text></g><g class="ed non off" data-it="2" data-ch="0"><line x1="73.0" y1="117.0" x2="39.0" y2="117.0" class="ed" marker-end="url(#stw-mk)" data-mk="stw-mk"/><text x="55.0" y="104.0" class="m">x<tspan baseline-shift="sub" font-size="9">5</tspan>: −1</text></g><g class="ed non off" data-it="2" data-ch="0"><line x1="78.9" y1="120.1" x2="120.0" y2="181.8" class="ed" marker-end="url(#stw-mk)" data-mk="stw-mk"/><text x="93.0" y="160.5" class="e">x<tspan baseline-shift="sub" font-size="9">4</tspan>: −3/2</text></g><circle cx="30.0" cy="261.0" r="6" id="stw-pt" style="fill:#c8462b;stroke:#fff;stroke-width:2"/><text x="143.8" y="56.0" class="zb" id="stw-z">Z = 0</text><text x="143.8" y="71.0" class="zc" id="stw-c">at (0, 0)</text><text x="143.8" y="86.0" class="zb off" id="stw-o">optimal</text></svg></div>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("stw"); if (!root) return;
+  var D = {"kinds": [["t", "s1", "s2", "s3"], ["t", "s1", "s2", "s3"], ["t", "r"]], "pts": [[30, 261.0], [30, 111.00000000000001], [80, 111.00000000000001]], "z": [0, 30, 36], "corner": ["(0, 0)", "(0, 6)", "(2, 6)"], "leave": [4, 5, null], "labels": {"h": "Move to iteration #", "t": "Optimality test", "s1": "Step 1: entering variable", "s2": "Step 2: leaving variable", "s3": "Step 3: pivot", "r": "Reading the answer"}};
+  var ST = [];
+  D.kinds.forEach(function (ks, it) { ST.push({it: it, s: 0, k: "h"}); ks.forEach(function (k, j) { ST.push({it: it, s: j + 1, k: k}); }); });
+  var LAST = ST.length - 1, p = 0, timer = null, anim = null;
+  var nextB = document.getElementById("stw-next"), backB = document.getElementById("stw-back");
+  var pt = document.getElementById("stw-pt"), zt = document.getElementById("stw-z"), ct = document.getElementById("stw-c");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function q(s) { return root.querySelectorAll(s); }
+  function each(s, f) { Array.prototype.forEach.call(q(s), f); }
+  function off(e, b) { e.classList.toggle("off", b); }
+  function place(it) {
+    pt.setAttribute("cx", D.pts[it][0]); pt.setAttribute("cy", D.pts[it][1]);
+    zt.textContent = "Z = " + D.z[it];
+    ct.textContent = "at " + D.corner[it];
+    off(document.getElementById("stw-o"), it !== D.z.length - 1);
+  }
+  function render() {
+    var c = ST[p], it = c.it, k = c.k;
+    root.setAttribute("data-k", k); root.setAttribute("data-it", it);
+    each(".stw-t", function (e) { e.classList.toggle("on", +e.getAttribute("data-it") === it); });
+    each(".stw-p.lv", function (e) {
+      var on = +e.getAttribute("data-it") === it; e.classList.toggle("on", on);
+      if (!on) return;
+      e.querySelector("p.hd").classList.toggle("cur", c.s === 0);
+      Array.prototype.forEach.call(e.querySelectorAll(".st"), function (s) {
+        var j = +s.getAttribute("data-j"); s.classList.toggle("on", j <= c.s); s.classList.toggle("cur", j === c.s);
+      });
+    });
+    var chosen = k === "s1" || k === "s2" || k === "s3";
+    each("g.ed", function (g) {
+      var mine = +g.getAttribute("data-it") === it, ch = g.getAttribute("data-ch") === "1";
+      off(g, !(mine && (k === "t" || (chosen && ch))));
+      g.classList.toggle("ch", mine && chosen && ch);
+      g.classList.toggle("nl", k === "s2" || k === "s3");
+      var ln = g.querySelector("line");
+      ln.setAttribute("marker-end", "url(#" + (mine && chosen && ch ? "stw-mb" : ln.getAttribute("data-mk")) + ")");
+    });
+    each("line.ray", function (e) { off(e, !(+e.getAttribute("data-it") === it && k === "s2")); });
+    each("g.hit", function (g) {
+      var mine = +g.getAttribute("data-it") === it, mn = g.getAttribute("data-min") === "1";
+      off(g, !(mine && (k === "s2" || (k === "s3" && mn))));
+    });
+    var lv = (k === "s2" || k === "s3") ? D.leave[it] : null;
+    each("line.bd, text.bl", function (e) { e.classList.toggle("hl", lv !== null && +e.getAttribute("data-s") === lv); });
+    if (!anim) {
+      each("line.tr", function (e) {
+        var kk = +e.getAttribute("data-k"); off(e, kk >= it);
+        e.setAttribute("x2", e.getAttribute("data-x2")); e.setAttribute("y2", e.getAttribute("data-y2"));
+      });
+      place(it);
+    }
+    backB.disabled = p === 0;
+    nextB.disabled = p === LAST;
+    nextB.innerHTML = p === LAST ? "Done" : D.labels[ST[p + 1].k].replace("#", ST[p + 1].it) + " &#9654;";
+  }
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+  function go(np) {
+    np = Math.max(0, Math.min(LAST, np));
+    var move = np === p + 1 && ST[np].s === 0 && np > 0 && !reduce;
+    stopAnim(); p = np;
+    if (!move) { render(); return; }
+    var it = ST[np].it, a = D.pts[it - 1], b = D.pts[it], t0 = null;
+    var tr = root.querySelector('line.tr[data-k="' + (it - 1) + '"]');
+    each("line.tr", function (e) { off(e, +e.getAttribute("data-k") > it - 1); });
+    tr.setAttribute("x2", a[0]); tr.setAttribute("y2", a[1]);
+    anim = requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 750), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      var x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
+      pt.setAttribute("cx", x); pt.setAttribute("cy", y); tr.setAttribute("x2", x); tr.setAttribute("y2", y);
+      if (u < 1) anim = requestAnimationFrame(step); else { anim = null; render(); }
+    });
+    render();
+  }
+  function stopRun() { if (timer) { clearInterval(timer); timer = null; } }
+  nextB.addEventListener("click", function () { stopRun(); go(p + 1); });
+  backB.addEventListener("click", function () { stopRun(); go(p - 1); });
+  document.getElementById("stw-reset").addEventListener("click", function () { stopRun(); go(0); });
+  document.getElementById("stw-run").addEventListener("click", function () {
+    stopRun(); if (p === LAST) go(0);
+    timer = setInterval(function () { if (p >= LAST) { stopRun(); return; } go(p + 1); }, 1500);
+  });
+  each(".stw-p.lv .sn", function (b) {
+    b.addEventListener("click", function () {
+      stopRun();
+      var it = +b.closest(".stw-p").getAttribute("data-it"), j = +b.getAttribute("data-j");
+      for (var i = 0; i < ST.length; i++) if (ST[i].it === it && ST[i].s === j) { go(i); return; }
+    });
+  });
+  render();
+  var tries = 0;
+  (function ready() {
+    var M = window.MathJax;
+    if (M && M.startup && M.startup.promise) { M.startup.promise.then(function () { root.classList.add("ready"); }); return; }
+    if (++tries > 80) { root.classList.add("ready"); return; }
+    setTimeout(ready, 100);
+  })();
+})();
+</script>
+<p class="cap">Figure 4. The simplex method on the running example. Each boundary of the feasible region is labeled by the slack variable that is zero on it. In the optimality test, each arrow is an edge leaving the current corner, labeled by the non-basic variable it increases and the change in \(Z\) per unit (green if \(Z\) improves). In Step 2, the dots mark where each basic variable reaches zero along the chosen edge (the ratios), and the boundary of the leaving variable turns orange.</p>
 ~~~
 
 == Special Cases
@@ -254,9 +441,9 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 \end{array}
 \]
 <p>Row (0) starts as <span class="nw">\(Z - 3x_1 - 5x_2 + M\bar{x}_5 = 0\).</span> Subtracting \(M\) times equation (3) puts it in proper form: <span class="nw">\(Z - (3M + 3)x_1 - (2M + 5)x_2 = -18M\).</span></p>
-<p>The method then visits <span class="nw">\((0, 0)\),</span> <span class="nw">\((4, 0)\),</span> <span class="nw">\((4, 3)\),</span> and \((2, 6)\) (Figure 4). The first two points are feasible only for the artificial problem, where <span class="nw">\(\bar{x}_5 > 0\);</span> from \((4, 3)\) on, \(\bar{x}_5 = 0\) and the path stays on the original feasible region, the segment of <span class="nw">\(3x_1 + 2x_2 = 18\).</span></p>
+<p>The method then visits <span class="nw">\((0, 0)\),</span> <span class="nw">\((4, 0)\),</span> <span class="nw">\((4, 3)\),</span> and \((2, 6)\) (Figure 5). The first two points are feasible only for the artificial problem, where <span class="nw">\(\bar{x}_5 > 0\);</span> from \((4, 3)\) on, \(\bar{x}_5 = 0\) and the path stays on the original feasible region, the segment of <span class="nw">\(3x_1 + 2x_2 = 18\).</span></p>
 <div class="fig"><svg width="290" height="269" viewBox="0 0 311 289" class="plot" role="img" aria-label="Path of the Big M method"><defs><marker id="bma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="50.0,265.4 166.0,265.4 166.0,178.4 108.0,91.4 50.0,91.4" class="fr" style="fill:#eceff3;stroke:#b5bcc6;stroke-width:1"/><line x1="108.0" y1="91.4" x2="166.0" y2="178.4" style="stroke:#224b8d;stroke-width:4.5;stroke-linecap:round"/><line x1="50.0" y1="265.4" x2="241.4" y2="265.4" class="ax"/><line x1="50.0" y1="265.4" x2="50.0" y2="16.0" class="ax"/><text x="108.0" y="279.4" class="m">2</text><text x="166.0" y="279.4" class="m">4</text><text x="224.0" y="279.4" class="m">6</text><text x="45.0" y="211.4" class="e">2</text><text x="45.0" y="153.4" class="e">4</text><text x="45.0" y="95.4" class="e">6</text><text x="45.0" y="37.4" class="e">8</text><text x="245.4" y="269.4">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="46.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><line x1="56.0" y1="265.4" x2="158.0" y2="265.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="166.0" y1="259.4" x2="166.0" y2="186.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="162.7" y1="173.4" x2="112.4" y2="98.1" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><circle cx="50.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="178.4" r="3.6" style="fill:#c8462b"/><circle cx="108.0" cy="91.4" r="5" style="fill:#c8462b"/><text x="108.0" y="257.4" class="m" style="fill:#c8462b;font-weight:bold">1</text><text x="156.0" y="225.9" class="m" style="fill:#c8462b;font-weight:bold">2</text><text x="148.0" y="128.9" class="m" style="fill:#c8462b;font-weight:bold">3</text><text x="57.0" y="258.4">(0, 0)</text><text x="173.0" y="258.4">(4, 0)</text><text x="175.0" y="182.4">(4, 3), Z = 27</text><text x="116.0" y="83.4" style="fill:#c8462b;font-weight:bold">(2, 6), Z = 36</text><rect x="139.7" y="21.6" width="14" height="11" style="fill:#eceff3;stroke:#b5bcc6"/><text x="158.7" y="31.6">artificial problem</text><line x1="139.7" y1="44.6" x2="153.7" y2="44.6" style="stroke:#224b8d;stroke-width:4.5"/><text x="158.7" y="48.6">original problem</text></svg></div>
-<p class="cap">Figure 4. The Big M path. The shaded region is feasible for the artificial problem; only the thick segment is feasible for the original problem.</p>
+<p class="cap">Figure 5. The Big M path. The shaded region is feasible for the artificial problem; only the thick segment is feasible for the original problem.</p>
 </div><div class="br"><div class="sbs q"><div class="tw"><table class="tab fx bm" style="width:507px"><colgroup><col style="width:38px"><col style="width:28px"><col style="width:18px"><col style="width:65px"><col style="width:65px"><col style="width:54px"><col style="width:30px"><col style="width:51px"><col style="width:61px"><col style="width:97px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(\bar{x}_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="ec">\(-3 - 3M\)</td><td>\(-5 - 2M\)</td><td>0</td><td>0</td><td>0</td><td class="r">\(-18M\)</td><td class="rt"></td></tr>
