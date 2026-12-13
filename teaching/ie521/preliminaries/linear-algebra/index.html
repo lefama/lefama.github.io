@@ -1,0 +1,380 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../prelim.css" type="text/css" />
+<title>Linear Algebra for Linear Programming</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Linear Algebra for Linear Programming</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I &middot; Mathematical Preliminaries</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a> &nbsp;&middot;&nbsp; <a href="/teaching/ie521/index.html">IE 521 course page</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/proofs/index.html" rel="prev">&larr; Previous: Mathematical Language and Proof Techniques</a></span>
+<span><a href="/teaching/ie521/preliminaries/real-analysis/index.html" rel="next">Next: Real Analysis for Linear Programming &rarr;</a></span>
+</nav>
+<div class="infoblock">
+<div class="blocktitle">Why this matters for LP and IP</div>
+<div class="blockcontent">
+<p>Linear programs are written with matrices: constraints \(Ax = b\) or \(Ax \le b\) with <span class="nw">\(A \in \mathbb{R}^{m \times n}\).</span> Whether such equations have a solution, how many they have, and what the solution set looks like are linear algebra questions. The simplex method, in particular, repeatedly chooses linearly independent columns of \(A\) and solves a square system. This page reviews exactly the linear algebra those steps use, with one running example throughout.</p>
+</div>
+</div>
+<div class="lo">
+<p><b>After working through this page, you should be able to:</b></p>
+<ol>
+<li>compute matrix&ndash;vector products in row and column form, keep track of dimensions, and read componentwise inequalities;</li>
+<li>use inner products and the \(1\)-, \(2\)-, and \(\infty\)-norms, including the triangle and Cauchy&ndash;Schwarz inequalities;</li>
+<li>decide linear independence, and find a basis, the rank, and the null space of a matrix;</li>
+<li>solve \(Ax = b\) by elimination, decide consistency, and write every solution as one particular solution plus a null-space vector;</li>
+<li>interpret hyperplanes and halfspaces through normal vectors, and distinguish subspaces from affine sets.</li>
+</ol>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#matrices">Vectors, matrices, and dimensions</a></li>
+<li><a href="#norms">Inner products, orthogonality, and norms</a></li>
+<li><a href="#independence">Span, linear independence, bases, and dimension</a></li>
+<li><a href="#systems">Linear systems and Gaussian elimination</a></li>
+<li><a href="#rank">Rank, range, and null space</a></li>
+<li><a href="#square">Square nonsingular systems</a></li>
+<li><a href="#solution-set">The solution set of a linear system</a></li>
+<li><a href="#affine">Affine sets, hyperplanes, and halfspaces</a></li>
+<li><a href="#simplex-preview">Why this matters for the simplex method</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this appears later in IE 521</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="matrices">1. Vectors, matrices, and dimensions</h2>
+<p>Vectors are columns. A vector \(x \in \mathbb{R}^n\) has components <span class="nw">\(x_1, \dots, x_n\),</span> and \(x^\mathsf{T}\) is the corresponding row. A matrix \(A \in \mathbb{R}^{m \times n}\) has \(m\) rows and \(n\) columns and entries <span class="nw">\(a_{ij}\);</span> we write \(a_i^\mathsf{T}\) for its \(i\)th row and \(A_j \in \mathbb{R}^m\) for its \(j\)th column. In an LP with \(m\) constraints and \(n\) variables, <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(b \in \mathbb{R}^m\),</span> <span class="nw">\(c \in \mathbb{R}^n\),</span> and <span class="nw">\(x \in \mathbb{R}^n\).</span></p>
+<div class="blk def" id="def-product">
+<p><span class="bl">Definition 1 (Matrix&ndash;vector product and transpose).</span> For \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(x \in \mathbb{R}^n\),</span> the product \(Ax \in \mathbb{R}^m\) can be read in two equivalent ways:</p>
+\[ \text{row view:} \quad (Ax)_i = \sum_{j=1}^n a_{ij} x_j = a_i^\mathsf{T} x \quad (i = 1, \dots, m); \]
+\[ \text{column view:} \quad Ax = x_1 A_1 + x_2 A_2 + \dots + x_n A_n. \]
+<p>The <b>transpose</b> \(A^\mathsf{T} \in \mathbb{R}^{n \times m}\) has entries <span class="nw">\((A^\mathsf{T})_{ji} = a_{ij}\),</span> and <span class="nw">\((AB)^\mathsf{T} = B^\mathsf{T} A^\mathsf{T}\).</span> A product \(AB\) is defined only when the number of columns of \(A\) equals the number of rows of <span class="nw">\(B\).</span></p>
+</div>
+<div class="blk ex" id="ex-running">
+<p><span class="bl">Example 1 (The running example).</span> Throughout this page,
+\[ A = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 0 & 1 \end{bmatrix} \in \mathbb{R}^{2 \times 3}, \qquad b = \begin{bmatrix} 2 \\ 1 \end{bmatrix}. \]
+For <span class="nw">\(x = (2, 0, -1)\),</span> the row view and the column view give the same vector:
+\[ Ax = \begin{bmatrix} 1 \cdot 2 + 1 \cdot 0 + 1 \cdot (-1) \\ 1 \cdot 2 + 0 \cdot 0 + 1 \cdot (-1) \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad 2 \begin{bmatrix} 1 \\ 1 \end{bmatrix} + 0 \begin{bmatrix} 1 \\ 0 \end{bmatrix} + (-1) \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}. \]
+Since \(A\) is <span class="nw">\(2 \times 3\),</span> \(Ax\) is defined for \(x \in \mathbb{R}^3\) and lies in <span class="nw">\(\mathbb{R}^2\),</span> while \(A^\mathsf{T} y\) is defined for \(y \in \mathbb{R}^2\) and lies in <span class="nw">\(\mathbb{R}^3\).</span></p>
+</div>
+<p>Vector inequalities are componentwise, as on the <a href="/teaching/ie521/preliminaries/proofs/index.html#sets">proofs page</a>: \(u \le v\) means \(u_j \le v_j\) for every <span class="nw">\(j\).</span> So \(Ax \le b\) stands for \(m\) scalar inequalities and \(x \ge 0\) for \(n\) sign constraints. A linear program in <b>standard form</b> is: minimize \(c^\mathsf{T} x\) subject to \(Ax = b\) and <span class="nw">\(x \ge 0\).</span> Its objective value \(c^\mathsf{T} x\) is a scalar.</p>
+<h2 id="norms">2. Inner products, orthogonality, and norms</h2>
+<div class="blk def" id="def-inner">
+<p><span class="bl">Definition 2 (Inner product and orthogonality).</span> The <b>inner product</b> of \(x, y \in \mathbb{R}^n\) is <span class="nw">\(x^\mathsf{T} y = \sum_{j=1}^n x_j y_j\).</span> The vectors are <b>orthogonal</b> if <span class="nw">\(x^\mathsf{T} y = 0\).</span></p>
+</div>
+<p>Geometrically, in \(\mathbb{R}^2\) and <span class="nw">\(\mathbb{R}^3\),</span> <span class="nw">\(x^\mathsf{T} y = \lVert x \rVert_2 \lVert y \rVert_2 \cos\theta\),</span> where \(\theta\) is the angle between \(x\) and <span class="nw">\(y\).</span> The sign of \(x^\mathsf{T} y\) tells whether the angle is acute (positive), right (zero), or obtuse (negative). A constraint \(a_i^\mathsf{T} x \le b_i\) is an upper bound on the inner product of \(x\) with the row <span class="nw">\(a_i\).</span></p>
+<div class="blk def" id="def-norms">
+<p><span class="bl">Definition 3 (Norms).</span> For <span class="nw">\(x \in \mathbb{R}^n\),</span>
+\[ \lVert x \rVert_1 = \sum_{j=1}^n |x_j|, \qquad \lVert x \rVert_2 = \sqrt{x^\mathsf{T} x} = \Big(\sum_{j=1}^n x_j^2\Big)^{1/2}, \qquad \lVert x \rVert_\infty = \max_{1 \le j \le n} |x_j|. \]
+Each of these is a <b>norm</b>: <span class="nw">\(\lVert x \rVert \ge 0\),</span> with equality only for <span class="nw">\(x = 0\);</span> \(\lVert \alpha x \rVert = |\alpha|\,\lVert x \rVert\) for every real <span class="nw">\(\alpha\);</span> and the <b>triangle inequality</b> \(\lVert x + y \rVert \le \lVert x \rVert + \lVert y \rVert\) holds.</p>
+</div>
+<p>For example, \(x = (3, -4, 0)\) has <span class="nw">\(\lVert x \rVert_1 = 3 + 4 + 0 = 7\),</span> <span class="nw">\(\lVert x \rVert_2 = \sqrt{9 + 16 + 0} = 5\),</span> and <span class="nw">\(\lVert x \rVert_\infty = 4\).</span></p>
+<div class="blk prop" id="prop-cs">
+<p><span class="bl">Proposition 1 (Cauchy&ndash;Schwarz inequality).</span> For all <span class="nw">\(x, y \in \mathbb{R}^n\),</span> <span class="nw">\(|x^\mathsf{T} y| \le \lVert x \rVert_2\, \lVert y \rVert_2\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> If <span class="nw">\(y = 0\),</span> both sides are <span class="nw">\(0\).</span> Otherwise <span class="nw">\(\lVert y \rVert_2 &gt; 0\),</span> and for every real <span class="nw">\(t\),</span>
+\[ 0 \le \lVert x - ty \rVert_2^2 = (x - ty)^\mathsf{T}(x - ty) = \lVert x \rVert_2^2 - 2t\, x^\mathsf{T} y + t^2 \lVert y \rVert_2^2. \]
+Choose <span class="nw">\(t = x^\mathsf{T} y / \lVert y \rVert_2^2\).</span> The right side becomes <span class="nw">\(\lVert x \rVert_2^2 - (x^\mathsf{T} y)^2 / \lVert y \rVert_2^2\),</span> so <span class="nw">\((x^\mathsf{T} y)^2 \le \lVert x \rVert_2^2 \lVert y \rVert_2^2\).</span> Taking square roots gives the claim. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>The triangle inequality for the \(2\)-norm follows, using Cauchy&ndash;Schwarz in the middle step:
+\[ \lVert x + y \rVert_2^2 = \lVert x \rVert_2^2 + 2x^\mathsf{T} y + \lVert y \rVert_2^2 \le \lVert x \rVert_2^2 + 2\lVert x \rVert_2 \lVert y \rVert_2 + \lVert y \rVert_2^2 = (\lVert x \rVert_2 + \lVert y \rVert_2)^2. \]</p>
+<div class="blk prop" id="prop-normcomp">
+<p><span class="bl">Proposition 2 (Comparing norms).</span> For every <span class="nw">\(x \in \mathbb{R}^n\),</span> <span class="nw">\(\lVert x \rVert_\infty \le \lVert x \rVert_2 \le \sqrt{n}\, \lVert x \rVert_\infty\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let \(M = \lVert x \rVert_\infty\) and choose an index \(k\) with <span class="nw">\(|x_k| = M\).</span> Then <span class="nw">\(\lVert x \rVert_2^2 = \sum_j x_j^2 \ge x_k^2 = M^2\).</span> Also \(x_j^2 \le M^2\) for every <span class="nw">\(j\),</span> so <span class="nw">\(\lVert x \rVert_2^2 \le nM^2\).</span> Taking square roots of \(M^2 \le \lVert x \rVert_2^2 \le nM^2\) gives the claim. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="fig"><svg width="378" height="248" viewBox="0 0 378 248" class="plot" role="img" aria-label="Unit balls of the infinity-norm (a square), the 2-norm (a disk) and the 1-norm (a diamond) in the plane" aria-describedby="cap-balls"><defs><marker id="fbak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fbab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="fbar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="20.0" y1="120.4" x2="228.8" y2="120.4" class="ax" marker-end="url(#fbak)"/><line x1="124.4" y1="224.8" x2="124.4" y2="16.0" class="ax" marker-end="url(#fbak)"/><text x="232.8" y="135.4">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="130.4" y="22.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><polygon points="52.4,192.4 196.4,192.4 196.4,48.4 52.4,48.4" style="fill:none;stroke:#224b8d;stroke-width:2"/><circle cx="124.4" cy="120.4" r="72.0" style="fill:none;stroke:#2f8a2f;stroke-width:2"/><polygon points="196.4,120.4 124.4,48.4 52.4,120.4 124.4,192.4" style="fill:none;stroke:#c8462b;stroke-width:2;stroke-dasharray:6 3"/><line x1="250.8" y1="41.2" x2="274.8" y2="41.2" style="stroke:#224b8d;stroke-width:2"/><text x="280.8" y="45.2">‖x‖<tspan baseline-shift="sub" font-size="9.5">∞</tspan> ≤ 1</text><line x1="250.8" y1="65.2" x2="274.8" y2="65.2" style="stroke:#2f8a2f;stroke-width:2"/><text x="280.8" y="69.2">‖x‖<tspan baseline-shift="sub" font-size="9.5">2</tspan> ≤ 1</text><line x1="250.8" y1="89.2" x2="274.8" y2="89.2" style="stroke:#c8462b;stroke-width:2;stroke-dasharray:6 3"/><text x="280.8" y="93.2">‖x‖<tspan baseline-shift="sub" font-size="9.5">1</tspan> ≤ 1</text></svg></div>
+<p class="cap" id="cap-balls">Figure 1. Points of \(\mathbb{R}^2\) with norm at most <span class="nw">\(1\).</span> The \(\infty\)-norm ball is the square with corners <span class="nw">\((\pm 1, \pm 1)\),</span> the \(2\)-norm ball is the unit disk, and the \(1\)-norm ball is the diamond with corners \((\pm 1, 0)\) and <span class="nw">\((0, \pm 1)\).</span> The square and the diamond are described by finitely many linear inequalities; the disk is not.</p>
+<p>The figure matters for modeling. By the absolute-value rule on the <a href="/teaching/ie521/preliminaries/proofs/index.html#cases">proofs page</a>, \(\lVert x \rVert_\infty \le 1\) is equivalent to the linear inequalities \(-1 \le x_j \le 1\) for all <span class="nw">\(j\),</span> and in <span class="nw">\(\mathbb{R}^2\),</span> \(\lVert x \rVert_1 \le 1\) is equivalent to the four inequalities <span class="nw">\(\pm x_1 \pm x_2 \le 1\).</span> This is why the \(1\)- and \(\infty\)-norms appear in linear programs, while the \(2\)-norm does not.</p>
+<h2 id="independence">3. Span, linear independence, bases, and dimension</h2>
+<div class="blk def" id="def-indep">
+<p><span class="bl">Definition 4 (Span and linear independence).</span> A <b>linear combination</b> of \(v_1, \dots, v_k \in \mathbb{R}^m\) is a vector \(\lambda_1 v_1 + \dots + \lambda_k v_k\) with real coefficients <span class="nw">\(\lambda_i\).</span> The <b>span</b> of the vectors is the set of all their linear combinations. The vectors are <b>linearly independent</b> if
+\[ \lambda_1 v_1 + \dots + \lambda_k v_k = 0 \quad \text{implies} \quad \lambda_1 = \dots = \lambda_k = 0; \]
+otherwise they are <b>linearly dependent</b>, and one of them is a linear combination of the others.</p>
+</div>
+<div class="blk def" id="def-basis">
+<p><span class="bl">Definition 5 (Subspace, basis, and dimension).</span> A set \(L \subseteq \mathbb{R}^m\) is a <b>(linear) subspace</b> if it contains \(0\) and is closed under addition and under multiplication by scalars. A <b>basis</b> of \(L\) is a linearly independent set of vectors whose span is <span class="nw">\(L\).</span> Every basis of \(L\) has the same number of vectors, called the <b>dimension</b> <span class="nw">\(\dim L\).</span></p>
+</div>
+<p>By the column view, <span class="nw">\(Ax = x_1 A_1 + \dots + x_n A_n\).</span> So the columns of \(A\) are linearly independent exactly when \(Ax = 0\) has only the solution <span class="nw">\(x = 0\).</span> Also, any \(m + 1\) vectors in \(\mathbb{R}^m\) are linearly dependent; in particular, a matrix with more columns than rows always has dependent columns.</p>
+<div class="blk ex" id="ex-cols">
+<p><span class="bl">Example 2 (Columns of the running example).</span> The columns are <span class="nw">\(A_1 = (1, 1)\),</span> <span class="nw">\(A_2 = (1, 0)\),</span> and <span class="nw">\(A_3 = (1, 1)\).</span></p>
+<ul>
+<li>They are dependent, since <span class="nw">\(1 \cdot A_1 + 0 \cdot A_2 - 1 \cdot A_3 = 0\).</span> In matrix form, <span class="nw">\(A(1, 0, -1) = 0\).</span></li>
+<li>\(A_1\) and \(A_2\) are independent: <span class="nw">\(\lambda_1 (1, 1) + \lambda_2 (1, 0) = (\lambda_1 + \lambda_2, \lambda_1)\),</span> and setting this equal to \((0, 0)\) forces \(\lambda_1 = 0\) from the second component and then <span class="nw">\(\lambda_2 = 0\).</span> Two independent vectors in \(\mathbb{R}^2\) form a basis of <span class="nw">\(\mathbb{R}^2\),</span> so their span is all of <span class="nw">\(\mathbb{R}^2\).</span></li>
+<li>\(A_2\) and \(A_3\) are also independent (same argument), while \(A_1\) and \(A_3\) are dependent because they are equal.</li>
+</ul>
+</div>
+<h2 id="systems">4. Linear systems and Gaussian elimination</h2>
+<p>A linear system \(Ax = b\) is <b>consistent</b> if it has at least one solution and <b>inconsistent</b> otherwise. <b>Gaussian elimination</b> applies elementary row operations to the augmented matrix <span class="nw">\([A \mid b]\):</span> swapping two rows, multiplying a row by a nonzero number, and adding a multiple of one row to another. Each operation can be undone, so none of them changes the solution set. The goal is an echelon form, in which each row starts further right than the row above; the leading entries are <b>pivots</b>, and variables without a pivot are <b>free</b>.</p>
+<div class="blk ex" id="ex-solve">
+<p><span class="bl">Example 3 (Solving the running example).</span> Subtract row 1 from row 2:
+\[ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 1 & 0 & 1 & 1 \end{array}\right] \;\xrightarrow{\;R_2 \leftarrow R_2 - R_1\;}\; \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -1 & 0 & -1 \end{array}\right]. \]
+The second row says <span class="nw">\(-x_2 = -1\),</span> so <span class="nw">\(x_2 = 1\).</span> The first row then says <span class="nw">\(x_1 + 1 + x_3 = 2\),</span> that is, <span class="nw">\(x_1 + x_3 = 1\):</span> one equation in two unknowns, so one of them can be chosen freely. Taking \(x_1 = t\) as the parameter gives <span class="nw">\(x_3 = 1 - t\),</span> and
+\[ x = (t,\ 1,\ 1 - t), \qquad t \in \mathbb{R}. \]
+Check: \[ A(t, 1, 1 - t) = (t + 1 + 1 - t,\ t + 0 + 1 - t) = (2, 1). \] The system has infinitely many solutions, one for each real <span class="nw">\(t\).</span> (Taking \(x_3 = s\) as the parameter instead gives <span class="nw">\(x = (1 - s, 1, s)\):</span> the same set, described differently.)</p>
+</div>
+<div class="blk ex" id="ex-redundant">
+<p><span class="bl">Example 4 (Dependent rows: redundant or inconsistent?).</span> Compare
+\[ \text{(S1)}\ \begin{cases} x_1 + x_2 = 1 \\ 2x_1 + 2x_2 = 2 \end{cases} \qquad\text{and}\qquad \text{(S2)}\ \begin{cases} x_1 + x_2 = 1 \\ 2x_1 + 2x_2 = 3. \end{cases} \]
+Both have the coefficient matrix <span class="nw">\(\begin{bmatrix} 1 & 1 \\ 2 & 2 \end{bmatrix}\),</span> whose second row is twice the first. Subtracting twice the first equation from the second gives \(0 = 0\) in (S1) and \(0 = 1\) in (S2). So in (S1) the second equation is redundant and the solutions form the line <span class="nw">\(x_1 + x_2 = 1\),</span> while (S2) is inconsistent. Dependent rows give redundant equations only when the right-hand side satisfies the same dependence, here <span class="nw">\(b_2 = 2b_1\).</span></p>
+</div>
+<p>A linear system therefore has no solution, exactly one, or infinitely many; <a href="#solution-set">Section 7</a> proves that no other number is possible.</p>
+<h2 id="rank">5. Rank, range, and null space</h2>
+<div class="blk def" id="def-rank">
+<p><span class="bl">Definition 6 (Range, null space, and rank).</span> For <span class="nw">\(A \in \mathbb{R}^{m \times n}\):</span></p>
+<ul>
+<li>the <b>range</b> (column space) is <span class="nw">\(\operatorname{Range}(A) = \{Ax : x \in \mathbb{R}^n\} \subseteq \mathbb{R}^m\),</span> the span of the columns;</li>
+<li>the <b>null space</b> is <span class="nw">\(\operatorname{Null}(A) = \{x \in \mathbb{R}^n : Ax = 0\} \subseteq \mathbb{R}^n\);</span></li>
+<li>the <b>rank</b> is <span class="nw">\(\operatorname{rank}(A) = \dim \operatorname{Range}(A)\).</span> It equals the largest number of linearly independent columns, the number of pivots in an echelon form, and also the largest number of linearly independent rows. Hence <span class="nw">\(\operatorname{rank}(A) \le \min\{m, n\}\).</span></li>
+</ul>
+<p>\(A\) has <b>full row rank</b> if \(\operatorname{rank}(A) = m\) and <b>full column rank</b> if <span class="nw">\(\operatorname{rank}(A) = n\).</span></p>
+</div>
+<div class="blk prop" id="prop-ranknull">
+<p><span class="bl">Proposition 3 (Rank&ndash;nullity).</span> For every <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(\operatorname{rank}(A) + \dim \operatorname{Null}(A) = n\).</span></p>
+</div>
+<p>The reason, in echelon form: each of the \(n\) variables either has a pivot (there are \(\operatorname{rank}(A)\) of these) or is free, and each free variable contributes one basis vector of <span class="nw">\(\operatorname{Null}(A)\),</span> obtained by setting that free variable to <span class="nw">\(1\),</span> the other free variables to <span class="nw">\(0\),</span> and solving for the pivot variables.</p>
+<div class="blk prop" id="prop-consistency">
+<p><span class="bl">Proposition 4 (Consistency).</span> The system \(Ax = b\) has a solution if and only if <span class="nw">\(b \in \operatorname{Range}(A)\),</span> and this holds if and only if <span class="nw">\(\operatorname{rank}(A) = \operatorname{rank}([A \ b])\).</span></p>
+</div>
+<p>The first equivalence is the definition of the range: \(b \in \operatorname{Range}(A)\) means \(b = Ax\) for some <span class="nw">\(x\).</span> For the second, appending the column \(b\) leaves the span of the columns unchanged exactly when \(b\) already lies in it, and otherwise raises the dimension by one.</p>
+<div class="blk ex" id="ex-rank">
+<p><span class="bl">Example 5 (Rank and null space of the running example).</span> The echelon form in <a href="#ex-solve">Example 3</a> has pivots in columns 1 and 2, so <span class="nw">\(\operatorname{rank}(A) = 2 = m\):</span> \(A\) has full row rank. Hence <span class="nw">\(\operatorname{Range}(A) = \mathbb{R}^2\),</span> and \(Ax = b\) is consistent for every <span class="nw">\(b \in \mathbb{R}^2\).</span> For the null space, solve <span class="nw">\(Ax = 0\):</span> the same elimination gives \(x_2 = 0\) and <span class="nw">\(x_1 + x_3 = 0\),</span> so \(x = \lambda(1, 0, -1)\) for real <span class="nw">\(\lambda\),</span> and
+\[ \operatorname{Null}(A) = \operatorname{span}\{(1, 0, -1)\}, \qquad \dim \operatorname{Null}(A) = 1. \]
+Rank&ndash;nullity checks out: <span class="nw">\(2 + 1 = 3 = n\).</span> \(A\) does not have full column rank, because <span class="nw">\(2 &lt; 3\).</span> For <a href="#ex-redundant">Example 4</a>: the coefficient matrix has rank <span class="nw">\(1\),</span> while \(\operatorname{rank}([A \ b])\) is \(1\) for (S1) and \(2\) for (S2), which is consistent with <a href="#prop-consistency">Proposition 4</a>.</p>
+</div>
+<h2 id="square">6. Square nonsingular systems</h2>
+<div class="blk def" id="def-nonsingular">
+<p><span class="bl">Definition 7 (Nonsingular matrix).</span> A square matrix \(B \in \mathbb{R}^{m \times m}\) is <b>nonsingular</b> (invertible) if there is a matrix \(B^{-1}\) with <span class="nw">\(B^{-1}B = BB^{-1} = I\).</span> For square \(B\) the following are equivalent: \(B\) is nonsingular; its columns are linearly independent; <span class="nw">\(\operatorname{Null}(B) = \{0\}\);</span> <span class="nw">\(\operatorname{rank}(B) = m\);</span> for every <span class="nw">\(b\),</span> the system \(Bx = b\) has exactly one solution; <span class="nw">\(\det B \ne 0\).</span> For a \(2 \times 2\) matrix, <span class="nw">\(\det \begin{bmatrix} p & q \\ r & s \end{bmatrix} = ps - qr\).</span></p>
+</div>
+<p>The inverse is mainly a conceptual tool: the formula \(x = B^{-1}b\) shows how the solution depends on <span class="nw">\(b\),</span> which is used in sensitivity analysis. To compute a solution, solve \(Bx = b\) by elimination (or with a library &ldquo;solve&rdquo; routine) instead of forming <span class="nw">\(B^{-1}\):</span> the answer is the same, with less work and less rounding error.</p>
+<div class="blk ex" id="ex-square">
+<p><span class="bl">Example 6 (Square subsystems of the running example).</span> Choose two columns of <span class="nw">\(A\),</span> set the remaining variable to <span class="nw">\(0\),</span> and solve the resulting \(2 \times 2\) system with right-hand side <span class="nw">\(b = (2, 1)\).</span></p>
+<ul>
+<li>Columns 1 and 2: <span class="nw">\(B = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}\),</span> <span class="nw">\(\det B = 0 - 1 = -1 \ne 0\).</span> The system <span class="nw">\(x_1 + x_2 = 2\),</span> \(x_1 = 1\) gives <span class="nw">\(x_1 = 1\),</span> <span class="nw">\(x_2 = 1\),</span> so <span class="nw">\(x = (1, 1, 0)\).</span></li>
+<li>Columns 2 and 3: <span class="nw">\(B = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\),</span> <span class="nw">\(\det B = 1\).</span> The system <span class="nw">\(x_2 + x_3 = 2\),</span> \(x_3 = 1\) gives <span class="nw">\(x_2 = 1\),</span> <span class="nw">\(x_3 = 1\),</span> so <span class="nw">\(x = (0, 1, 1)\).</span></li>
+<li>Columns 1 and 3: <span class="nw">\(B = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}\),</span> <span class="nw">\(\det B = 0\).</span> The columns are equal, so \(B\) is singular, and indeed <span class="nw">\(x_1 + x_3 = 2\),</span> \(x_1 + x_3 = 1\) has no solution.</li>
+</ul>
+<p>The two solutions found are \(t = 1\) and \(t = 0\) in the formula \(x = (t, 1, 1 - t)\) of <a href="#ex-solve">Example 3</a>.</p>
+</div>
+<h2 id="solution-set">7. The solution set of a linear system</h2>
+<div class="blk prop" id="prop-solset">
+<p><span class="bl">Proposition 5 (Particular solution plus null space).</span> Let \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(b \in \mathbb{R}^m\),</span> and suppose <span class="nw">\(Ax_0 = b\).</span> Then
+\[ \{x \in \mathbb{R}^n : Ax = b\} = x_0 + \operatorname{Null}(A) = \{x_0 + v : v \in \operatorname{Null}(A)\}. \]</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> We prove both inclusions. (\(\supseteq\)) If <span class="nw">\(v \in \operatorname{Null}(A)\),</span> then <span class="nw">\(A(x_0 + v) = Ax_0 + Av = b + 0 = b\).</span> (\(\subseteq\)) If <span class="nw">\(Ax = b\),</span> let <span class="nw">\(v = x - x_0\).</span> Then <span class="nw">\(Av = Ax - Ax_0 = b - b = 0\),</span> so \(v \in \operatorname{Null}(A)\) and <span class="nw">\(x = x_0 + v\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Two consequences. If \(Ax = b\) has a solution, the solution is unique exactly when <span class="nw">\(\operatorname{Null}(A) = \{0\}\),</span> that is, when \(A\) has full column rank. Otherwise there is some \(v \ne 0\) in <span class="nw">\(\operatorname{Null}(A)\),</span> and the points \(x_0 + \lambda v\) are different solutions for different real <span class="nw">\(\lambda\),</span> so there are infinitely many. Together with the inconsistent case, this proves the &ldquo;none, one, or infinitely many&rdquo; statement of <a href="#systems">Section 4</a>.</p>
+<div class="blk ex" id="ex-solset">
+<p><span class="bl">Example 7 (The running example again).</span> The particular solution \(x_0 = (0, 1, 1)\) (\(t = 0\)) and \(\operatorname{Null}(A) = \operatorname{span}\{(1, 0, -1)\}\) give
+\[ \{x : Ax = b\} = \{(0, 1, 1) + t(1, 0, -1) : t \in \mathbb{R}\} = \{(t, 1, 1 - t) : t \in \mathbb{R}\}, \]
+the same line found by elimination. Because <span class="nw">\(b \ne 0\),</span> this set is not a subspace: <span class="nw">\(A0 = 0 \ne b\),</span> so it does not contain the origin.</p>
+</div>
+<h2 id="affine">8. Affine sets, hyperplanes, and halfspaces</h2>
+<div class="blk def" id="def-affine">
+<p><span class="bl">Definition 8 (Affine sets and affine maps).</span> A set \(S \subseteq \mathbb{R}^n\) is <b>affine</b> if, whenever <span class="nw">\(x, y \in S\),</span> every point \((1 - t)x + ty\) with \(t \in \mathbb{R}\) is in <span class="nw">\(S\);</span> that is, \(S\) contains the whole line through any two of its points. A nonempty affine set is a translate \(x_0 + L\) of a subspace <span class="nw">\(L\).</span> A map \(x \mapsto Ax\) is <b>linear</b>; a map \(x \mapsto Ax + d\) is <b>affine</b>, and it is not linear when <span class="nw">\(d \ne 0\),</span> because it sends \(0\) to <span class="nw">\(d\).</span></p>
+</div>
+<p>Every subspace is affine, but an affine set is a subspace only if it contains <span class="nw">\(0\).</span> By <a href="#prop-solset">Proposition 5</a> (or the direct proof on the <a href="/teaching/ie521/preliminaries/proofs/index.html#direct">proofs page</a>), a consistent solution set \(\{x : Ax = b\}\) is affine.</p>
+<div class="blk def" id="def-hyperplane">
+<p><span class="bl">Definition 9 (Hyperplane and halfspace).</span> For \(a \in \mathbb{R}^n\) with \(a \ne 0\) and <span class="nw">\(\beta \in \mathbb{R}\),</span> the set \(H = \{x : a^\mathsf{T} x = \beta\}\) is a <b>hyperplane</b>, and \(\{x : a^\mathsf{T} x \le \beta\}\) is a (closed) <b>halfspace</b>. The vector \(a\) is a <b>normal vector</b> of <span class="nw">\(H\).</span></p>
+</div>
+<p>The name &ldquo;normal&rdquo; is justified as follows. If <span class="nw">\(x, y \in H\),</span> then <span class="nw">\(a^\mathsf{T}(x - y) = \beta - \beta = 0\),</span> so \(a\) is orthogonal to every direction that stays inside <span class="nw">\(H\).</span> Moving from a point \(x \in H\) in the direction of \(a\) increases <span class="nw">\(a^\mathsf{T} x\):</span> for <span class="nw">\(\lambda &gt; 0\),</span> <span class="nw">\(a^\mathsf{T}(x + \lambda a) = \beta + \lambda \lVert a \rVert_2^2 &gt; \beta\).</span> So \(a\) points <i>out of</i> the halfspace <span class="nw">\(a^\mathsf{T} x \le \beta\),</span> toward the side where the inequality fails.</p>
+<div class="fig"><svg width="322" height="271" viewBox="0 0 322 271" class="plot" role="img" aria-label="The line 2x1 + x2 = 4 with its normal vector a = (2, 1) drawn from the point (1, 2); the shaded side is the halfspace 2x1 + x2 <= 4" aria-describedby="cap-halfspace"><defs><marker id="fhak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fhab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="fhar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="22.0,247.0 215.2,247.0 99.7,16.0 22.0,16.0" class="hs"/><line x1="22.0" y1="221.8" x2="282.4" y2="221.8" class="ax" marker-end="url(#fhak)"/><line x1="118.6" y1="247.0" x2="118.6" y2="16.0" class="ax" marker-end="url(#fhak)"/><line x1="160.6" y1="221.8" x2="160.6" y2="225.8" class="ax"/><text x="160.6" y="237.8" class="m">1</text><line x1="202.6" y1="221.8" x2="202.6" y2="225.8" class="ax"/><text x="202.6" y="237.8" class="m">2</text><line x1="244.6" y1="221.8" x2="244.6" y2="225.8" class="ax"/><text x="244.6" y="237.8" class="m">3</text><line x1="114.6" y1="179.8" x2="118.6" y2="179.8" class="ax"/><text x="111.6" y="183.8" class="e">1</text><line x1="114.6" y1="137.8" x2="118.6" y2="137.8" class="ax"/><text x="111.6" y="141.8" class="e">2</text><line x1="114.6" y1="95.8" x2="118.6" y2="95.8" class="ax"/><text x="111.6" y="99.8" class="e">3</text><line x1="114.6" y1="53.8" x2="118.6" y2="53.8" class="ax"/><text x="111.6" y="57.8" class="e">4</text><text x="286.4" y="236.8">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="124.6" y="22.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="99.7" y1="16.0" x2="215.2" y2="247.0" class="cl" style="stroke-width:2"/><circle cx="160.6" cy="137.8" r="3.5" class="pt"/><line x1="160.6" y1="137.8" x2="212.7" y2="111.8" style="stroke:#224b8d;stroke-width:2" marker-end="url(#fhab)"/><text x="218.7" y="115.8" class="b">a = (2, 1)</text><text x="128.0" y="43.3">2x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 4</text><text x="28.3" y="167.2" class="b">2x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> ≤ 4</text><text x="221.5" y="60.1" class="m">2x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> > 4</text><text x="152.6" y="141.8" class="e">(1, 2)</text></svg></div>
+<p class="cap" id="cap-halfspace">Figure 2. The hyperplane (here a line) \(2x_1 + x_2 = 4\) and its normal vector <span class="nw">\(a = (2, 1)\),</span> drawn from the point \((1, 2)\) on the line. The shaded side is the halfspace <span class="nw">\(2x_1 + x_2 \le 4\);</span> the normal vector points to the other side, where <span class="nw">\(2x_1 + x_2 &gt; 4\).</span></p>
+<p>Inequalities can be rewritten as needed: \(a^\mathsf{T} x \ge \beta\) is the same as <span class="nw">\((-a)^\mathsf{T} x \le -\beta\),</span> which flips the normal vector, and an equation \(a^\mathsf{T} x = \beta\) is the pair <span class="nw">\(a^\mathsf{T} x \le \beta\),</span> <span class="nw">\(a^\mathsf{T} x \ge \beta\).</span> So \(\{x : Ax \le b\}\) is the intersection of the \(m\) sets <span class="nw">\(\{x : a_i^\mathsf{T} x \le b_i\}\),</span> each a halfspace when <span class="nw">\(a_i \ne 0\),</span> and \(\{x : Ax = b\}\) is likewise an intersection of hyperplanes. Such intersections, called polyhedra, are the subject of the LP geometry unit.</p>
+<div class="blk ex" id="ex-segment">
+<p><span class="bl">Example 8 (Adding nonnegativity to the running example).</span> Impose \(x \ge 0\) on the solutions \(x = (t, 1, 1 - t)\) of <span class="nw">\(Ax = b\).</span> The three sign constraints become <span class="nw">\(t \ge 0\),</span> \(1 \ge 0\) (always true), and <span class="nw">\(1 - t \ge 0\).</span> Hence
+\[ \{x : Ax = b,\ x \ge 0\} = \{(t, 1, 1 - t) : 0 \le t \le 1\}. \]
+The affine line has become the line segment from <span class="nw">\((0, 1, 1)\),</span> at <span class="nw">\(t = 0\),</span> to <span class="nw">\((1, 1, 0)\),</span> at <span class="nw">\(t = 1\).</span> Each endpoint is where one more variable reaches <span class="nw">\(0\):</span> \(x_1\) at \(t = 0\) and \(x_3\) at <span class="nw">\(t = 1\).</span> Since every solution has <span class="nw">\(x_2 = 1\),</span> the picture can be drawn in the \((x_1, x_3)\) plane (Figure 3).</p>
+</div>
+<div class="fig"><svg width="409" height="283" viewBox="0 0 409 283" class="plot" role="img" aria-label="In the plane of x1 and x3 (every solution has x2 = 1), the solution line x1 + x3 = 1; nonnegativity keeps only the segment from (0,1) to (1,0)" aria-describedby="cap-segment"><defs><marker id="fsak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fsab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="fsar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="89.0,188.2 259.2,188.2 259.2,18.0 89.0,18.0" style="fill:#f1f5fb;stroke:none"/><line x1="20.0" y1="188.2" x2="259.2" y2="188.2" class="ax" marker-end="url(#fsak)"/><line x1="89.0" y1="257.2" x2="89.0" y2="18.0" class="ax" marker-end="url(#fsak)"/><line x1="181.0" y1="188.2" x2="181.0" y2="192.2" class="ax"/><text x="181.0" y="204.2" class="m">1</text><line x1="85.0" y1="96.2" x2="89.0" y2="96.2" class="ax"/><text x="82.0" y="100.2" class="e">1</text><text x="263.2" y="203.2">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="95.0" y="24.0">x<tspan baseline-shift="sub" font-size="9.5">3</tspan></text><line x1="33.8" y1="41.0" x2="89.0" y2="96.2" class="dsh"/><line x1="181.0" y1="188.2" x2="236.2" y2="243.4" class="dsh"/><line x1="89.0" y1="96.2" x2="181.0" y2="188.2" class="hl"/><circle cx="89.0" cy="96.2" r="4.5" class="pt"/><circle cx="181.0" cy="188.2" r="4.5" class="pt"/><line x1="130.4" y1="113.7" x2="163.5" y2="146.8" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#fsab)"/><text x="166.0" y="135.6" class="b">t increases</text><text x="98.0" y="88.2">t = 0: x = (0, 1, 1)</text><text x="190.0" y="180.2">t = 1: x = (1, 1, 0)</text><text x="37.8" y="33.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> < 0</text><text x="242.2" y="247.4">x<tspan baseline-shift="sub" font-size="9.5">3</tspan> < 0</text><text x="253.2" y="27.2" class="e">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> ≥ 0, x<tspan baseline-shift="sub" font-size="9.5">3</tspan> ≥ 0</text></svg></div>
+<p class="cap" id="cap-segment">Figure 3. In the \((x_1, x_3)\) plane, the solutions of \(Ax = b\) form the line \(x_1 + x_3 = 1\) (with \(x_2 = 1\) throughout). Requiring \(x_1 \ge 0\) and \(x_3 \ge 0\) keeps only the solid segment from \(x = (0, 1, 1)\) to <span class="nw">\(x = (1, 1, 0)\);</span> the dashed parts violate one sign constraint.</p>
+<h2 id="simplex-preview">9. Why this matters for the simplex method</h2>
+<p>In a standard-form problem, the constraints <span class="nw">\(Ax = b\),</span> \(x \ge 0\) usually have more variables than equations (\(n &gt; m\)), so a consistent system has infinitely many solutions (<a href="#prop-solset">Proposition 5</a>). The simplex method works with special solutions, built exactly as in <a href="#ex-square">Example 6</a>: choose \(m\) linearly independent columns of <span class="nw">\(A\),</span> set the other \(n - m\) variables to <span class="nw">\(0\),</span> and solve the resulting square nonsingular system. In the running example, columns \(\{1, 2\}\) and \(\{2, 3\}\) give \((1, 1, 0)\) and <span class="nw">\((0, 1, 1)\),</span> the two endpoints of the feasible segment in Figure 3, while columns \(\{1, 3\}\) are dependent and determine no solution. When \(A\) has full row rank, a choice of \(m\) independent columns always exists. Which choices give feasible points, and how the method moves from one to another, is developed in the simplex unit.</p>
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Mismatched dimensions</b>, such as writing \(xA\) for \(Ax\) or adding a scalar to a vector. Write the size under each symbol when in doubt.</li>
+<li><b>Treating \(\le\) between vectors as a total order</b>, or as a statement about norms. It is a list of componentwise inequalities.</li>
+<li><b>Assuming dependent rows mean a redundant equation.</b> Check the right-hand side, as in <a href="#ex-redundant">Example 4</a>.</li>
+<li><b>Calling \(\{x : Ax = b\}\) a subspace when <span class="nw">\(b \ne 0\).</span></b> It is affine; it does not contain <span class="nw">\(0\).</span></li>
+<li><b>Forming \(A^{-1}\) to solve a system</b>, or writing \(A^{-1}\) for a matrix that is not square or not nonsingular.</li>
+<li><b>Confusing rank with the number of rows or columns.</b> Rank is at most \(\min\{m, n\}\) and can be smaller.</li>
+<li><b>Getting the side of a halfspace wrong.</b> The normal vector of \(a^\mathsf{T} x \le \beta\) points away from the halfspace; for a \(\ge\) constraint, rewrite it first.</li>
+</ul>
+<h2 id="practice">11. Practice exercises</h2>
+<p>These exercises are for self-study and are not graded. Try each one before opening the hint, and open the solution only after you have written your own answer.</p><p class="sa"><button type="button" class="tgl" data-target="practice-set" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="practice-set">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Dimensions).</b> Let <span class="nw">\(A \in \mathbb{R}^{3 \times 4}\),</span> <span class="nw">\(x \in \mathbb{R}^4\),</span> <span class="nw">\(y \in \mathbb{R}^3\),</span> and <span class="nw">\(c \in \mathbb{R}^4\).</span> For each expression, decide whether it is defined and, if so, give its size: <span class="nw">\(Ax\),</span> <span class="nw">\(xA\),</span> <span class="nw">\(A^\mathsf{T} y\),</span> <span class="nw">\(y^\mathsf{T} A x\),</span> <span class="nw">\(c^\mathsf{T} x + y\),</span> <span class="nw">\(AA^\mathsf{T}\),</span> <span class="nw">\(A^\mathsf{T} A\),</span> <span class="nw">\(x^\mathsf{T} A^\mathsf{T}\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Treat \(x\) as a \(4 \times 1\) matrix and \(x^\mathsf{T}\) as <span class="nw">\(1 \times 4\);</span> a product \(PQ\) needs the number of columns of \(P\) to equal the number of rows of <span class="nw">\(Q\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<ul>
+<li><span class="nw">\(Ax\):</span> \(3 \times 4\) times <span class="nw">\(4 \times 1\),</span> a vector in <span class="nw">\(\mathbb{R}^3\).</span></li>
+<li><span class="nw">\(xA\):</span> \(4 \times 1\) times <span class="nw">\(3 \times 4\);</span> <span class="nw">\(1 \ne 3\),</span> so it is not defined.</li>
+<li><span class="nw">\(A^\mathsf{T} y\):</span> \(4 \times 3\) times <span class="nw">\(3 \times 1\),</span> a vector in <span class="nw">\(\mathbb{R}^4\).</span></li>
+<li><span class="nw">\(y^\mathsf{T} A x\):</span> \(1 \times 3\) times \(3 \times 4\) times <span class="nw">\(4 \times 1\),</span> a scalar.</li>
+<li><span class="nw">\(c^\mathsf{T} x + y\):</span> a scalar plus a vector in <span class="nw">\(\mathbb{R}^3\),</span> not defined.</li>
+<li><span class="nw">\(AA^\mathsf{T}\):</span> <span class="nw">\(3 \times 3\).</span> <span class="nw">\(A^\mathsf{T} A\):</span> <span class="nw">\(4 \times 4\).</span></li>
+<li><span class="nw">\(x^\mathsf{T} A^\mathsf{T} = (Ax)^\mathsf{T}\):</span> a \(1 \times 3\) row vector.</li>
+</ul>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Norms and orthogonality).</b> Let <span class="nw">\(x = (1, -2, 2)\).</span> (a) Compute <span class="nw">\(\lVert x \rVert_1\),</span> <span class="nw">\(\lVert x \rVert_2\),</span> and <span class="nw">\(\lVert x \rVert_\infty\),</span> and check <a href="#prop-normcomp">Proposition 2</a>. (b) Is \(x\) orthogonal to \(y = (2, 1, 0)\)? (c) Give a nonzero vector in \(\mathbb{R}^n\) with <span class="nw">\(\lVert x \rVert_\infty = \lVert x \rVert_2\),</span> and one with <span class="nw">\(\lVert x \rVert_2 = \sqrt{n}\,\lVert x \rVert_\infty\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>For (c), look at when the inequalities in the proof of <a href="#prop-normcomp">Proposition 2</a> hold with equality.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) <span class="nw">\(\lVert x \rVert_1 = 1 + 2 + 2 = 5\),</span> <span class="nw">\(\lVert x \rVert_2 = \sqrt{1 + 4 + 4} = 3\),</span> <span class="nw">\(\lVert x \rVert_\infty = 2\).</span> Indeed <span class="nw">\(2 \le 3 \le 2\sqrt{3} \approx 3.46\).</span></p>
+<p>(b) <span class="nw">\(x^\mathsf{T} y = 2 - 2 + 0 = 0\),</span> so yes.</p>
+<p>(c) \(e_1 = (1, 0, \dots, 0)\) has <span class="nw">\(\lVert e_1 \rVert_\infty = \lVert e_1 \rVert_2 = 1\):</span> equality in the first inequality needs a single nonzero component. \((1, 1, \dots, 1)\) has \(\lVert \cdot \rVert_2 = \sqrt{n}\) and <span class="nw">\(\lVert \cdot \rVert_\infty = 1\):</span> equality in the second needs all \(|x_j|\) equal.</p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (Rank and null space).</b> Let <span class="nw">\(A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 1 & 2 & 1 & 2 \end{bmatrix}\).</span> Find <span class="nw">\(\operatorname{rank}(A)\),</span> a basis of <span class="nw">\(\operatorname{Null}(A)\),</span> and check rank&ndash;nullity.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Compare the third row with the first two.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Row 3 equals row 1 plus row 2, so \(R_3 \leftarrow R_3 - R_1 - R_2\) produces a zero row. The remaining rows \((1, 2, 0, 1)\) and \((0, 0, 1, 1)\) have pivots in columns 1 and 3, so <span class="nw">\(\operatorname{rank}(A) = 2\).</span> The free variables are \(x_2\) and <span class="nw">\(x_4\),</span> and \(Ax = 0\) reads <span class="nw">\(x_1 = -2x_2 - x_4\),</span> <span class="nw">\(x_3 = -x_4\).</span> Setting \((x_2, x_4) = (1, 0)\) and then \((0, 1)\) gives the basis
+\[ (-2, 1, 0, 0), \qquad (-1, 0, -1, 1) \]
+of <span class="nw">\(\operatorname{Null}(A)\).</span> Check: \(A(-2, 1, 0, 0) = (0, 0, 0)\) and \[ A(-1, 0, -1, 1) = (-1 + 1,\ -1 + 1,\ -1 - 1 + 2) = (0, 0, 0). \] Rank&ndash;nullity: <span class="nw">\(2 + 2 = 4 = n\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Consistency).</b> For the matrix \(A\) of <a href="#exercise-3">Exercise 3</a>, find all \(b = (b_1, b_2, b_3)\) for which \(Ax = b\) is consistent. Is \(Ax = (1, 1, 3)\) consistent?</p>
+<details class="hint"><summary>Hint</summary>
+<p>Apply the same row operation to the augmented matrix and look at the new last row.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>The operation \(R_3 \leftarrow R_3 - R_1 - R_2\) turns the last row of \([A \mid b]\) into <span class="nw">\((0, 0, 0, 0 \mid b_3 - b_1 - b_2)\).</span> The system is consistent exactly when this row says <span class="nw">\(0 = 0\),</span> that is, when <span class="nw">\(b_3 = b_1 + b_2\);</span> then <span class="nw">\(\operatorname{rank}([A \ b]) = 2 = \operatorname{rank}(A)\).</span> For <span class="nw">\(b = (1, 1, 3)\),</span> <span class="nw">\(b_3 = 3 \ne 2 = b_1 + b_2\),</span> so the system is inconsistent and <span class="nw">\(\operatorname{rank}([A \ b]) = 3\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Describing a solution set).</b> For the matrix \(A\) of <a href="#exercise-3">Exercise 3</a> and <span class="nw">\(b = (1, 1, 2)\):</span> (a) find one solution and then all solutions of <span class="nw">\(Ax = b\);</span> (b) describe all solutions with \(x \ge 0\) and <span class="nw">\(x_2 = 0\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Set the free variables to \(0\) to get a particular solution, and use <a href="#prop-solset">Proposition 5</a>.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) With <span class="nw">\(x_2 = x_4 = 0\):</span> \(x_1 = 1\) and <span class="nw">\(x_3 = 1\),</span> so <span class="nw">\(x_0 = (1, 0, 1, 0)\).</span> Check: <span class="nw">\(A x_0 = (1, 1, 2)\).</span> By <a href="#prop-solset">Proposition 5</a> and <a href="#exercise-3">Exercise 3</a>, all solutions are
+\[ \begin{aligned} x &= (1, 0, 1, 0) + s(-2, 1, 0, 0) + r(-1, 0, -1, 1) \\ &= (1 - 2s - r,\ s,\ 1 - r,\ r), \qquad s, r \in \mathbb{R}. \end{aligned} \]
+(b) \(x_2 = 0\) means <span class="nw">\(s = 0\),</span> so <span class="nw">\(x = (1 - r, 0, 1 - r, r)\).</span> Nonnegativity requires \(1 - r \ge 0\) and <span class="nw">\(r \ge 0\).</span> The answer is the segment \(\{(1 - r, 0, 1 - r, r) : 0 \le r \le 1\}\) from \((1, 0, 1, 0)\) to <span class="nw">\((0, 0, 0, 1)\),</span> just like the running example.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (Halfspaces and normal vectors).</b> Consider the constraint <span class="nw">\(-x_1 + 3x_2 \ge 6\).</span> (a) Write it in the form <span class="nw">\(a^\mathsf{T} x \le \beta\).</span> (b) Give a normal vector that points out of the set of points satisfying the constraint. (c) Decide whether \((0, 3)\) and \((3, 2)\) satisfy it.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Multiply by \(-1\) and reverse the inequality. Then use the discussion after <a href="#def-hyperplane">Definition 9</a>.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) <span class="nw">\(x_1 - 3x_2 \le -6\),</span> so \(a = (1, -3)\) and <span class="nw">\(\beta = -6\).</span></p>
+<p>(b) For <span class="nw">\(a^\mathsf{T} x \le \beta\),</span> the vector \(a = (1, -3)\) points toward increasing <span class="nw">\(a^\mathsf{T} x\),</span> out of the set. Equivalently, \((-1, 3)\) points into it.</p>
+<p>(c) <span class="nw">\((0, 3)\):</span> <span class="nw">\(-0 + 9 = 9 \ge 6\),</span> so it satisfies the constraint. <span class="nw">\((3, 2)\):</span> <span class="nw">\(-3 + 6 = 3 &lt; 6\),</span> so it does not.</p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (When is a solution set a subspace?).</b> Let \(A \in \mathbb{R}^{m \times n}\) and <span class="nw">\(b \in \mathbb{R}^m\).</span> Prove that \(\{x : Ax = b\}\) is a subspace of \(\mathbb{R}^n\) if and only if <span class="nw">\(b = 0\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Prove the two directions separately. One direction uses only the fact that every subspace contains <span class="nw">\(0\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(\(\Leftarrow\)) If <span class="nw">\(b = 0\),</span> the set is <span class="nw">\(\operatorname{Null}(A)\).</span> It contains <span class="nw">\(0\);</span> if \(Ax = 0\) and <span class="nw">\(Ay = 0\),</span> then <span class="nw">\(A(x + y) = 0\);</span> and if <span class="nw">\(Ax = 0\),</span> then \(A(\alpha x) = \alpha Ax = 0\) for every real <span class="nw">\(\alpha\).</span> So it is a subspace.</p>
+<p>(\(\Rightarrow\)) If the set is a subspace, it contains <span class="nw">\(0\),</span> so <span class="nw">\(A0 = b\).</span> Since <span class="nw">\(A0 = 0\),</span> this gives <span class="nw">\(b = 0\).</span></p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Full row rank).</b> Let \(A \in \mathbb{R}^{m \times n}\) have full row rank, <span class="nw">\(\operatorname{rank}(A) = m\).</span> Prove that \(Ax = b\) is consistent for every <span class="nw">\(b \in \mathbb{R}^m\),</span> and that its solution set is a single point if and only if <span class="nw">\(m = n\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>A subspace of \(\mathbb{R}^m\) of dimension \(m\) is all of <span class="nw">\(\mathbb{R}^m\).</span> For the second part, combine <a href="#prop-solset">Proposition 5</a> with rank&ndash;nullity.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>\(\operatorname{Range}(A)\) is a subspace of \(\mathbb{R}^m\) with dimension <span class="nw">\(\operatorname{rank}(A) = m\).</span> A basis of it consists of \(m\) independent vectors in <span class="nw">\(\mathbb{R}^m\),</span> which also form a basis of <span class="nw">\(\mathbb{R}^m\);</span> hence <span class="nw">\(\operatorname{Range}(A) = \mathbb{R}^m\),</span> and every \(b\) lies in the range. By <a href="#prop-consistency">Proposition 4</a>, \(Ax = b\) is consistent.</p>
+<p>Let \(x_0\) be a solution. By <a href="#prop-solset">Proposition 5</a>, the solution set is <span class="nw">\(x_0 + \operatorname{Null}(A)\),</span> a single point exactly when <span class="nw">\(\operatorname{Null}(A) = \{0\}\).</span> By rank&ndash;nullity, <span class="nw">\(\dim \operatorname{Null}(A) = n - m\),</span> which is \(0\) exactly when <span class="nw">\(m = n\).</span></p>
+</details>
+</div>
+</div>
+<h2 id="later">12. Where this appears later in IE 521</h2>
+<ul>
+<li><b>Geometry of LP.</b> Hyperplanes, halfspaces, and affine sets are the building blocks of polyhedra; corner points are described by linearly independent active constraints.</li>
+<li><b>Simplex method.</b> Choosing \(m\) independent columns, solving square systems, and the full-row-rank assumption on \(A\) (<a href="#simplex-preview">Section 9</a>).</li>
+<li><b>Duality.</b> The dual problem uses <span class="nw">\(A^\mathsf{T}\),</span> and its constraints and objective are inner products, as in <a href="#norms">Section 2</a>.</li>
+<li><b>Sensitivity analysis.</b> How a solution \(x = B^{-1}b\) of a square system changes when \(b\) changes.</li>
+<li><b>Implementation in Python with Gurobi.</b> Models are stated in matrix form, and dimension checks catch many modeling errors.</li>
+</ul>
+<h2 id="references">13. References and further reading</h2>
+<ul>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Section 1.5, &ldquo;Linear algebra background and notation.&rdquo;</li>
+<li>M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, <i>Linear Programming and Network Flows</i>, 4th edition, Wiley, 2010, Chapter 2 (linear algebra, convex analysis, and polyhedral sets), opening sections on vectors, matrices, and simultaneous linear equations.</li>
+<li>G. Strang, <i>Introduction to Linear Algebra</i>, 6th edition, Wellesley-Cambridge Press, 2023.</li>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014, the chapter &ldquo;The Simplex Method in Matrix Notation,&rdquo; where these tools are put to work.</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next page">
+<span><a href="/teaching/ie521/preliminaries/proofs/index.html" rel="prev">&larr; Previous: Mathematical Language and Proof Techniques</a></span>
+<span><a href="/teaching/ie521/preliminaries/real-analysis/index.html" rel="next">Next: Real Analysis for Linear Programming &rarr;</a></span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-12 16:59:05 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
