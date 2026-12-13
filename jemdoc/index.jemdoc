@@ -35,6 +35,8 @@ My current research includes the following directions:
 - *Block coordinate methods:* Convergence and complexity analysis of cyclic, randomized, and parallel algorithms for structured optimization problems.
 - *Computational performance:* Understanding how block size, memory access, and hardware affect the time required to reach a prescribed accuracy.
 
+More about these directions, written for a general audience, is on my [research.html Research page], together with [research/applications/index.html applications] and a short tour of [research/my-work/index.html my work].
+
 == Short Bio
 I received my Ph.D. in Industrial and Systems Engineering from Texas A&M University in 2025 under the supervision of David H. Gutman.
 My research includes collaborations with Renato D. C. Monteiro at Georgia Tech and with Drew P. Kouri and Robert J. Baraldi at Sandia National Laboratories.
