@@ -4,7 +4,7 @@ MEMBER_DOCS= \
 
 # Teaching
 TEACHING_DOCS= \
-	teaching/engr103/index teaching/engr103/spring2026/index teaching/ie521/index teaching/ie521/spring2026/index teaching/ie521/preliminaries/index teaching/ie521/preliminaries/proofs/index teaching/ie521/preliminaries/linear-algebra/index teaching/ie521/preliminaries/real-analysis/index teaching/ie521/intro-lp/index teaching/ie425/index teaching/ie425/fall2026/index teaching/ie425/graphical/index teaching/ie425/intro/index teaching/ie425/lp-formulations/index teaching/ie425/ip-nlp-formulations/index teaching/ie425/computer/index teaching/ie425/simplex/index teaching/ie425/sensitivity/index teaching/ie425/networks/index teaching/ie425/metaheuristics/index teaching/ie599/index teaching/course1/index teaching/course2/index teaching/course3/index
+	teaching/engr103/index teaching/engr103/spring2026/index teaching/ie521/index teaching/ie521/spring2026/index teaching/ie521/preliminaries/index teaching/ie521/preliminaries/proofs/index teaching/ie521/preliminaries/linear-algebra/index teaching/ie521/preliminaries/real-analysis/index teaching/ie521/intro-lp/index teaching/ie521/geometry/index teaching/ie425/index teaching/ie425/fall2026/index teaching/ie425/graphical/index teaching/ie425/intro/index teaching/ie425/lp-formulations/index teaching/ie425/ip-nlp-formulations/index teaching/ie425/computer/index teaching/ie425/simplex/index teaching/ie425/sensitivity/index teaching/ie425/networks/index teaching/ie425/metaheuristics/index teaching/ie599/index teaching/course1/index teaching/course2/index teaching/course3/index
 
 # Software
 SOFTWARE_DOCS= \
