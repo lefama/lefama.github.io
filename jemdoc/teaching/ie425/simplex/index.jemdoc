@@ -86,6 +86,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <dd>Use Gaussian elimination to make the entering variable&rsquo;s column a unit column with its 1 in the leaving variable&rsquo;s row: divide equation (2) by 2, then add 5 times the new equation (2) to equation (0) and subtract 2 times it from equation (3). The new system is solved for the new basis <span class="nw">\(\{x_2, x_3, x_5\}\).</span></dd>
 </dl>
 <p>After the pivot, equation (0) reads <span class="nw">\(Z - 3x_1 + \tfrac{5}{2}x_4 = 30\).</span> The coefficient of \(x_1\) is still negative, so the method continues. The coefficients in equation (0) are the rates at which \(Z\) would change if each non-basic variable were increased, and at the optimum they show why no move helps: <span class="nw">\(Z = 36 - \tfrac{3}{2}x_4 - x_5\).</span></p>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-1/index.html#optimality">The Simplex Method I</a> writes row (0) with the <i>reduced costs</i> <span class="nw">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j\),</span> which are the negatives of the coefficients used here, and proves that the optimality test is right: when no move along an edge helps, no feasible point is better.</p>
 ~~~
 
 == The Algorithm at a Glance
@@ -415,6 +416,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p>Its column has no positive entry, so there is no ratio: \(x_2\) can grow without limit. With <span class="nw">\(x_3 = 0\),</span> \(x_1 = 2 + x_2\) and <span class="nw">\(Z = 2 + 2x_2 \to \infty\):</span> the objective is <b>unbounded</b>.</p>
 </details></div></div></div>
 </div>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-2/index.html#degeneracy">The Simplex Method II</a> shows a small problem on which the method, breaking ties in an unlucky way, returns to the same basis after six pivots and would cycle forever (with an interactive figure), and proves that Bland&rsquo;s smallest subscript rule prevents this.</p>
 ~~~
 
 == Problems Not in Standard Form
@@ -516,6 +518,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p>Nothing: Plant 3 was already fully used at the original optimum, so the optimal plan is the same.</p>
 </details></div></div></div></div>
 <p><b>Detecting infeasibility.</b> If the original problem has a feasible solution and \(M\) is large enough, all artificial variables are 0 at the optimum, and the artificial and original problems have the same optimal solution. If instead the optimality test passes while an artificial variable is still basic with a positive value, no point satisfies all the original constraints: the problem is <b>infeasible</b>. In practice, the right size of \(M\) is not known in advance, and very large values cause round-off errors in software, which is one reason solvers use other methods (such as the two-phase method) to start.</p>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-2/index.html#phase1">The Simplex Method II</a> presents the two-phase method: Phase I first drives the artificial variables to zero, which avoids choosing <span class="nw">\(M\),</span> and either finds a basic feasible solution or proves that the problem is infeasible.</p>
 ~~~
 
 == Practice Problems
