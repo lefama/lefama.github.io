@@ -439,6 +439,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p>Here no point satisfies all of the constraints: the points with \(x_1 \ge 4\) and \(x_2 \ge 2\) all satisfy \(3x_1 + 5x_2 \ge 22 > 15\), so the two shaded sets never meet.</p>
 </div>
 </div>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/intro-lp/index.html#outcomes">Introduction to Linear Programming</a> has an interactive figure that produces every one of these outcomes on a single feasible region, just by turning the direction of the objective.</p>
 <h2>Beyond Two Variables</h2>
 <p>Each axis corresponds to one decision variable, so the graphical method only works for very small problems: two variables on paper, three with a three-dimensional picture, and no more. But the key fact survives in any dimension: when there are \(n\) decision variables, a corner point lies where \(n\) constraint boundaries meet, that is, where \(n\) constraints are binding. This suggests an algebraic way to generate and check corner points, which is how a computer solves larger problems.</p>
 <p>The <b>simplex method</b> starts at a CPF solution (often the origin) and repeatedly moves along an edge of the feasible region to an adjacent CPF solution with a better value of \(Z\). Moving along an edge means relaxing one of the \(n\) binding constraint boundaries while keeping the other \(n - 1\). It stops when no adjacent CPF solution is better, which, by property 4, means the current one is optimal. For the running example, one such path is</p>
@@ -537,7 +538,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-12 19:58:41 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-13 16:05:19 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
