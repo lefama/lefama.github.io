@@ -1,0 +1,35 @@
+/* IE 521 The Simplex Method I and II (additions to ../preliminaries/prelim.css) */
+.bk { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.45em 0.9em; margin: 0.9em 0 0.4em 0; }
+.bk p { margin: 0.2em 0; }
+.pn mjx-container[display="true"][width="full"] { min-width: 0 !important; }
+.pn mjx-assistive-mml { width: 1px !important; height: 1px !important; }
+.pn .fig svg.plot text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.pn ol[type="a"] { list-style: none; counter-reset: pa; padding-left: 2.3em; }
+.pn ol[type="a"] > li { counter-increment: pa; position: relative; }
+.pn ol[type="a"] > li::before { content: "(" counter(pa, lower-alpha) ")"; position: absolute; left: -2.3em; width: 1.9em; text-align: right; }
+.blk > ol:last-child, .blk > ul:last-child { margin-bottom: 0.2em; }
+pre.code { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.5em 0.8em; overflow-x: auto; font-size: 88%; line-height: 1.35; }
+.algo { margin: 0.9em 0 1em 0; }
+.algo > p { margin: 0.1em 0 0.3em 0; }
+.algo ol { margin: 0.2em 0 0.2em 0; padding-left: 1.6em; }
+.algo li { margin-bottom: 0.25em; }
+table.cp caption { caption-side: top; text-align: left; font-size: 92%; color: #444; padding-bottom: 3px; }
+/* tableaux */
+table.tab { border: none; border-collapse: collapse; margin: 0.4em 0 0.8em 0; font-size: 95%; }
+table.tab th, table.tab td { padding: 2px 9px; text-align: center; border: none; white-space: nowrap; }
+table.tab th { color: #527bbd; border-bottom: 1px solid #aaa; font-weight: normal; }
+table.tab td.b, table.tab th.b { border-right: 1px solid #aaa; text-align: left; }
+table.tab td.r, table.tab th.r { border-left: 1px solid #aaa; }
+table.tab tr.z td { border-bottom: 1px solid #ccc; }
+table.tab td.ec { background: #eef3fa; }
+table.tab td.pv { background: #f6d9cc; font-weight: bold; }
+table.tab td.rt, table.tab th.rt { color: #555; text-align: left; border-left: 1px solid #ddd; }
+table.tab caption { caption-side: top; text-align: left; font-size: 92%; color: #444; padding-bottom: 2px; }
+table.tab.sm { font-size: 88%; }
+table.tab.sm th, table.tab.sm td { padding: 2px 6px; }
+.sbs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6em 30px; margin: 0.8em 0 0.9em 0; }
+.sbs > .sbi { flex: none; min-width: 0; max-width: 100%; overflow-x: auto; }
+.sbs > .sbi > p { margin: 0.2em 0; }
+.sbs table.tab { margin: 0; }
+.sbs.tabs3 { align-items: flex-start; }
+@media print { .sxw-bar, .sxw-tabs { display: none; } }

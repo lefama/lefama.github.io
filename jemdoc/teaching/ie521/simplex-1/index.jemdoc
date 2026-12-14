@@ -1,0 +1,934 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../preliminaries/prelim.css}
+# jemdoc: addcss{sx.css}
+= The Simplex Method I
+IE 521: Industrial Systems Optimization I
+
+{{&larr;}} [/teaching/ie521/index.html Back to IE 521]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/geometry/index.html" rel="prev">&larr; Previous topic: The Geometry of Linear Programming</a></span>
+<span><a href="/teaching/ie521/simplex-2/index.html" rel="next">Next: The Simplex Method II &rarr;</a></span>
+</nav>
+<p>The previous topic proved that the corners of a feasible region are its basic feasible solutions, and that a linear program with a finite optimal value has an optimal corner. The <b>simplex method</b>, published by George Dantzig in 1947, turns these facts into an algorithm: start at a corner, and move along an edge to an adjacent corner with a better objective value, until no edge improves it. This page develops the method as the course slides do: first on an example, then in matrix notation with proofs, and finally as the two implementations used in practice, the full tableau and the revised simplex method. <a href="/teaching/ie521/simplex-2/index.html">The Simplex Method II</a> continues with how to find a first corner (Phase I), what degeneracy does to the method, and how fast it is.</p>
+<div class="bk">
+<p><b>Coming from IE 425?</b> On <a href="/teaching/ie425/simplex/index.html">The Simplex Method</a> you ran the method on tableaux whose row 0 encodes <span class="nw">\(Z - c^\mathsf{T} x = 0\),</span> so the most negative coefficient entered. Here row 0 holds the <i>reduced costs</i> themselves, so a positive entry enters, and the top-right corner holds \(-\zeta\) instead of <span class="nw">\(Z\).</span> The pivots are the same arithmetic. What is new is the matrix form, <span class="nw">\(x_B = B^{-1} b - B^{-1} N x_N\),</span> which explains why each rule works and leads to proofs of optimality, of the step to a new corner, and of termination. <a href="#conventions">Table 1</a> lines up the conventions of the course, of IE 425, and of the two textbooks.</p>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#idea">From corners to an algorithm</a></li>
+<li><a href="#dictionaries">Dictionaries and tableaux</a></li>
+<li><a href="#parts">Basic and nonbasic parts</a></li>
+<li><a href="#optimality">Reduced costs and optimality</a></li>
+<li><a href="#moving">Moving to a better basic feasible solution</a></li>
+<li><a href="#example">The example, step by step</a></li>
+<li><a href="#tableau">The full tableau implementation</a></li>
+<li><a href="#revised">The revised simplex method</a></li>
+<li><a href="#termination">Finite termination</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="idea">1. From corners to an algorithm</h2>
+<p>From the previous topic we know the following about an LP whose feasible set is nonempty (<a href="/teaching/ie521/geometry/index.html#thm-opt2">Theorem 6</a> and <a href="/teaching/ie521/geometry/index.html#cor-attain">Corollary 3</a> there, which are stated for minimization; for maximization, apply them to \(-c\)):</p>
+<ul>
+<li>if the feasible set is bounded, an optimal solution exists, and some extreme point is optimal;</li>
+<li>if the feasible set is unbounded, either some extreme point is optimal, or the optimal value is \(+\infty\) (for a maximization).</li>
+</ul>
+<p>Throughout this page the LP is in <b>standard form</b>, as on the slides:</p>
+\[ \text{maximize } c^\mathsf{T} x \quad \text{subject to } Ax = b,\ \ x \ge 0, \]
+<p>where \(A\) is an \(m \times n\) matrix with linearly independent rows (redundant equations can be removed, by <a href="/teaching/ie521/geometry/index.html#thm-rank">Theorem 8</a> of the previous topic), <span class="nw">\(b \in \mathbb{R}^m\),</span> and <span class="nw">\(c \in \mathbb{R}^n\).</span> We write \(P = \{x : Ax = b,\ x \ge 0\}\) for the feasible set and \(\zeta = c^\mathsf{T} x\) for the objective value, as Vanderbei does. Note the switch: the previous topic minimized, following Bertsimas and Tsitsiklis; from now on we maximize, following the slides. Nothing is lost, since maximizing \(c^\mathsf{T} x\) is minimizing <span class="nw">\(-c^\mathsf{T} x\).</span></p>
+<div class="blk ex" id="ex-tc">
+<p><span class="bl">Example 1 (Tables and chairs, again).</span> The tables and chairs problem of the <a href="/teaching/ie521/intro-lp/index.html#ex-tables">first topic</a>, in canonical form and in standard form with slack variables \(x_3\) (unused metal) and \(x_4\) (unused wood), is</p>
+\[
+\begin{array}{rl} \max & 2x_1 + x_2 \\ \text{s.t.} & x_1 + 2x_2 \le 6 \\ & 3x_1 + x_2 \le 9 \\ & x_1, x_2 \ge 0 \end{array}
+\qquad \Longleftrightarrow \qquad
+\begin{array}{rl} \max & 2x_1 + x_2 \\ \text{s.t.} & x_1 + 2x_2 + x_3 = 6 \\ & 3x_1 + x_2 + x_4 = 9 \\ & x_1, x_2, x_3, x_4 \ge 0. \end{array}
+\]
+<p>So <span class="nw">\(c = (2, 1, 0, 0)\),</span> <span class="nw">\(b = (6, 9)\),</span> and</p>
+\[ A = \begin{bmatrix} 1 & 2 & 1 & 0 \\ 3 & 1 & 0 & 1 \end{bmatrix}. \]
+<p>The feasible region in the \((x_1, x_2)\) plane has four corners (Figure 1). Checking all of them finds the optimum \((2.4, 1.8)\) with <span class="nw">\(\zeta = 6.6\).</span></p>
+</div>
+<div class="fig"><svg width="371" height="285" viewBox="0 0 371 285" class="plot" role="img" aria-label="Feasible region of the tables and chairs problem with corners (0, 0), (3, 0), (2.4, 1.8) and (0, 3) and their objective values 0, 6, 6.6 and 3. Solid arrows: the path (0, 0) to (3, 0) to (2.4, 1.8); dashed arrows: the path through (0, 3)." aria-describedby="cap-path"><defs><marker id="pak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="pab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="par" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="34.0,255.8 220.0,255.8 182.8,144.2 34.0,69.8" class="fr"/><line x1="34.0" y1="69.8" x2="319.2" y2="212.4" class="cl"/><line x1="220.0" y1="255.8" x2="139.4" y2="14.0" class="cl"/><line x1="34.0" y1="255.8" x2="319.2" y2="255.8" class="ax" marker-end="url(#pak)"/><line x1="34.0" y1="255.8" x2="34.0" y2="14.0" class="ax" marker-end="url(#pak)"/><line x1="96.0" y1="255.8" x2="96.0" y2="259.8" class="ax"/><text x="96.0" y="271.8" class="m">1</text><line x1="158.0" y1="255.8" x2="158.0" y2="259.8" class="ax"/><text x="158.0" y="271.8" class="m">2</text><line x1="220.0" y1="255.8" x2="220.0" y2="259.8" class="ax"/><text x="220.0" y="271.8" class="m">3</text><line x1="282.0" y1="255.8" x2="282.0" y2="259.8" class="ax"/><text x="282.0" y="271.8" class="m">4</text><line x1="30.0" y1="193.8" x2="34.0" y2="193.8" class="ax"/><text x="27.0" y="197.8" class="e">1</text><line x1="30.0" y1="131.8" x2="34.0" y2="131.8" class="ax"/><text x="27.0" y="135.8" class="e">2</text><line x1="30.0" y1="69.8" x2="34.0" y2="69.8" class="ax"/><text x="27.0" y="73.8" class="e">3</text><text x="323.2" y="270.8">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="40.0" y="20.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><text x="263.2" y="173.4">metal (x<tspan baseline-shift="sub" font-size="9.5">3</tspan> = 0)</text><text x="145.4" y="22.0">wood (x<tspan baseline-shift="sub" font-size="9.5">4</tspan> = 0)</text><line x1="41.0" y1="255.8" x2="212.0" y2="255.8" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#par)"/><line x1="217.8" y1="249.2" x2="185.3" y2="151.8" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#par)"/><line x1="40.0" y1="248.8" x2="40.0" y2="77.8" style="stroke:#777;stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#pak)"/><line x1="40.3" y1="78.9" x2="175.6" y2="146.6" style="stroke:#777;stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#pak)"/><circle cx="34.0" cy="255.8" r="3.5" class="pt"/><text x="28.0" y="271.8" class="e">ζ = 0</text><circle cx="220.0" cy="255.8" r="3.5" class="pt"/><text x="228.0" y="249.8">ζ = 6</text><circle cx="182.8" cy="144.2" r="4.5" class="cp"/><text x="191.8" y="138.2" class="r">ζ = 6.6</text><circle cx="34.0" cy="69.8" r="3.5" class="pt"/><text x="42.0" y="61.8">ζ = 3</text><text x="127.0" y="246.8" class="m r">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> enters</text><text x="194.4" y="200.0" class="e r">x<tspan baseline-shift="sub" font-size="9.5">2</tspan> enters</text></svg></div>
+<p class="cap" id="cap-path"><b>Figure 1.</b> The four corners of the tables and chairs problem and their objective values. The simplex method of this page follows the solid path: from \((0, 0)\) it raises \(x_1\) until the wood runs out, then raises \(x_2\) along the wood constraint. The dashed path, through <span class="nw">\((0, 3)\),</span> is the one it follows if \(x_2\) is chosen first.</p>
+<p>Checking every corner does not scale: a standard form problem can have up to \(\binom{n}{m}\) basic feasible solutions (<a href="/teaching/ie521/geometry/index.html#cor-finite">Corollary 1</a> of the previous topic), already about \(10^{29}\) for \(n = 100\) and <span class="nw">\(m = 50\).</span> The simplex method visits only a few of them, by answering four questions:</p>
+<ol>
+<li>At a corner, how do we know whether it is optimal? (Section 4)</li>
+<li>If it is not, how do we move to a better adjacent corner, or show that the optimal value is \(+\infty\)? (Section 5)</li>
+<li>How should the computations be organized? (Sections 2, 7, and 8)</li>
+<li>Does the method stop? (Section 9, and degeneracy in <a href="/teaching/ie521/simplex-2/index.html">Simplex II</a>)</li>
+</ol>
+<p>A fifth question, how to find a first corner, is the subject of Phase I in <a href="/teaching/ie521/simplex-2/index.html">Simplex II</a>. On this page, the starting corner is given; for a problem in canonical form with <span class="nw">\(b \ge 0\),</span> the slack variables provide one.</p>
+<h2 id="dictionaries">2. Dictionaries and tableaux</h2>
+<p>Solve each equation of <a href="#ex-tc">Example 1</a> for its slack variable, and give the objective a name. The result is a <b>dictionary</b>:</p>
+\[
+\begin{aligned} \zeta &= 2x_1 + x_2 \\ x_3 &= 6 - x_1 - 2x_2 \\ x_4 &= 9 - 3x_1 - x_2. \end{aligned} \tag{1}
+\]
+<p>The variables on the left, \(x_3\) and <span class="nw">\(x_4\),</span> are the <b>basic</b> variables; those on the right, \(x_1\) and <span class="nw">\(x_2\),</span> are the <b>nonbasic</b> variables. Every choice of values for the nonbasic variables determines the basic ones, and the solutions of \(Ax = b\) are exactly the vectors obtained this way. Setting the nonbasic variables to zero gives the basic feasible solution \(x = (0, 0, 6, 9)\) with <span class="nw">\(\zeta = 0\),</span> the corner <span class="nw">\((0, 0)\).</span></p>
+<p>The same information fits in a <b>tableau</b>. Its top row holds \(c^\mathsf{T}\) and, in the right corner, <span class="nw">\(0\);</span> below it sit \(A\) and <span class="nw">\(b\):</span></p>
+<div class="sbs">
+<div class="sbi"><table class="tab">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>2</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>1</td><td>2</td><td>1</td><td>0</td><td class="r">6</td></tr>
+<tr><td class="b">\(x_4\)</td><td>3</td><td>1</td><td>0</td><td>1</td><td class="r">9</td></tr>
+</table></div>
+<div class="sbi"><p>Row 0: \(\ c^\mathsf{T} \mid -c^\mathsf{T} x\)</p><p>Rows 1 to <span class="nw">\(m\):</span> \(\ A \mid b\)</p></div>
+</div>
+<p>The two forms carry the same information. The basic variables are those whose tableau columns form an identity matrix, here \(x_3\) and <span class="nw">\(x_4\),</span> and the right-hand side column lists their values. The top-right corner holds the <i>negative</i> of the objective value; this sign convention makes the update of row 0 the same arithmetic as the update of every other row. The rows of the tableau are the rows of the dictionary with the nonbasic terms moved to the left: <span class="nw">\(x_3 + x_1 + 2x_2 = 6\).</span> The objective row reads <span class="nw">\(\zeta - 2x_1 - x_2 = 0\),</span> that is, <span class="nw">\(2x_1 + x_2 + (-\zeta) = 0\).</span> Vanderbei&rsquo;s text uses dictionaries, which are better for explaining; the slides and this page mostly use tableaux, which are better for computing.</p>
+<p><b>Improving the solution.</b> In the objective row of (1), both nonbasic variables have positive coefficients, so raising either one increases <span class="nw">\(\zeta\).</span> Raise \(x_1\) (each table brings 2) and keep <span class="nw">\(x_2 = 0\).</span> The dictionary shows what happens to the basic variables:</p>
+\[ x_3 = 6 - x_1 \ge 0 \quad \text{and} \quad x_4 = 9 - 3x_1 \ge 0 \qquad \Longrightarrow \qquad x_1 \le \min\{6, 3\} = 3. \]
+<p>At \(x_1 = 3\) the wood runs out: \(x_4\) drops to zero. The new solution is \(x = (3, 0, 3, 0)\) with <span class="nw">\(\zeta = 6\).</span> To continue, we rewrite the dictionary so that the new nonbasic variables, \(x_2\) and <span class="nw">\(x_4\),</span> are on the right. Solve the \(x_4\) equation for <span class="nw">\(x_1\),</span> giving <span class="nw">\(x_1 = 3 - \tfrac{1}{3} x_2 - \tfrac{1}{3} x_4\),</span> and substitute it into the other two equations:</p>
+<div class="sbs">
+<div class="sbi">\[ \begin{aligned} \zeta &= 6 + \tfrac{1}{3}x_2 - \tfrac{2}{3}x_4 \\ x_3 &= 3 - \tfrac{5}{3}x_2 + \tfrac{1}{3}x_4 \\ x_1 &= 3 - \tfrac{1}{3}x_2 - \tfrac{1}{3}x_4 \end{aligned} \]</div>
+<div class="sbi"><table class="tab">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td class="r">&minus;6</td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td>\(\tfrac{5}{3}\)</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td class="r">3</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td class="r">3</td></tr>
+</table></div>
+</div>
+<p>In the tableau, the same change is a <b>pivot</b> on the entry \(3\) in column \(x_1\) and row <span class="nw">\(x_4\):</span> divide that row by <span class="nw">\(3\),</span> then subtract multiples of it from the other rows, row 0 included, so that column \(x_1\) becomes a unit column. (Row 0 changes by \(-\tfrac{2}{3}\) times the original row <span class="nw">\(x_4\);</span> the row <span class="nw">\(x_3\),</span> by \(-\tfrac{1}{3}\) times it.) The basic variables are now \(x_3\) and <span class="nw">\(x_1\),</span> and the row of \(x_4\) is relabeled <span class="nw">\(x_1\).</span></p>
+<p><b>What happened geometrically.</b> We moved from the corner \((0, 0)\) to the corner \((3, 0)\) along an edge of the feasible region: one nonbasic variable, <span class="nw">\(x_1\),</span> entered the basis, and one basic variable, <span class="nw">\(x_4\),</span> left it. The two bases differ in one variable, so the two basic feasible solutions are <a href="/teaching/ie521/geometry/index.html#def-adjacent">adjacent</a>. Repeating this move gives an algorithm that travels from corner to corner. The new objective row, <span class="nw">\(\zeta = 6 + \tfrac{1}{3} x_2 - \tfrac{2}{3} x_4\),</span> says that raising \(x_2\) would still help; Section 6 finishes the example.</p>
+<p id="conventions">Books and courses write the objective row in different ways, so their rules look different although they are the same method. Table 1 compares them.</p>
+<div class="tw"><table class="cp">
+<caption><b>Table 1.</b> Conventions for the objective row.</caption>
+<tr><th></th><th>IE 521 (slides, this page)</th><th>IE 425 (Hillier and Lieberman)</th><th>Bertsimas and Tsitsiklis</th><th>Vanderbei</th></tr>
+<tr><td>Objective</td><td>maximize</td><td>maximize</td><td>minimize</td><td>maximize</td></tr>
+<tr><td>Objective row</td><td>\(\bar{c}^\mathsf{T} \mid -\zeta\)</td><td><span class="nw">\(Z - \sum_j c_j x_j = 0\):</span> entries <span class="nw">\(-\bar{c}_j\),</span> right side \(Z\)</td><td>\(-c^\mathsf{T} x \mid \bar{c}^\mathsf{T}\) (right-hand side column first)</td><td>dictionary, \(\zeta = \bar{\zeta} + \sum_{j} \bar{c}_j x_j\)</td></tr>
+<tr><td>Entering variable</td><td>\(\bar{c}_j &gt; 0\)</td><td>most negative entry in row 0</td><td>\(\bar{c}_j &lt; 0\)</td><td>positive coefficient in the \(\zeta\) row</td></tr>
+<tr><td>Optimal when</td><td>\(\bar{c} \le 0\)</td><td>all row 0 entries \(\ge 0\)</td><td>\(\bar{c} \ge 0\)</td><td>all \(\zeta\)-row coefficients \(\le 0\)</td></tr>
+</table></div>
+<h2 id="parts">3. Basic and nonbasic parts</h2>
+<p>To reason about any LP, not just the example, split the problem into basic and nonbasic parts. Let \(x\) be a basic feasible solution with basic variables \(x_{B(1)}, \dots, x_{B(m)}\) (<a href="/teaching/ie521/geometry/index.html#def-basis">Definition 13</a> of the previous topic), and write</p>
+<ul>
+<li>\(\mathcal{B} = \{B(1), \dots, B(m)\}\) for the set of basic indices and \(\mathcal{N}\) for the set of the \(n - m\) nonbasic indices;</li>
+<li>\(B = [A_{B(1)} \ \cdots \ A_{B(m)}]\) for the \(m \times m\) basis matrix, and \(N\) for the \(m \times (n - m)\) matrix of nonbasic columns;</li>
+<li>\(x_B\) and \(c_B\) for the vectors of basic variables and their costs, listed in the order <span class="nw">\(B(1), \dots, B(m)\);</span> \(x_N\) and \(c_N\) for the nonbasic ones.</li>
+</ul>
+<p>The columns of \(B\) are linearly independent, so \(B\) is invertible. After reordering the variables, <span class="nw">\(A = [B \ \ N]\),</span> and</p>
+\[ Ax = B x_B + N x_N = b, \qquad \zeta = c^\mathsf{T} x = c_B^\mathsf{T} x_B + c_N^\mathsf{T} x_N. \]
+<p>Solving the first equation for \(x_B\) and substituting it into the second gives the dictionary in matrix form:</p>
+\[
+x_B = B^{-1} b - B^{-1} N x_N, \qquad
+\zeta = c_B^\mathsf{T} B^{-1} b + \bigl(c_N^\mathsf{T} - c_B^\mathsf{T} B^{-1} N\bigr) x_N. \tag{2}
+\]
+<p>Every solution of \(Ax = b\) satisfies (2), whatever the values of <span class="nw">\(x_N\).</span> At the basic solution, <span class="nw">\(x_N = 0\),</span> so \(x_B = B^{-1} b\) and <span class="nw">\(\zeta = c_B^\mathsf{T} B^{-1} b\).</span> The entries of \(B^{-1} N\) are the coefficients of the dictionary with their signs changed, and the entries of \(c_N^\mathsf{T} - c_B^\mathsf{T} B^{-1} N\) are the coefficients of its objective row.</p>
+<div class="blk ex" id="ex-parts">
+<p><span class="bl">Example 2 (The two bases of the example).</span> In <a href="#ex-tc">Example 1</a>, the starting basis has \(\mathcal{B} = \{3, 4\}\) and <span class="nw">\(\mathcal{N} = \{1, 2\}\),</span> so</p>
+\[ B = [A_3 \ \ A_4] = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, \quad N = [A_1 \ \ A_2] = \begin{bmatrix} 1 & 2 \\ 3 & 1 \end{bmatrix}, \quad c_B = \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \quad c_N = \begin{bmatrix} 2 \\ 1 \end{bmatrix}. \]
+<p>With \(B = I\) and <span class="nw">\(c_B = 0\),</span> formula (2) is the dictionary (1). After the first move, the basic variables are \(x_3\) and <span class="nw">\(x_1\),</span> in that order: \(x_1\) took the place of <span class="nw">\(x_4\).</span> Then</p>
+\[ B = [A_3 \ \ A_1] = \begin{bmatrix} 1 & 1 \\ 0 & 3 \end{bmatrix}, \quad B^{-1} = \begin{bmatrix} 1 & -\tfrac{1}{3} \\ 0 & \tfrac{1}{3} \end{bmatrix}, \quad x_B = B^{-1} b = \begin{bmatrix} 3 \\ 3 \end{bmatrix}, \quad c_B = \begin{bmatrix} 0 \\ 2 \end{bmatrix}, \]
+<p>and <span class="nw">\(\zeta = c_B^\mathsf{T} x_B = 6\),</span> as found in Section 2.</p>
+</div>
+<div class="rem">
+<p><span class="bl">Remark.</span> The order of the basic variables is a choice, but <span class="nw">\(B\),</span> <span class="nw">\(c_B\),</span> and \(x_B\) must all use the same one. This page follows Bertsimas and Tsitsiklis: when \(x_j\) replaces <span class="nw">\(x_k\),</span> it takes \(x_k\)&rsquo;s position, so the tableau rows keep their places. The slides list the basic indices in increasing order instead, \(\mathcal{B} = \{1, 3\}\) with \(B = [A_1 \ \ A_3]\) and <span class="nw">\(c_B = (2, 0)\).</span> The rows of \(B^{-1}\) then appear in a different order, <span class="nw">\(B^{-1} = \bigl[\begin{smallmatrix} 0 & 1/3 \\ 1 & -1/3 \end{smallmatrix}\bigr]\),</span> and so do the entries of <span class="nw">\(x_B\),</span> but every number that does not depend on the order, such as \(\zeta\) and the reduced costs, comes out the same.</p>
+</div>
+<h2 id="optimality">4. Reduced costs and optimality</h2>
+<p>The objective row of (2) tells how \(\zeta\) changes when nonbasic variables are raised from zero. Its coefficients get a name.</p>
+<div class="blk def" id="def-rc">
+<p><span class="bl">Definition 1 (Reduced cost).</span> Let \(x\) be a basic solution with basis matrix <span class="nw">\(B\),</span> and let \(c_B\) be the vector of costs of the basic variables. For each <span class="nw">\(j = 1, \dots, n\),</span> the <b>reduced cost</b> of the variable \(x_j\) is</p>
+\[ \bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j. \]
+<p>In vector form, <span class="nw">\(\bar{c}^\mathsf{T} = c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A\).</span></p>
+</div>
+<p>The slides write the same number as <span class="nw">\(\bar{c}_j = c_j - (B^{-1} A_j)^\mathsf{T} c_B\),</span> and <span class="nw">\(\bar{c} = c - (B^{-1} A)^\mathsf{T} c_B\).</span> The name says what \(\bar{c}_j\) is: the cost \(c_j\) of one unit of <span class="nw">\(x_j\),</span> reduced by what must be given up to make room for it. Raising \(x_j\) by one unit while the other nonbasic variables stay at zero forces the basic variables to change by <span class="nw">\(-B^{-1} A_j\),</span> which changes the objective by <span class="nw">\(-c_B^\mathsf{T} B^{-1} A_j\).</span></p>
+<div class="blk prop" id="prop-rcbasic">
+<p><span class="bl">Proposition 1 (Reduced costs of basic variables).</span> For every basic index, <span class="nw">\(\bar{c}_{B(i)} = 0\).</span> Consequently, for every solution of <span class="nw">\(Ax = b\),</span></p>
+\[ \zeta = \bar{\zeta} + \sum_{j \in \mathcal{N}} \bar{c}_j x_j, \qquad \text{where } \bar{\zeta} = c_B^\mathsf{T} B^{-1} b. \]
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Since <span class="nw">\(B e_i = A_{B(i)}\),</span> we have <span class="nw">\(B^{-1} A_{B(i)} = e_i\),</span> the \(i\)th unit vector, and so <span class="nw">\(\bar{c}_{B(i)} = c_{B(i)} - c_B^\mathsf{T} e_i = c_{B(i)} - c_{B(i)} = 0\).</span> The formula for \(\zeta\) is the second equation of (2), since the vector \(c_N^\mathsf{T} - c_B^\mathsf{T} B^{-1} N\) has entries <span class="nw">\(\bar{c}_j\),</span> <span class="nw">\(j \in \mathcal{N}\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk ex" id="ex-rc">
+<p><span class="bl">Example 3 (Reduced costs in the example).</span> For the starting basis of <a href="#ex-tc">Example 1</a>, <span class="nw">\(c_B = 0\),</span> so <span class="nw">\(\bar{c} = c = (2, 1, 0, 0)\):</span> row 0 of the first tableau. For the basis \(x_3, x_1\) of <a href="#ex-parts">Example 2</a>,</p>
+\[ \bar{c}_2 = c_2 - c_B^\mathsf{T} B^{-1} A_2 = 1 - \begin{bmatrix} 0 & 2 \end{bmatrix} \begin{bmatrix} 1 & -\tfrac{1}{3} \\ 0 & \tfrac{1}{3} \end{bmatrix} \begin{bmatrix} 2 \\ 1 \end{bmatrix} = 1 - \begin{bmatrix} 0 & 2 \end{bmatrix} \begin{bmatrix} \tfrac{5}{3} \\ \tfrac{1}{3} \end{bmatrix} = \tfrac{1}{3}, \]
+<p>and in the same way <span class="nw">\(\bar{c}_4 = 0 - [0 \ \ 2] \, (-\tfrac{1}{3}, \tfrac{1}{3}) = -\tfrac{2}{3}\).</span> These are the coefficients of the second dictionary in Section 2.</p>
+</div>
+<p>Geometrically, raising one nonbasic variable \(x_j\) moves \(x\) along an edge direction of <span class="nw">\(P\).</span></p>
+<div class="blk prop" id="prop-dir">
+<p><span class="bl">Proposition 2 (Basic directions).</span> Let \(x\) be a basic feasible solution with basis matrix <span class="nw">\(B\),</span> and let <span class="nw">\(j \in \mathcal{N}\).</span> Define the <b>\(j\)th basic direction</b> \(d \in \mathbb{R}^n\) by <span class="nw">\(d_j = 1\),</span> \(d_i = 0\) for the other nonbasic indices <span class="nw">\(i\),</span> and <span class="nw">\(d_B = -B^{-1} A_j\).</span> Then:</p>
+<ol type="a">
+<li><span class="nw">\(Ad = 0\),</span> so \(A(x + \theta d) = b\) for every <span class="nw">\(\theta\);</span></li>
+<li><span class="nw">\(c^\mathsf{T} d = \bar{c}_j\),</span> so <span class="nw">\(c^\mathsf{T}(x + \theta d) = c^\mathsf{T} x + \theta \bar{c}_j\);</span></li>
+<li>if \(x\) is nondegenerate, then \(x + \theta d \in P\) for all sufficiently small <span class="nw">\(\theta &gt; 0\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) \(Ad = \sum_{i=1}^{m} A_{B(i)} d_{B(i)} + A_j\) <span class="nw">\(= B d_B + A_j = -A_j + A_j = 0\).</span></p>
+<p>(b) <span class="nw">\(c^\mathsf{T} d = c_B^\mathsf{T} d_B + c_j = c_j - c_B^\mathsf{T} B^{-1} A_j = \bar{c}_j\).</span></p>
+<p>(c) The nonbasic components of \(x + \theta d\) are \(0\) or <span class="nw">\(\theta\),</span> so they are nonnegative for <span class="nw">\(\theta \ge 0\).</span> If \(x\) is nondegenerate, then <span class="nw">\(x_B &gt; 0\),</span> and \(x_B + \theta d_B \ge 0\) as long as \(\theta \le x_{B(i)} / (-d_{B(i)})\) for every \(i\) with <span class="nw">\(d_{B(i)} &lt; 0\).</span> This bound is positive (or there is none). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>So \(\bar{c}_j\) is the rate at which \(\zeta\) changes along the \(j\)th basic direction. If some \(\bar{c}_j &gt; 0\) at a nondegenerate basic feasible solution, moving along \(d\) improves the objective. If no reduced cost is positive, no basic direction improves it, and the next theorem shows that then <i>no</i> direction does.</p>
+<div class="blk prop" id="thm-opt">
+<p><span class="bl">Theorem 1 (Optimality conditions).</span> Consider a basic feasible solution \(x\) of an LP in standard form, with basis matrix <span class="nw">\(B\),</span> and let \(\bar{c}\) be the corresponding vector of reduced costs.</p>
+<ol type="a">
+<li>If <span class="nw">\(\bar{c} \le 0\),</span> then \(x\) is optimal.</li>
+<li>If \(x\) is optimal and nondegenerate, then <span class="nw">\(\bar{c} \le 0\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) Assume <span class="nw">\(\bar{c} \le 0\),</span> let \(y \in P\) be any feasible solution, and let <span class="nw">\(d = y - x\).</span> Since <span class="nw">\(Ax = Ay = b\),</span> we have <span class="nw">\(Ad = 0\),</span> that is, <span class="nw">\(B d_B + \sum_{j \in \mathcal{N}} A_j d_j = 0\),</span> and therefore <span class="nw">\(d_B = -\sum_{j \in \mathcal{N}} B^{-1} A_j d_j\).</span> Then</p>
+\[ c^\mathsf{T} d = c_B^\mathsf{T} d_B + \sum_{j \in \mathcal{N}} c_j d_j = \sum_{j \in \mathcal{N}} \bigl(c_j - c_B^\mathsf{T} B^{-1} A_j\bigr) d_j = \sum_{j \in \mathcal{N}} \bar{c}_j d_j. \]
+<p>For <span class="nw">\(j \in \mathcal{N}\),</span> we have \(x_j = 0\) and <span class="nw">\(y_j \ge 0\),</span> so <span class="nw">\(d_j \ge 0\);</span> together with <span class="nw">\(\bar{c}_j \le 0\),</span> each term is <span class="nw">\(\le 0\).</span> Hence \(c^\mathsf{T} y - c^\mathsf{T} x = c^\mathsf{T} d \le 0\) for every feasible <span class="nw">\(y\),</span> and \(x\) is optimal.</p>
+<p>(b) Suppose that \(x\) is nondegenerate and that \(\bar{c}_j &gt; 0\) for some <span class="nw">\(j\).</span> By <a href="#prop-rcbasic">Proposition 1</a>, \(j\) is nonbasic. By <a href="#prop-dir">Proposition 2</a>, the point <span class="nw">\(x + \theta d\),</span> with \(d\) the \(j\)th basic direction, is feasible for some small <span class="nw">\(\theta &gt; 0\),</span> and its objective value \(c^\mathsf{T} x + \theta \bar{c}_j\) exceeds <span class="nw">\(c^\mathsf{T} x\).</span> So \(x\) is not optimal. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk def" id="def-optbasis">
+<p><span class="bl">Definition 2 (Optimal basis).</span> A basis matrix \(B\) of a standard form LP is <b>optimal</b> if</p>
+<ol type="a">
+<li><span class="nw">\(B^{-1} b \ge 0\),</span> and</li>
+<li><span class="nw">\(\bar{c}^\mathsf{T} = c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A \le 0\).</span></li>
+</ol>
+</div>
+<p>Condition (a) says that the basic solution is feasible, and (b), by <a href="#thm-opt">Theorem 1</a>(a), that it is optimal. The converse needs care: at a degenerate basic feasible solution, an optimal point can have a basis that fails the test.</p>
+<div class="blk ex" id="ex-degtest">
+<p><span class="bl">Example 4 (An optimal point whose basis fails the test).</span> Maximize \(x_1\) subject to \(x_1 + x_2 = 0\) and <span class="nw">\(x_1, x_2 \ge 0\).</span> The only feasible point is <span class="nw">\(x = (0, 0)\),</span> so it is optimal, and it is degenerate (<span class="nw">\(m = 1\),</span> and both components are zero). It has two bases.</p>
+<ul>
+<li>Basis <span class="nw">\(\{x_2\}\):</span> <span class="nw">\(B = [1]\),</span> <span class="nw">\(c_B = (0)\),</span> and <span class="nw">\(\bar{c}_1 = 1 - 0 = 1 &gt; 0\).</span> The test fails, although \(x\) is optimal.</li>
+<li>Basis <span class="nw">\(\{x_1\}\):</span> <span class="nw">\(B = [1]\),</span> <span class="nw">\(c_B = (1)\),</span> and <span class="nw">\(\bar{c}_2 = 0 - 1 \cdot 1 = -1 \le 0\).</span> This basis is optimal.</li>
+</ul>
+<p>From the basis <span class="nw">\(\{x_2\}\),</span> the simplex method would bring \(x_1\) into the basis with a step of length zero (Section 5) and then stop. <a href="/teaching/ie521/simplex-2/index.html#cor-optbasis">Simplex II</a> shows that an LP with a finite optimal value always has an optimal basis.</p>
+</div>
+<h2 id="moving">5. Moving to a better basic feasible solution</h2>
+<p>Suppose that \(\bar{c}_j &gt; 0\) for some <span class="nw">\(j \in \mathcal{N}\);</span> the variable \(x_j\) will <b>enter</b> the basis. Raise it to <span class="nw">\(x_j = t \ge 0\),</span> keeping the other nonbasic variables at zero. By (2), with the slides&rsquo; notation</p>
+\[ \Delta x_B = B^{-1} A_j, \]
+<p>the basic variables and the objective become</p>
+\[ x_B(t) = x_B - t\, \Delta x_B, \qquad \zeta(t) = \zeta + t\, \bar{c}_j. \]
+<p>This is the move \(x + t d\) along the \(j\)th basic direction, since <span class="nw">\(d_B = -\Delta x_B\).</span> For <span class="nw">\(i \in \mathcal{B}\),</span> write \(\Delta x_i\) for the entry of \(\Delta x_B\) that belongs to <span class="nw">\(x_i\).</span> The objective improves as \(t\) grows, so we want \(t\) as large as feasibility allows. A basic variable with \(\Delta x_i \le 0\) does not decrease, and never limits <span class="nw">\(t\).</span> A basic variable with \(\Delta x_i &gt; 0\) stays nonnegative as long as <span class="nw">\(x_i - t\, \Delta x_i \ge 0\),</span> that is, <span class="nw">\(t \le x_i / \Delta x_i\).</span></p>
+<div class="blk prop" id="prop-unb">
+<p><span class="bl">Proposition 3 (Unboundedness).</span> If \(\bar{c}_j &gt; 0\) and <span class="nw">\(\Delta x_B = B^{-1} A_j \le 0\),</span> then \(x + t d \in P\) for every <span class="nw">\(t \ge 0\),</span> and <span class="nw">\(\zeta(t) = \zeta + t \bar{c}_j \to +\infty\).</span> The LP is unbounded: its optimal value is <span class="nw">\(+\infty\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> By <a href="#prop-dir">Proposition 2</a>(a), <span class="nw">\(A(x + td) = b\).</span> The nonbasic components of \(x + td\) are \(0\) or <span class="nw">\(t\),</span> and the basic ones are <span class="nw">\(x_B - t \Delta x_B \ge x_B \ge 0\).</span> So \(x + td\) is feasible for all <span class="nw">\(t \ge 0\),</span> and its objective value grows without bound because <span class="nw">\(\bar{c}_j &gt; 0\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Otherwise, some \(\Delta x_i\) is positive, and the largest feasible step is given by the <b>minimum ratio test</b>:</p>
+\[ t^* = \min_{i \in \mathcal{B} :\ \Delta x_i &gt; 0} \ \frac{x_i}{\Delta x_i}, \qquad k = \operatorname*{arg\,min}_{i \in \mathcal{B} :\ \Delta x_i &gt; 0} \ \frac{x_i}{\Delta x_i}. \]
+<p>At <span class="nw">\(t = t^*\),</span> the basic variable \(x_k\) reaches zero, and it <b>leaves</b> the basis (if several variables reach zero together, any one of them can leave). Let \(\ell\) be its position in the basis, so that <span class="nw">\(B(\ell) = k\).</span> In the example, at the start, \(x_1\) enters with <span class="nw">\(\Delta x_B = (1, 3)\),</span> the ratios are \(6/1\) for \(x_3\) and \(9/3\) for <span class="nw">\(x_4\),</span> so \(t^* = 3\) and \(x_4\) leaves.</p>
+<div class="blk prop" id="thm-newbfs">
+<p><span class="bl">Theorem 2 (A new basic feasible solution).</span> Let \(x\) be a basic feasible solution with basis matrix <span class="nw">\(B\),</span> let \(j \in \mathcal{N}\) with \(\bar{c}_j &gt; 0\) enter the basis, and let \(k = B(\ell)\) leave it, chosen by the minimum ratio test. Let \(\bar{B}\) be the matrix obtained from \(B\) by replacing its column \(A_{B(\ell)}\) by <span class="nw">\(A_j\),</span> and let \(d\) be the \(j\)th basic direction (<span class="nw">\(d_j = 1\),</span> <span class="nw">\(d_B = -B^{-1} A_j\),</span> other entries zero). Then:</p>
+<ol type="a">
+<li>the columns <span class="nw">\(A_{B(i)}\),</span> <span class="nw">\(i \ne \ell\),</span> and \(A_j\) are linearly independent, so \(\bar{B}\) is a basis matrix;</li>
+<li>the vector \(\bar{x} = x + t^* d\) is a basic feasible solution with basis matrix <span class="nw">\(\bar{B}\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) Suppose the columns of \(\bar{B}\) were linearly dependent: \(\bar{B} \lambda = 0\) for some <span class="nw">\(\lambda \ne 0\).</span> Multiplying by \(B^{-1}\) gives <span class="nw">\(B^{-1} \bar{B} \lambda = 0\),</span> so the columns of \(B^{-1} \bar{B}\) would be dependent too. But these columns are \(B^{-1} A_{B(i)} = e_i\) for <span class="nw">\(i \ne \ell\),</span> and \(B^{-1} A_j = \Delta x_B\) in position <span class="nw">\(\ell\).</span> The \(\ell\)th entry of \(\Delta x_B\) is <span class="nw">\(\Delta x_k &gt; 0\),</span> while the vectors <span class="nw">\(e_i\),</span> <span class="nw">\(i \ne \ell\),</span> all have \(\ell\)th entry zero. So \(\Delta x_B\) is not a combination of them, and the \(m\) columns are linearly independent, a contradiction.</p>
+<p>(b) By <a href="#prop-dir">Proposition 2</a>(a), <span class="nw">\(A\bar{x} = b\).</span> The ratio test chose \(t^*\) so that <span class="nw">\(x_B - t^* \Delta x_B \ge 0\);</span> the other components of \(\bar{x}\) are \(\bar{x}_j = t^* \ge 0\) and zeros, so <span class="nw">\(\bar{x} \ge 0\).</span> The nonbasic variables other than \(x_j\) are still zero, and \(\bar{x}_k = x_k - t^* \Delta x_k = 0\) by the choice of <span class="nw">\(k\).</span> So every variable outside the new basis \(\{B(i) : i \ne \ell\} \cup \{j\}\) is zero. By (a) and <a href="/teaching/ie521/geometry/index.html#thm-std">Theorem 7</a> of the previous topic, \(\bar{x}\) is the basic solution of the basis <span class="nw">\(\bar{B}\),</span> and it is feasible. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>The objective value of the new solution is <span class="nw">\(c^\mathsf{T} \bar{x} = \zeta + t^* \bar{c}_j \ge \zeta\).</span> It is strictly larger when <span class="nw">\(t^* &gt; 0\),</span> which is guaranteed if \(x\) is nondegenerate, since then every \(x_i\) in the ratio test is positive. If \(x\) is degenerate, a basic variable \(x_i = 0\) with \(\Delta x_i &gt; 0\) gives <span class="nw">\(t^* = 0\):</span> the basis changes but the point does not. Such a <b>degenerate pivot</b> is the subject of <a href="/teaching/ie521/simplex-2/index.html#degeneracy">Simplex II</a>. The old and new bases differ in one column, so when \(t^* &gt; 0\) the method moves along an edge to an adjacent corner, as in the picture.</p>
+<div class="tmpl algo">
+<p><b>An iteration of the simplex method (Phase II)</b></p>
+<ol>
+<li>Start from a basis \(B(1), \dots, B(m)\) whose basic solution is feasible: <span class="nw">\(x_B = B^{-1} b \ge 0\).</span></li>
+<li><i>Optimality test.</i> Compute the reduced costs <span class="nw">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j\),</span> <span class="nw">\(j \in \mathcal{N}\).</span> If <span class="nw">\(\bar{c} \le 0\),</span> stop: the basis is optimal (<a href="#thm-opt">Theorem 1</a>). Otherwise, choose an entering index \(j\) with <span class="nw">\(\bar{c}_j &gt; 0\).</span></li>
+<li><i>Direction.</i> Compute <span class="nw">\(\Delta x_B = B^{-1} A_j\).</span> If <span class="nw">\(\Delta x_B \le 0\),</span> stop: the LP is unbounded (<a href="#prop-unb">Proposition 3</a>).</li>
+<li><i>Ratio test.</i> Compute <span class="nw">\(t^* = \min \{ x_i / \Delta x_i : i \in \mathcal{B},\ \Delta x_i &gt; 0 \}\),</span> and choose a leaving index \(k = B(\ell)\) that attains it.</li>
+<li><i>Pivot.</i> Set \(x_j = t^*\) and \(x_B \leftarrow x_B - t^* \Delta x_B\) (so \(x_k = 0\)), replace \(B(\ell)\) by <span class="nw">\(j\),</span> and return to step 2.</li>
+</ol>
+</div>
+<p>Step 2 may have several candidates. A <b>pivoting rule</b> decides which one enters. Common choices are the <i>largest coefficient</i> rule (Dantzig&rsquo;s original rule: the largest \(\bar{c}_j\)), used in the examples on this page; the <i>largest increase</i> rule (the largest <span class="nw">\(t^* \bar{c}_j\),</span> which needs a ratio test for every candidate); the <i>smallest subscript</i> rule (Bland&rsquo;s rule, which prevents cycling, in <a href="/teaching/ie521/simplex-2/index.html#bland">Simplex II</a>); and the <i>steepest edge</i> rule (the largest <span class="nw">\(\bar{c}_j / \|d\|\),</span> the best rate per unit of distance), which solvers favor in practice. Ties in step 4 can be broken arbitrarily for now.</p>
+<h2 id="example">6. The example, step by step</h2>
+<p>The interactive figure below runs the method of Section 5 on the tables and chairs problem with the largest coefficient rule. The buttons above the left panel switch between three views of the same computation: the <b>dictionary</b> (2), the <b>tableau</b>, and the <b>matrices</b> <span class="nw">\(B\),</span> <span class="nw">\(B^{-1}\),</span> <span class="nw">\(x_B\),</span> and <span class="nw">\(\bar{c}\),</span> computed as on the slides. Step through an iteration with the blue button, or click a step name to jump to it. In the picture, each arrow at the current corner is a basic direction, labeled with the rate \(\bar{c}_j\) at which \(\zeta\) changes along it; green arrows improve the objective. During the ratio test, the dashed ray marks the move <span class="nw">\(x + t d\),</span> and the dots mark where basic variables reach zero.</p>
+<style>
+.sxw { margin: 0.9em 0 0.3em 0; }
+.sxw-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.7em 0; }
+.sxw button.b, .sxw button.vb { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.sxw button.b:hover, .sxw button.vb:hover { background: #f0f4fa; }
+.sxw button.b:disabled { opacity: 0.45; cursor: default; background: #fff; }
+.sxw button.go { background: #224b8d; border-color: #224b8d; color: #fff; min-width: 13.5em; }
+.sxw button.go:hover { background: #1b3d73; }
+.sxw button.go:disabled { background: #224b8d; }
+.sxw button.vb[aria-pressed="true"] { background: #224b8d; border-color: #224b8d; color: #fff; }
+.sxw-grid { display: grid; gap: 12px 22px; justify-content: center; align-items: start;
+  grid-template-columns: 372px 270px; grid-template-areas: "view fig" "txt fig"; }
+@media (min-width: 1180px) { .sxw-grid { grid-template-columns: 372px minmax(0, 300px) 270px; grid-template-areas: "view txt fig"; } }
+@media (max-width: 760px) { .sxw-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "view" "fig" "txt"; } }
+.sxw-view { grid-area: view; min-width: 0; }
+.sxw-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 0 0.5em 0; }
+.sxw-vps { display: grid; overflow-x: auto; min-width: 0; }
+.sxw-vp { grid-area: 1 / 1; display: grid; justify-content: center; min-width: 0; visibility: hidden; }
+.sxw-vp.on { visibility: visible; }
+.sxw.ready .sxw-vp:not(.on) { display: none; }
+.sxw-vp > .sxw-t { grid-area: 1 / 1; visibility: hidden; }
+.sxw-vp.on > .sxw-t.on { visibility: visible; }
+.sxw-txt { grid-area: txt; display: grid; min-width: 0; font-size: 93%; }
+.sxw-fig { grid-area: fig; display: flex; justify-content: center; }
+.sxw-fig svg { display: block; overflow: visible; }
+.sxw-txt > .sxw-p { grid-area: 1 / 1; min-width: 0; }
+.sxw-txt > .sxw-p.sz { visibility: hidden; }
+.sxw.ready .sxw-txt > .sxw-p.lv { display: none; }
+.sxw.ready .sxw-txt > .sxw-p.lv.on { display: block; }
+.sxw:not(.ready) .sxw-p.lv:not(.on), .sxw:not(.ready) .sxw-p.lv .sa { visibility: hidden; }
+.sxw:not(.ready) .sxw-p.lv .sa { display: inline; }
+.sxw-p p { margin: 0 0 0.25em 0; }
+.sxw-p p.hd, .sxw-p .st { padding: 1px 5px; border-radius: 3px; }
+.sxw-p .st { margin: 0.2em 0 0 0; }
+.sxw-p .sn { display: inline; font: inherit; font-weight: bold; color: #224b8d; background: none; border: none; padding: 0; cursor: pointer; text-align: left; }
+.sxw-p .sn:hover { text-decoration: underline; }
+.sxw-p .st:not(.on) .sn { color: #8494ad; font-weight: normal; }
+.sxw-p.lv .st:not(.on) .sn::after { content: " \25B8"; }
+.sxw-p .st.on .sn::after, .sxw-p.sz .sn::after { content: "."; }
+.sxw-p .sa { display: none; }
+.sxw-p .st.on .sa, .sxw-p.sz .sa { display: inline; }
+.sxw-p p.hd.cur, .sxw-p .st.cur { background: #fff7e3; }
+/* tableau view */
+.sxw table.tab { margin: 0; table-layout: fixed; }
+.sxw table.tab th, .sxw table.tab td { height: 28px; padding-top: 0; padding-bottom: 0; }
+.sxw table.tab td.rt { color: transparent; white-space: nowrap; }
+.sxw table.tab td.ec, .sxw table.tab td.pv { background: none; font-weight: normal; }
+.sxw[data-k="h"] table.tab td.b, .sxw[data-k="h"] table.tab td.r { background: #fff3cd; }
+.sxw[data-k="t"] table.tab tr.z td.nb { background: #ececec; }
+.sxw[data-k="t"] table.tab tr.z td.nb.im { background: #d9eed9; font-weight: bold; }
+.sxw[data-k="s1"] table.tab td.ec, .sxw[data-k="s1"] table.tab td.pv, .sxw[data-k="s2"] table.tab td.ec, .sxw[data-k="s3"] table.tab td.ec { background: #eef3fa; }
+.sxw[data-k="s1"] table.tab tr.z td.ec { font-weight: bold; }
+.sxw[data-k="s2"] table.tab td.pv, .sxw[data-k="s3"] table.tab td.pv { background: #f6d9cc; font-weight: bold; }
+.sxw[data-k="s2"] table.tab td.rt, .sxw[data-k="s3"] table.tab td.rt { color: #555; }
+.sxw[data-k="s2"] table.tab tr.lr td.b, .sxw[data-k="s3"] table.tab tr.lr td.b { background: #f6d9cc; font-weight: bold; }
+.sxw[data-k="s3"] table.tab tr.lr td { background: #fbf1ec; }
+/* dictionary view */
+.sxw table.dic { border: none; border-collapse: collapse; margin: 0; }
+.sxw table.dic td { border: none; padding: 0 4px; height: 30px; text-align: left; white-space: nowrap; }
+.sxw table.dic td.eq { padding: 0 1px; }
+.sxw table.dic tr.z td { border-bottom: 1px solid #ccc; }
+.sxw table.dic td.dr { color: transparent; padding-left: 14px; }
+.sxw[data-k="h"] table.dic td.lhs, .sxw[data-k="h"] table.dic td.cst { background: #fff3cd; }
+.sxw[data-k="t"] table.dic tr.z td.tm { background: #ececec; }
+.sxw[data-k="t"] table.dic tr.z td.tm.im { background: #d9eed9; }
+.sxw[data-k="s1"] table.dic td.ec, .sxw[data-k="s2"] table.dic td.ec, .sxw[data-k="s3"] table.dic td.ec { background: #eef3fa; }
+.sxw[data-k="s2"] table.dic td.pv, .sxw[data-k="s3"] table.dic td.pv { background: #f6d9cc; }
+.sxw[data-k="s2"] table.dic td.dr, .sxw[data-k="s3"] table.dic td.dr { color: #555; }
+.sxw[data-k="s3"] table.dic tr.lr td { background: #fbf1ec; }
+.sxw[data-k="s3"] table.dic tr.lr td.pv { background: #f6d9cc; }
+/* matrices view */
+.sxw .mx { font-size: 94%; }
+.sxw .mx p { margin: 0.1em 0; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.sxw .mx p.fu { visibility: hidden; }
+.sxw .mx p.cur { background: #fff7e3; }
+/* figure */
+.sxw .plot line.bd { stroke: #9a9a9a; stroke-width: 1.2; }
+.sxw .plot line.bd.lh { stroke: #d9822b; stroke-width: 2.8; }
+.sxw .plot line.tr { stroke: #c8462b; stroke-width: 2.6; }
+.sxw .plot line.ed { stroke-width: 2.4; }
+.sxw .plot g.ed.imp line { stroke: #2f8a2f; }
+.sxw .plot g.ed.imp text { fill: #2f8a2f; font-weight: bold; }
+.sxw .plot g.ed.non line { stroke: #9a9a9a; stroke-dasharray: 5 3; }
+.sxw .plot g.ed.non text { fill: #777; }
+.sxw .plot g.ed.ch line { stroke: #224b8d; stroke-dasharray: none; stroke-width: 3; }
+.sxw .plot g.ed.ch text { fill: #224b8d; }
+.sxw .plot line.ray { stroke: #224b8d; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.sxw .plot text.bl { fill: #777; font-size: 11.5px; }
+.sxw .plot text.bl.lh { fill: #b8641a; font-weight: bold; }
+.sxw .plot text.zb { fill: #c8462b; font-weight: bold; font-size: 13px; }
+.sxw .plot text.zc { fill: #555; }
+.sxw .plot .off, .sxw .plot g.ed.nl text { display: none; }
+</style>
+<div class="sxw" id="sxw" data-k="h" data-it="0" data-s="0">
+<div class="sxw-bar"><button type="button" class="b" id="sxw-back">&#9664; Back</button><button type="button" class="b go" id="sxw-next">Optimality test &#9654;</button><button type="button" class="b" id="sxw-run">Run to the optimum</button><button type="button" class="b" id="sxw-reset">Reset</button></div>
+<div class="sxw-grid">
+<div class="sxw-view">
+<div class="sxw-tabs" role="group" aria-label="Choose a view"><button type="button" class="vb" data-v="dic" aria-pressed="false">Dictionary</button><button type="button" class="vb" data-v="tab" aria-pressed="true">Tableau</button><button type="button" class="vb" data-v="mat" aria-pressed="false">Matrices</button></div>
+<div class="sxw-vps">
+<div class="sxw-vp" data-v="dic">
+<div class="sxw-t on" data-it="0"><table class="dic"><tr class="z"><td class="lhs">\(\zeta\)</td><td class="eq">\(=\)</td><td class="cst">\(0\)</td><td class="tm im ec">\(+ 2x_1\)</td><td class="tm im">\(+ x_2\)</td><td class="dr"></td></tr>
+<tr><td class="lhs">\(x_3\)</td><td class="eq">\(=\)</td><td class="cst">\(6\)</td><td class="ec">\(- x_1\)</td><td>\(- 2x_2\)</td><td class="dr">\(x_1 \le 6\)</td></tr>
+<tr class="lr"><td class="lhs">\(x_4\)</td><td class="eq">\(=\)</td><td class="cst">\(9\)</td><td class="pv">\(- 3x_1\)</td><td>\(- x_2\)</td><td class="dr">\(x_1 \le 3\)</td></tr></table></div>
+<div class="sxw-t" data-it="1"><table class="dic"><tr class="z"><td class="lhs">\(\zeta\)</td><td class="eq">\(=\)</td><td class="cst">\(6\)</td><td class="tm im ec">\(+ \tfrac{1}{3}x_2\)</td><td class="tm">\(- \tfrac{2}{3}x_4\)</td><td class="dr"></td></tr>
+<tr class="lr"><td class="lhs">\(x_3\)</td><td class="eq">\(=\)</td><td class="cst">\(3\)</td><td class="pv">\(- \tfrac{5}{3}x_2\)</td><td>\(+ \tfrac{1}{3}x_4\)</td><td class="dr">\(x_2 \le \tfrac{9}{5}\)</td></tr>
+<tr><td class="lhs">\(x_1\)</td><td class="eq">\(=\)</td><td class="cst">\(3\)</td><td class="ec">\(- \tfrac{1}{3}x_2\)</td><td>\(- \tfrac{1}{3}x_4\)</td><td class="dr">\(x_2 \le 9\)</td></tr></table></div>
+<div class="sxw-t" data-it="2"><table class="dic"><tr class="z"><td class="lhs">\(\zeta\)</td><td class="eq">\(=\)</td><td class="cst">\(\tfrac{33}{5}\)</td><td class="tm">\(- \tfrac{1}{5}x_3\)</td><td class="tm">\(- \tfrac{3}{5}x_4\)</td><td class="dr"></td></tr>
+<tr><td class="lhs">\(x_2\)</td><td class="eq">\(=\)</td><td class="cst">\(\tfrac{9}{5}\)</td><td>\(- \tfrac{3}{5}x_3\)</td><td>\(+ \tfrac{1}{5}x_4\)</td><td class="dr"></td></tr>
+<tr><td class="lhs">\(x_1\)</td><td class="eq">\(=\)</td><td class="cst">\(\tfrac{12}{5}\)</td><td>\(+ \tfrac{1}{5}x_3\)</td><td>\(- \tfrac{2}{5}x_4\)</td><td class="dr"></td></tr></table></div>
+</div>
+<div class="sxw-vp on" data-v="tab">
+<div class="sxw-t on" data-it="0"><table class="tab" style="width:372px"><colgroup><col style="width:44px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:52px"><col style="width:92px"></colgroup>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec nb im">2</td><td class="nb im">1</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_3\)</td><td class="ec">1</td><td>2</td><td>1</td><td>0</td><td class="r">6</td><td class="rt">\(6/1 = 6\)</td></tr>
+<tr class="lr"><td class="b">\(x_4\)</td><td class="pv">3</td><td>1</td><td>0</td><td>1</td><td class="r">9</td><td class="rt">\(9/3 = 3\)</td></tr>
+</table></div>
+<div class="sxw-t" data-it="1"><table class="tab" style="width:372px"><colgroup><col style="width:44px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:52px"><col style="width:92px"></colgroup>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec nb im">\(\tfrac{1}{3}\)</td><td>0</td><td class="nb">\(-\tfrac{2}{3}\)</td><td class="r">&minus;6</td><td class="rt"></td></tr>
+<tr class="lr"><td class="b">\(x_3\)</td><td>0</td><td class="pv">\(\tfrac{5}{3}\)</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td class="r">3</td><td class="rt">\(3 / \tfrac{5}{3} = \tfrac{9}{5}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">\(\tfrac{1}{3}\)</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td class="r">3</td><td class="rt">\(3 / \tfrac{1}{3} = 9\)</td></tr>
+</table></div>
+<div class="sxw-t" data-it="2"><table class="tab" style="width:372px"><colgroup><col style="width:44px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:52px"><col style="width:92px"></colgroup>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="nb">\(-\tfrac{1}{5}\)</td><td class="nb">\(-\tfrac{3}{5}\)</td><td class="r">\(-\tfrac{33}{5}\)</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(\tfrac{3}{5}\)</td><td>\(-\tfrac{1}{5}\)</td><td class="r">\(\tfrac{9}{5}\)</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(-\tfrac{1}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td class="r">\(\tfrac{12}{5}\)</td><td class="rt"></td></tr>
+</table></div>
+</div>
+<div class="sxw-vp" data-v="mat">
+<div class="sxw-t on" data-it="0"><div class="mx"><p data-s="0">\(x_B = (x_3, x_4),\ \ B = [\,A_{3}\ A_{4}\,] = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}\)</p>
+<p data-s="0">\(B^{-1} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix},\ \ x_B = B^{-1} b = \begin{bmatrix} 6 \\ 9 \end{bmatrix}\)</p>
+<p data-s="0">\(c_B = (0, 0),\ \ \zeta = c_B^\mathsf{T} x_B = 0\)</p>
+<p data-s="1">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j:\ \ \bar{c}_{1} = 2,\ \ \bar{c}_{2} = 1\)</p>
+<p data-s="2">\(x_{1}\) enters: \(\Delta x_B = B^{-1} A_{1} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\)</p>
+<p data-s="3">\(x_{3} / \Delta x_{3} = 6 / 1 = 6\)</p>
+<p data-s="3">\(x_{4} / \Delta x_{4} = 9 / 3 = 3\)</p>
+<p data-s="3">\(t^* = 3\)</p>
+<p data-s="4">\(x_{4}\) leaves; new basis \(x_B = (x_3, x_1)\)</p></div></div>
+<div class="sxw-t" data-it="1"><div class="mx"><p data-s="0">\(x_B = (x_3, x_1),\ \ B = [\,A_{3}\ A_{1}\,] = \begin{bmatrix} 1 & 1 \\ 0 & 3 \end{bmatrix}\)</p>
+<p data-s="0">\(B^{-1} = \begin{bmatrix} 1 & -\tfrac{1}{3} \\ 0 & \tfrac{1}{3} \end{bmatrix},\ \ x_B = B^{-1} b = \begin{bmatrix} 3 \\ 3 \end{bmatrix}\)</p>
+<p data-s="0">\(c_B = (0, 2),\ \ \zeta = c_B^\mathsf{T} x_B = 6\)</p>
+<p data-s="1">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j:\ \ \bar{c}_{2} = \tfrac{1}{3},\ \ \bar{c}_{4} = -\tfrac{2}{3}\)</p>
+<p data-s="2">\(x_{2}\) enters: \(\Delta x_B = B^{-1} A_{2} = \begin{bmatrix} \tfrac{5}{3} \\ \tfrac{1}{3} \end{bmatrix}\)</p>
+<p data-s="3">\(x_{3} / \Delta x_{3} = 3 / \bigl(\tfrac{5}{3}\bigr) = \tfrac{9}{5}\)</p>
+<p data-s="3">\(x_{1} / \Delta x_{1} = 3 / \bigl(\tfrac{1}{3}\bigr) = 9\)</p>
+<p data-s="3">\(t^* = \tfrac{9}{5}\)</p>
+<p data-s="4">\(x_{3}\) leaves; new basis \(x_B = (x_2, x_1)\)</p></div></div>
+<div class="sxw-t" data-it="2"><div class="mx"><p data-s="0">\(x_B = (x_2, x_1),\ \ B = [\,A_{2}\ A_{1}\,] = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}\)</p>
+<p data-s="0">\(B^{-1} = \begin{bmatrix} \tfrac{3}{5} & -\tfrac{1}{5} \\ -\tfrac{1}{5} & \tfrac{2}{5} \end{bmatrix},\ \ x_B = B^{-1} b = \begin{bmatrix} \tfrac{9}{5} \\ \tfrac{12}{5} \end{bmatrix}\)</p>
+<p data-s="0">\(c_B = (1, 2),\ \ \zeta = c_B^\mathsf{T} x_B = \tfrac{33}{5}\)</p>
+<p data-s="1">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j:\ \ \bar{c}_{3} = -\tfrac{1}{5},\ \ \bar{c}_{4} = -\tfrac{3}{5}\)</p>
+<p data-s="1">All <span class="nw">\(\bar{c}_j \le 0\):</span> the basis is optimal.</p></div></div>
+</div>
+</div>
+</div>
+<div class="sxw-txt" aria-live="polite">
+<div class="sxw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 0.</b> Basic variables \(x_3, x_4\) (the slacks), BFS <span class="nw">\(x = (0, 0, 6, 9)\),</span> <span class="nw">\(\zeta = 0\):</span> the corner <span class="nw">\((0, 0)\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">The nonbasic variables have reduced costs \(\bar{c}_1 = 2\) and <span class="nw">\(\bar{c}_2 = 1\).</span> Both are positive: raising either one increases <span class="nw">\(\zeta\),</span> so this BFS is not optimal.</span></div>
+<div class="st on" data-j="2"><button type="button" class="sn" tabindex="-1">Entering variable</button> <span class="sa"><span class="nw">\(x_1\),</span> with the largest reduced cost. Its column is <span class="nw">\(\Delta x_B = B^{-1} A_1 = (1, 3)\):</span> with <span class="nw">\(x_1 = t\),</span> the basic variables become \(x_3 = 6 - t\) and <span class="nw">\(x_4 = 9 - 3t\).</span></span></div>
+<div class="st on" data-j="3"><button type="button" class="sn" tabindex="-1">Ratio test</button> <span class="sa">\(x_3\) reaches zero at \(t = 6/1 = 6\) and \(x_4\) at <span class="nw">\(t = 9/3 = 3\).</span> The smallest ratio is <span class="nw">\(t^* = 3\),</span> so \(x_4\) leaves the basis.</span></div>
+<div class="st on" data-j="4"><button type="button" class="sn" tabindex="-1">Pivot</button> <span class="sa">\(x_1\) takes the place of <span class="nw">\(x_4\):</span> the basic variables are now <span class="nw">\(x_3, x_1\).</span> The new BFS is <span class="nw">\((3, 0, 3, 0)\),</span> and \(\zeta\) rose by <span class="nw">\(t^* \bar{c}_1 = 3 \cdot 2 = 6\).</span></span></div>
+</div>
+<div class="sxw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 1.</b> Basic variables <span class="nw">\(x_3, x_1\),</span> BFS <span class="nw">\(x = (3, 0, 3, 0)\),</span> <span class="nw">\(\zeta = 6\):</span> the corner <span class="nw">\((3, 0)\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">\(\bar{c}_2 = \tfrac{1}{3}\) and <span class="nw">\(\bar{c}_4 = -\tfrac{2}{3}\).</span> Raising \(x_2\) still increases <span class="nw">\(\zeta\),</span> so this BFS is not optimal.</span></div>
+<div class="st on" data-j="2"><button type="button" class="sn" tabindex="-1">Entering variable</button> <span class="sa"><span class="nw">\(x_2\),</span> the only positive reduced cost. <span class="nw">\(\Delta x_B = B^{-1} A_2 = (\tfrac{5}{3}, \tfrac{1}{3})\):</span> with <span class="nw">\(x_2 = t\),</span> \(x_3 = 3 - \tfrac{5}{3}t\) and <span class="nw">\(x_1 = 3 - \tfrac{1}{3}t\).</span></span></div>
+<div class="st on" data-j="3"><button type="button" class="sn" tabindex="-1">Ratio test</button> <span class="sa">\(x_3\) reaches zero at \(t = \tfrac{9}{5}\) and \(x_1\) at \(t = 9\) (off the figure, at \((0, 9)\)). So <span class="nw">\(t^* = \tfrac{9}{5}\),</span> and \(x_3\) leaves.</span></div>
+<div class="st on" data-j="4"><button type="button" class="sn" tabindex="-1">Pivot</button> <span class="sa">\(x_2\) takes the place of <span class="nw">\(x_3\):</span> the basic variables are <span class="nw">\(x_2, x_1\).</span> The new BFS is <span class="nw">\((\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\),</span> and <span class="nw">\(\zeta = 6 + \tfrac{9}{5} \cdot \tfrac{1}{3} = \tfrac{33}{5}\).</span></span></div>
+</div>
+<div class="sxw-p sz" aria-hidden="true">
+<p class="hd"><b>Iteration 2.</b> Basic variables <span class="nw">\(x_2, x_1\),</span> BFS <span class="nw">\(x = (\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\),</span> <span class="nw">\(\zeta = \tfrac{33}{5}\):</span> the corner <span class="nw">\((2.4, 1.8)\).</span></p>
+<div class="st on" data-j="1"><button type="button" class="sn" tabindex="-1">Optimality test</button> <span class="sa">\(\bar{c}_3 = -\tfrac{1}{5}\) and <span class="nw">\(\bar{c}_4 = -\tfrac{3}{5}\).</span> No reduced cost is positive, so this BFS is optimal: 2,400 tables and 1,800 chairs, for a profit of $660,000.</span></div>
+</div>
+<div class="sxw-p lv on" data-it="0">
+<p class="hd"><b>Iteration 0.</b> Basic variables \(x_3, x_4\) (the slacks), BFS <span class="nw">\(x = (0, 0, 6, 9)\),</span> <span class="nw">\(\zeta = 0\):</span> the corner <span class="nw">\((0, 0)\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">The nonbasic variables have reduced costs \(\bar{c}_1 = 2\) and <span class="nw">\(\bar{c}_2 = 1\).</span> Both are positive: raising either one increases <span class="nw">\(\zeta\),</span> so this BFS is not optimal.</span></div>
+<div class="st" data-j="2"><button type="button" class="sn" data-j="2">Entering variable</button> <span class="sa"><span class="nw">\(x_1\),</span> with the largest reduced cost. Its column is <span class="nw">\(\Delta x_B = B^{-1} A_1 = (1, 3)\):</span> with <span class="nw">\(x_1 = t\),</span> the basic variables become \(x_3 = 6 - t\) and <span class="nw">\(x_4 = 9 - 3t\).</span></span></div>
+<div class="st" data-j="3"><button type="button" class="sn" data-j="3">Ratio test</button> <span class="sa">\(x_3\) reaches zero at \(t = 6/1 = 6\) and \(x_4\) at <span class="nw">\(t = 9/3 = 3\).</span> The smallest ratio is <span class="nw">\(t^* = 3\),</span> so \(x_4\) leaves the basis.</span></div>
+<div class="st" data-j="4"><button type="button" class="sn" data-j="4">Pivot</button> <span class="sa">\(x_1\) takes the place of <span class="nw">\(x_4\):</span> the basic variables are now <span class="nw">\(x_3, x_1\).</span> The new BFS is <span class="nw">\((3, 0, 3, 0)\),</span> and \(\zeta\) rose by <span class="nw">\(t^* \bar{c}_1 = 3 \cdot 2 = 6\).</span></span></div>
+</div>
+<div class="sxw-p lv" data-it="1">
+<p class="hd"><b>Iteration 1.</b> Basic variables <span class="nw">\(x_3, x_1\),</span> BFS <span class="nw">\(x = (3, 0, 3, 0)\),</span> <span class="nw">\(\zeta = 6\):</span> the corner <span class="nw">\((3, 0)\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">\(\bar{c}_2 = \tfrac{1}{3}\) and <span class="nw">\(\bar{c}_4 = -\tfrac{2}{3}\).</span> Raising \(x_2\) still increases <span class="nw">\(\zeta\),</span> so this BFS is not optimal.</span></div>
+<div class="st" data-j="2"><button type="button" class="sn" data-j="2">Entering variable</button> <span class="sa"><span class="nw">\(x_2\),</span> the only positive reduced cost. <span class="nw">\(\Delta x_B = B^{-1} A_2 = (\tfrac{5}{3}, \tfrac{1}{3})\):</span> with <span class="nw">\(x_2 = t\),</span> \(x_3 = 3 - \tfrac{5}{3}t\) and <span class="nw">\(x_1 = 3 - \tfrac{1}{3}t\).</span></span></div>
+<div class="st" data-j="3"><button type="button" class="sn" data-j="3">Ratio test</button> <span class="sa">\(x_3\) reaches zero at \(t = \tfrac{9}{5}\) and \(x_1\) at \(t = 9\) (off the figure, at \((0, 9)\)). So <span class="nw">\(t^* = \tfrac{9}{5}\),</span> and \(x_3\) leaves.</span></div>
+<div class="st" data-j="4"><button type="button" class="sn" data-j="4">Pivot</button> <span class="sa">\(x_2\) takes the place of <span class="nw">\(x_3\):</span> the basic variables are <span class="nw">\(x_2, x_1\).</span> The new BFS is <span class="nw">\((\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\),</span> and <span class="nw">\(\zeta = 6 + \tfrac{9}{5} \cdot \tfrac{1}{3} = \tfrac{33}{5}\).</span></span></div>
+</div>
+<div class="sxw-p lv" data-it="2">
+<p class="hd"><b>Iteration 2.</b> Basic variables <span class="nw">\(x_2, x_1\),</span> BFS <span class="nw">\(x = (\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\),</span> <span class="nw">\(\zeta = \tfrac{33}{5}\):</span> the corner <span class="nw">\((2.4, 1.8)\).</span></p>
+<div class="st" data-j="1"><button type="button" class="sn" data-j="1">Optimality test</button> <span class="sa">\(\bar{c}_3 = -\tfrac{1}{5}\) and <span class="nw">\(\bar{c}_4 = -\tfrac{3}{5}\).</span> No reduced cost is positive, so this BFS is optimal: 2,400 tables and 1,800 chairs, for a profit of $660,000.</span></div>
+</div>
+</div>
+<div class="sxw-fig"><svg width="284" height="176" viewBox="0 0 284 176" class="plot" role="img" aria-label="Feasible region of the tables and chairs problem with the current corner of the simplex method"><defs><marker id="sxak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="sxw-mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#2f8a2f;stroke:none"/></marker><marker id="sxw-mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#9a9a9a;stroke:none"/></marker><marker id="sxw-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#224b8d;stroke:none"/></marker></defs><polygon points="30.0,152.9 141.0,152.9 118.8,86.3 30.0,41.9" class="fr"/><line x1="30.0" y1="41.9" x2="263.1" y2="158.5" class="bd" data-s="3"/><text x="229.8" y="133.8" class="bl m" data-s="3">x<tspan baseline-shift="sub" font-size="9.5">3</tspan> = 0</text><line x1="95.5" y1="16.0" x2="144.7" y2="164.0" class="bd" data-s="4"/><text x="113.0" y="41.9" class="bl" data-s="4">x<tspan baseline-shift="sub" font-size="9.5">4</tspan> = 0</text><line x1="30.0" y1="152.9" x2="270.5" y2="152.9" class="ax" marker-end="url(#sxak)"/><line x1="30.0" y1="152.9" x2="30.0" y2="16.0" class="ax" marker-end="url(#sxak)"/><line x1="67.0" y1="152.9" x2="67.0" y2="156.9" class="ax"/><text x="67.0" y="168.9" class="m">1</text><line x1="104.0" y1="152.9" x2="104.0" y2="156.9" class="ax"/><text x="104.0" y="168.9" class="m">2</text><line x1="141.0" y1="152.9" x2="141.0" y2="156.9" class="ax"/><text x="141.0" y="168.9" class="m">3</text><line x1="178.0" y1="152.9" x2="178.0" y2="156.9" class="ax"/><text x="178.0" y="168.9" class="m">4</text><line x1="215.0" y1="152.9" x2="215.0" y2="156.9" class="ax"/><text x="215.0" y="168.9" class="m">5</text><line x1="252.0" y1="152.9" x2="252.0" y2="156.9" class="ax"/><text x="252.0" y="168.9" class="m">6</text><line x1="26.0" y1="115.9" x2="30.0" y2="115.9" class="ax"/><text x="23.0" y="119.9" class="e">1</text><line x1="26.0" y1="78.9" x2="30.0" y2="78.9" class="ax"/><text x="23.0" y="82.9" class="e">2</text><line x1="26.0" y1="41.9" x2="30.0" y2="41.9" class="ax"/><text x="23.0" y="45.9" class="e">3</text><text x="274.5" y="167.9">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="36.0" y="22.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><circle cx="30.0" cy="152.9" r="2.8" style="fill:#8a97ab"/><circle cx="141.0" cy="152.9" r="2.8" style="fill:#8a97ab"/><circle cx="118.8" cy="86.3" r="2.8" style="fill:#8a97ab"/><circle cx="30.0" cy="41.9" r="2.8" style="fill:#8a97ab"/><line x1="30.0" y1="152.9" x2="141.0" y2="152.9" class="tr off" data-k="0" data-x2="141.0" data-y2="152.9"/><line x1="141.0" y1="152.9" x2="118.8" y2="86.3" class="tr off" data-k="1" data-x2="118.8" data-y2="86.3"/><g class="ed imp off" data-it="0" data-ch="1"><line x1="37.0" y1="148.9" x2="132.0" y2="148.9" class="ed" marker-end="url(#sxw-mg)" data-mk="sxw-mg"/><text x="85.5" y="141.9" class="m">x<tspan baseline-shift="sub" font-size="9.5">1</tspan>: +2</text></g><g class="ed imp off" data-it="0" data-ch="0"><line x1="34.0" y1="145.9" x2="34.0" y2="50.9" class="ed" marker-end="url(#sxw-mg)" data-mk="sxw-mg"/><text x="36.0" y="93.7" class="">x<tspan baseline-shift="sub" font-size="9.5">2</tspan>: +1</text></g><line x1="30.0" y1="152.9" x2="263.1" y2="152.9" class="ray off" data-it="0"/><g class="hit off" data-it="0" data-min="1"><circle cx="141.0" cy="152.9" r="4.5" style="fill:#d9822b;stroke:#fff;stroke-width:1.5"/><text x="134.0" y="143.9" class="e" style="fill:#d9822b;font-weight:bold">x<tspan baseline-shift="sub" font-size="9.5">4</tspan> = 0</text></g><g class="hit off" data-it="0" data-min="0"><circle cx="252.0" cy="152.9" r="3.8" style="fill:#fff;stroke:#9a9a9a;stroke-width:1.5"/><text x="252.0" y="142.9" class="m" style="fill:#777"></text></g><g class="ed imp off" data-it="1" data-ch="1"><line x1="142.8" y1="146.3" x2="125.6" y2="94.8" class="ed" marker-end="url(#sxw-mg)" data-mk="sxw-mg"/><text x="139.8" y="117.8" class="">x<tspan baseline-shift="sub" font-size="9.5">2</tspan>: +1/3</text></g><g class="ed non off" data-it="1" data-ch="0"><line x1="134.0" y1="148.9" x2="39.0" y2="148.9" class="ed" marker-end="url(#sxw-mk)" data-mk="sxw-mk"/><text x="85.5" y="141.9" class="m">x<tspan baseline-shift="sub" font-size="9.5">4</tspan>: −2/3</text></g><line x1="141.0" y1="152.9" x2="96.6" y2="19.7" class="ray off" data-it="1"/><g class="hit off" data-it="1" data-min="1"><circle cx="118.8" cy="86.3" r="4.5" style="fill:#d9822b;stroke:#fff;stroke-width:1.5"/><text x="126.8" y="80.3" style="fill:#d9822b;font-weight:bold">x<tspan baseline-shift="sub" font-size="9.5">3</tspan> = 0</text></g><g class="ed non off" data-it="2" data-ch="0"><line x1="125.0" y1="92.9" x2="142.2" y2="144.4" class="ed" marker-end="url(#sxw-mk)" data-mk="sxw-mk"/><text x="145.8" y="121.5" class="">x<tspan baseline-shift="sub" font-size="9.5">3</tspan>: −1/5</text></g><g class="ed non off" data-it="2" data-ch="0"><line x1="112.5" y1="79.2" x2="38.0" y2="41.9" class="ed" marker-end="url(#sxw-mk)" data-mk="sxw-mk"/><text x="74.4" y="49.1" class="m">x<tspan baseline-shift="sub" font-size="9.5">4</tspan>: −3/5</text></g><circle cx="30.0" cy="152.9" r="6" id="sxw-pt" style="fill:#c8462b;stroke:#fff;stroke-width:2"/><text x="168.8" y="29.0" class="zb" id="sxw-z">ζ = 0</text><text x="168.8" y="44.0" class="zc" id="sxw-c">at (0, 0)</text><text x="168.8" y="59.0" class="zb off" id="sxw-o">optimal</text></svg></div>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("sxw"); if (!root) return;
+  var D = {"kinds": [["t", "s1", "s2", "s3"], ["t", "s1", "s2", "s3"], ["t"]], "pts": [[30, 152.9], [141, 152.9], [118.8, 86.30000000000001]], "z": ["0", "6", "33/5 = 6.6"], "corner": ["(0, 0)", "(3, 0)", "(2.4, 1.8)"], "leave": [4, 3, null], "labels": {"h": "Iteration #", "t": "Optimality test", "s1": "Entering variable", "s2": "Ratio test", "s3": "Pivot"}};
+  var ST = [];
+  D.kinds.forEach(function (ks, it) { ST.push({it: it, s: 0, k: "h"}); ks.forEach(function (k, j) { ST.push({it: it, s: j + 1, k: k}); }); });
+  var LAST = ST.length - 1, p = 0, timer = null, anim = null;
+  var nextB = document.getElementById("sxw-next"), backB = document.getElementById("sxw-back");
+  var pt = document.getElementById("sxw-pt"), zt = document.getElementById("sxw-z"), ct = document.getElementById("sxw-c");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function q(s) { return root.querySelectorAll(s); }
+  function each(s, f) { Array.prototype.forEach.call(q(s), f); }
+  function off(e, b) { e.classList.toggle("off", b); }
+  function place(it) {
+    pt.setAttribute("cx", D.pts[it][0]); pt.setAttribute("cy", D.pts[it][1]);
+    zt.textContent = "\u03b6 = " + D.z[it];
+    ct.textContent = "at " + D.corner[it];
+    off(document.getElementById("sxw-o"), it !== D.z.length - 1);
+  }
+  function render() {
+    var c = ST[p], it = c.it, k = c.k;
+    root.setAttribute("data-k", k); root.setAttribute("data-it", it); root.setAttribute("data-s", c.s);
+    each(".sxw-t", function (e) { e.classList.toggle("on", +e.getAttribute("data-it") === it); });
+    each(".sxw-t .mx p", function (e) {
+      var s = +e.getAttribute("data-s"); e.classList.toggle("fu", s > c.s); e.classList.toggle("cur", s === c.s);
+    });
+    each(".sxw-p.lv", function (e) {
+      var on = +e.getAttribute("data-it") === it; e.classList.toggle("on", on);
+      if (!on) return;
+      e.querySelector("p.hd").classList.toggle("cur", c.s === 0);
+      Array.prototype.forEach.call(e.querySelectorAll(".st"), function (s) {
+        var j = +s.getAttribute("data-j"); s.classList.toggle("on", j <= c.s); s.classList.toggle("cur", j === c.s);
+      });
+    });
+    var chosen = k === "s1" || k === "s2" || k === "s3";
+    each("g.ed", function (g) {
+      var mine = +g.getAttribute("data-it") === it, ch = g.getAttribute("data-ch") === "1";
+      off(g, !(mine && (k === "t" || (chosen && ch))));
+      g.classList.toggle("ch", mine && chosen && ch);
+      g.classList.toggle("nl", k === "s2" || k === "s3");
+      var ln = g.querySelector("line");
+      ln.setAttribute("marker-end", "url(#" + (mine && chosen && ch ? "sxw-mb" : ln.getAttribute("data-mk")) + ")");
+    });
+    each("line.ray", function (e) { off(e, !(+e.getAttribute("data-it") === it && k === "s2")); });
+    each("g.hit", function (g) {
+      var mine = +g.getAttribute("data-it") === it, mn = g.getAttribute("data-min") === "1";
+      off(g, !(mine && (k === "s2" || (k === "s3" && mn))));
+    });
+    var lv = (k === "s2" || k === "s3") ? D.leave[it] : null;
+    each("line.bd, text.bl", function (e) { e.classList.toggle("lh", lv !== null && lv !== undefined && +e.getAttribute("data-s") === lv); });
+    if (!anim) {
+      each("line.tr", function (e) {
+        var kk = +e.getAttribute("data-k"); off(e, kk >= it);
+        e.setAttribute("x2", e.getAttribute("data-x2")); e.setAttribute("y2", e.getAttribute("data-y2"));
+      });
+      place(it);
+    }
+    backB.disabled = p === 0;
+    nextB.disabled = p === LAST;
+    nextB.innerHTML = p === LAST ? "Done" : D.labels[ST[p + 1].k].replace("#", ST[p + 1].it) + " &#9654;";
+  }
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+  function go(np) {
+    np = Math.max(0, Math.min(LAST, np));
+    var move = np === p + 1 && ST[np].s === 0 && np > 0 && !reduce;
+    stopAnim(); p = np;
+    if (!move) { render(); return; }
+    var it = ST[np].it, a = D.pts[it - 1], b = D.pts[it], t0 = null;
+    var tr = root.querySelector('line.tr[data-k="' + (it - 1) + '"]');
+    each("line.tr", function (e) { off(e, +e.getAttribute("data-k") > it - 1); });
+    tr.setAttribute("x2", a[0]); tr.setAttribute("y2", a[1]);
+    anim = requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 750), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      var x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
+      pt.setAttribute("cx", x); pt.setAttribute("cy", y); tr.setAttribute("x2", x); tr.setAttribute("y2", y);
+      if (u < 1) anim = requestAnimationFrame(step); else { anim = null; render(); }
+    });
+    render();
+  }
+  function stopRun() { if (timer) { clearInterval(timer); timer = null; } }
+  function view(v) {
+    each(".sxw-vp", function (e) { e.classList.toggle("on", e.getAttribute("data-v") === v); });
+    each("button.vb", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+  }
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    if (b.classList.contains("vb")) { view(b.getAttribute("data-v")); return; }
+    if (b.id === "sxw-next") { stopRun(); go(p + 1); return; }
+    if (b.id === "sxw-back") { stopRun(); go(p - 1); return; }
+    if (b.id === "sxw-reset") { stopRun(); go(0); return; }
+    if (b.id === "sxw-run") {
+      stopRun(); if (p === LAST) go(0);
+      timer = setInterval(function () { if (p >= LAST) { stopRun(); return; } go(p + 1); }, 1500);
+      return;
+    }
+    if (b.classList.contains("sn") && b.closest(".sxw-p.lv")) {
+      stopRun();
+      var it = +b.closest(".sxw-p").getAttribute("data-it"), j = +b.getAttribute("data-j");
+      for (var i = 0; i < ST.length; i++) if (ST[i].it === it && ST[i].s === j) { go(i); return; }
+    }
+  });
+  render();
+  var tries = 0;
+  (function ready() {
+    var M = window.MathJax;
+    if (M && M.startup && M.startup.promise) { M.startup.promise.then(function () { root.classList.add("ready"); }); return; }
+    if (++tries > 80) { root.classList.add("ready"); return; }
+    setTimeout(ready, 100);
+  })();
+})();
+</script>
+<p>The method needs two pivots. Each one adds \(t^* \bar{c}_j\) to <span class="nw">\(\zeta\):</span> first <span class="nw">\(3 \cdot 2 = 6\),</span> then <span class="nw">\(\tfrac{9}{5} \cdot \tfrac{1}{3} = \tfrac{3}{5}\).</span> The largest reduced cost does not promise the largest gain, because the step \(t^*\) matters too. Had \(x_2\) entered first (its reduced cost, <span class="nw">\(1\),</span> is also positive), the method would have moved to \((0, 3)\) with <span class="nw">\(\zeta = 3\),</span> and then to the optimum with \(x_1\) entering: the dashed path of Figure 1, also two pivots (Exercise 3).</p>
+<div class="tw"><table class="cp">
+<caption><b>Table 2.</b> The iterations of the example.</caption>
+<tr><th>Iteration</th><th>Basic variables</th><th>Basic feasible solution</th><th>\(\zeta\)</th><th>Enters</th><th>\(t^*\)</th><th>Leaves</th></tr>
+<tr><td>0</td><td>\(x_3, x_4\)</td><td>\((0, 0, 6, 9)\)</td><td>\(0\)</td><td>\(x_1\)</td><td>\(3\)</td><td>\(x_4\)</td></tr>
+<tr><td>1</td><td>\(x_3, x_1\)</td><td>\((3, 0, 3, 0)\)</td><td>\(6\)</td><td>\(x_2\)</td><td>\(\tfrac{9}{5}\)</td><td>\(x_3\)</td></tr>
+<tr><td>2</td><td>\(x_2, x_1\)</td><td>\((\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\)</td><td>\(\tfrac{33}{5}\)</td><td colspan="3">optimal: <span class="nw">\(\bar{c}_3 = -\tfrac{1}{5}\),</span> \(\bar{c}_4 = -\tfrac{3}{5}\)</td></tr>
+</table></div>
+<h2 id="tableau">7. The full tableau implementation</h2>
+<p>The tableau of Section 2 is the case \(B = I\) of a general picture. For any basis, the <b>full tableau</b> is</p>
+\[
+\begin{array}{c|c}
+c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A & -c_B^\mathsf{T} B^{-1} b \\ \hline
+B^{-1} A & B^{-1} b
+\end{array}
+\qquad = \qquad
+\begin{array}{c|c}
+\bar{c}^\mathsf{T} & -\zeta \\ \hline
+B^{-1} A & x_B
+\end{array}
+\]
+<p>Each part has a meaning. Column \(j\) of \(B^{-1} A\) is <span class="nw">\(B^{-1} A_j\),</span> which is \(\Delta x_B\) when \(x_j\) enters, with the reduced cost \(\bar{c}_j\) above it. The basic columns are the unit vectors <span class="nw">\(e_1, \dots, e_m\),</span> with zeros above them (<a href="#prop-rcbasic">Proposition 1</a>). The right-hand side column holds <span class="nw">\(x_B\),</span> and the top-right corner holds <span class="nw">\(-\zeta\).</span> Row \(i\) is the dictionary row of \(x_{B(i)}\) with the nonbasic terms moved to the left. Moving from one tableau to the next is a single operation.</p>
+<div class="blk def" id="def-pivot">
+<p><span class="bl">Definition 3 (Pivot).</span> A <b>pivot</b> on a nonzero entry \(a_{\ell j}\) of a tableau (the <b>pivot element</b>, in pivot row \(\ell\) and pivot column \(j\)) does the following:</p>
+<ol type="a">
+<li>divide the pivot row by <span class="nw">\(a_{\ell j}\);</span></li>
+<li>subtract from every other row, row 0 included, the multiple of the new pivot row that makes its entry in column \(j\) zero.</li>
+</ol>
+<p>Equivalently, every entry \(a_{uv}\) outside the pivot row and pivot column becomes</p>
+\[ a_{uv}^{\text{new}} = a_{uv} - \frac{a_{uj}\, a_{\ell v}}{a_{\ell j}}, \]
+<p>the entries of the pivot column other than the pivot element become <span class="nw">\(0\),</span> the pivot element becomes <span class="nw">\(1\),</span> and the other entries of the pivot row are divided by <span class="nw">\(a_{\ell j}\).</span></p>
+</div>
+<p>The slides call the formula the <b>box method</b>: the entry \(a_{uv}\) and the pivot element are opposite corners of a rectangle in the tableau; multiply the other two corners, \(a_{uj}\) and <span class="nw">\(a_{\ell v}\),</span> divide by the pivot element, and subtract the result from <span class="nw">\(a_{uv}\).</span> For the first pivot of the example (pivot element <span class="nw">\(3\),</span> in row \(x_4\) and column \(x_1\)):</p>
+<ul>
+<li>row <span class="nw">\(x_3\),</span> column <span class="nw">\(x_2\):</span> <span class="nw">\(\ 2 - \dfrac{1 \cdot 1}{3} = \dfrac{5}{3}\);</span></li>
+<li>row 0, column <span class="nw">\(x_2\):</span> <span class="nw">\(\ 1 - \dfrac{2 \cdot 1}{3} = \dfrac{1}{3}\);</span></li>
+<li>row 0, right-hand side: <span class="nw">\(\ 0 - \dfrac{2 \cdot 9}{3} = -6\),</span> so <span class="nw">\(\zeta = 6\).</span></li>
+</ul>
+<p>In the simplex method, the pivot column is the entering variable&rsquo;s column and the pivot row is the leaving variable&rsquo;s row, so the pivot element is <span class="nw">\(\Delta x_k &gt; 0\).</span> The next result shows that one pivot turns the tableau of \(B\) into the tableau of <span class="nw">\(\bar{B}\),</span> row 0 included, so nothing has to be recomputed from scratch.</p>
+<div class="blk prop" id="prop-pivot">
+<p><span class="bl">Proposition 4 (A pivot produces the new tableau).</span> Let the full tableau of the basis \(B\) be given, let \(x_j\) enter and \(x_{B(\ell)}\) leave as in <a href="#thm-newbfs">Theorem 2</a>, and pivot on the entry in row \(\ell\) and column <span class="nw">\(j\).</span> The result is the full tableau of the new basis <span class="nw">\(\bar{B}\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>Rows 1 to <span class="nw">\(m\).</span></i> Each operation of the pivot replaces a row by a combination of rows, so the pivot multiplies the block \(B^{-1}[A \mid b]\) on the left by an invertible \(m \times m\) matrix <span class="nw">\(Q\).</span> It turns column <span class="nw">\(j\),</span> which is <span class="nw">\(B^{-1} A_j\),</span> into <span class="nw">\(e_\ell\).</span> It leaves each column <span class="nw">\(B^{-1} A_{B(i)} = e_i\),</span> <span class="nw">\(i \ne \ell\),</span> unchanged, because \(e_i\) has a zero in the pivot row, so dividing that row and subtracting multiples of it change nothing in that column. So the columns of \(Q B^{-1} \bar{B}\) are the unit vectors, in order: <span class="nw">\(Q B^{-1} \bar{B} = I\),</span> hence <span class="nw">\(Q B^{-1} = \bar{B}^{-1}\),</span> and the new block is <span class="nw">\(\bar{B}^{-1}[A \mid b]\).</span></p>
+<p><i>Row 0.</i> Row 0 starts as <span class="nw">\([c^\mathsf{T} \mid 0] - c_B^\mathsf{T} B^{-1} [A \mid b]\),</span> and the pivot subtracts from it a multiple of a row of <span class="nw">\(B^{-1}[A \mid b]\).</span> So after the pivot, row 0 has the form \([c^\mathsf{T} \mid 0] - p^\mathsf{T} [A \mid b]\) for some vector <span class="nw">\(p \in \mathbb{R}^m\).</span> Its entries in the new basic columns are zero: in column \(j\) by construction, and in the columns <span class="nw">\(B(i)\),</span> <span class="nw">\(i \ne \ell\),</span> because they were zero before and the pivot row has a zero there. So <span class="nw">\(c_{\bar{B}}^\mathsf{T} - p^\mathsf{T} \bar{B} = 0\),</span> that is, <span class="nw">\(p^\mathsf{T} = c_{\bar{B}}^\mathsf{T} \bar{B}^{-1}\),</span> and row 0 is <span class="nw">\([c^\mathsf{T} - c_{\bar{B}}^\mathsf{T} \bar{B}^{-1} A \mid -c_{\bar{B}}^\mathsf{T} \bar{B}^{-1} b]\),</span> the row 0 of the new basis. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Here are the three tableaux of the example, with the pivot elements shaded. Each tableau follows from the previous one by one pivot; the matrix formulas give the same numbers (compare the Matrices view above).</p>
+<div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Iteration 0</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">2</td><td>1</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_3\)</td><td class="ec">1</td><td>2</td><td>1</td><td>0</td><td class="r">6</td><td class="rt">\(6\)</td></tr>
+<tr><td class="b">\(x_4\)</td><td class="pv">3</td><td>1</td><td>0</td><td>1</td><td class="r">9</td><td class="rt">\(3\)</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>Iteration 1</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">\(\tfrac{1}{3}\)</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td class="r">&minus;6</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td class="pv">\(\tfrac{5}{3}\)</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td class="r">3</td><td class="rt">\(\tfrac{9}{5}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">\(\tfrac{1}{3}\)</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td class="r">3</td><td class="rt">\(9\)</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>Iteration 2 (optimal)</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>\(-\tfrac{1}{5}\)</td><td>\(-\tfrac{3}{5}\)</td><td class="r">\(-\tfrac{33}{5}\)</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(\tfrac{3}{5}\)</td><td>\(-\tfrac{1}{5}\)</td><td class="r">\(\tfrac{9}{5}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(-\tfrac{1}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td class="r">\(\tfrac{12}{5}\)</td></tr>
+</table></div>
+</div>
+<h2 id="revised">8. The revised simplex method</h2>
+<p>The full tableau stores and updates all of <span class="nw">\(B^{-1} A\),</span> an \(m \times n\) array, at every iteration. But an iteration needs much less: the reduced costs to choose <span class="nw">\(j\),</span> one column \(B^{-1} A_j\) for the ratio test, and <span class="nw">\(x_B\).</span> All of these come from <span class="nw">\(B^{-1}\).</span> The <b>revised simplex method</b> keeps only \(B^{-1}\) (in practice, a factorization of \(B\)) and computes the rest on demand:</p>
+<div class="tmpl algo">
+<p><b>An iteration of the revised simplex method</b></p>
+<ol>
+<li>Compute the row vector <span class="nw">\(p^\mathsf{T} = c_B^\mathsf{T} B^{-1}\),</span> the <b>simplex multipliers</b>.</li>
+<li>Compute the reduced costs \(\bar{c}_j = c_j - p^\mathsf{T} A_j\) of nonbasic variables, one at a time, until one is positive; if none is, stop (optimal).</li>
+<li>Compute \(u = B^{-1} A_j\) (this is \(\Delta x_B\)). If <span class="nw">\(u \le 0\),</span> stop (unbounded). Otherwise, do the ratio test with \(x_B\) and \(u\) to find \(\ell\) and <span class="nw">\(t^*\).</span></li>
+<li>Update \(x_j = t^*\) and \(x_{B(i)} \leftarrow x_{B(i)} - t^* u_i\) for <span class="nw">\(i \ne \ell\),</span> replace \(B(\ell)\) by <span class="nw">\(j\),</span> and update \(B^{-1}\) as in <a href="#prop-binv">Proposition 5</a>.</li>
+</ol>
+</div>
+<div class="blk prop" id="prop-binv">
+<p><span class="bl">Proposition 5 (Updating the inverse).</span> Form the \(m \times (m + 1)\) matrix <span class="nw">\([B^{-1} \mid u]\),</span> where <span class="nw">\(u = B^{-1} A_j\),</span> and pivot on its entry \(u_\ell\) (row <span class="nw">\(\ell\),</span> last column). The first \(m\) columns of the result are <span class="nw">\(\bar{B}^{-1}\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let \(Q\) be the invertible matrix of the row operations of this pivot. They turn \(u\) into <span class="nw">\(e_\ell\);</span> they are the same operations as in the proof of <a href="#prop-pivot">Proposition 4</a>, which showed that <span class="nw">\(Q B^{-1} \bar{B} = I\).</span> So <span class="nw">\(Q B^{-1} = \bar{B}^{-1}\),</span> and applying the operations to \(B^{-1}\) produces <span class="nw">\(\bar{B}^{-1}\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk ex" id="ex-binv">
+<p><span class="bl">Example 5 (Updating the inverse in the example).</span> At the start, <span class="nw">\(B^{-1} = I\),</span> \(x_1\) enters with <span class="nw">\(u = (1, 3)\),</span> and the ratio test picks <span class="nw">\(\ell = 2\).</span> Pivot on <span class="nw">\(u_2 = 3\):</span></p>
+\[ \left[\begin{array}{cc|c} 1 & 0 & 1 \\ 0 & 1 & 3 \end{array}\right]
+\ \longrightarrow\
+\left[\begin{array}{cc|c} 1 & -\tfrac{1}{3} & 0 \\ 0 & \tfrac{1}{3} & 1 \end{array}\right], \]
+<p>which gives the \(B^{-1}\) of the basis \(x_3, x_1\) found in <a href="#ex-parts">Example 2</a>. Exercise 5 does the next update.</p>
+</div>
+<p>The full tableau updates every one of its entries at every pivot, however few columns would be needed. The revised method touches only what the iteration uses: <span class="nw">\(B^{-1}\),</span> the column of the entering variable, and the reduced costs, which it can compute one at a time and stop as soon as a positive one appears (<b>partial pricing</b>). When \(n\) is much larger than <span class="nw">\(m\),</span> as in most applications, this saves both memory and work; the full tableau remains the clearest way to compute by hand. Production solvers go further. They never form <span class="nw">\(B^{-1}\):</span> they keep an LU factorization of <span class="nw">\(B\),</span> update it after each pivot, and refactor it from scratch every so often for numerical stability. They also exploit the sparsity of <span class="nw">\(A\),</span> since in large models most entries are zero (Vanderbei, Chapter 8). The simplex multipliers \(p\) will reappear in the duality module as an optimal dual solution.</p>
+<h2 id="termination">9. Finite termination</h2>
+<div class="blk prop" id="thm-term">
+<p><span class="bl">Theorem 3 (Finite termination without degeneracy).</span> Assume that the feasible set \(P\) is nonempty and that every basic feasible solution is nondegenerate. Then the simplex method, started at any basic feasible solution, terminates after a finite number of iterations. At termination, there are two possibilities:</p>
+<ol type="a">
+<li>it has found an optimal basis \(B\) and an associated basic feasible solution, which is optimal; or</li>
+<li>it has found a vector \(d\) with <span class="nw">\(Ad = 0\),</span> <span class="nw">\(d \ge 0\),</span> and <span class="nw">\(c^\mathsf{T} d &gt; 0\),</span> and the optimal value is <span class="nw">\(+\infty\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> The method stops only in step 2 or step 3 of the iteration. In step 2, every reduced cost is <span class="nw">\(\le 0\),</span> so the current basis is optimal by <a href="#thm-opt">Theorem 1</a>. In step 3, the \(j\)th basic direction \(d\) satisfies \(Ad = 0\) (<a href="#prop-dir">Proposition 2</a>), \(d \ge 0\) (because \(d_B = -\Delta x_B \ge 0\) and the other entries are \(0\) or \(1\)), and <span class="nw">\(c^\mathsf{T} d = \bar{c}_j &gt; 0\),</span> so the LP is unbounded by <a href="#prop-unb">Proposition 3</a>.</p>
+<p>It remains to show that the method stops. At every iteration, the current basic feasible solution is nondegenerate, so every \(x_i\) in the ratio test is positive and <span class="nw">\(t^* &gt; 0\).</span> By the remark after <a href="#thm-newbfs">Theorem 2</a>, the objective value increases strictly, by <span class="nw">\(t^* \bar{c}_j &gt; 0\).</span> Hence no basic feasible solution is visited twice. There are finitely many basic feasible solutions (at most \(\binom{n}{m}\)), so the method stops after finitely many iterations. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Without the nondegeneracy assumption, the argument breaks down at a single point: a degenerate pivot has \(t^* = 0\) and does not increase <span class="nw">\(\zeta\).</span> The method can then return to a basis it has already visited and <b>cycle</b> forever. <a href="/teaching/ie521/simplex-2/index.html#degeneracy">Simplex II</a> shows an example, and two pivoting rules that make the method terminate in all cases.</p>
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Using another book&rsquo;s sign rule.</b> In the IE 521 tableau, a <i>positive</i> entry of row 0 enters, and the top-right corner is <span class="nw">\(-\zeta\).</span> In IE 425&rsquo;s tableau the signs are reversed (<a href="#conventions">Table 1</a>), and in Bertsimas and Tsitsiklis the problem is a minimization.</li>
+<li><b>Including the wrong rows in the ratio test.</b> Only rows with \(\Delta x_i &gt; 0\) take part. A zero or negative entry means that \(x_i\) does not decrease as \(x_j\) grows; dividing by it gives an undefined or negative &ldquo;ratio&rdquo; that means nothing.</li>
+<li><b>Choosing the leaving variable by the right-hand side alone.</b> The leaving variable has the smallest <i>ratio</i> <span class="nw">\(x_i / \Delta x_i\),</span> not the smallest <span class="nw">\(x_i\).</span></li>
+<li><b>Forgetting row 0 in the pivot.</b> Row 0 is updated like every other row. Without this, its entries are the reduced costs of the old basis.</li>
+<li><b>Mismatched orders.</b> <span class="nw">\(B\),</span> <span class="nw">\(c_B\),</span> and \(x_B\) must list the basic variables in the same order. With \(B = [A_1 \ \ A_3]\) in the example, <span class="nw">\(c_B = (2, 0)\),</span> not <span class="nw">\((0, 2)\).</span></li>
+<li><b>Reading <a href="#thm-opt">Theorem 1</a> backwards.</b> Part (a) says that \(\bar{c} \le 0\) proves optimality. A positive reduced cost proves non-optimality only at a nondegenerate solution (<a href="#ex-degtest">Example 4</a>).</li>
+<li><b>Expecting the largest \(\bar{c}_j\) to give the largest gain.</b> The gain of a pivot is <span class="nw">\(t^* \bar{c}_j\),</span> and \(t^*\) depends on the ratio test.</li>
+<li><b>Confusing an unbounded feasible region with an unbounded LP.</b> Unboundedness of the LP is detected by one column, the entering variable&rsquo;s, having no positive entry. A problem with an unbounded feasible region can still have an optimal solution.</li>
+</ul>
+<h2 id="practice">11. Practice exercises</h2>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="exlist">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (The full tableau by hand).</b> Consider maximizing \(2x_1 + x_2\) subject to <span class="nw">\(x_1 - x_2 \le 2\),</span> <span class="nw">\(x_1 + x_2 \le 6\),</span> and <span class="nw">\(x_1, x_2 \ge 0\).</span></p>
+<ol type="a">
+<li>Add slack variables \(x_3, x_4\) and write the first tableau and the first dictionary.</li>
+<li>Solve the problem with the full tableau and the largest coefficient rule. For each tableau, give the basic feasible solution and <span class="nw">\(\zeta\).</span></li>
+<li>Draw the feasible region in the \((x_1, x_2)\) plane and the path of the method.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>Start from the slack basis <span class="nw">\(x_3, x_4\).</span> The first pivot is in column <span class="nw">\(x_1\);</span> compare the ratios \(2/1\) and <span class="nw">\(6/1\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) and (b) The tableaux, with the pivot elements shaded:</p>
+<div class="sbs"><div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">2</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td class="pv">1</td><td>&minus;1</td><td>1</td><td>0</td><td class="r">2</td></tr>
+<tr><td class="b">\(x_4\)</td><td class="ec">1</td><td>1</td><td>0</td><td>1</td><td class="r">6</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">3</td><td>&minus;2</td><td>0</td><td class="r">&minus;4</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">&minus;1</td><td>1</td><td>0</td><td class="r">2</td></tr>
+<tr><td class="b">\(x_4\)</td><td>0</td><td class="pv">2</td><td>&minus;1</td><td>1</td><td class="r">4</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>\(-\tfrac{1}{2}\)</td><td>\(-\tfrac{3}{2}\)</td><td class="r">&minus;10</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>\(\tfrac{1}{2}\)</td><td class="r">4</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(-\tfrac{1}{2}\)</td><td>\(\tfrac{1}{2}\)</td><td class="r">2</td></tr>
+</table></div></div>
+<p>The first dictionary is <span class="nw">\(\zeta = 2x_1 + x_2\),</span> <span class="nw">\(x_3 = 2 - x_1 + x_2\),</span> <span class="nw">\(x_4 = 6 - x_1 - x_2\).</span> In the first tableau, \(x_1\) enters (\(\bar{c}_1 = 2\)), and \(x_3\) leaves (ratios \(2\) and \(6\)): the BFS becomes \((2, 0, 0, 4)\) with <span class="nw">\(\zeta = 4\).</span> In the second, \(x_2\) enters (\(\bar{c}_2 = 3\)); only the row of \(x_4\) has a positive entry, ratio <span class="nw">\(4/2 = 2\),</span> so \(x_4\) leaves. The third tableau has <span class="nw">\(\bar{c} = (0, 0, -\tfrac{1}{2}, -\tfrac{3}{2}) \le 0\):</span> the optimum is \(x = (4, 2, 0, 0)\) with <span class="nw">\(\zeta = 10\).</span></p>
+<p>(c) The region is the quadrilateral with corners <span class="nw">\((0, 0)\),</span> <span class="nw">\((2, 0)\),</span> <span class="nw">\((4, 2)\),</span> and <span class="nw">\((0, 6)\).</span> The method moves <span class="nw">\((0, 0) \to (2, 0) \to (4, 2)\),</span> first along the \(x_1\)-axis and then along the line <span class="nw">\(x_1 - x_2 = 2\).</span> In the second step \(x_1\) keeps growing, since its row has the entry \(-1\) in column <span class="nw">\(x_2\):</span> <span class="nw">\(x_1 = 2 + x_2 - x_3\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Reading a tableau).</b> While maximizing, we reach the tableau below, in which <span class="nw">\(\alpha\),</span> <span class="nw">\(\beta\),</span> <span class="nw">\(\gamma\),</span> <span class="nw">\(\delta\),</span> and \(\eta\) are unknown parameters and the basic variables are <span class="nw">\(x_3, x_4, x_5\):</span></p>
+\[
+\begin{array}{c|ccccc|c}
+ & x_1 & x_2 & x_3 & x_4 & x_5 & \\ \hline
+\bar{c} & \delta & \gamma & 0 & 0 & 0 & -10 \\ \hline
+x_3 & -1 & \eta & 1 & 0 & 0 & 4 \\
+x_4 & \alpha & -2 & 0 & 1 & 0 & 1 \\
+x_5 & 3 & -1 & 0 & 0 & 1 & \beta
+\end{array}
+\]
+<p>Find conditions on the parameters (or, where asked, some values) for each statement.</p>
+<ol type="a">
+<li>The current basic solution is infeasible.</li>
+<li>The current basic solution is feasible but the optimality test fails.</li>
+<li>The current basic solution is optimal, and there are other optimal solutions (give some values).</li>
+<li>The LP is unbounded, and the tableau shows it after one choice of entering variable.</li>
+<li>\(x_1\) enters, and the pivot is degenerate.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>The current basic solution is \(x = (0, 0, 4, 1, \beta)\) with <span class="nw">\(\zeta = 10\).</span> Look at the signs of \(\delta\) and <span class="nw">\(\gamma\),</span> and at the columns of \(x_1\) and <span class="nw">\(x_2\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) <span class="nw">\(\beta &lt; 0\).</span></p>
+<p>(b) <span class="nw">\(\beta \ge 0\),</span> and \(\delta &gt; 0\) or <span class="nw">\(\gamma &gt; 0\).</span></p>
+<p>(c) The solution is optimal when <span class="nw">\(\beta \ge 0\),</span> <span class="nw">\(\delta \le 0\),</span> and <span class="nw">\(\gamma \le 0\).</span> For another optimal solution, take <span class="nw">\(\delta = 0\):</span> then \(x_1\) can enter without changing <span class="nw">\(\zeta\).</span> With, for example, <span class="nw">\(\alpha = 1\),</span> <span class="nw">\(\beta = 3\),</span> <span class="nw">\(\gamma = -1\),</span> and any <span class="nw">\(\eta\),</span> the ratio test gives <span class="nw">\(t^* = \min\{1/1, 3/3\} = 1 &gt; 0\),</span> and the pivot leads to a different basic feasible solution with the same <span class="nw">\(\zeta = 10\).</span> Every point of the segment between the two is optimal too.</p>
+<p>(d) <span class="nw">\(\beta \ge 0\),</span> <span class="nw">\(\gamma &gt; 0\),</span> and <span class="nw">\(\eta \le 0\):</span> then \(x_2\) may enter, its column \((\eta, -2, -1)\) has no positive entry, and \(\zeta \to +\infty\) along the direction <span class="nw">\(d = (0, 1, -\eta, 2, 1)\):</span> \(d_2 = 1\) and <span class="nw">\(d_B = -(\eta, -2, -1)\).</span> (The column of \(x_1\) always has the positive entry <span class="nw">\(3\),</span> so it cannot show unboundedness.)</p>
+<p>(e) \(\delta &gt; 0\) and <span class="nw">\(\beta = 0\).</span> Then \(x_5 = 0\) and its row has the positive entry \(3\) in column <span class="nw">\(x_1\),</span> so the ratio test gives <span class="nw">\(t^* = 0/3 = 0\).</span> (If <span class="nw">\(\alpha &gt; 0\),</span> the row of \(x_4\) has the ratio <span class="nw">\(1/\alpha &gt; 0\),</span> which is larger.)</p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (The other path, with matrices).</b> In the tables and chairs problem, let \(x_2\) enter first instead of <span class="nw">\(x_1\).</span></p>
+<ol type="a">
+<li>Do the ratio test and find the next basis and basic feasible solution.</li>
+<li>For that basis, compute <span class="nw">\(B\),</span> <span class="nw">\(B^{-1}\),</span> <span class="nw">\(x_B\),</span> <span class="nw">\(\zeta\),</span> and the reduced costs with the matrix formulas of Sections 3 and 4.</li>
+<li>Finish the method. How many pivots does this path take?</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>With \(x_2\) entering, <span class="nw">\(\Delta x_B = (2, 1)\).</span> For (b), the basic variables are <span class="nw">\(x_2, x_4\),</span> in that order.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) The ratios are \(6/2 = 3\) for \(x_3\) and \(9/1 = 9\) for <span class="nw">\(x_4\),</span> so \(t^* = 3\) and \(x_3\) leaves. The new basic feasible solution is <span class="nw">\((0, 3, 0, 6)\),</span> the corner <span class="nw">\((0, 3)\),</span> with <span class="nw">\(\zeta = 0 + 3 \cdot 1 = 3\).</span></p>
+<p>(b) With basic variables <span class="nw">\(x_2, x_4\):</span></p>
+\[ B = [A_2 \ \ A_4] = \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}, \quad B^{-1} = \begin{bmatrix} \tfrac{1}{2} & 0 \\ -\tfrac{1}{2} & 1 \end{bmatrix}, \quad x_B = B^{-1} b = \begin{bmatrix} 3 \\ 6 \end{bmatrix}, \quad \zeta = c_B^\mathsf{T} x_B = \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 3 \\ 6 \end{bmatrix} = 3. \]
+<p>The reduced costs are \(\bar{c}_1 = 2 - [1 \ \ 0]\, B^{-1} A_1\) \(= 2 - [1 \ \ 0] (\tfrac{1}{2}, \tfrac{5}{2}) = \tfrac{3}{2}\) and \(\bar{c}_3 = 0 - [1 \ \ 0]\, B^{-1} A_3\) <span class="nw">\(= -[1 \ \ 0] (\tfrac{1}{2}, -\tfrac{1}{2}) = -\tfrac{1}{2}\).</span></p>
+<p>(c) \(x_1\) enters with <span class="nw">\(\Delta x_B = B^{-1} A_1 = (\tfrac{1}{2}, \tfrac{5}{2})\).</span> The ratios are \(3 / \tfrac{1}{2} = 6\) for \(x_2\) and \(6 / \tfrac{5}{2} = \tfrac{12}{5}\) for <span class="nw">\(x_4\),</span> so \(t^* = \tfrac{12}{5}\) and \(x_4\) leaves. The new solution is <span class="nw">\(x_1 = \tfrac{12}{5}\),</span> <span class="nw">\(x_2 = 3 - \tfrac{12}{5} \cdot \tfrac{1}{2} = \tfrac{9}{5}\),</span> with <span class="nw">\(\zeta = 3 + \tfrac{12}{5} \cdot \tfrac{3}{2} = \tfrac{33}{5}\):</span> the optimum, reached after two pivots, as on the other path.</p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (True or false?).</b> Consider the simplex method applied to a standard form maximization problem whose matrix \(A\) has linearly independent rows. For each statement, give a proof or a counterexample.</p>
+<ol type="a">
+<li>An iteration can move the basic feasible solution by a positive distance while leaving \(\zeta\) unchanged.</li>
+<li>A variable that has just left the basis cannot reenter it in the very next iteration.</li>
+<li>A variable that has just entered the basis cannot leave it in the very next iteration.</li>
+<li>If there is a nondegenerate optimal basis, then the optimal basis is unique.</li>
+<li>If \(x\) is an optimal solution, then no more than \(m\) of its components are positive.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>For (b), compute the new reduced cost of the leaving variable from the pivot formula. For the false statements, one constraint (\(m = 1\)) is enough, for example \(x_1 + x_2 + x_3 = 1\) with a suitable objective.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) False. The move is <span class="nw">\(t^* d\),</span> with <span class="nw">\(d_j = 1\),</span> so it has positive length exactly when <span class="nw">\(t^* &gt; 0\);</span> and then \(\zeta\) changes by <span class="nw">\(t^* \bar{c}_j &gt; 0\).</span></p>
+<p>(b) True. Let \(x_k\) leave from row <span class="nw">\(\ell\).</span> Before the pivot, its column is \(e_\ell\) and its reduced cost is <span class="nw">\(0\).</span> The pivot subtracts \(\bar{c}_j / \Delta x_k\) times the new pivot row from row 0, and the new pivot row has the entry \(1/\Delta x_k\) in column <span class="nw">\(k\).</span> So the new reduced cost of \(x_k\) is <span class="nw">\(-\bar{c}_j / \Delta x_k &lt; 0\),</span> and \(x_k\) is not eligible to enter in the next iteration.</p>
+<p>(c) False. Maximize \(x_1 + 2x_2\) subject to <span class="nw">\(x_1 + x_2 + x_3 = 1\),</span> <span class="nw">\(x \ge 0\),</span> starting from the basis <span class="nw">\(\{x_3\}\),</span> and let \(x_1\) enter (it has <span class="nw">\(\bar{c}_1 = 1 &gt; 0\),</span> and Bland&rsquo;s rule chooses it). Then \(x_3\) leaves, and at \((1, 0, 0)\) the reduced cost of \(x_2\) is <span class="nw">\(2 - 1 = 1 &gt; 0\).</span> So \(x_2\) enters, and the only row, that of <span class="nw">\(x_1\),</span> has a positive entry: \(x_1\) leaves right after entering.</p>
+<p>(d) False. Maximize \(x_1 + x_2\) subject to <span class="nw">\(x_1 + x_2 + x_3 = 1\),</span> <span class="nw">\(x \ge 0\).</span> The bases \(\{x_1\}\) and \(\{x_2\}\) are both optimal (each has reduced costs \(0\) and \(-1\)), and both basic feasible solutions, \((1, 0, 0)\) and <span class="nw">\((0, 1, 0)\),</span> are nondegenerate.</p>
+<p>(e) False. In the problem of (d), the point \((\tfrac{1}{2}, \tfrac{1}{2}, 0)\) is optimal and has two positive components, while <span class="nw">\(m = 1\).</span> (Some optimal solution has at most \(m\) positive components, namely an optimal basic feasible solution; but not every optimal solution does.)</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Updating the inverse).</b> Continue <a href="#ex-binv">Example 5</a>. At the basis <span class="nw">\(x_3, x_1\),</span> with <span class="nw">\(B^{-1} = \bigl[\begin{smallmatrix} 1 & -1/3 \\ 0 & 1/3 \end{smallmatrix}\bigr]\),</span> the variable \(x_2\) enters.</p>
+<ol type="a">
+<li>Compute <span class="nw">\(u = B^{-1} A_2\),</span> do the ratio test, and update \(B^{-1}\) with <a href="#prop-binv">Proposition 5</a>.</li>
+<li>Check your answer by multiplying it with the new basis matrix <span class="nw">\(\bar{B} = [A_2 \ \ A_1]\).</span></li>
+<li>The slides order the basic variables as <span class="nw">\(x_1, x_2\).</span> What is \(B^{-1}\) in that order?</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>The ratio test picks the first row. Pivot on \(u_1\) in <span class="nw">\([B^{-1} \mid u]\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) <span class="nw">\(u = B^{-1} A_2 = (2 - \tfrac{1}{3}, \tfrac{1}{3}) = (\tfrac{5}{3}, \tfrac{1}{3})\).</span> The ratios are \(3 / \tfrac{5}{3} = \tfrac{9}{5}\) and <span class="nw">\(3 / \tfrac{1}{3} = 9\),</span> so \(\ell = 1\) and \(x_3\) leaves. Pivoting on <span class="nw">\(\tfrac{5}{3}\):</span></p>
+\[ \left[\begin{array}{cc|c} 1 & -\tfrac{1}{3} & \tfrac{5}{3} \\ 0 & \tfrac{1}{3} & \tfrac{1}{3} \end{array}\right]
+\ \longrightarrow\
+\left[\begin{array}{cc|c} \tfrac{3}{5} & -\tfrac{1}{5} & 1 \\ -\tfrac{1}{5} & \tfrac{2}{5} & 0 \end{array}\right],
+\qquad \bar{B}^{-1} = \begin{bmatrix} \tfrac{3}{5} & -\tfrac{1}{5} \\ -\tfrac{1}{5} & \tfrac{2}{5} \end{bmatrix}. \]
+<p>(The first row was divided by <span class="nw">\(\tfrac{5}{3}\);</span> then \(\tfrac{1}{3}\) times the new first row was subtracted from the second.)</p>
+<p>(b) With <span class="nw">\(\bar{B} = [A_2 \ \ A_1] = \bigl[\begin{smallmatrix} 2 & 1 \\ 1 & 3 \end{smallmatrix}\bigr]\),</span></p>
+\[ \bar{B}^{-1} \bar{B} = \begin{bmatrix} \tfrac{6}{5} - \tfrac{1}{5} & \tfrac{3}{5} - \tfrac{3}{5} \\ -\tfrac{2}{5} + \tfrac{2}{5} & -\tfrac{1}{5} + \tfrac{6}{5} \end{bmatrix} = I. \]
+<p>(c) Reordering the basic variables reorders the columns of \(B\) and therefore the rows of <span class="nw">\(B^{-1}\):</span> with <span class="nw">\(B = [A_1 \ \ A_2]\),</span> <span class="nw">\(B^{-1} = \bigl[\begin{smallmatrix} -1/5 & 2/5 \\ 3/5 & -1/5 \end{smallmatrix}\bigr]\),</span> as on the slides.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (A degenerate pivot).</b> Solve with the full tableau, the largest coefficient rule, and ties broken by the smallest subscript (for the entering and for the leaving variable):</p>
+\[ \begin{array}{rl} \max & 10x_1 + 12x_2 + 12x_3 \\ \text{s.t.} & x_1 + 2x_2 + 2x_3 \le 20 \\ & 2x_1 + x_2 + 2x_3 \le 20 \\ & 2x_1 + 2x_2 + x_3 \le 20 \\ & x_1, x_2, x_3 \ge 0. \end{array} \]
+<p>Which pivot is degenerate, and what does it do geometrically? (This is Example 3.5 of Bertsimas and Tsitsiklis, there written as a minimization.)</p>
+<details class="hint"><summary>Hint</summary>
+<p>Add slacks <span class="nw">\(x_4, x_5, x_6\).</span> In the first iteration, \(x_2\) and \(x_3\) tie with <span class="nw">\(\bar{c} = 12\),</span> and the ratio test ties too.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>The tableaux, with the pivot elements shaded:</p>
+<div class="sbs"><div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>10</td><td class="ec">12</td><td>12</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_4\)</td><td>1</td><td class="pv">2</td><td>2</td><td>1</td><td>0</td><td>0</td><td class="r">20</td></tr>
+<tr><td class="b">\(x_5\)</td><td>2</td><td class="ec">1</td><td>2</td><td>0</td><td>1</td><td>0</td><td class="r">20</td></tr>
+<tr><td class="b">\(x_6\)</td><td>2</td><td class="ec">2</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="r">20</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">4</td><td>0</td><td>0</td><td>&minus;6</td><td>0</td><td>0</td><td class="r">&minus;120</td></tr>
+<tr><td class="b">\(x_2\)</td><td class="ec">\(\tfrac{1}{2}\)</td><td>1</td><td>1</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td>0</td><td class="r">10</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="ec">\(\tfrac{3}{2}\)</td><td>0</td><td>1</td><td>\(-\tfrac{1}{2}\)</td><td>1</td><td>0</td><td class="r">10</td></tr>
+<tr><td class="b">\(x_6\)</td><td class="pv">1</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>1</td><td class="r">0</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">4</td><td>&minus;2</td><td>0</td><td>&minus;4</td><td class="r">&minus;120</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td class="ec">\(\tfrac{3}{2}\)</td><td>1</td><td>0</td><td>\(-\tfrac{1}{2}\)</td><td class="r">10</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>0</td><td class="pv">\(\tfrac{5}{2}\)</td><td>1</td><td>1</td><td>\(-\tfrac{3}{2}\)</td><td class="r">10</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td class="ec">&minus;1</td><td>&minus;1</td><td>0</td><td>1</td><td class="r">0</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>\(-\tfrac{18}{5}\)</td><td>\(-\tfrac{8}{5}\)</td><td>\(-\tfrac{8}{5}\)</td><td class="r">&minus;136</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{2}{5}\)</td><td>\(-\tfrac{3}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td class="r">4</td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td>0</td><td>1</td><td>\(\tfrac{2}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td>\(-\tfrac{3}{5}\)</td><td class="r">4</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{3}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td class="r">4</td></tr>
+</table></div></div>
+<p>First, \(x_2\) enters (it ties with \(x_3\) and has the smaller subscript). The ratios are <span class="nw">\(10\),</span> <span class="nw">\(20\),</span> and <span class="nw">\(10\),</span> so \(x_4\) and \(x_6\) tie, and \(x_4\) leaves. The new solution \((0, 10, 0, 0, 10, 0)\) has \(\zeta = 120\) and is <i>degenerate</i>: the basic variable \(x_6\) is zero. Next, \(x_1\) enters (\(\bar{c}_1 = 4\)), and the ratio for \(x_6\) is <span class="nw">\(0/1 = 0\):</span> the pivot is degenerate. The basis changes (\(x_6\) leaves) but the point \((0, 10, 0)\) and \(\zeta = 120\) do not. Geometrically, the corner \((0, 10, 0)\) of the region in \(\mathbb{R}^3\) lies on four of the constraint planes (<span class="nw">\(x_1 = 0\),</span> <span class="nw">\(x_3 = 0\),</span> and the first and third resource constraints), one more than a nondegenerate corner. The degenerate pivot changes which three of them describe the corner, without moving. Finally, \(x_3\) enters, \(x_5\) leaves with <span class="nw">\(t^* = 4\),</span> and the optimum is \(x = (4, 4, 4)\) with <span class="nw">\(\zeta = 136\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (The simplex method in Python).</b> Write a Python function that runs the full tableau simplex method, in the convention of this page, on \(\max\ c^\mathsf{T} x\) subject to <span class="nw">\(Ax = b\),</span> <span class="nw">\(x \ge 0\),</span> from a given feasible basis. Use exact fractions. Test it on the tables and chairs problem and on Exercise 6.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Start from the tableau \([c^\mathsf{T} \mid 0]\) over <span class="nw">\([A \mid b]\),</span> and pivot on each column of the starting basis: this produces the reduced costs in row 0. Then repeat the steps of Section 5. Python&rsquo;s <code>fractions.Fraction</code> avoids round-off.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<pre class="code">from fractions import Fraction
+
+def pivot(T, r, j):
+    '''Pivot the tableau T (a list of rows) on the entry in row r and column j.'''
+    p = T[r][j]
+    T[r] = [v / p for v in T[r]]
+    for i in range(len(T)):
+        if i != r and T[i][j] != 0:
+            f = T[i][j]
+            T[i] = [a - f * b for a, b in zip(T[i], T[r])]
+
+def simplex(c, A, b, basis, rule="largest"):
+    '''Maximize c'x subject to Ax = b, x &gt;= 0, from a feasible basis given as a list
+    of column indices (basis[i] is basic in row i + 1 of the tableau).'''
+    m, n = len(A), len(c)
+    T = [[Fraction(v) for v in c] + [Fraction(0)]]                 # row 0: c' | 0
+    T += [[Fraction(v) for v in A[i]] + [Fraction(b[i])] for i in range(m)]
+    basis = list(basis)
+    for i, j in enumerate(basis):     # make the basic columns unit vectors (row 0 included)
+        pivot(T, i + 1, j)
+    while True:
+        cbar = T[0][:n]
+        cand = [j for j in range(n) if cbar[j] &gt; 0]
+        if not cand:                                               # optimal
+            x = [Fraction(0)] * n
+            for i, j in enumerate(basis):
+                x[j] = T[i + 1][-1]
+            return "optimal", x, -T[0][-1]
+        if rule == "bland":
+            j = min(cand)
+        else:                                                      # largest coefficient
+            j = max(cand, key=lambda k: (cbar[k], -k))
+        rows = [(T[i + 1][-1] / T[i + 1][j], basis[i], i) for i in range(m) if T[i + 1][j] &gt; 0]
+        if not rows:
+            return "unbounded", None, None
+        t, k, i = min(rows)               # smallest ratio; ties: smallest subscript
+        pivot(T, i + 1, j)
+        basis[i] = j
+
+print(simplex([2, 1, 0, 0], [[1, 2, 1, 0], [3, 1, 0, 1]], [6, 9], [2, 3]))
+print(simplex([10, 12, 12, 0, 0, 0],
+              [[1, 2, 2, 1, 0, 0], [2, 1, 2, 0, 1, 0], [2, 2, 1, 0, 0, 1]], [20, 20, 20], [3, 4, 5]))</pre>
+<p>The first call returns the status <code>optimal</code> with \(x = (\tfrac{12}{5}, \tfrac{9}{5}, 0, 0)\) and <span class="nw">\(\zeta = \tfrac{33}{5}\);</span> the second, \(x = (4, 4, 4, 0, 0, 0)\) and <span class="nw">\(\zeta = 136\).</span> The initial pivots assume that the starting basis has nonzero pivot elements in the order given, which holds for the slack basis. To count pivots, or to print every tableau, add a counter or a <code>print</code> inside the loop.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Unique optimal solutions).</b> Let \(x\) be a basic feasible solution with basis matrix \(B\) of a standard form maximization problem.</p>
+<ol type="a">
+<li>Show that if \(\bar{c}_j &lt; 0\) for every nonbasic index <span class="nw">\(j\),</span> then \(x\) is the unique optimal solution.</li>
+<li>Show that if \(x\) is the unique optimal solution and is nondegenerate, then \(\bar{c}_j &lt; 0\) for every nonbasic index <span class="nw">\(j\).</span></li>
+<li>Show by an example that (b) can fail when \(x\) is degenerate.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>(a) Reuse the identity \(c^\mathsf{T}(y - x) = \sum_{j \in \mathcal{N}} \bar{c}_j (y_j - x_j)\) from the proof of <a href="#thm-opt">Theorem 1</a>. (b) Move along a basic direction with <span class="nw">\(\bar{c}_j = 0\).</span> (c) Look at <a href="#ex-degtest">Example 4</a> with a different objective.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Let <span class="nw">\(y \in P\),</span> <span class="nw">\(y \ne x\),</span> and <span class="nw">\(d = y - x\).</span> The proof of <a href="#thm-opt">Theorem 1</a> shows that <span class="nw">\(c^\mathsf{T} y - c^\mathsf{T} x = \sum_{j \in \mathcal{N}} \bar{c}_j d_j\),</span> with \(d_j = y_j \ge 0\) for <span class="nw">\(j \in \mathcal{N}\).</span> If \(y_j = 0\) for every <span class="nw">\(j \in \mathcal{N}\),</span> then \(y_B = B^{-1} b = x_B\) and <span class="nw">\(y = x\),</span> which is excluded. So \(d_j &gt; 0\) for some <span class="nw">\(j \in \mathcal{N}\),</span> and since every <span class="nw">\(\bar{c}_j &lt; 0\),</span> the sum is negative: <span class="nw">\(c^\mathsf{T} y &lt; c^\mathsf{T} x\).</span></p>
+<p>(b) By <a href="#thm-opt">Theorem 1</a>(b), <span class="nw">\(\bar{c} \le 0\).</span> Suppose \(\bar{c}_j = 0\) for some <span class="nw">\(j \in \mathcal{N}\),</span> and let \(d\) be the \(j\)th basic direction. Since \(x\) is nondegenerate, \(x + \theta d \in P\) for some \(\theta &gt; 0\) (<a href="#prop-dir">Proposition 2</a>), and its objective value is <span class="nw">\(c^\mathsf{T} x + \theta \bar{c}_j = c^\mathsf{T} x\).</span> So \(x + \theta d \ne x\) is another optimal solution, a contradiction.</p>
+<p>(c) Maximize \(x_1 + x_2\) subject to <span class="nw">\(x_1 + x_2 = 0\),</span> <span class="nw">\(x \ge 0\).</span> The only feasible point, <span class="nw">\(x = (0, 0)\),</span> is the unique optimal solution. With the basis <span class="nw">\(\{x_1\}\),</span> <span class="nw">\(\bar{c}_2 = 1 - 1 \cdot 1 = 0\),</span> which is not negative.</p>
+</details>
+</div>
+</div>
+<h2 id="later">12. Where this leads</h2>
+<ul>
+<li><b><a href="/teaching/ie521/simplex-2/index.html">The Simplex Method II</a></b> (next topic) finds a first basic feasible solution with Phase I, or shows that none exists; explains degeneracy and cycling, and proves that Bland&rsquo;s rule and the lexicographic rule prevent it; and discusses how many pivots the method needs, from the Klee&ndash;Minty cube to the Hirsch conjecture.</li>
+<li><b>Duality theory</b> interprets the simplex multipliers \(p^\mathsf{T} = c_B^\mathsf{T} B^{-1}\) of an optimal basis as an optimal solution of the dual problem, and the reduced costs as the slacks of the dual constraints. The condition \(\bar{c} \le 0\) becomes dual feasibility.</li>
+<li><b>Sensitivity analysis</b> asks how long the optimal basis stays optimal when \(b\) or \(c\) change. The answer reads off the optimal tableau: \(B^{-1} b \ge 0\) must survive a change in <span class="nw">\(b\),</span> and \(\bar{c} \le 0\) a change in <span class="nw">\(c\).</span></li>
+</ul>
+<h2 id="references">13. References and further reading</h2>
+<ul>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014, the course textbook. Chapter 2 develops the method with dictionaries, as in Sections 1 and 2; Chapter 6 gives the matrix form of Sections 3 to 5; Chapter 8 treats implementation (LU factorizations, sparsity, pricing).</li>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Sections 3.1&ndash;3.3, for minimization problems. The proofs of <a href="#thm-opt">Theorem 1</a> to <a href="#thm-term">Theorem 3</a> and of <a href="#prop-pivot">Proposition 4</a> and <a href="#prop-binv">Proposition 5</a>, Exercise 6 (their Example 3.5), and Exercises 4 and the challenge (their Exercises 3.18 and 3.6) are adapted from there.</li>
+<li>M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, <i>Linear Programming and Network Flows</i>, 4th edition, Wiley, 2010, Chapters 3 and 5 (the simplex method and the revised simplex method).</li>
+<li>G.B. Dantzig, <i>Linear Programming and Extensions</i>, Princeton University Press, 1963, the classic account by the method&rsquo;s inventor.</li>
+<li>V. Chv&aacute;tal, <i>Linear Programming</i>, W.H. Freeman, 1983, Chapters 2 and 7: a careful treatment with dictionaries and of the revised method.</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/geometry/index.html" rel="prev">&larr; Previous topic: The Geometry of Linear Programming</a></span>
+<span><a href="/teaching/ie521/simplex-2/index.html" rel="next">Next: The Simplex Method II &rarr;</a></span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+~~~
