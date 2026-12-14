@@ -1,0 +1,806 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../jemdoc.css}
+# jemdoc: addcss{../preliminaries/prelim.css}
+# jemdoc: addcss{geo.css}
+= The Geometry of Linear Programming
+IE 521: Industrial Systems Optimization I
+
+{{&larr;}} [/teaching/ie521/index.html Back to IE 521]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
+<span class="soon">Next topic: The Simplex Method (coming soon)</span>
+</nav>
+<p>The previous topic showed, in pictures, that when a linear program has an optimal solution, one of them seems to sit at a corner of the feasible region. This topic makes that statement precise in any number of dimensions, where pictures are no longer available. It defines polyhedra and convex sets, gives three definitions of a corner (extreme point, vertex, and basic feasible solution) and proves that they agree, shows how to compute the corners of a standard form problem by choosing a basis, explains degeneracy, and proves the two facts on which the simplex method rests: a nonempty polyhedron has a corner exactly when it contains no line, and if an LP over such a polyhedron has an optimal solution, then some corner is optimal.</p>
+<div class="bk">
+<p><b>Coming from IE 425?</b> On <a href="/teaching/ie425/graphical/index.html">The Graphical Method</a> you met corner-point feasible (CPF) solutions and four properties they have, and on <a href="/teaching/ie425/simplex/index.html">The Simplex Method</a> you computed basic feasible solutions of the augmented form by setting variables to zero. This page proves those properties for any number of variables and explains why the two ideas are the same. Notation follows <a href="/teaching/ie521/intro-lp/index.html#general">Introduction to Linear Programming</a> and Bertsimas and Tsitsiklis: polyhedra are written as \(\{x : Ax \ge b\}\) and the objective is minimized. A constraint \(a^\mathsf{T} x \le \beta\) is the same as <span class="nw">\((-a)^\mathsf{T} x \ge -\beta\),</span> and maximizing \(c^\mathsf{T} x\) is the same as minimizing <span class="nw">\(-c^\mathsf{T} x\),</span> so nothing is lost.</p>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#pictures">From pictures to polyhedra</a></li>
+<li><a href="#polyhedra">Polyhedra and convex sets</a></li>
+<li><a href="#corners">Three ways to define a corner</a></li>
+<li><a href="#equivalence">The three definitions agree</a></li>
+<li><a href="#degeneracy">Degeneracy</a></li>
+<li><a href="#existence">When does a polyhedron have a corner?</a></li>
+<li><a href="#optimality">Optimality of extreme points</a></li>
+<li><a href="#standard">Computing corners: basic solutions in standard form</a></li>
+<li><a href="#further">Going further: convex hulls and projections</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads in IE 521</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="pictures">1. From pictures to polyhedra</h2>
+<p>With two variables, an LP can be solved by drawing it. The picture rests on one fact about linear functions.</p>
+<div class="blk ex" id="ex-level">
+<p><span class="bl">Example 1 (Level sets of a linear function).</span> For \(c = (2, 3)\) and a number <span class="nw">\(r\),</span> the set \(\{x \in \mathbb{R}^2 : 2x_1 + 3x_2 = r\}\) is a line. As \(r\) changes, these lines stay parallel: if \(x\) and \(y\) lie on the same line, then <span class="nw">\(c^\mathsf{T} x = c^\mathsf{T} y\),</span> so <span class="nw">\(c^\mathsf{T}(x - y) = 0\),</span> and \(c\) is perpendicular to every direction along the line. Increasing \(r\) moves the line in the direction of \(c\) (Figure 1). In \(\mathbb{R}^n\) the same argument shows that the level sets \(\{x : c^\mathsf{T} x = r\}\) are parallel hyperplanes perpendicular to <span class="nw">\(c\).</span></p>
+<p>So minimizing \(c^\mathsf{T} x\) over a feasible region \(P\) means sliding the level line in the direction of \(-c\) for as long as it still meets <span class="nw">\(P\).</span> The last level that meets \(P\) is the optimal value, and the points of \(P\) on it are the optimal solutions.</p>
+</div>
+<div class="fig"><svg width="378" height="277" viewBox="0 0 378 277" class="plot" role="img" aria-label="Parallel lines 2 x1 + 3 x2 = r for r = -3, 0, 3, ..., 15, all perpendicular to the vector c = (2, 3)." aria-describedby="cap-level"><defs><marker id="lvak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="lvab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="lvar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="26.0" y1="207.2" x2="338.8" y2="207.2" class="ax" marker-end="url(#lvak)"/><line x1="81.2" y1="253.2" x2="81.2" y2="14.0" class="ax" marker-end="url(#lvak)"/><line x1="127.2" y1="207.2" x2="127.2" y2="211.2" class="ax"/><text x="127.2" y="223.2" class="m">1</text><line x1="173.2" y1="207.2" x2="173.2" y2="211.2" class="ax"/><text x="173.2" y="223.2" class="m">2</text><line x1="219.2" y1="207.2" x2="219.2" y2="211.2" class="ax"/><text x="219.2" y="223.2" class="m">3</text><line x1="265.2" y1="207.2" x2="265.2" y2="211.2" class="ax"/><text x="265.2" y="223.2" class="m">4</text><line x1="311.2" y1="207.2" x2="311.2" y2="211.2" class="ax"/><text x="311.2" y="223.2" class="m">5</text><line x1="77.2" y1="161.2" x2="81.2" y2="161.2" class="ax"/><text x="74.2" y="165.2" class="e">1</text><line x1="77.2" y1="115.2" x2="81.2" y2="115.2" class="ax"/><text x="74.2" y="119.2" class="e">2</text><line x1="77.2" y1="69.2" x2="81.2" y2="69.2" class="ax"/><text x="74.2" y="73.2" class="e">3</text><line x1="77.2" y1="23.2" x2="81.2" y2="23.2" class="ax"/><text x="74.2" y="27.2" class="e">4</text><text x="342.8" y="222.2">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="87.2" y="20.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="26.0" y1="216.4" x2="81.2" y2="253.2" class="dsh"/><line x1="26.0" y1="170.4" x2="150.2" y2="253.2" class="dsh"/><line x1="26.0" y1="124.4" x2="219.2" y2="253.2" class="dsh"/><line x1="26.0" y1="78.4" x2="288.2" y2="253.2" class="lv"/><line x1="26.0" y1="32.4" x2="338.8" y2="240.9" class="dsh"/><line x1="67.4" y1="14.0" x2="338.8" y2="194.9" class="dsh"/><line x1="136.4" y1="14.0" x2="338.8" y2="148.9" class="dsh"/><text x="39.9" y="170.0">r = 0</text><text x="108.9" y="124.0" class="r">r = 6</text><text x="253.8" y="128.6">r = 12</text><line x1="150.2" y1="161.2" x2="187.0" y2="106.0" style="stroke:#c8462b;stroke-width:2" marker-end="url(#lvar)"/><text x="192.0" y="108.0" class="r">c = (2, 3)</text></svg></div>
+<p class="cap" id="cap-level"><b>Figure 1.</b> Level lines \(2x_1 + 3x_2 = r\) for several values of <span class="nw">\(r\).</span> They are parallel, perpendicular to <span class="nw">\(c = (2, 3)\),</span> and \(r\) increases in the direction of <span class="nw">\(c\).</span></p>
+<p>Sliding level lines over the set <span class="nw">\(P = \{x \in \mathbb{R}^2 : -x_1 + x_2 \le 1,\ x_1 \ge 0,\ x_2 \ge 0\}\),</span> the course slides (Examples 2&ndash;5) find every possible outcome of an LP: a unique optimal solution (minimize \(x_1 + x_2\)), multiple optimal solutions forming a bounded set (minimize \(x_1\)), an optimal cost of \(-\infty\) (minimize \(-x_1 - x_2\)), and an empty feasible set (add \(x_1 + x_2 \le -1\)). The <a href="/teaching/ie521/intro-lp/index.html#outcomes">interactive figure on the previous topic</a> produces all of them by turning <span class="nw">\(c\),</span> together with the case of an unbounded set of optimal solutions. In every case with an optimal solution, a corner of \(P\) is optimal.</p>
+<p>Without pictures, four questions need answers, and they organize this topic:</p>
+<ol>
+<li>What is a corner of a feasible set in \(\mathbb{R}^n\)? (Sections 3&ndash;5)</li>
+<li>When does a feasible set have a corner at all? (Section 6)</li>
+<li>If an optimal solution exists, is some corner optimal? (Section 7)</li>
+<li>How can corners be computed? (Section 8)</li>
+</ol>
+<h2 id="polyhedra">2. Polyhedra and convex sets</h2>
+<div class="blk def" id="def-hyper">
+<p><span class="bl">Definition 1 (Hyperplane and halfspace).</span> Let \(a \in \mathbb{R}^n\) be a nonzero vector and <span class="nw">\(b \in \mathbb{R}\).</span> The set \(\{x \in \mathbb{R}^n : a^\mathsf{T} x = b\}\) is a <b>hyperplane</b>, and the set \(\{x \in \mathbb{R}^n : a^\mathsf{T} x \ge b\}\) is a <b>halfspace</b>.</p>
+</div>
+<p>The hyperplane is the boundary of the halfspace, and, as in <a href="#ex-level">Example 1</a>, the vector \(a\) is perpendicular to the hyperplane; it points into the halfspace \(a^\mathsf{T} x \ge b\) (Figure 2a). The <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#def-hyperplane">linear algebra page</a> writes halfspaces with \(\le\) instead; the two conventions describe the same sets, since <span class="nw">\(\{x : a^\mathsf{T} x \le b\} = \{x : (-a)^\mathsf{T} x \ge -b\}\).</span></p>
+<div class="blk def" id="def-poly">
+<p><span class="bl">Definition 2 (Polyhedron).</span> A <b>polyhedron</b> is a set of the form <span class="nw">\(\{x \in \mathbb{R}^n : Ax \ge b\}\),</span> where \(A\) is an \(m \times n\) matrix and <span class="nw">\(b \in \mathbb{R}^m\).</span></p>
+</div>
+<p>Writing \(a_1^\mathsf{T}, \dots, a_m^\mathsf{T}\) for the rows of <span class="nw">\(A\),</span> a polyhedron is the set of points that satisfy the \(m\) inequalities <span class="nw">\(a_i^\mathsf{T} x \ge b_i\),</span> that is, the intersection of finitely many halfspaces (Figure 2b). A few consequences are worth stating at once.</p>
+<ul>
+<li>The feasible set of every linear program is a polyhedron, since every LP can be written as minimizing \(c^\mathsf{T} x\) subject to \(Ax \ge b\) (<a href="/teaching/ie521/intro-lp/index.html#general">previous topic</a>).</li>
+<li>A set \(\{x : Ax = b,\ x \ge 0\}\) is a polyhedron too: each equation is a pair of opposite inequalities. We call this a polyhedron in <b>standard form</b> representation.</li>
+<li>\(\mathbb{R}^n\) is a polyhedron (take <span class="nw">\(m = 0\),</span> or the single constraint \(0^\mathsf{T} x \ge 0\)), and so is the empty set, for example <span class="nw">\(\{x : x_1 \ge 1,\ -x_1 \ge 0\}\).</span></li>
+</ul>
+<div class="fig"><svg width="466" height="220" viewBox="0 0 466 220" class="plot" role="img" aria-label="(a) The hyperplane a'x = b with its normal vector a and the halfspace a'x >= b shaded. (b) A pentagon P that is the intersection of five halfspaces; each vector a_i is perpendicular to an edge and points into P." aria-describedby="cap-halfspaces"><defs><marker id="hsak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="hsab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="hsar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><g transform="translate(0,0)"><polygon points="12.0,60.0 204.0,156.0 204.0,12.0 12.0,12.0" class="hs"/><line x1="12.0" y1="60.0" x2="204.0" y2="156.0" class="cl"/><line x1="108.0" y1="108.0" x2="130.0" y2="64.0" style="stroke:#224b8d;stroke-width:2" marker-end="url(#hsab)"/><text x="135.0" y="64.0" class="b">a</text><text x="148.0" y="40.0" class="b">aᵀx ≥ b</text><text x="36.0" y="132.0">aᵀx ≤ b</text><text x="166.0" y="136.0">aᵀx = b</text></g><text x="108.0" y="216.0" class="m">(a) a hyperplane and two halfspaces</text><g transform="translate(242,0)"><polygon points="56.0,160.0 164.0,152.0 196.0,76.0 128.0,28.0 40.0,76.0" class="fr"/><line x1="43.0" y1="161.0" x2="177.0" y2="151.0" class="cl"/><line x1="160.2" y1="161.1" x2="199.8" y2="66.9" class="cl"/><line x1="204.2" y1="81.8" x2="119.8" y2="22.2" class="cl"/><line x1="138.6" y1="22.2" x2="29.4" y2="81.8" class="cl"/><line x1="38.1" y1="65.9" x2="57.9" y2="170.1" class="cl"/><line x1="110.0" y1="156.0" x2="108.2" y2="132.1" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#hsab)"/><text x="100.4" y="126.3" class="b">a<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><line x1="180.0" y1="114.0" x2="157.9" y2="104.7" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#hsab)"/><text x="140.9" y="105.5" class="b">a<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="162.0" y1="52.0" x2="148.2" y2="71.6" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#hsab)"/><text x="134.9" y="85.4" class="b">a<tspan baseline-shift="sub" font-size="9.5">3</tspan></text><line x1="84.0" y1="52.0" x2="95.5" y2="73.1" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#hsab)"/><text x="93.7" y="87.6" class="b">a<tspan baseline-shift="sub" font-size="9.5">4</tspan></text><line x1="48.0" y1="118.0" x2="71.6" y2="113.5" style="stroke:#224b8d;stroke-width:1.6" marker-end="url(#hsab)"/><text x="75.2" y="116.5" class="b">a<tspan baseline-shift="sub" font-size="9.5">5</tspan></text><text x="114.0" y="102.0">P</text></g><text x="354.0" y="216.0" class="m">(b) a polyhedron: five halfspaces</text></svg></div>
+<p class="cap" id="cap-halfspaces"><b>Figure 2.</b> (a) A hyperplane \(a^\mathsf{T} x = b\) splits \(\mathbb{R}^n\) into two halfspaces; the vector \(a\) is perpendicular to it and points into <span class="nw">\(\{x : a^\mathsf{T} x \ge b\}\).</span> (b) The polyhedron \(\{x : a_i^\mathsf{T} x \ge b_i,\ i = 1, \dots, 5\}\) is the intersection of five halfspaces, and each \(a_i\) points into it.</p>
+<div class="blk def" id="def-bounded">
+<p><span class="bl">Definition 3 (Bounded set).</span> A set \(S \subseteq \mathbb{R}^n\) is <b>bounded</b> if there is a constant \(K\) such that \(\|x\| \le K\) for every <span class="nw">\(x \in S\).</span></p>
+</div>
+<p>A polyhedron can be bounded, like the pentagon of Figure 2b, or &ldquo;extend to infinity,&rdquo; like the set \(P\) of Section 1. The next definition is the property that makes linear optimization tractable.</p>
+<div class="blk def" id="def-convex">
+<p><span class="bl">Definition 4 (Convex set).</span> A set \(S \subseteq \mathbb{R}^n\) is <b>convex</b> if for any \(x, y \in S\) and any <span class="nw">\(\lambda \in [0, 1]\),</span> we have <span class="nw">\(\lambda x + (1 - \lambda) y \in S\).</span></p>
+</div>
+<p>As \(\lambda\) runs from \(0\) to <span class="nw">\(1\),</span> the point \(\lambda x + (1 - \lambda) y\) runs along the segment from \(y\) to <span class="nw">\(x\).</span> So a set is convex when it contains the segment joining any two of its points (Figure 3).</p>
+<div class="blk def" id="def-hull">
+<p><span class="bl">Definition 5 (Convex combination and convex hull).</span> Let <span class="nw">\(x^1, \dots, x^k \in \mathbb{R}^n\),</span> and let \(\lambda_1, \dots, \lambda_k\) be nonnegative scalars with <span class="nw">\(\lambda_1 + \cdots + \lambda_k = 1\).</span></p>
+<ol type="a">
+<li>The vector \(\sum_{i=1}^{k} \lambda_i x^i\) is a <b>convex combination</b> of <span class="nw">\(x^1, \dots, x^k\).</span></li>
+<li>The <b>convex hull</b> of <span class="nw">\(x^1, \dots, x^k\),</span> written <span class="nw">\(\operatorname{conv}\{x^1, \dots, x^k\}\),</span> is the set of all convex combinations of these vectors.</li>
+</ol>
+</div>
+<div class="fig"><svg width="524" height="150" viewBox="0 0 524 150" class="plot" role="img" aria-label="(a) A convex set S contains the segment joining any two of its points x and y. (b) A crescent-shaped set Q is not convex: the segment from x to y leaves Q. (c) The convex hull of seven points in the plane is the smallest convex polygon containing them; one point lies inside." aria-describedby="cap-convex"><defs><marker id="cvak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="cvab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="cvar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><g transform="translate(0,0)"><path d="M24.0,72.0 C24.0,86.0 41.3,100.7 56.0,106.0 C70.7,111.3 98.3,110.3 112.0,104.0 C125.7,97.7 138.0,81.0 138.0,68.0 C138.0,55.0 125.7,33.7 112.0,26.0 C98.3,18.3 70.7,14.3 56.0,22.0 C41.3,29.7 24.0,58.0 24.0,72.0 Z" class="frs"/><line x1="44.0" y1="76.0" x2="118.0" y2="46.0" class="seg"/><circle cx="44.0" cy="76.0" r="3.2" class="pt"/><circle cx="118.0" cy="46.0" r="3.2" class="pt"/><text x="32.0" y="80.0">x</text><text x="124.0" y="42.0">y</text><text x="96.0" y="86.0">S</text></g><text x="80.0" y="146.0" class="m">(a) a convex set</text><g transform="translate(182,0)"><path d="M22.0,56.0 C21.7,68.3 34.3,93.3 48.0,102.0 C61.7,110.7 88.7,111.7 104.0,108.0 C119.3,104.3 134.7,94.0 140.0,80.0 C145.3,66.0 140.7,25.3 136.0,24.0 C131.3,22.7 123.3,63.7 112.0,72.0 C100.7,80.3 78.3,81.3 68.0,74.0 C57.7,66.7 57.7,31.0 50.0,28.0 C42.3,25.0 22.3,43.7 22.0,56.0 Z" class="frs"/><line x1="48.0" y1="46.0" x2="130.0" y2="42.0" class="seg"/><circle cx="48.0" cy="46.0" r="3.2" class="pt"/><circle cx="130.0" cy="42.0" r="3.2" class="pt"/><text x="36.0" y="50.0">x</text><text x="136.0" y="38.0">y</text><text x="88.0" y="90.0">Q</text></g><text x="262.0" y="146.0" class="m">(b) a set that is not convex</text><g transform="translate(364,0)"><polygon points="28.0,84.0 64.0,106.0 124.0,96.0 136.0,48.0 88.0,22.0 40.0,36.0" class="fr"/><circle cx="28.0" cy="84.0" r="3.2" class="pt"/><circle cx="64.0" cy="106.0" r="3.2" class="pt"/><circle cx="124.0" cy="96.0" r="3.2" class="pt"/><circle cx="136.0" cy="48.0" r="3.2" class="pt"/><circle cx="88.0" cy="22.0" r="3.2" class="pt"/><circle cx="40.0" cy="36.0" r="3.2" class="pt"/><circle cx="84.0" cy="68.0" r="3.2" class="pt"/></g><text x="444.0" y="146.0" class="m">(c) the convex hull of 7 points</text></svg></div>
+<p class="cap" id="cap-convex"><b>Figure 3.</b> (a) A convex set \(S\) contains the segment between any two of its points. (b) The set \(Q\) is not convex: the segment from \(x\) to \(y\) leaves <span class="nw">\(Q\).</span> (c) The convex hull of seven points in <span class="nw">\(\mathbb{R}^2\);</span> one of the points lies inside the hull.</p>
+<div class="blk prop" id="thm-convex">
+<p><span class="bl">Theorem 1 (Facts about convex sets).</span> The following hold.</p>
+<ol type="a">
+<li>The intersection of convex sets is convex.</li>
+<li>Every polyhedron is a convex set.</li>
+<li>A convex combination of finitely many elements of a convex set belongs to that set.</li>
+<li>The convex hull of finitely many vectors is a convex set.</li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) Let <span class="nw">\(S_i\),</span> <span class="nw">\(i \in I\),</span> be convex sets, where \(I\) is any index set, let \(x\) and \(y\) belong to their intersection, and let <span class="nw">\(\lambda \in [0, 1]\).</span> Each \(S_i\) is convex and contains \(x\) and <span class="nw">\(y\),</span> so it contains <span class="nw">\(\lambda x + (1 - \lambda) y\).</span> Hence this point lies in every <span class="nw">\(S_i\),</span> that is, in their intersection.</p>
+<p>(b) First, a halfspace is convex: if <span class="nw">\(a^\mathsf{T} x \ge b\),</span> <span class="nw">\(a^\mathsf{T} y \ge b\),</span> and <span class="nw">\(\lambda \in [0, 1]\),</span> then, because \(\lambda \ge 0\) and <span class="nw">\(1 - \lambda \ge 0\),</span></p>
+\[ a^\mathsf{T}\bigl(\lambda x + (1 - \lambda) y\bigr) = \lambda\, a^\mathsf{T} x + (1 - \lambda)\, a^\mathsf{T} y \ge \lambda b + (1 - \lambda) b = b. \]
+<p>A polyhedron is the intersection of finitely many halfspaces, so it is convex by part (a).</p>
+<p>(c) By induction on the number \(k\) of elements. For \(k = 1\) there is nothing to prove, and \(k = 2\) is the definition of convexity. Suppose the claim holds for \(k\) elements, and let \(x^1, \dots, x^{k+1} \in S\) and \(\lambda_1, \dots, \lambda_{k+1} \ge 0\) with sum <span class="nw">\(1\).</span> If <span class="nw">\(\lambda_{k+1} = 1\),</span> the combination equals <span class="nw">\(x^{k+1} \in S\).</span> Otherwise,</p>
+\[ \sum_{i=1}^{k+1} \lambda_i x^i = (1 - \lambda_{k+1}) \underbrace{\sum_{i=1}^{k} \frac{\lambda_i}{1 - \lambda_{k+1}}\, x^i}_{=\,y} + \lambda_{k+1} x^{k+1}. \]
+<p>The coefficients <span class="nw">\(\lambda_i / (1 - \lambda_{k+1})\),</span> <span class="nw">\(i = 1, \dots, k\),</span> are nonnegative and sum to <span class="nw">\(1\),</span> so \(y \in S\) by the induction hypothesis. The right-hand side is then a convex combination of the two elements \(y\) and \(x^{k+1}\) of <span class="nw">\(S\),</span> so it belongs to <span class="nw">\(S\).</span></p>
+<p>(d) Let \(y = \sum_i \zeta_i x^i\) and \(z = \sum_i \theta_i x^i\) be two elements of the convex hull, with \(\zeta_i, \theta_i \ge 0\) and <span class="nw">\(\sum_i \zeta_i = \sum_i \theta_i = 1\),</span> and let <span class="nw">\(\lambda \in [0, 1]\).</span> Then</p>
+\[ \lambda y + (1 - \lambda) z = \sum_{i=1}^{k} \bigl(\lambda \zeta_i + (1 - \lambda) \theta_i\bigr) x^i, \]
+<p>and the coefficients \(\lambda \zeta_i + (1 - \lambda) \theta_i\) are nonnegative and sum to <span class="nw">\(\lambda + (1 - \lambda) = 1\).</span> So \(\lambda y + (1 - \lambda) z\) is a convex combination of <span class="nw">\(x^1, \dots, x^k\),</span> and the convex hull is convex. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<h2 id="corners">3. Three ways to define a corner</h2>
+<p>In two dimensions a corner is easy to recognize. In \(\mathbb{R}^n\) there are three natural ways to make the idea precise: two geometric and one algebraic. The algebraic one is what an algorithm can work with.</p>
+<div class="blk def" id="def-extreme">
+<p><span class="bl">Definition 6 (Extreme point).</span> Let \(P\) be a polyhedron. A vector \(x \in P\) is an <b>extreme point</b> of \(P\) if we cannot find two vectors <span class="nw">\(y, z \in P\),</span> both different from <span class="nw">\(x\),</span> and a scalar <span class="nw">\(\lambda \in [0, 1]\),</span> such that <span class="nw">\(x = \lambda y + (1 - \lambda) z\).</span></p>
+</div>
+<p>In words, an extreme point does not lie on any segment between two other points of <span class="nw">\(P\);</span> it is not a convex combination of two other points of \(P\) (Figure 4a). The definition refers only to the set <span class="nw">\(P\),</span> not to the constraints that describe it. Note that \(\lambda\) must lie in <span class="nw">\([0, 1]\);</span> with any other <span class="nw">\(\lambda\),</span> the point \(x\) would lie on the line through \(y\) and \(z\) but outside the segment, and no point would pass the test (see <a href="#mistakes">Common mistakes</a>).</p>
+<div class="blk def" id="def-vertex">
+<p><span class="bl">Definition 7 (Vertex).</span> Let \(P\) be a polyhedron. A vector \(x \in P\) is a <b>vertex</b> of \(P\) if there exists some \(c \in \mathbb{R}^n\) such that \(c^\mathsf{T} x &lt; c^\mathsf{T} y\) for every \(y \in P\) with <span class="nw">\(y \ne x\).</span></p>
+</div>
+<p>In other words, \(x\) is a vertex if it is the <i>unique</i> optimal solution of the LP of minimizing \(c^\mathsf{T} y\) over <span class="nw">\(P\),</span> for some cost vector <span class="nw">\(c\).</span> Geometrically, the hyperplane \(\{y : c^\mathsf{T} y = c^\mathsf{T} x\}\) touches \(P\) only at <span class="nw">\(x\),</span> and \(P\) lies entirely on one side of it (Figure 4b).</p>
+<div class="fig"><svg width="488" height="204" viewBox="0 0 488 204" class="plot" role="img" aria-label="(a) A polygon P with corners u, v and x. The point w, the midpoint of the edge from u to v, is a convex combination of u and v, so it is not an extreme point; the corner x is. (b) A line perpendicular to c touches P only at the corner x, so x is a vertex. Any line that touches P at w and keeps P on one side contains the whole edge through w, so w is not a vertex." aria-describedby="cap-corners"><defs><marker id="coak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="coab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="coar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><g transform="translate(0,0)"><polygon points="46.0,142.0 150.0,150.0 190.0,90.0 142.0,34.0 54.0,54.0" class="fr"/><circle cx="150.0" cy="150.0" r="3.2" class="pt"/><circle cx="190.0" cy="90.0" r="3.2" class="pt"/><circle cx="170.0" cy="120.0" r="3.6" class="op"/><circle cx="142.0" cy="34.0" r="4.2" class="cp"/><text x="154.0" y="165.0">u</text><text x="197.0" y="94.0">v</text><text x="178.0" y="124.0">w</text><text x="139.0" y="25.0" class="r">x</text><text x="86.0" y="106.0">P</text></g><text x="116.0" y="200.0" class="m">(a) extreme point x; w is not one</text><g transform="translate(256,0)"><polygon points="46.0,142.0 150.0,150.0 190.0,90.0 142.0,34.0 54.0,54.0" class="fr"/><line x1="54.0" y1="7.6" x2="206.0" y2="53.2" class="lv"/><line x1="142.0" y1="34.0" x2="136.0" y2="54.0" style="stroke:#c8462b;stroke-width:1.8" marker-end="url(#coar)"/><text x="138.0" y="62.0" class="r">c</text><line x1="136.0" y1="171.0" x2="204.0" y2="69.0" class="dsh"/><circle cx="142.0" cy="34.0" r="4.2" class="cp"/><circle cx="170.0" cy="120.0" r="3.6" class="op"/><text x="138.0" y="23.0" class="r">x</text><text x="178.0" y="124.0">w</text><text x="86.0" y="106.0">P</text></g><text x="372.0" y="200.0" class="m">(b) vertex x; w is not one</text></svg></div>
+<p class="cap" id="cap-corners"><b>Figure 4.</b> (a) The corner \(x\) is an extreme point. The point \(w\) is not: it is the midpoint of the corners \(u\) and <span class="nw">\(v\).</span> (b) The corner \(x\) is a vertex: the dashed line \(\{y : c^\mathsf{T} y = c^\mathsf{T} x\}\) meets \(P\) only at <span class="nw">\(x\),</span> and \(c^\mathsf{T} y &gt; c^\mathsf{T} x\) on the rest of <span class="nw">\(P\).</span> The point \(w\) is not a vertex: a line that touches \(P\) at \(w\) without cutting through it must contain the whole edge through <span class="nw">\(w\).</span></p>
+<p>Both definitions are geometric, but neither gives a test that a computer can run. For that, fix a description of \(P\) by linear constraints,</p>
+\[
+a_i^\mathsf{T} x \ge b_i,\ \ i \in M_1, \qquad a_i^\mathsf{T} x \le b_i,\ \ i \in M_2, \qquad a_i^\mathsf{T} x = b_i,\ \ i \in M_3, \tag{1}
+\]
+<p>where <span class="nw">\(M_1\),</span> <span class="nw">\(M_2\),</span> and \(M_3\) are finite index sets, each <span class="nw">\(a_i \in \mathbb{R}^n\),</span> and each \(b_i\) is a scalar.</p>
+<div class="blk def" id="def-active">
+<p><span class="bl">Definition 8 (Active constraint).</span> If a vector \(x^*\) satisfies \(a_i^\mathsf{T} x^* = b_i\) for some \(i\) in <span class="nw">\(M_1\),</span> <span class="nw">\(M_2\),</span> or <span class="nw">\(M_3\),</span> the corresponding constraint is <b>active</b> (or <b>binding</b>) at <span class="nw">\(x^*\).</span> We write \(I(x^*) = \{i : a_i^\mathsf{T} x^* = b_i\}\) for the set of indices of the constraints active at <span class="nw">\(x^*\).</span></p>
+</div>
+<p>If \(n\) constraints are active at <span class="nw">\(x^*\),</span> then \(x^*\) solves a system of \(n\) linear equations in \(n\) unknowns. That system pins \(x^*\) down exactly when its equations are linearly independent, as the next theorem makes precise. With a slight abuse of language, we say that constraints are <b>linearly independent</b> when the corresponding vectors \(a_i\) are.</p>
+<div class="blk prop" id="thm-active">
+<p><span class="bl">Theorem 2 (Active constraints and uniqueness).</span> Let \(x^* \in \mathbb{R}^n\) and let <span class="nw">\(I = I(x^*)\).</span> The following are equivalent.</p>
+<ol type="a">
+<li>There exist \(n\) vectors in the set \(\{a_i : i \in I\}\) that are linearly independent.</li>
+<li>The vectors <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\),</span> span <span class="nw">\(\mathbb{R}^n\);</span> that is, every element of \(\mathbb{R}^n\) is a linear combination of them.</li>
+<li>The system of equations <span class="nw">\(a_i^\mathsf{T} x = b_i\),</span> <span class="nw">\(i \in I\),</span> has a unique solution, namely <span class="nw">\(x^*\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) \(\Leftrightarrow\) (b). If \(n\) of the vectors are linearly independent, they form a <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#def-basis">basis</a> of <span class="nw">\(\mathbb{R}^n\),</span> so they span <span class="nw">\(\mathbb{R}^n\),</span> and then so does the larger family <span class="nw">\(\{a_i : i \in I\}\).</span> Conversely, if the vectors <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\),</span> span <span class="nw">\(\mathbb{R}^n\),</span> some of them form a basis of \(\mathbb{R}^n\) (every spanning family contains a basis), and a basis of \(\mathbb{R}^n\) has exactly \(n\) elements, which are linearly independent.</p>
+<p>(b) \(\Leftrightarrow\) (c). The system has the solution \(x^*\) by the definition of <span class="nw">\(I\).</span> Suppose it has a second solution <span class="nw">\(x' \ne x^*\).</span> Then \(d = x' - x^*\) is nonzero and \(a_i^\mathsf{T} d = 0\) for all <span class="nw">\(i \in I\),</span> so \(d\) is orthogonal to every linear combination of the <span class="nw">\(a_i\).</span> If the \(a_i\) spanned <span class="nw">\(\mathbb{R}^n\),</span> \(d\) would be orthogonal to itself, <span class="nw">\(d^\mathsf{T} d = 0\),</span> forcing <span class="nw">\(d = 0\).</span> So (b) implies (c). Conversely, if the <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\),</span> do not span <span class="nw">\(\mathbb{R}^n\),</span> their span is a proper subspace, and there is a nonzero vector \(d\) orthogonal to it. Then \(a_i^\mathsf{T}(x^* + d) = b_i\) for all <span class="nw">\(i \in I\),</span> and \(x^* + d\) is a second solution. So (c) implies (b). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>A corner should be a feasible point at which \(n\) linearly independent constraints are active. Since we are interested in feasible points, the equality constraints must all be active. This gives the algebraic definition.</p>
+<div class="blk def" id="def-bfs">
+<p><span class="bl">Definition 9 (Basic solution and basic feasible solution).</span> Consider a polyhedron \(P\) defined by the linear equality and inequality constraints (1), and let <span class="nw">\(x^* \in \mathbb{R}^n\).</span></p>
+<ol type="a">
+<li>The vector \(x^*\) is a <b>basic solution</b> if all equality constraints are active at <span class="nw">\(x^*\),</span> and, out of the constraints that are active at <span class="nw">\(x^*\),</span> there are \(n\) of them that are linearly independent.</li>
+<li>If \(x^*\) is a basic solution that satisfies all of the constraints, it is a <b>basic feasible solution</b> (BFS).</li>
+</ol>
+</div>
+<p>A basic solution need not be feasible: the definition asks only about the active constraints, and some of the inactive ones may be violated. By <a href="#thm-active">Theorem 2</a>, a basic solution is the unique solution of the system formed by its active constraints, so it can be computed by choosing \(n\) linearly independent constraints, turning them into equations, and solving an \(n \times n\) system. If fewer than \(n\) constraints describe \(P\) (\(m &lt; n\)), then no point has \(n\) active constraints, and there are no basic solutions at all.</p>
+<div class="blk ex" id="ex-triangle">
+<p><span class="bl">Example 2 (A triangle in three dimensions).</span> Let <span class="nw">\(P = \{x \in \mathbb{R}^3 : x_1 + x_2 + x_3 = 1,\ x_1, x_2, x_3 \ge 0\}\),</span> the triangle of Figure 5, and take <span class="nw">\(n = 3\).</span></p>
+<ul>
+<li>At <span class="nw">\(A = (1, 0, 0)\),</span> three constraints are active: <span class="nw">\(x_1 + x_2 + x_3 = 1\),</span> <span class="nw">\(x_2 \ge 0\),</span> and <span class="nw">\(x_3 \ge 0\).</span> Their vectors <span class="nw">\((1, 1, 1)\),</span> <span class="nw">\(e_2\),</span> and \(e_3\) are linearly independent, the equality is active, and <span class="nw">\(A \in P\),</span> so \(A\) is a basic feasible solution. So are \(B = (0, 1, 0)\) and <span class="nw">\(C = (0, 0, 1)\).</span></li>
+<li>At the origin <span class="nw">\(D\),</span> the three constraints \(x_i \ge 0\) are active and linearly independent, but the equality constraint is not active (\(0 \ne 1\)). So \(D\) is not a basic solution.</li>
+<li>At <span class="nw">\(E = (\tfrac{1}{2}, 0, \tfrac{1}{2})\),</span> only two constraints are active: \(x_1 + x_2 + x_3 = 1\) and <span class="nw">\(x_2 \ge 0\).</span> So \(E\) is feasible but not basic.</li>
+</ul>
+<p>Now describe the same triangle differently, replacing the equation by the two inequalities \(x_1 + x_2 + x_3 \le 1\) and <span class="nw">\(x_1 + x_2 + x_3 \ge 1\).</span> There are no equality constraints any more, so at \(D\) the three active constraints \(x_i \ge 0\) suffice, and \(D\) becomes a basic solution (not a feasible one, since it violates \(x_1 + x_2 + x_3 \ge 1\)). <b>Whether a point is a basic solution can depend on how the polyhedron is represented.</b></p>
+</div>
+<div class="fig"><svg width="330" height="262" viewBox="0 0 330 262" class="plot" role="img" aria-label="The triangle P in three dimensions with corners A = (1, 0, 0), B = (0, 1, 0) and C = (0, 0, 1), the origin D, which is not in P, and the point E = (1/2, 0, 1/2) on the edge from A to C." aria-describedby="cap-triangle"><defs><marker id="trak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="trab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="trar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="40.0" y1="168.0" x2="190.6" y2="239.9" class="ax" marker-end="url(#trak)"/><line x1="40.0" y1="168.0" x2="201.9" y2="118.4" class="ax" marker-end="url(#trak)"/><line x1="40.0" y1="168.0" x2="40.0" y2="8.7" class="ax" marker-end="url(#trak)"/><polygon points="143.8,217.6 155.6,132.6 40.0,50.0" class="fr"/><text x="194.6" y="253.9">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="207.9" y="122.4">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><text x="47.0" y="14.7">x<tspan baseline-shift="sub" font-size="9.5">3</tspan></text><circle cx="143.8" cy="217.6" r="4.2" class="cp"/><circle cx="155.6" cy="132.6" r="4.2" class="cp"/><circle cx="40.0" cy="50.0" r="4.2" class="cp"/><circle cx="40.0" cy="168.0" r="4.0" class="op"/><circle cx="91.9" cy="133.8" r="3.8" class="pt"/><text x="139.8" y="237.6" class="r">A</text><text x="151.6" y="122.6" class="r">B</text><text x="23.0" y="52.0" class="r">C</text><text x="24.0" y="173.0">D</text><text x="75.9" y="139.8">E</text><text x="111.6" y="129.2">P</text></svg></div>
+<p class="cap" id="cap-triangle"><b>Figure 5.</b> The triangle \(P\) of <a href="#ex-triangle">Example 2</a>. Three linearly independent constraints are active at each of <span class="nw">\(A\),</span> <span class="nw">\(B\),</span> <span class="nw">\(C\),</span> and <span class="nw">\(D\),</span> but \(D\) is not in <span class="nw">\(P\);</span> only two constraints are active at <span class="nw">\(E\).</span></p>
+<h2 id="equivalence">4. The three definitions agree</h2>
+<p>The three definitions describe the same points. This is the central result of the topic: it lets us think geometrically (extreme points and vertices) while computing algebraically (basic feasible solutions).</p>
+<div class="blk prop" id="thm-equiv">
+<p><span class="bl">Theorem 3 (Extreme point = vertex = basic feasible solution).</span> Let \(P\) be a nonempty polyhedron and let <span class="nw">\(x^* \in P\).</span> The following are equivalent.</p>
+<ol type="a">
+<li>\(x^*\) is a vertex of <span class="nw">\(P\).</span></li>
+<li>\(x^*\) is an extreme point of <span class="nw">\(P\).</span></li>
+<li>\(x^*\) is a basic feasible solution of <span class="nw">\(P\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Without loss of generality, write \(P\) with constraints of the forms \(a_i^\mathsf{T} x \ge b_i\) and <span class="nw">\(a_i^\mathsf{T} x = b_i\):</span> multiplying a \(\le\) constraint by \(-1\) changes neither which constraints are active nor whether their vectors are linearly independent.</p>
+<p><i>Vertex \(\Rightarrow\) extreme point.</i> Let \(c\) be such that \(c^\mathsf{T} x^* &lt; c^\mathsf{T} y\) for every \(y \in P\) with <span class="nw">\(y \ne x^*\).</span> If \(y, z \in P\) are both different from \(x^*\) and <span class="nw">\(\lambda \in [0, 1]\),</span> then \(c^\mathsf{T} x^* &lt; c^\mathsf{T} y\) and <span class="nw">\(c^\mathsf{T} x^* &lt; c^\mathsf{T} z\),</span> so</p>
+\[ c^\mathsf{T} x^* &lt; \lambda\, c^\mathsf{T} y + (1 - \lambda)\, c^\mathsf{T} z = c^\mathsf{T}\bigl(\lambda y + (1 - \lambda) z\bigr), \]
+<p>and therefore <span class="nw">\(x^* \ne \lambda y + (1 - \lambda) z\).</span> So \(x^*\) is an extreme point.</p>
+<p><i>Extreme point \(\Rightarrow\) basic feasible solution.</i> We prove the contrapositive. Suppose \(x^* \in P\) is not a basic feasible solution, and let <span class="nw">\(I = I(x^*)\).</span> Since \(x^*\) is feasible, all equality constraints are active, so there are no \(n\) linearly independent vectors among the <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\).</span> They lie in a proper subspace of <span class="nw">\(\mathbb{R}^n\),</span> and there is a nonzero \(d \in \mathbb{R}^n\) with \(a_i^\mathsf{T} d = 0\) for all <span class="nw">\(i \in I\).</span> For <span class="nw">\(\varepsilon &gt; 0\),</span> let \(y = x^* + \varepsilon d\) and <span class="nw">\(z = x^* - \varepsilon d\).</span> For <span class="nw">\(i \in I\),</span> <span class="nw">\(a_i^\mathsf{T} y = a_i^\mathsf{T} z = b_i\).</span> For <span class="nw">\(i \notin I\),</span> we have <span class="nw">\(a_i^\mathsf{T} x^* &gt; b_i\),</span> and choosing \(\varepsilon\) so small that \(\varepsilon\, |a_i^\mathsf{T} d| &lt; a_i^\mathsf{T} x^* - b_i\) for every such \(i\) (finitely many conditions) gives \(a_i^\mathsf{T} y &gt; b_i\) and <span class="nw">\(a_i^\mathsf{T} z &gt; b_i\).</span> Thus <span class="nw">\(y, z \in P\),</span> both differ from <span class="nw">\(x^*\),</span> and <span class="nw">\(x^* = \tfrac{1}{2} y + \tfrac{1}{2} z\).</span> So \(x^*\) is not an extreme point.</p>
+<p><i>Basic feasible solution \(\Rightarrow\) vertex.</i> Let \(x^*\) be a basic feasible solution, let <span class="nw">\(I = I(x^*)\),</span> and let <span class="nw">\(c = \sum_{i \in I} a_i\).</span> Then</p>
+\[ c^\mathsf{T} x^* = \sum_{i \in I} a_i^\mathsf{T} x^* = \sum_{i \in I} b_i. \]
+<p>For any \(x \in P\) and any <span class="nw">\(i\),</span> \(a_i^\mathsf{T} x \ge b_i\) (with equality for equality constraints), so</p>
+\[ c^\mathsf{T} x = \sum_{i \in I} a_i^\mathsf{T} x \ge \sum_{i \in I} b_i = c^\mathsf{T} x^*. \tag{2} \]
+<p>So \(x^*\) minimizes \(c^\mathsf{T} x\) over <span class="nw">\(P\).</span> Moreover, equality holds in (2) only if \(a_i^\mathsf{T} x = b_i\) for all <span class="nw">\(i \in I\).</span> Since \(x^*\) is a basic solution, <a href="#thm-active">Theorem 2</a> says that \(x^*\) is the only solution of these equations. Hence \(c^\mathsf{T} x &gt; c^\mathsf{T} x^*\) for every \(x \in P\) with <span class="nw">\(x \ne x^*\),</span> and \(x^*\) is a vertex. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="rem">
+<p><span class="bl">Remark.</span> Being an extreme point is defined without any reference to the constraints, so <a href="#thm-equiv">Theorem 3</a> shows that being a basic <i>feasible</i> solution does not depend on how \(P\) is represented either. Being a basic solution does, as <a href="#ex-triangle">Example 2</a> showed: the point \(D\) there is infeasible, and whether it counts as basic depends on the description.</p>
+</div>
+<div class="blk prop" id="cor-finite">
+<p><span class="bl">Corollary 1 (Finitely many corners).</span> Given a finite number of linear inequality constraints, there can only be a finite number of basic solutions, and hence of basic feasible solutions.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Suppose there are \(m\) constraints on <span class="nw">\(x \in \mathbb{R}^n\).</span> At a basic solution, some \(n\) linearly independent constraints are active, and by <a href="#thm-active">Theorem 2</a> these \(n\) constraints determine the point uniquely. So different basic solutions correspond to different sets of \(n\) constraints, and there are at most \(\binom{m}{n}\) such sets. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Finite does not mean small. The unit cube \(\{x \in \mathbb{R}^n : 0 \le x_i \le 1,\ i = 1, \dots, n\}\) is described by \(2n\) constraints but has \(2^n\) basic feasible solutions, the vectors with entries \(0\) and \(1\) (<a href="#exercise-7">Exercise 7</a>). For <span class="nw">\(n = 30\),</span> that is more than a billion corners described by 60 inequalities.</p>
+<div class="blk def" id="def-adjacent">
+<p><span class="bl">Definition 10 (Adjacent basic solutions and edges).</span> Two distinct basic solutions of a set of linear constraints in \(\mathbb{R}^n\) are <b>adjacent</b> if there are \(n - 1\) linearly independent constraints that are active at both of them. If two adjacent basic solutions are both feasible, the segment that joins them is an <b>edge</b> of the feasible set.</p>
+</div>
+<p>In two dimensions, adjacent corners share one active constraint, and the edge between them lies on that constraint&rsquo;s line. The simplex method moves along edges, from a basic feasible solution to an adjacent one.</p>
+<h2 id="degeneracy">5. Degeneracy</h2>
+<p>A basic solution needs \(n\) linearly independent active constraints, but more than \(n\) constraints may be active there.</p>
+<div class="blk def" id="def-degen">
+<p><span class="bl">Definition 11 (Degenerate basic solution).</span> A basic solution \(x \in \mathbb{R}^n\) is <b>degenerate</b> if more than \(n\) of the constraints are active at <span class="nw">\(x\).</span></p>
+</div>
+<p>In two dimensions, a degenerate basic solution lies where three or more constraint lines meet; in three dimensions, where four or more planes meet (Figure 6).</p>
+<div class="fig"><svg width="362" height="304" viewBox="0 0 362 304" class="plot" role="img" aria-label="A quadrilateral with corners (0, 0), B = (4, 0), A = (1, 3) and E = (0, 3). Three constraint lines pass through A. Outside the region, three lines meet at D = (0, 4)." aria-describedby="cap-degenerate"><defs><marker id="dgak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="dgab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="dgar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="66.0,240.8 242.0,240.8 110.0,108.8 66.0,108.8" class="fr"/><line x1="22.0" y1="240.8" x2="338.8" y2="240.8" class="ax" marker-end="url(#dgak)"/><line x1="66.0" y1="280.4" x2="66.0" y2="12.0" class="ax" marker-end="url(#dgak)"/><line x1="110.0" y1="240.8" x2="110.0" y2="244.8" class="ax"/><text x="110.0" y="256.8" class="m">1</text><line x1="154.0" y1="240.8" x2="154.0" y2="244.8" class="ax"/><text x="154.0" y="256.8" class="m">2</text><line x1="198.0" y1="240.8" x2="198.0" y2="244.8" class="ax"/><text x="198.0" y="256.8" class="m">3</text><line x1="242.0" y1="240.8" x2="242.0" y2="244.8" class="ax"/><text x="242.0" y="256.8" class="m">4</text><line x1="286.0" y1="240.8" x2="286.0" y2="244.8" class="ax"/><text x="286.0" y="256.8" class="m">5</text><line x1="62.0" y1="196.8" x2="66.0" y2="196.8" class="ax"/><text x="59.0" y="200.8" class="e">1</text><line x1="62.0" y1="152.8" x2="66.0" y2="152.8" class="ax"/><text x="59.0" y="156.8" class="e">2</text><line x1="62.0" y1="108.8" x2="66.0" y2="108.8" class="ax"/><text x="59.0" y="112.8" class="e">3</text><text x="342.8" y="255.8">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="72.0" y="18.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="22.0" y1="108.8" x2="338.8" y2="108.8" class="cl"/><line x1="26.4" y1="25.2" x2="294.8" y2="293.6" class="cl"/><line x1="22.0" y1="64.8" x2="338.8" y2="223.2" class="cl"/><line x1="22.0" y1="108.8" x2="118.8" y2="12.0" class="cl"/><text x="292.8" y="102.8">x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 3</text><text x="292.8" y="291.6">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 4</text><text x="206.0" y="145.8">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + 2x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 7</text><text x="124.8" y="20.0">−x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 4</text><circle cx="110.0" cy="108.8" r="4.6" class="cp"/><text x="118.0" y="100.8" class="r">A</text><circle cx="242.0" cy="240.8" r="4.0" class="pt"/><text x="248.0" y="232.8">B</text><circle cx="66.0" cy="108.8" r="4.0" class="pt"/><text x="72.0" y="124.8">E</text><circle cx="66.0" cy="64.8" r="4.0" class="op"/><text x="49.0" y="69.8">D</text></svg></div>
+<p class="cap" id="cap-degenerate"><b>Figure 6.</b> The corner \(A = (1, 3)\) is a degenerate basic feasible solution: three constraints are active there. The corners \(B\) and \(E\) are nondegenerate. The point \(D = (0, 4)\) is a degenerate basic solution that is not feasible, since it violates <span class="nw">\(x_2 \le 3\).</span></p>
+<div class="blk ex" id="ex-degen">
+<p><span class="bl">Example 3 (Counting active constraints).</span> Consider the polyhedron \(P \subseteq \mathbb{R}^3\) defined by</p>
+\[ x_1 + x_2 + 2x_3 \le 8, \qquad x_2 + 6x_3 \le 12, \qquad x_1 \le 4, \qquad x_2 \le 6, \qquad x_1, x_2, x_3 \ge 0. \]
+<p>At <span class="nw">\(x = (2, 6, 0)\),</span> exactly three constraints are active: <span class="nw">\(x_1 + x_2 + 2x_3 \le 8\),</span> <span class="nw">\(x_2 \le 6\),</span> and <span class="nw">\(x_3 \ge 0\).</span> Their vectors <span class="nw">\((1, 1, 2)\),</span> <span class="nw">\((0, 1, 0)\),</span> and \((0, 0, 1)\) are linearly independent, so \(x\) is a nondegenerate basic feasible solution. At <span class="nw">\(x = (4, 0, 2)\),</span> four constraints are active: <span class="nw">\(x_1 + x_2 + 2x_3 \le 8\),</span> <span class="nw">\(x_2 + 6x_3 \le 12\),</span> <span class="nw">\(x_1 \le 4\),</span> and <span class="nw">\(x_2 \ge 0\).</span> Three of them are linearly independent, so \(x\) is a degenerate basic feasible solution.</p>
+</div>
+<p>Why care? At a degenerate corner, more constraints are active than are needed to pin it down, so the corner can be described by several different choices of \(n\) linearly independent active constraints. The simplex method works with such choices (bases, Section 8), and at a degenerate corner it can change its choice without moving, and in rare cases cycle through the same choices forever; the next topic handles this. If the data were chosen at random, degeneracy would almost never happen, and arbitrarily small changes in the right-hand sides remove it (Bertsimas and Tsitsiklis, Exercise 2.18). But real problems have structure, such as zero right-hand sides, integer data, and network constraints, and degeneracy is common in practice.</p>
+<h3 id="representation">Degeneracy depends on the representation</h3>
+<p>Like being a basic solution, being degenerate is not a purely geometric property. Consider the standard form polyhedron</p>
+\[ P = \{x \in \mathbb{R}^3 : x_1 - x_2 = 0,\ \ x_1 + x_2 + 2x_3 = 2,\ \ x_1, x_2, x_3 \ge 0\}, \]
+<p>a segment in <span class="nw">\(\mathbb{R}^3\).</span> At the basic feasible solution <span class="nw">\((1, 1, 0)\),</span> three constraints are active (the two equations and \(x_3 \ge 0\)), so it is nondegenerate. At <span class="nw">\((0, 0, 1)\),</span> four are active (the two equations, <span class="nw">\(x_1 \ge 0\),</span> and \(x_2 \ge 0\)), so it is degenerate. But the same segment is also described by the constraints <span class="nw">\(x_1 - x_2 = 0\),</span> <span class="nw">\(x_1 + x_2 + 2x_3 = 2\),</span> <span class="nw">\(x_1 \ge 0\),</span> and <span class="nw">\(x_3 \ge 0\),</span> since \(x_2 = x_1 \ge 0\) is implied. In this description only three constraints are active at <span class="nw">\((0, 0, 1)\),</span> and it is nondegenerate. In the other direction, writing \(Ax = b\) as the \(2m\) inequalities \(Ax \ge b\) and \(Ax \le b\) makes every basic feasible solution degenerate, since \(n - m\) sign constraints and all \(2m\) inequalities are active, \(n + m &gt; n\) in total. (Among standard form descriptions of the same polyhedron, however, degeneracy does not change; see Bertsimas and Tsitsiklis, Exercise 2.19.)</p>
+<h2 id="existence">6. When does a polyhedron have a corner?</h2>
+<p>Not every polyhedron has a corner. A halfspace in \(\mathbb{R}^n\) with \(n &gt; 1\) has none, and neither does any polyhedron described by fewer than \(n\) constraints. What matters is whether the polyhedron contains a line.</p>
+<div class="blk def" id="def-line">
+<p><span class="bl">Definition 12 (Containing a line).</span> A polyhedron \(P \subseteq \mathbb{R}^n\) <b>contains a line</b> if there exist a vector \(x \in P\) and a nonzero vector \(d \in \mathbb{R}^n\) such that \(x + \lambda d \in P\) for all scalars <span class="nw">\(\lambda\).</span></p>
+</div>
+<div class="fig"><svg width="392" height="174" viewBox="0 0 392 174" class="plot" role="img" aria-label="(a) A strip P between two parallel lines; the dashed line inside it lies entirely in P, and P has no corner. (b) An unbounded region Q with one corner; it contains no line." aria-describedby="cap-lines"><defs><marker id="lnak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="lnab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="lnar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><g transform="translate(0,0)"><polygon points="8.0,125.8 175.2,61.2 175.2,17.5 8.0,82.1" class="fr"/><line x1="8.0" y1="125.8" x2="175.2" y2="61.2" class="cl"/><line x1="8.0" y1="82.1" x2="175.2" y2="17.5" class="cl"/><line x1="8.0" y1="104.0" x2="175.2" y2="39.3" class="lv"/><text x="68.8" y="95.6">P</text></g><text x="91.5" y="170.0" class="m">(a) P contains a line</text><g transform="translate(209,0)"><polygon points="38.4,122.0 175.2,91.6 175.2,8.0 68.8,8.0" class="fr"/><line x1="38.4" y1="122.0" x2="175.2" y2="91.6" class="cl"/><line x1="38.4" y1="122.0" x2="68.8" y2="8.0" class="cl"/><circle cx="38.4" cy="122.0" r="4.2" class="cp"/><text x="114.4" y="57.4">Q</text></g><text x="300.5" y="170.0" class="m">(b) Q does not</text></svg></div>
+<p class="cap" id="cap-lines"><b>Figure 7.</b> (a) The strip \(P\) contains a line and has no extreme point. (b) The region \(Q\) contains no line and has an extreme point, although it is unbounded.</p>
+<div class="blk prop" id="thm-exist">
+<p><span class="bl">Theorem 4 (Existence of extreme points).</span> Suppose that the polyhedron \(P = \{x \in \mathbb{R}^n : a_i^\mathsf{T} x \ge b_i,\ i = 1, \dots, m\}\) is nonempty. The following are equivalent.</p>
+<ol type="a">
+<li>\(P\) has at least one extreme point.</li>
+<li>\(P\) does not contain a line.</li>
+<li>There exist \(n\) vectors out of the family \(a_1, \dots, a_m\) that are linearly independent.</li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>(b) \(\Rightarrow\) (a).</i> Suppose \(P\) contains no line. We construct a basic feasible solution, which is an extreme point by <a href="#thm-equiv">Theorem 3</a>. Start from any \(x \in P\) and let <span class="nw">\(I = I(x)\).</span> If \(n\) of the vectors <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\),</span> are linearly independent, \(x\) is a basic feasible solution and we are done. Otherwise they lie in a proper subspace, and there is a nonzero \(d\) with \(a_i^\mathsf{T} d = 0\) for all <span class="nw">\(i \in I\).</span> On the line <span class="nw">\(y = x + \lambda d\),</span> <span class="nw">\(\lambda \in \mathbb{R}\),</span> every constraint active at \(x\) stays active: \(a_i^\mathsf{T}(x + \lambda d) = b_i\) for <span class="nw">\(i \in I\).</span> Since \(P\) contains no line, some constraint is violated at some point of this line; replacing \(d\) by \(-d\) if necessary, at some <span class="nw">\(\lambda &gt; 0\).</span> The violated constraint is not in <span class="nw">\(I\),</span> and since it held at <span class="nw">\(\lambda = 0\),</span> its vector \(a_j\) satisfies <span class="nw">\(a_j^\mathsf{T} d &lt; 0\).</span> So the set \(J = \{i \notin I : a_i^\mathsf{T} d &lt; 0\}\) is nonempty. Let</p>
+\[ \lambda^* = \min_{i \in J} \frac{a_i^\mathsf{T} x - b_i}{-a_i^\mathsf{T} d} &gt; 0, \]
+<p>attained at some <span class="nw">\(j \in J\),</span> and let <span class="nw">\(y = x + \lambda^* d\).</span> Then <span class="nw">\(y \in P\):</span> constraints in \(I\) remain active, constraints with \(a_i^\mathsf{T} d \ge 0\) can only grow, and constraints in \(J\) stay satisfied by the choice of <span class="nw">\(\lambda^*\).</span> Moreover, constraint \(j\) is active at <span class="nw">\(y\).</span> The vector \(a_j\) is not a linear combination of the <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\):</span> every such combination is orthogonal to <span class="nw">\(d\),</span> but <span class="nw">\(a_j^\mathsf{T} d \ne 0\).</span> So the number of linearly independent active constraints at \(y\) is larger than at <span class="nw">\(x\).</span> Repeating this step at most \(n\) times gives a point of \(P\) with \(n\) linearly independent active constraints, a basic feasible solution (Figure 8).</p>
+<p><i>(a) \(\Rightarrow\) (c).</i> If \(P\) has an extreme point <span class="nw">\(x\),</span> then \(x\) is a basic feasible solution (<a href="#thm-equiv">Theorem 3</a>), so \(n\) linearly independent constraints are active at <span class="nw">\(x\).</span></p>
+<p><i>(c) \(\Rightarrow\) (b).</i> Suppose \(a_1, \dots, a_n\) are linearly independent, and suppose \(P\) contains a line <span class="nw">\(x + \lambda d\).</span> Then \(a_i^\mathsf{T} x + \lambda\, a_i^\mathsf{T} d \ge b_i\) for all \(i\) and all <span class="nw">\(\lambda\).</span> If <span class="nw">\(a_i^\mathsf{T} d &lt; 0\),</span> a large positive \(\lambda\) violates the constraint; if <span class="nw">\(a_i^\mathsf{T} d &gt; 0\),</span> a large negative \(\lambda\) does. So \(a_i^\mathsf{T} d = 0\) for every <span class="nw">\(i\),</span> in particular for <span class="nw">\(i = 1, \dots, n\).</span> Since \(a_1, \dots, a_n\) span <span class="nw">\(\mathbb{R}^n\),</span> \(d\) is orthogonal to every vector, including itself, so <span class="nw">\(d = 0\),</span> a contradiction. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="fig"><svg width="248" height="196" viewBox="0 0 248 196" class="plot" role="img" aria-label="Inside a polygon P, a path starts at an interior point x, moves along a straight line until it reaches an edge at y, then moves along that edge until it reaches the corner z." aria-describedby="cap-existence"><defs><marker id="exak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="exab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="exar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="45.2,150.8 177.2,164.0 221.2,84.8 142.0,23.2 36.4,62.8" class="fr"/><line x1="98.0" y1="111.2" x2="182.4" y2="58.9" style="stroke:#224b8d;stroke-width:1.8" marker-end="url(#exab)"/><line x1="185.4" y1="57.0" x2="146.3" y2="26.6" style="stroke:#224b8d;stroke-width:1.8" marker-end="url(#exab)"/><circle cx="98.0" cy="111.2" r="3.6" class="pt"/><circle cx="185.4" cy="57.0" r="3.6" class="pt"/><circle cx="142.0" cy="23.2" r="4.4" class="cp"/><text x="92.0" y="127.2">x</text><text x="194.4" y="65.0">y</text><text x="150.0" y="19.2" class="r">z</text><text x="67.2" y="76.0">P</text></svg></div>
+<p class="cap" id="cap-existence"><b>Figure 8.</b> The construction in the proof of <a href="#thm-exist">Theorem 4</a>. At \(x\) no constraint is active, so any direction keeps the active constraints active; move until a constraint becomes active at <span class="nw">\(y\).</span> Then move along that constraint, keeping it active, until a second constraint becomes active at the corner <span class="nw">\(z\).</span></p>
+<div class="blk prop" id="cor-exist">
+<p><span class="bl">Corollary 2 (Bounded and standard form polyhedra have corners).</span> Every nonempty bounded polyhedron and every nonempty polyhedron in standard form has at least one basic feasible solution.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> A bounded set cannot contain a line, since \(\|x + \lambda d\| \to \infty\) as \(\lambda \to \infty\) when <span class="nw">\(d \ne 0\).</span> A polyhedron in standard form lies in the nonnegative orthant <span class="nw">\(\{x : x \ge 0\}\),</span> which contains no line: if \(x + \lambda d \ge 0\) for all <span class="nw">\(\lambda\),</span> then each <span class="nw">\(d_i = 0\).</span> Apply <a href="#thm-exist">Theorem 4</a>. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<h2 id="optimality">7. Optimality of extreme points</h2>
+<p>We can now confirm the intuition from the pictures: if an LP has an optimal solution and its feasible set has a corner, then some corner is optimal.</p>
+<div class="blk prop" id="thm-opt">
+<p><span class="bl">Theorem 5 (Some extreme point is optimal).</span> Consider the linear programming problem of minimizing \(c^\mathsf{T} x\) over a polyhedron <span class="nw">\(P\).</span> Suppose that \(P\) has at least one extreme point and that there exists an optimal solution. Then there exists an optimal solution that is an extreme point of <span class="nw">\(P\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let <span class="nw">\(P = \{x : Ax \ge b\}\),</span> let \(v\) be the optimal cost, and let \(Q = \{x : Ax \ge b,\ c^\mathsf{T} x = v\}\) be the set of optimal solutions (Figure 9). \(Q\) is a nonempty polyhedron, contained in <span class="nw">\(P\).</span> Since \(P\) has an extreme point, it contains no line (<a href="#thm-exist">Theorem 4</a>), so neither does <span class="nw">\(Q\),</span> and \(Q\) has an extreme point <span class="nw">\(x^*\).</span></p>
+<p>We show that \(x^*\) is also an extreme point of <span class="nw">\(P\).</span> Suppose not: then \(x^* = \lambda y + (1 - \lambda) z\) for some <span class="nw">\(y, z \in P\),</span> both different from <span class="nw">\(x^*\),</span> and some <span class="nw">\(\lambda \in [0, 1]\).</span> In fact <span class="nw">\(0 &lt; \lambda &lt; 1\),</span> since \(\lambda = 1\) would give \(x^* = y\) and \(\lambda = 0\) would give <span class="nw">\(x^* = z\).</span> Now <span class="nw">\(v = c^\mathsf{T} x^* = \lambda\, c^\mathsf{T} y + (1 - \lambda)\, c^\mathsf{T} z\),</span> while \(c^\mathsf{T} y \ge v\) and \(c^\mathsf{T} z \ge v\) because \(v\) is the optimal cost. A weighted average with positive weights of two numbers that are at least \(v\) equals \(v\) only if both equal <span class="nw">\(v\).</span> So <span class="nw">\(c^\mathsf{T} y = c^\mathsf{T} z = v\),</span> that is, <span class="nw">\(y, z \in Q\),</span> which contradicts the fact that \(x^*\) is an extreme point of <span class="nw">\(Q\).</span> Hence \(x^*\) is an extreme point of <span class="nw">\(P\),</span> and it is optimal because it belongs to <span class="nw">\(Q\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="fig"><svg width="255" height="200" viewBox="0 0 255 200" class="plot" role="img" aria-label="A polygon P and a cost vector c perpendicular to one of its edges. Minimizing c'x over P, every point of that edge is optimal; the optimal set Q is the edge, and its endpoints, such as x*, are corners of P." aria-describedby="cap-optimal"><defs><marker id="opak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="opab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="opar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="52.0,157.0 169.6,152.8 211.6,85.6 127.6,26.8 43.6,77.2" class="fr"/><line x1="245.2" y1="109.1" x2="94.0" y2="3.3" class="lv"/><line x1="211.6" y1="85.6" x2="127.6" y2="26.8" class="hl"/><line x1="166.7" y1="60.3" x2="151.5" y2="82.0" style="stroke:#c8462b;stroke-width:1.8" marker-end="url(#opar)"/><text x="138.5" y="84.0" class="r">c</text><circle cx="211.6" cy="85.6" r="4.4" class="cp"/><circle cx="127.6" cy="26.8" r="4.4" class="cp"/><text x="220.6" y="91.6" class="r">x*</text><text x="175.6" y="47.2" class="r">Q</text><text x="89.8" y="119.2">P</text></svg></div>
+<p class="cap" id="cap-optimal"><b>Figure 9.</b> Minimizing \(c^\mathsf{T} x\) over \(P\) when \(c\) is perpendicular to an edge: the set \(Q\) of optimal solutions is that edge (red). Its extreme points, such as <span class="nw">\(x^*\),</span> are extreme points of <span class="nw">\(P\).</span></p>
+<p>The next result is stronger: it does not assume that an optimal solution exists, only that the optimal cost is finite.</p>
+<div class="blk prop" id="thm-opt2">
+<p><span class="bl">Theorem 6 (Optimal cost finite implies an optimal corner).</span> Consider the linear programming problem of minimizing \(c^\mathsf{T} x\) over a polyhedron <span class="nw">\(P\).</span> Suppose that \(P\) has at least one extreme point. Then either the optimal cost is <span class="nw">\(-\infty\),</span> or there exists an extreme point that is optimal.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let \(P = \{x : Ax \ge b\}\) and assume the optimal cost is not <span class="nw">\(-\infty\).</span> Say that \(x \in P\) has <b>rank</b> \(k\) if exactly \(k\) linearly independent constraints, and no more, are active at <span class="nw">\(x\).</span> We show: if \(x \in P\) has rank <span class="nw">\(k &lt; n\),</span> there is \(y \in P\) of larger rank with <span class="nw">\(c^\mathsf{T} y \le c^\mathsf{T} x\).</span></p>
+<p>Let <span class="nw">\(I = I(x)\).</span> Since <span class="nw">\(k &lt; n\),</span> there is a nonzero \(d\) orthogonal to every <span class="nw">\(a_i\),</span> <span class="nw">\(i \in I\);</span> replacing \(d\) by \(-d\) if necessary, <span class="nw">\(c^\mathsf{T} d \le 0\).</span></p>
+<ul>
+<li>If <span class="nw">\(c^\mathsf{T} d &lt; 0\),</span> consider the half-line <span class="nw">\(x + \lambda d\),</span> <span class="nw">\(\lambda \ge 0\).</span> Along it the active constraints stay active and the cost \(c^\mathsf{T} x + \lambda\, c^\mathsf{T} d\) decreases without bound. If the whole half-line were in <span class="nw">\(P\),</span> the optimal cost would be <span class="nw">\(-\infty\).</span> So it leaves <span class="nw">\(P\),</span> and, exactly as in the proof of <a href="#thm-exist">Theorem 4</a>, stopping where a new constraint becomes active gives \(y = x + \lambda^* d \in P\) with larger rank and <span class="nw">\(c^\mathsf{T} y &lt; c^\mathsf{T} x\).</span></li>
+<li>If <span class="nw">\(c^\mathsf{T} d = 0\),</span> consider the whole line <span class="nw">\(x + \lambda d\).</span> Since \(P\) has an extreme point, it contains no line (<a href="#thm-exist">Theorem 4</a>), so the line leaves \(P\) in at least one direction; moving in that direction until a new constraint becomes active gives \(y \in P\) of larger rank with <span class="nw">\(c^\mathsf{T} y = c^\mathsf{T} x\).</span></li>
+</ul>
+<p>Repeating this step, from any \(x \in P\) we reach, after at most \(n\) steps, a point \(w\) of rank <span class="nw">\(n\),</span> that is, a basic feasible solution, with <span class="nw">\(c^\mathsf{T} w \le c^\mathsf{T} x\).</span> By <a href="#cor-finite">Corollary 1</a> there are finitely many basic feasible solutions <span class="nw">\(w^1, \dots, w^r\);</span> let \(w^*\) be one with the smallest cost. Then for every <span class="nw">\(x \in P\),</span> \(c^\mathsf{T} w^* \le c^\mathsf{T} w \le c^\mathsf{T} x\) for some basic feasible solution <span class="nw">\(w\),</span> so \(w^*\) is optimal. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk prop" id="cor-attain">
+<p><span class="bl">Corollary 3 (Every LP is infeasible, unbounded, or has an optimal solution).</span> Consider the linear programming problem of minimizing \(c^\mathsf{T} x\) over a nonempty polyhedron. Then either the optimal cost is <span class="nw">\(-\infty\),</span> or there exists an optimal solution.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Convert the problem to an equivalent problem in standard form (<a href="/teaching/ie521/intro-lp/index.html#prop-convert">previous topic</a>), keeping the objective as a minimization. Its feasible set is a nonempty standard form polyhedron, which has a basic feasible solution by <a href="#cor-exist">Corollary 2</a>. By <a href="#thm-opt2">Theorem 6</a>, the standard form problem either has optimal cost \(-\infty\) or has an optimal solution. Equivalent problems have the same optimal cost, and an optimal solution of one yields an optimal solution of the other, so the same holds for the original problem. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>This proves the claim made on the <a href="/teaching/ie521/preliminaries/real-analysis/index.html#preview-lp">real analysis page</a> and in the <a href="/teaching/ie521/intro-lp/index.html#outcomes">previous topic</a>: unlike general optimization problems, an LP whose optimal cost is finite always attains it. Compare minimizing \(1/x\) subject to <span class="nw">\(x \ge 1\):</span> the optimal cost is <span class="nw">\(0\),</span> but no feasible \(x\) achieves it. The difference is that \(1/x\) is not linear.</p>
+<h3 id="summary">Summary: what can happen</h3>
+<div class="tw"><table class="cp">
+<tr><th>Feasible set</th><th>Possible outcomes</th></tr>
+<tr><td>Empty</td><td>The problem is infeasible.</td></tr>
+<tr><td>Nonempty and bounded</td><td>An optimal solution exists, and some extreme point is optimal.</td></tr>
+<tr><td>Unbounded</td><td>(i) Some extreme point is optimal; or (ii) an optimal solution exists but no extreme point is optimal, which can happen only when the feasible set has no extreme points, and so never in standard form; or (iii) the optimal cost is <span class="nw">\(-\infty\).</span></td></tr>
+</table></div>
+<p>When the optimal cost is finite and the feasible set has a corner, the problem could in principle be solved by listing all basic feasible solutions and comparing their costs. That is a finite procedure, but a hopeless one: the number of bases can grow exponentially, and already <span class="nw">\(\binom{100}{50} \approx 10^{29}\).</span> The simplex method instead moves from a basic feasible solution to an adjacent one with lower cost, and stops when no adjacent one is better.</p>
+<p>The topic has also drawn a line between properties of a polyhedron and properties of its description:</p>
+<ul>
+<li>whether a point is an extreme point (equivalently, a vertex or a basic feasible solution) is a <b>geometric</b> property;</li>
+<li>whether a point is a basic solution may depend on how the polyhedron is represented;</li>
+<li>whether a basic or basic feasible solution is degenerate may depend on how the polyhedron is represented.</li>
+</ul>
+<h2 id="standard">8. Computing corners: basic solutions in standard form</h2>
+<p>Sections 3&ndash;7 answered three of the four questions of Section 1 in general. The remaining one, how to compute corners, is answered for the form the simplex method works with, polyhedra in standard form,</p>
+\[ P = \{x \in \mathbb{R}^n : Ax = b,\ x \ge 0\}, \]
+<p>where \(A\) is an \(m \times n\) matrix with columns <span class="nw">\(A_1, \dots, A_n\).</span> Throughout this section we assume that the \(m\) rows of \(A\) are linearly independent, which requires <span class="nw">\(m \le n\);</span> the end of the section shows that this costs no generality.</p>
+<p>At any basic solution, the \(m\) equality constraints \(Ax = b\) are active, and they are linearly independent because the rows of \(A\) are. To reach \(n\) linearly independent active constraints, \(n - m\) of the sign constraints \(x_i \ge 0\) must also be active, that is, \(n - m\) variables must be zero. The choice of these variables is not arbitrary, as the next theorem shows.</p>
+<div class="blk prop" id="thm-std">
+<p><span class="bl">Theorem 7 (Basic solutions of a standard form polyhedron).</span> Consider the constraints \(Ax = b\) and <span class="nw">\(x \ge 0\),</span> and assume that the \(m \times n\) matrix \(A\) has linearly independent rows. A vector \(x \in \mathbb{R}^n\) is a basic solution if and only if \(Ax = b\) and there exist indices \(B(1), \dots, B(m)\) such that</p>
+<ol type="a">
+<li>the columns \(A_{B(1)}, \dots, A_{B(m)}\) are linearly independent, and</li>
+<li>if <span class="nw">\(i \ne B(1), \dots, B(m)\),</span> then <span class="nw">\(x_i = 0\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> <i>If.</i> Suppose \(Ax = b\) and (a) and (b) hold. The active constraints include \(x_i = 0\) for \(i \ne B(1), \dots, B(m)\) and <span class="nw">\(Ax = b\),</span> and together these imply</p>
+\[ \sum_{i=1}^{m} A_{B(i)}\, x_{B(i)} = \sum_{i=1}^{n} A_i x_i = b. \]
+<p>Since the columns \(A_{B(i)}\) are linearly independent, this determines \(x_{B(1)}, \dots, x_{B(m)}\) uniquely. So the system formed by these active constraints, and hence the system of all constraints active at <span class="nw">\(x\),</span> has a unique solution. By <a href="#thm-active">Theorem 2</a> there are \(n\) linearly independent active constraints, and \(x\) is a basic solution.</p>
+<p><i>Only if.</i> Let \(x\) be a basic solution, and let \(x_{B(1)}, \dots, x_{B(k)}\) be its nonzero components. The constraints active at \(x\) are \(Ax = b\) and \(x_i = 0\) for <span class="nw">\(i \ne B(1), \dots, B(k)\).</span> By <a href="#thm-active">Theorem 2</a> they have a unique solution; equivalently, the equation \(\sum_{i=1}^{k} A_{B(i)}\, x_{B(i)} = b\) has a unique solution. Then the columns \(A_{B(1)}, \dots, A_{B(k)}\) are linearly independent: if \(\sum_{i=1}^{k} \lambda_i A_{B(i)} = 0\) with the \(\lambda_i\) not all zero, then \(\sum_{i=1}^{k} A_{B(i)}(x_{B(i)} + \lambda_i) = b\) would be a second solution. In particular <span class="nw">\(k \le m\).</span> Since \(A\) has \(m\) linearly independent rows, it has rank <span class="nw">\(m\),</span> and its columns span <span class="nw">\(\mathbb{R}^m\).</span> So the independent columns \(A_{B(1)}, \dots, A_{B(k)}\) can be <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#def-basis">extended to a basis</a> of \(\mathbb{R}^m\) by adding \(m - k\) further columns <span class="nw">\(A_{B(k+1)}, \dots, A_{B(m)}\).</span> These \(m\) columns satisfy (a), and every \(i\) outside \(B(1), \dots, B(m)\) is also outside <span class="nw">\(B(1), \dots, B(k)\),</span> so <span class="nw">\(x_i = 0\),</span> which is (b). <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="tmpl">
+<p><b>Procedure for constructing basic solutions</b> of <span class="nw">\(\{x : Ax = b,\ x \ge 0\}\):</span></p>
+<ol>
+<li>Choose \(m\) linearly independent columns <span class="nw">\(A_{B(1)}, \dots, A_{B(m)}\).</span></li>
+<li>Let \(x_i = 0\) for all <span class="nw">\(i \ne B(1), \dots, B(m)\).</span></li>
+<li>Solve the system of \(m\) equations \(Ax = b\) for the unknowns <span class="nw">\(x_{B(1)}, \dots, x_{B(m)}\).</span></li>
+</ol>
+<p>If the result is nonnegative, it is a basic feasible solution. By <a href="#thm-std">Theorem 7</a>, every basic solution, and in particular every basic feasible solution, arises in this way.</p>
+</div>
+<div class="blk def" id="def-basis">
+<p><span class="bl">Definition 13 (Basic variables, basis, and basis matrix).</span> In the procedure above, \(x_{B(1)}, \dots, x_{B(m)}\) are the <b>basic variables</b> and the remaining variables are <b>nonbasic</b>. The columns \(A_{B(1)}, \dots, A_{B(m)}\) are the <b>basic columns</b>; being linearly independent, they form a <b>basis</b> of <span class="nw">\(\mathbb{R}^m\).</span> Arranged side by side, they form the <b>basis matrix</b></p>
+\[ B = \begin{bmatrix} | & | & & | \\ A_{B(1)} & A_{B(2)} & \cdots & A_{B(m)} \\ | & | & & | \end{bmatrix}, \qquad x_B = \begin{bmatrix} x_{B(1)} \\ \vdots \\ x_{B(m)} \end{bmatrix}. \]
+<p>The matrix \(B\) is invertible, and the basic variables solve <span class="nw">\(B x_B = b\),</span> so <span class="nw">\(x_B = B^{-1} b\).</span> Two bases are <b>distinct</b> if they involve different sets of indices <span class="nw">\(\{B(1), \dots, B(m)\}\);</span> the order of the columns does not matter.</p>
+</div>
+<p>With \(m\) basic columns chosen from <span class="nw">\(n\),</span> there are at most \(\binom{n}{m}\) bases, and so at most \(\binom{n}{m}\) basic solutions. Some choices of \(m\) columns are not bases, because the columns are dependent, and some bases give infeasible basic solutions.</p>
+<div class="blk ex" id="ex-module">
+<p><span class="bl">Example 4 (All basic solutions of a small problem).</span> Consider the polyhedron in canonical form</p>
+\[ x_1 + \tfrac{8}{3} x_2 \le 4, \qquad x_1 + x_2 \le 2, \qquad 2x_1 \le 3, \qquad x_1, x_2 \ge 0. \]
+<p>Adding slack variables <span class="nw">\(x_3\),</span> <span class="nw">\(x_4\),</span> and \(x_5\) gives the standard form <span class="nw">\(Ax = b\),</span> <span class="nw">\(x \ge 0\),</span> with \(m = 3\) and <span class="nw">\(n = 5\):</span></p>
+\[ \begin{bmatrix} 1 & \tfrac{8}{3} & 1 & 0 & 0 \\ 1 & 1 & 0 & 1 & 0 \\ 2 & 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \end{bmatrix} = \begin{bmatrix} 4 \\ 2 \\ 3 \end{bmatrix}. \]
+<p>There are at most \(\binom{5}{3} = 10\) bases. Three of them:</p>
+<ul>
+<li>Basic variables <span class="nw">\(x_3, x_4, x_5\):</span> the basis matrix is the identity, so \(x_B = b\) and <span class="nw">\(x = (0, 0, 4, 2, 3)\),</span> a basic feasible solution, the origin of the picture.</li>
+<li>Basic variables <span class="nw">\(x_2, x_4, x_5\):</span> with <span class="nw">\(x_1 = x_3 = 0\),</span> the equations give <span class="nw">\(\tfrac{8}{3} x_2 = 4\),</span> <span class="nw">\(x_2 + x_4 = 2\),</span> and <span class="nw">\(x_5 = 3\),</span> so <span class="nw">\(x = (0, \tfrac{3}{2}, 0, \tfrac{1}{2}, 3)\),</span> another basic feasible solution.</li>
+<li>Basic variables <span class="nw">\(x_2, x_3, x_4\):</span> the columns <span class="nw">\(A_2 = (\tfrac{8}{3}, 1, 0)\),</span> <span class="nw">\(A_3 = (1, 0, 0)\),</span> and \(A_4 = (0, 1, 0)\) are dependent, since <span class="nw">\(A_2 = \tfrac{8}{3} A_3 + A_4\).</span> They do not form a basis. (Indeed, with <span class="nw">\(x_1 = x_5 = 0\),</span> the third equation reads <span class="nw">\(0 = 3\).</span>)</li>
+</ul>
+<p>Figure 10 lets you try every choice. Each variable is zero on one line of the picture: \(x_1\) and \(x_2\) on the axes, and each slack variable on the boundary line of its constraint. Choosing the two <i>nonbasic</i> variables chooses two of these lines, and the basic solution is the point where they meet. Table 1 lists all ten choices.</p>
+</div>
+<div class="bx" id="bx">
+<div class="bx-fig">
+<svg id="bx-svg" class="plot" role="img" aria-labelledby="bx-cap" width="400" height="268" viewBox="0 0 400 268"></svg>
+</div>
+<div class="bx-ctl">
+<p class="bx-lab" id="bx-lab">Choose two variables to make <b>nonbasic</b> (set to zero):</p>
+<p class="bx-vars" role="group" aria-labelledby="bx-lab">
+<button type="button" data-v="1" aria-pressed="false"><i>x</i><sub>1</sub></button>
+<button type="button" data-v="2" aria-pressed="false"><i>x</i><sub>2</sub></button>
+<button type="button" data-v="3" aria-pressed="false"><i>x</i><sub>3</sub></button>
+<button type="button" data-v="4" aria-pressed="false"><i>x</i><sub>4</sub></button>
+<button type="button" data-v="5" aria-pressed="false"><i>x</i><sub>5</sub></button>
+</p>
+<p class="bx-opt"><button type="button" id="bx-deg" aria-pressed="false">Degenerate version: first constraint <i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> &le; 3</button></p>
+<div class="bx-st" id="bx-st" aria-live="polite"></div>
+</div>
+</div>
+<script>
+(function () {
+  var DATA = {"orig":{"A":[["1","8/3","1","0","0"],["1","1","0","1","0"],["2","0","0","0","1"]],"b":["4","2","3"],"c3":"x_1 + (8/3)x_2 ≤ 4","dep":"A_2 = (8/3)A_3 + A_4","region":[[0,0],[1.5,0],[1.5,0.5],[0.8,1.2],[0,1.5]],"pairs":{"1,2":{"nb":[1,2],"basic":[3,4,5],"x":["0","0","4","2","3"],"xt":["0","0","4","2","3"],"pt":[0.0,0.0],"feas":true,"neg":[],"zero":[1,2],"L":"e","B":[["1","0","0"],["0","1","0"],["0","0","1"]],"same":["1,2"]},"1,3":{"nb":[1,3],"basic":[2,4,5],"x":["0","3/2","0","1/2","3"],"xt":["0","\\tfrac{3}{2}","0","\\tfrac{1}{2}","3"],"pt":[0.0,1.5],"feas":true,"neg":[],"zero":[1,3],"L":"a","B":[["8/3","0","0"],["1","1","0"],["0","0","1"]],"same":["1,3"]},"1,4":{"nb":[1,4],"basic":[2,3,5],"x":["0","2","−4/3","0","3"],"xt":["0","2","-\\tfrac{4}{3}","0","3"],"pt":[0.0,2.0],"feas":false,"neg":[3],"zero":[1,4],"L":"g","B":[["8/3","1","0"],["1","0","0"],["0","0","1"]],"same":["1,4"]},"1,5":{"nb":[1,5],"basic":[2,3,4],"sing":true},"2,3":{"nb":[2,3],"basic":[1,4,5],"x":["4","0","0","−2","−5"],"xt":["4","0","0","-2","-5"],"pt":[4.0,0.0],"feas":false,"neg":[4,5],"zero":[2,3],"L":"h","B":[["1","0","0"],["1","1","0"],["2","0","1"]],"same":["2,3"]},"2,4":{"nb":[2,4],"basic":[1,3,5],"x":["2","0","2","0","−1"],"xt":["2","0","2","0","-1"],"pt":[2.0,0.0],"feas":false,"neg":[5],"zero":[2,4],"L":"i","B":[["1","1","0"],["1","0","0"],["2","0","1"]],"same":["2,4"]},"2,5":{"nb":[2,5],"basic":[1,3,4],"x":["3/2","0","5/2","1/2","0"],"xt":["\\tfrac{3}{2}","0","\\tfrac{5}{2}","\\tfrac{1}{2}","0"],"pt":[1.5,0.0],"feas":true,"neg":[],"zero":[2,5],"L":"d","B":[["1","1","0"],["1","0","1"],["2","0","0"]],"same":["2,5"]},"3,4":{"nb":[3,4],"basic":[1,2,5],"x":["4/5","6/5","0","0","7/5"],"xt":["\\tfrac{4}{5}","\\tfrac{6}{5}","0","0","\\tfrac{7}{5}"],"pt":[0.8,1.2],"feas":true,"neg":[],"zero":[3,4],"L":"b","B":[["1","8/3","0"],["1","1","0"],["2","0","1"]],"same":["3,4"]},"3,5":{"nb":[3,5],"basic":[1,2,4],"x":["3/2","15/16","0","−7/16","0"],"xt":["\\tfrac{3}{2}","\\tfrac{15}{16}","0","-\\tfrac{7}{16}","0"],"pt":[1.5,0.9375],"feas":false,"neg":[4],"zero":[3,5],"L":"f","B":[["1","8/3","0"],["1","1","1"],["2","0","0"]],"same":["3,5"]},"4,5":{"nb":[4,5],"basic":[1,2,3],"x":["3/2","1/2","7/6","0","0"],"xt":["\\tfrac{3}{2}","\\tfrac{1}{2}","\\tfrac{7}{6}","0","0"],"pt":[1.5,0.5],"feas":true,"neg":[],"zero":[4,5],"L":"c","B":[["1","8/3","1"],["1","1","0"],["2","0","0"]],"same":["4,5"]}}},"deg":{"A":[["1","3","1","0","0"],["1","1","0","1","0"],["2","0","0","0","1"]],"b":["3","2","3"],"c3":"x_1 + 3x_2 ≤ 3","dep":"A_2 = 3A_3 + A_4","region":[[0,0],[1.5,0],[1.5,0.5],[0,1]],"pairs":{"1,2":{"nb":[1,2],"basic":[3,4,5],"x":["0","0","3","2","3"],"xt":["0","0","3","2","3"],"pt":[0.0,0.0],"feas":true,"neg":[],"zero":[1,2],"L":"e","B":[["1","0","0"],["0","1","0"],["0","0","1"]],"same":["1,2"]},"1,3":{"nb":[1,3],"basic":[2,4,5],"x":["0","1","0","1","3"],"xt":["0","1","0","1","3"],"pt":[0.0,1.0],"feas":true,"neg":[],"zero":[1,3],"L":"a","B":[["3","0","0"],["1","1","0"],["0","0","1"]],"same":["1,3"]},"1,4":{"nb":[1,4],"basic":[2,3,5],"x":["0","2","−3","0","3"],"xt":["0","2","-3","0","3"],"pt":[0.0,2.0],"feas":false,"neg":[3],"zero":[1,4],"L":"g","B":[["3","1","0"],["1","0","0"],["0","0","1"]],"same":["1,4"]},"1,5":{"nb":[1,5],"basic":[2,3,4],"sing":true},"2,3":{"nb":[2,3],"basic":[1,4,5],"x":["3","0","0","−1","−3"],"xt":["3","0","0","-1","-3"],"pt":[3.0,0.0],"feas":false,"neg":[4,5],"zero":[2,3],"L":"h","B":[["1","0","0"],["1","1","0"],["2","0","1"]],"same":["2,3"]},"2,4":{"nb":[2,4],"basic":[1,3,5],"x":["2","0","1","0","−1"],"xt":["2","0","1","0","-1"],"pt":[2.0,0.0],"feas":false,"neg":[5],"zero":[2,4],"L":"i","B":[["1","1","0"],["1","0","0"],["2","0","1"]],"same":["2,4"]},"2,5":{"nb":[2,5],"basic":[1,3,4],"x":["3/2","0","3/2","1/2","0"],"xt":["\\tfrac{3}{2}","0","\\tfrac{3}{2}","\\tfrac{1}{2}","0"],"pt":[1.5,0.0],"feas":true,"neg":[],"zero":[2,5],"L":"d","B":[["1","1","0"],["1","0","1"],["2","0","0"]],"same":["2,5"]},"3,4":{"nb":[3,4],"basic":[1,2,5],"x":["3/2","1/2","0","0","0"],"xt":["\\tfrac{3}{2}","\\tfrac{1}{2}","0","0","0"],"pt":[1.5,0.5],"feas":true,"neg":[],"zero":[3,4,5],"L":"c","B":[["1","3","0"],["1","1","0"],["2","0","1"]],"same":["3,4","3,5","4,5"]},"3,5":{"nb":[3,5],"basic":[1,2,4],"x":["3/2","1/2","0","0","0"],"xt":["\\tfrac{3}{2}","\\tfrac{1}{2}","0","0","0"],"pt":[1.5,0.5],"feas":true,"neg":[],"zero":[3,4,5],"L":"c","B":[["1","3","0"],["1","1","1"],["2","0","0"]],"same":["3,4","3,5","4,5"]},"4,5":{"nb":[4,5],"basic":[1,2,3],"x":["3/2","1/2","0","0","0"],"xt":["\\tfrac{3}{2}","\\tfrac{1}{2}","0","0","0"],"pt":[1.5,0.5],"feas":true,"neg":[],"zero":[3,4,5],"L":"c","B":[["1","3","1"],["1","1","0"],["2","0","0"]],"same":["3,4","3,5","4,5"]}}},"cons":{"1":"x_1 ≥ 0","2":"x_2 ≥ 0","4":"x_1 + x_2 ≤ 2","5":"2x_1 ≤ 3"}};
+  var NS = "http://www.w3.org/2000/svg";
+  var X0 = -0.75, X1 = 4.55, Y0 = -0.6, Y1 = 2.55, S = 70, ML = 14, MT = 12;
+  function PX(x) { return ML + (x - X0) * S; }
+  function PY(y) { return MT + (Y1 - y) * S; }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, cls, dx, dy, anchor) {
+    var t = el("text", { x: (PX(x) + (dx || 0)).toFixed(1), y: (PY(y) + (dy || 0)).toFixed(1) }, parent);
+    if (cls) t.setAttribute("class", cls);
+    if (anchor) t.setAttribute("text-anchor", anchor);
+    s.split(/(_[0-9])/).forEach(function (p) {
+      if (!p) return;
+      if (p.charAt(0) === "_") { var ts = el("tspan", { "baseline-shift": "sub", "font-size": "9.5" }, t); ts.textContent = p.charAt(1); }
+      else t.appendChild(document.createTextNode(p));
+    });
+    return t;
+  }
+  function H(s) { // "x_1" -> HTML
+    return s.replace(/([A-Za-z])_([0-9])/g, "<i>$1</i><sub>$2</sub>").replace(/≤/g, "&le;").replace(/≥/g, "&ge;");
+  }
+  var svg = document.getElementById("bx-svg"), st = document.getElementById("bx-st");
+  var degBtn = document.getElementById("bx-deg");
+  var btns = Array.prototype.slice.call(document.querySelectorAll("#bx .bx-vars button"));
+  var key = "orig", sel = [];
+  // line of the constraint "x_j = 0" in the (x1, x2) plane, clipped to the window: returns two points
+  function seg(j) {
+    if (j === 1) return [[0, Y0], [0, Y1]];
+    if (j === 2) return [[X0, 0], [X1, 0]];
+    if (j === 5) return [[1.5, Y0], [1.5, Y1]];
+    var a, c;
+    if (j === 4) { a = [1, 1]; c = 2; }
+    else { a = key === "orig" ? [1, 8 / 3] : [1, 3]; c = key === "orig" ? 4 : 3; }
+    var pts = [];
+    [X0, X1].forEach(function (x) { var y = (c - a[0] * x) / a[1]; if (y >= Y0 && y <= Y1) pts.push([x, y]); });
+    [Y0, Y1].forEach(function (y) { var x = (c - a[1] * y) / a[0]; if (x >= X0 && x <= X1) pts.push([x, y]); });
+    pts.sort(function (p, q) { return p[0] - q[0]; });
+    return [pts[0], pts[pts.length - 1]];
+  }
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var D = DATA[key];
+    var reg = D.region.map(function (p) { return PX(p[0]).toFixed(1) + "," + PY(p[1]).toFixed(1); }).join(" ");
+    el("polygon", { points: reg, "class": "fr" }, svg);
+    // ticks (no number where a basic solution sits on the axis, so the point's letter stays readable)
+    var pts = Object.keys(D.pairs).map(function (k) { return D.pairs[k]; }).filter(function (r) { return !r.sing; });
+    function taken(x, y) { return pts.some(function (r) { return Math.abs(r.pt[0] - x) < 0.05 && Math.abs(r.pt[1] - y) < 0.05; }); }
+    [1, 2, 3, 4].forEach(function (t) {
+      el("line", { x1: PX(t), y1: PY(0), x2: PX(t), y2: PY(0) + 4, "class": "ax" }, svg);
+      if (taken(t, 0)) return;
+      var tt = el("text", { x: PX(t), y: PY(0) + 16, "class": "m tk" }, svg); tt.textContent = t;
+    });
+    [1, 2].forEach(function (t) {
+      el("line", { x1: PX(0) - 4, y1: PY(t), x2: PX(0), y2: PY(t), "class": "ax" }, svg);
+      if (taken(0, t)) return;
+      var tt = el("text", { x: PX(0) - 7, y: PY(t) + 4, "class": "e tk" }, svg); tt.textContent = t;
+    });
+    var act = {};
+    sel.forEach(function (j) { act[j] = true; });
+    for (var j = 1; j <= 5; j++) {
+      var s = seg(j);
+      el("line", { x1: PX(s[0][0]).toFixed(1), y1: PY(s[0][1]).toFixed(1), x2: PX(s[1][0]).toFixed(1), y2: PY(s[1][1]).toFixed(1),
+                   "class": act[j] ? "bx-act" : (j <= 2 ? "ax" : "cl") }, svg);
+    }
+    // line labels "x_j = 0"
+    var l3 = key === "orig" ? [3.25, (4 - 3.25) * 3 / 8] : [2.55, (3 - 2.55) / 3];
+    var lab = { 1: [0, 2.4, 6, 4, "start"], 2: [4.5, 0, 0, -8, "end"], 3: [l3[0], l3[1], 4, -9, "start"], 4: [0.45, 1.55, 6, -6, "start"], 5: [1.5, 2.4, 6, 4, "start"] };
+    for (j = 1; j <= 5; j++) {
+      var L = lab[j];
+      txt(svg, L[0], L[1], "x_" + j + " = 0", act[j] ? "bx-lact" : "bx-ll", L[2], L[3], L[4]);
+    }
+    // basic solutions
+    var seen = {};
+    Object.keys(D.pairs).forEach(function (k) {
+      var r = D.pairs[k];
+      if (r.sing || seen[r.L]) return;
+      seen[r.L] = true;
+      el("circle", { cx: PX(r.pt[0]).toFixed(1), cy: PY(r.pt[1]).toFixed(1), r: 3.6, "class": r.feas ? "pt" : "op" }, svg);
+      var off = { e: [-12, 14], a: [-13, -5], g: [-13, 4], h: [-3, 17], i: [-3, 17], d: [4, 15], b: [-4, -9], f: [6, -7], c: [7, 6] }[r.L] || [6, -6];
+      txt(svg, r.pt[0], r.pt[1], r.L, r.feas ? "bx-pl" : "bx-pli", off[0], off[1]);
+    });
+    // selection
+    if (sel.length === 2) {
+      var r = D.pairs[sel.slice().sort().join(",")];
+      if (!r.sing) {
+        el("circle", { cx: PX(r.pt[0]).toFixed(1), cy: PY(r.pt[1]).toFixed(1), r: 7.5, "class": "bx-ring" }, svg);
+        el("circle", { cx: PX(r.pt[0]).toFixed(1), cy: PY(r.pt[1]).toFixed(1), r: 4.6, "class": r.feas ? "cp" : "op" }, svg);
+      }
+    }
+  }
+  function vlist(a) { return a.map(function (j) { return "<i>x</i><sub>" + j + "</sub>"; }).join(", "); }
+  function cons(j) { return j === 3 ? H(DATA[key].c3) : H(DATA.cons[j]); }
+  function matrix(B) {
+    var rows = B.map(function (r) { return "<tr>" + r.map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("");
+    return '<span class="bx-mw"><table class="bx-m">' + rows + "</table></span>";
+  }
+  function report() {
+    var D = DATA[key];
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", sel.indexOf(+b.getAttribute("data-v")) >= 0 ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("table.bxt tr[data-nb]"), function (tr) {
+      tr.classList.toggle("on", sel.length === 2 && tr.getAttribute("data-nb") === sel.slice().sort().join(","));
+    });
+    if (sel.length === 0) {
+      st.innerHTML = "<p>Each variable is zero on one line of the picture: <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub> on the axes, and each slack on the boundary of its constraint. Choosing two nonbasic variables picks two of these lines; the basic solution is the point where they meet.</p>";
+      return;
+    }
+    if (sel.length === 1) {
+      st.innerHTML = "<p>Nonbasic: " + vlist(sel) + " = 0, which makes the constraint " + cons(sel[0]) + " active (the highlighted line). Choose one more variable.</p>";
+      return;
+    }
+    var k = sel.slice().sort().join(","), r = D.pairs[k];
+    var nb = r.nb, h = "<p><b>Nonbasic:</b> " + vlist(nb) + " = 0, so " + cons(nb[0]) + " and " + cons(nb[1]) + " are active. <b>Basic:</b> " + vlist(r.basic) + ".</p>";
+    if (r.sing) {
+      h += '<p class="bx-bad">The columns <i>A</i><sub>' + r.basic.join("</sub>, <i>A</i><sub>") + "</sub> are linearly dependent (" + H(D.dep) +
+        "), so they do not form a basis and determine no basic solution. In the picture, the lines <i>x</i><sub>1</sub> = 0 and <i>x</i><sub>5</sub> = 0 are parallel and never meet.</p>";
+      st.innerHTML = h;
+      return;
+    }
+    h += '<div class="bx-sys"><span><i>B</i> = [<i>A</i><sub>' + r.basic.join("</sub> <i>A</i><sub>") + "</sub>] =</span>" + matrix(r.B) +
+      '<span>, &nbsp;<i>b</i> =</span>' + matrix(D.b.map(function (v) { return [v]; })) + "</div>";
+    h += "<p>Solving <i>Bx</i><sub>B</sub> = <i>b</i> gives (" + vlist(r.basic) + ") = (" + r.basic.map(function (j) { return r.x[j - 1]; }).join(", ") +
+      "), so <i>x</i> = (" + r.x.join(", ") + ").</p>";
+    var p = "(" + r.x[0] + ", " + r.x[1] + ")";
+    if (r.feas) {
+      h += '<p class="bx-good">All entries are nonnegative: a <b>basic feasible solution</b>. It is the corner <b>' + r.L + "</b> = " + p + " of the feasible region.</p>";
+      if (r.zero.length > 2) {
+        var extra = r.zero.filter(function (j) { return nb.indexOf(j) < 0; });
+        h += '<p class="bx-deg">The basic variable ' + vlist(extra) + " is also 0, so more than <i>n</i> &minus; <i>m</i> = 2 entries are zero: this basic feasible solution is <b>degenerate</b>. Three lines pass through " +
+          r.L + ", and the " + r.same.length + " choices {" + r.same.map(function (s) { return vlist(s.split(",").map(Number)); }).join("}, {") + "} of nonbasic variables all give this same point.</p>";
+      }
+    } else {
+      h += '<p class="bx-bad">' + vlist(r.neg) + (r.neg.length > 1 ? " are" : " is") + " negative, so this <b>basic solution is not feasible</b>: the point <b>" + r.L + "</b> = " + p +
+        " violates " + r.neg.map(cons).join(" and ") + ".</p>";
+    }
+    st.innerHTML = h;
+  }
+  function update() { draw(); report(); }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = +b.getAttribute("data-v"), i = sel.indexOf(v);
+      if (i >= 0) sel.splice(i, 1);
+      else { sel.push(v); if (sel.length > 2) sel.shift(); }
+      update();
+    });
+  });
+  // the tables come after this script, so listen on the document
+  document.addEventListener("click", function (e) {
+    var tr = e.target.closest ? e.target.closest("table.bxt tr[data-nb]") : null;
+    if (!tr) return;
+    sel = tr.getAttribute("data-nb").split(",").map(Number);
+    update();
+    document.getElementById("bx").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.addEventListener("keydown", function (e) {
+    var tr = e.target.closest ? e.target.closest("table.bxt tr[data-nb]") : null;
+    if (!tr || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    tr.click();
+  });
+  degBtn.addEventListener("click", function () {
+    key = key === "orig" ? "deg" : "orig";
+    degBtn.setAttribute("aria-pressed", key === "deg" ? "true" : "false");
+    document.getElementById("bxt-orig").hidden = key !== "orig";
+    document.getElementById("bxt-deg").hidden = key !== "deg";
+    document.getElementById("bx-tcap-orig").hidden = key !== "orig";
+    document.getElementById("bx-tcap-deg").hidden = key !== "deg";
+    if (key === "deg" && sel.length < 2) sel = [4, 5];
+    update();
+  });
+  sel = [1, 3];
+  update();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", report);
+})();
+</script>
+<p class="cap" id="bx-cap"><b>Figure 10.</b> Basic solutions of <a href="#ex-module">Example 4</a> in the \((x_1, x_2)\) plane. The feasible region is shaded; each line is labeled by the variable that is zero on it. Filled points are basic feasible solutions (the corners a&ndash;e), hollow points are basic solutions that are not feasible (f&ndash;i). The two highlighted lines are the constraints made active by the chosen nonbasic variables. The letters follow the course slides.</p>
+<p class="cap" id="bx-tcap-orig"><b>Table 1.</b> All ten choices of two nonbasic variables in <a href="#ex-module">Example 4</a>. Nine are bases: five give the corners of the feasible region, four give infeasible basic solutions. Click a row to show it in Figure 10.</p>
+<p class="cap" id="bx-tcap-deg" hidden><b>Table 1 (degenerate version).</b> With the first constraint replaced by <span class="nw">\(x_1 + 3x_2 \le 3\),</span> the corners b and f disappear, and three choices of nonbasic variables give the same corner c. Click a row to show it in Figure 10.</p>
+<div class="tw"><table class="cp bxt" id="bxt-orig">
+<tr><th>Point</th><th>Nonbasic (set to 0)</th><th>Basic</th><th>\(x = (x_1, \dots, x_5)\)</th><th>\((x_1, x_2)\)</th><th>Type</th></tr>
+<tr data-nb="1,2" tabindex="0" class="bfs"><td><b>e</b></td><td>\(x_1, x_2\)</td><td>\(x_3, x_4, x_5\)</td><td>\((0, 0, 4, 2, 3)\)</td><td>\((0, 0)\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="1,3" tabindex="0" class="bfs"><td><b>a</b></td><td>\(x_1, x_3\)</td><td>\(x_2, x_4, x_5\)</td><td>\((0, \tfrac{3}{2}, 0, \tfrac{1}{2}, 3)\)</td><td>\((0, \tfrac{3}{2})\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="1,4" tabindex="0"><td><b>g</b></td><td>\(x_1, x_4\)</td><td>\(x_2, x_3, x_5\)</td><td>\((0, 2, -\tfrac{4}{3}, 0, 3)\)</td><td>\((0, 2)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="1,5" tabindex="0"><td>&mdash;</td><td>\(x_1, x_5\)</td><td>\(x_2, x_3, x_4\)</td><td colspan="2">columns \(A_2, A_3, A_4\) are linearly dependent: not a basis</td><td>none</td></tr>
+<tr data-nb="2,3" tabindex="0"><td><b>h</b></td><td>\(x_2, x_3\)</td><td>\(x_1, x_4, x_5\)</td><td>\((4, 0, 0, -2, -5)\)</td><td>\((4, 0)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="2,4" tabindex="0"><td><b>i</b></td><td>\(x_2, x_4\)</td><td>\(x_1, x_3, x_5\)</td><td>\((2, 0, 2, 0, -1)\)</td><td>\((2, 0)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="2,5" tabindex="0" class="bfs"><td><b>d</b></td><td>\(x_2, x_5\)</td><td>\(x_1, x_3, x_4\)</td><td>\((\tfrac{3}{2}, 0, \tfrac{5}{2}, \tfrac{1}{2}, 0)\)</td><td>\((\tfrac{3}{2}, 0)\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="3,4" tabindex="0" class="bfs"><td><b>b</b></td><td>\(x_3, x_4\)</td><td>\(x_1, x_2, x_5\)</td><td>\((\tfrac{4}{5}, \tfrac{6}{5}, 0, 0, \tfrac{7}{5})\)</td><td>\((\tfrac{4}{5}, \tfrac{6}{5})\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="3,5" tabindex="0"><td><b>f</b></td><td>\(x_3, x_5\)</td><td>\(x_1, x_2, x_4\)</td><td>\((\tfrac{3}{2}, \tfrac{15}{16}, 0, -\tfrac{7}{16}, 0)\)</td><td>\((\tfrac{3}{2}, \tfrac{15}{16})\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="4,5" tabindex="0" class="bfs"><td><b>c</b></td><td>\(x_4, x_5\)</td><td>\(x_1, x_2, x_3\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2}, \tfrac{7}{6}, 0, 0)\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2})\)</td><td>basic feasible solution</td></tr>
+</table></div>
+<div class="tw"><table class="cp bxt" id="bxt-deg" hidden>
+<tr><th>Point</th><th>Nonbasic (set to 0)</th><th>Basic</th><th>\(x = (x_1, \dots, x_5)\)</th><th>\((x_1, x_2)\)</th><th>Type</th></tr>
+<tr data-nb="1,2" tabindex="0" class="bfs"><td><b>e</b></td><td>\(x_1, x_2\)</td><td>\(x_3, x_4, x_5\)</td><td>\((0, 0, 3, 2, 3)\)</td><td>\((0, 0)\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="1,3" tabindex="0" class="bfs"><td><b>a</b></td><td>\(x_1, x_3\)</td><td>\(x_2, x_4, x_5\)</td><td>\((0, 1, 0, 1, 3)\)</td><td>\((0, 1)\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="1,4" tabindex="0"><td><b>g</b></td><td>\(x_1, x_4\)</td><td>\(x_2, x_3, x_5\)</td><td>\((0, 2, -3, 0, 3)\)</td><td>\((0, 2)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="1,5" tabindex="0"><td>&mdash;</td><td>\(x_1, x_5\)</td><td>\(x_2, x_3, x_4\)</td><td colspan="2">columns \(A_2, A_3, A_4\) are linearly dependent: not a basis</td><td>none</td></tr>
+<tr data-nb="2,3" tabindex="0"><td><b>h</b></td><td>\(x_2, x_3\)</td><td>\(x_1, x_4, x_5\)</td><td>\((3, 0, 0, -1, -3)\)</td><td>\((3, 0)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="2,4" tabindex="0"><td><b>i</b></td><td>\(x_2, x_4\)</td><td>\(x_1, x_3, x_5\)</td><td>\((2, 0, 1, 0, -1)\)</td><td>\((2, 0)\)</td><td>basic solution, not feasible</td></tr>
+<tr data-nb="2,5" tabindex="0" class="bfs"><td><b>d</b></td><td>\(x_2, x_5\)</td><td>\(x_1, x_3, x_4\)</td><td>\((\tfrac{3}{2}, 0, \tfrac{3}{2}, \tfrac{1}{2}, 0)\)</td><td>\((\tfrac{3}{2}, 0)\)</td><td>basic feasible solution</td></tr>
+<tr data-nb="3,4" tabindex="0" class="bfs"><td><b>c</b></td><td>\(x_3, x_4\)</td><td>\(x_1, x_2, x_5\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2}, 0, 0, 0)\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2})\)</td><td>basic feasible solution (degenerate)</td></tr>
+<tr data-nb="3,5" tabindex="0" class="bfs"><td><b>c</b></td><td>\(x_3, x_5\)</td><td>\(x_1, x_2, x_4\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2}, 0, 0, 0)\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2})\)</td><td>basic feasible solution (degenerate)</td></tr>
+<tr data-nb="4,5" tabindex="0" class="bfs"><td><b>c</b></td><td>\(x_4, x_5\)</td><td>\(x_1, x_2, x_3\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2}, 0, 0, 0)\)</td><td>\((\tfrac{3}{2}, \tfrac{1}{2})\)</td><td>basic feasible solution (degenerate)</td></tr>
+</table></div>
+<p>The example illustrates a general fact, noted on the course slides: <b>the basic feasible solutions of the standard form are exactly the corners of the canonical feasible region.</b> Setting a slack variable to zero makes its constraint active, so choosing the nonbasic variables is the same as choosing which constraints the point must satisfy with equality. The slack variables are determined by <span class="nw">\((x_1, x_2)\),</span> so each point of the canonical region corresponds to exactly one point of the standard form polyhedron, and the correspondence preserves convex combinations, hence extreme points (Bertsimas and Tsitsiklis, Exercise 2.5). Canonical form is convenient for pictures; standard form is convenient for algorithms.</p>
+<h3 id="columns-view">The column view</h3>
+<p>As on the <a href="/teaching/ie521/intro-lp/index.html#columns">previous topic</a>, read \(Ax = b\) as <span class="nw">\(\sum_{i=1}^{n} A_i x_i = b\):</span> the problem is to synthesize the vector \(b \in \mathbb{R}^m\) from the columns. A basic solution uses only \(m\) linearly independent columns, and a basic feasible solution uses them with nonnegative weights. In Figure 11, with \(m = 2\) and <span class="nw">\(n = 4\):</span></p>
+<ul>
+<li>\(A_1, A_2\) form a basis, but \(b = \tfrac{6}{7} A_1 - \tfrac{4}{7} A_2\) needs a negative weight, so the basic solution is infeasible;</li>
+<li>\(A_1, A_3\) form a basis with <span class="nw">\(b = \tfrac{6}{7} A_1 + \tfrac{4}{7} A_3\),</span> so the basic solution \((\tfrac{6}{7}, 0, \tfrac{4}{7}, 0)\) is feasible;</li>
+<li>\(A_1, A_4\) do not form a basis, because <span class="nw">\(A_4 = -A_1\).</span></li>
+</ul>
+<div class="fig"><svg width="349" height="266" viewBox="0 0 349 266" class="plot" role="img" aria-label="Four columns A1 = (3, 1), A2 = (1, -2), A3 = (-1, 2), A4 = (-3, -1) and the vector b = (2, 2); dashed lines show b as a combination of A1 and A3 with positive weights." aria-describedby="cap-columns"><defs><marker id="clak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="clab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="clar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="12.0" y1="139.6" x2="337.6" y2="139.6" class="ax"/><line x1="170.4" y1="254.0" x2="170.4" y2="12.0" class="ax"/><line x1="283.5" y1="101.9" x2="258.4" y2="51.6" class="dsh"/><line x1="145.3" y1="89.3" x2="258.4" y2="51.6" class="dsh"/><line x1="170.4" y1="139.6" x2="302.4" y2="95.6" style="stroke:#224b8d;stroke-width:2" marker-end="url(#clab)"/><text x="308.4" y="99.6" class="b">A<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><line x1="170.4" y1="139.6" x2="214.4" y2="227.6" style="stroke:#224b8d;stroke-width:2" marker-end="url(#clab)"/><text x="220.4" y="233.6" class="b">A<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="170.4" y1="139.6" x2="126.4" y2="51.6" style="stroke:#224b8d;stroke-width:2" marker-end="url(#clab)"/><text x="100.4" y="49.6" class="b">A<tspan baseline-shift="sub" font-size="9.5">3</tspan></text><line x1="170.4" y1="139.6" x2="38.4" y2="183.6" style="stroke:#224b8d;stroke-width:2" marker-end="url(#clab)"/><text x="10.4" y="195.6" class="b">A<tspan baseline-shift="sub" font-size="9.5">4</tspan></text><line x1="170.4" y1="139.6" x2="258.4" y2="51.6" style="stroke:#c8462b;stroke-width:2.2" marker-end="url(#clar)"/><text x="264.4" y="49.6" class="r">b</text></svg></div>
+<p class="cap" id="cap-columns"><b>Figure 11.</b> Columns <span class="nw">\(A_1 = (3, 1)\),</span> <span class="nw">\(A_2 = (1, -2)\),</span> <span class="nw">\(A_3 = (-1, 2)\),</span> \(A_4 = (-3, -1)\) and the right-hand side <span class="nw">\(b = (2, 2)\).</span> The dashed lines show \(b\) as a combination of \(A_1\) and \(A_3\) with positive weights. (After Bertsimas and Tsitsiklis, Figure 2.8.)</p>
+<h3 id="adjacent-bases">Adjacent bases</h3>
+<p>For standard form problems, two bases are <b>adjacent</b> if they share all but one basic column. Adjacent basic solutions can always be obtained from two adjacent bases, and if two adjacent bases give distinct basic solutions, those solutions are adjacent. In <a href="#ex-module">Example 4</a>, the bases \(\{x_3, x_4, x_5\}\) and \(\{x_2, x_4, x_5\}\) are adjacent: \(x_2\) enters and \(x_3\) leaves. Their basic feasible solutions are the corners e and a, joined by the edge on the line <span class="nw">\(x_1 = 0\).</span> One step of the simplex method is exactly such an exchange of one basic variable.</p>
+
+<h3 id="degenerate-bases">Degeneracy in standard form</h3>
+<p>For a standard form polyhedron, the \(m\) equality constraints are always active at a basic solution, so having more than \(n\) active constraints means having more than \(n - m\) variables equal to zero.</p>
+<div class="blk def" id="def-degen-std">
+<p><span class="bl">Definition 14 (Degeneracy in standard form).</span> Let <span class="nw">\(P = \{x \in \mathbb{R}^n : Ax = b,\ x \ge 0\}\),</span> where \(A\) is \(m \times n\) with linearly independent rows, and let \(x\) be a basic solution. Then \(x\) is <b>degenerate</b> if more than \(n - m\) of its components are zero; equivalently, if some basic variable is zero.</p>
+</div>
+<div class="blk ex" id="ex-degen-std">
+<p><span class="bl">Example 5 (Several bases, one point).</span> Adding slack variables \(x_4, \dots, x_7\) to the polyhedron of <a href="#ex-degen">Example 3</a> gives the standard form <span class="nw">\(Ax = b\),</span> \(x \ge 0\) with <span class="nw">\(m = 4\),</span> <span class="nw">\(n = 7\),</span> and</p>
+\[ A = \begin{bmatrix} 1 & 1 & 2 & 1 & 0 & 0 & 0 \\ 0 & 1 & 6 & 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 & 1 \end{bmatrix}, \qquad b = \begin{bmatrix} 8 \\ 12 \\ 4 \\ 6 \end{bmatrix}. \]
+<p>Take the basic columns <span class="nw">\(A_1, A_2, A_3, A_7\),</span> which are linearly independent. Setting the nonbasic variables <span class="nw">\(x_4 = x_5 = x_6 = 0\),</span> the third equation gives <span class="nw">\(x_1 = 4\);</span> the first two become \(x_2 + 2x_3 = 4\) and <span class="nw">\(x_2 + 6x_3 = 12\),</span> so \(x_3 = 2\) and <span class="nw">\(x_2 = 0\);</span> and the last gives <span class="nw">\(x_7 = 6\).</span> So <span class="nw">\(x = (4, 0, 2, 0, 0, 0, 6)\).</span> It has four zero components, more than <span class="nw">\(n - m = 3\):</span> we set three variables to zero, and the solution of \(Ax = b\) turned out to satisfy one more sign constraint, <span class="nw">\(x_2 \ge 0\),</span> with equality. The basic columns \(A_1, A_3, A_4, A_7\) give the same point, and in total four different bases lead to this one basic feasible solution.</p>
+</div>
+<p>The degenerate version of Figure 10 shows the same phenomenon in a picture: when the first constraint is replaced by <span class="nw">\(x_1 + 3x_2 \le 3\),</span> three lines pass through the corner c, and the three choices of nonbasic variables <span class="nw">\(\{x_3, x_4\}\),</span> <span class="nw">\(\{x_3, x_5\}\),</span> and \(\{x_4, x_5\}\) all give it. In general, at a degenerate basic solution there are usually several ways to choose which \(n - m\) zero variables to call nonbasic, so <b>several bases correspond to the same basic solution</b>. (There are exceptions with only one basis; see <a href="#exercise-4">Exercise 4</a>.)</p>
+<h3 id="full-rank">Why full row rank costs nothing</h3>
+<p>If the rows of \(A\) are dependent, some equations are redundant, and they can be dropped without changing a nonempty feasible set.</p>
+<div class="blk prop" id="thm-rank">
+<p><span class="bl">Theorem 8 (Redundant equality constraints).</span> Let \(P = \{x : Ax = b,\ x \ge 0\}\) be nonempty, where \(A\) is \(m \times n\) with rows <span class="nw">\(a_1^\mathsf{T}, \dots, a_m^\mathsf{T}\).</span> Suppose \(\operatorname{rank}(A) = k &lt; m\) and the rows \(a_{i_1}, \dots, a_{i_k}\) are linearly independent. Then</p>
+\[ P = Q = \{x : a_{i_1}^\mathsf{T} x = b_{i_1},\ \dots,\ a_{i_k}^\mathsf{T} x = b_{i_k},\ x \ge 0\}. \]
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Every element of \(P\) satisfies the constraints of <span class="nw">\(Q\),</span> so <span class="nw">\(P \subseteq Q\).</span> For the converse, the rows \(a_{i_1}, \dots, a_{i_k}\) form a basis of the row space, so every row can be written as \(a_i = \sum_{j=1}^{k} \lambda_{ij}\, a_{i_j}\) for some scalars <span class="nw">\(\lambda_{ij}\).</span> Pick any \(x \in P\) (here we use \(P \ne \emptyset\)). Then</p>
+\[ b_i = a_i^\mathsf{T} x = \sum_{j=1}^{k} \lambda_{ij}\, a_{i_j}^\mathsf{T} x = \sum_{j=1}^{k} \lambda_{ij}\, b_{i_j}, \qquad i = 1, \dots, m. \]
+<p>Now let <span class="nw">\(y \in Q\).</span> For every <span class="nw">\(i\),</span> <span class="nw">\(a_i^\mathsf{T} y = \sum_{j} \lambda_{ij}\, a_{i_j}^\mathsf{T} y = \sum_{j} \lambda_{ij}\, b_{i_j} = b_i\).</span> So <span class="nw">\(y \in P\),</span> and <span class="nw">\(Q \subseteq P\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>For example, consider the constraints <span class="nw">\(2x_1 + x_2 + x_3 = 2\),</span> <span class="nw">\(x_1 + x_2 = 1\),</span> and <span class="nw">\(x_1 + x_3 = 1\),</span> with <span class="nw">\(x \ge 0\).</span> The first row is the sum of the other two, so the first constraint can be dropped. Nonemptiness matters: if the right-hand sides were inconsistent, \(P\) would be empty while \(Q\) need not be (see the <a href="/teaching/ie521/preliminaries/linear-algebra/index.html#ex-redundant">linear algebra page</a>). So, as long as the feasible set is nonempty, a standard form problem can always be reduced to one with linearly independent equality constraints, and we assume full row rank from now on.</p>
+<h2 id="further">9. Going further: convex hulls and projections</h2>
+<p>Two further results from Bertsimas and Tsitsiklis (Sections 2.7 and 2.8) are not needed for the simplex method, but they round out the picture and return in duality theory. Proofs are in the book.</p>
+<p><b>Corners generate bounded polyhedra.</b> So far polyhedra have been described by inequalities. A bounded polyhedron can also be described by its corners.</p>
+<div class="blk prop" id="thm-hull">
+<p><span class="bl">Theorem 9 (Representation of bounded polyhedra).</span> A nonempty and bounded polyhedron is the convex hull of its extreme points.</p>
+</div>
+<p>For example, \(P = \{x \in \mathbb{R}^3 : x_1 + x_2 + x_3 \le 1,\ x \ge 0\}\) has the four extreme points <span class="nw">\(e_1\),</span> <span class="nw">\(e_2\),</span> <span class="nw">\(e_3\),</span> and <span class="nw">\(0\),</span> and the point \((\tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{4}) \in P\) is the convex combination <span class="nw">\(\tfrac{1}{3} e_1 + \tfrac{1}{3} e_2 + \tfrac{1}{4} e_3 + \tfrac{1}{12} \cdot 0\).</span> Conversely, the convex hull of finitely many points is a polyhedron. Unbounded polyhedra need, in addition to extreme points, the directions along which they extend to infinity; that representation is derived from duality later in the course.</p>
+<p><b>Fourier&ndash;Motzkin elimination.</b> The oldest method for linear inequalities, due to <a href="/teaching/ie521/intro-lp/index.html#history">Fourier</a>, eliminates one variable at a time. Write each constraint that involves \(x_n\) as a lower bound \(x_n \ge \ell_k(\bar x)\) or an upper bound <span class="nw">\(x_n \le u_j(\bar x)\),</span> where \(\bar x = (x_1, \dots, x_{n-1})\) and the bounds are affine functions. A value of \(x_n\) exists exactly when every lower bound is at most every upper bound, so the <b>projection</b> of \(P\) onto the first \(n - 1\) coordinates is described by the constraints \(\ell_k(\bar x) \le u_j(\bar x)\) for all pairs <span class="nw">\((k, j)\),</span> together with the constraints that did not involve <span class="nw">\(x_n\).</span> For example, eliminating \(x_2\) from</p>
+\[ x_1 + x_2 \le 4, \qquad -x_1 + x_2 \le 2, \qquad x_2 \ge 1, \qquad x_1 \ge 0 \]
+<p>pairs the lower bound \(1\) with the upper bounds \(4 - x_1\) and <span class="nw">\(2 + x_1\),</span> giving \(x_1 \le 3\) and <span class="nw">\(x_1 \ge -1\);</span> with <span class="nw">\(x_1 \ge 0\),</span> the projection is the interval <span class="nw">\([0, 3]\).</span> Two consequences follow: the projection of a polyhedron is a polyhedron, and an LP can be solved by introducing \(x_0 = c^\mathsf{T} x\) and eliminating <span class="nw">\(x_1, \dots, x_n\),</span> leaving an interval of possible costs. The method is impractical, because each elimination can replace \(m\) constraints by up to <span class="nw">\(m^2/4\),</span> but it gives one of the shortest proofs of Farkas&rsquo; lemma, the key to duality.</p>
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Taking any \(\lambda\) in the definition of an extreme point.</b> The weight must satisfy <span class="nw">\(\lambda \in [0, 1]\).</span> With <span class="nw">\(\lambda = 2\),</span> every point \(x\) of a polyhedron with at least two points fails the test: for any other point <span class="nw">\(z\),</span> the midpoint \(y = \tfrac{1}{2}(x + z)\) gives <span class="nw">\(x = 2y - z = \lambda y + (1 - \lambda) z\).</span></li>
+<li><b>Counting active constraints without checking independence.</b> A basic solution needs \(n\) <i>linearly independent</i> active constraints. In <span class="nw">\(\mathbb{R}^3\),</span> three active constraints whose vectors lie in one plane do not determine a point.</li>
+<li><b>Calling every basic solution a corner.</b> Only basic <i>feasible</i> solutions are corners. In Figure 10, the points f, g, h, and i are basic solutions outside the feasible region.</li>
+<li><b>Choosing basic columns without checking independence.</b> Not every set of \(m\) columns is a basis: in <a href="#ex-module">Example 4</a>, \(A_2, A_3, A_4\) are dependent.</li>
+<li><b>Expecting one basis per corner.</b> A degenerate basic feasible solution usually has several bases (<a href="#ex-degen-std">Example 5</a>), so a change of basis need not move the point.</li>
+<li><b>Treating \(\binom{n}{m}\) as the number of corners.</b> It is only an upper bound on the number of bases; some choices are not bases, some bases are infeasible, and several bases can give the same corner.</li>
+<li><b>Assuming every nonempty polyhedron has a corner.</b> A halfspace in \(\mathbb{R}^2\) has none. Polyhedra in standard form and bounded polyhedra always do (<a href="#cor-exist">Corollary 2</a>).</li>
+<li><b>Dropping dependent rows of an infeasible system.</b> <a href="#thm-rank">Theorem 8</a> requires the feasible set to be nonempty.</li>
+</ul>
+<h2 id="practice">11. Practice exercises</h2>
+<p>These exercises are for self-study and are not graded. Try each one before opening the hint, and the hint before the solution. Several follow Bertsimas and Tsitsiklis, Section 2.10.</p>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="exlist">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Which sets are polyhedra?).</b> For each set, decide whether it is a polyhedron.</p>
+<ol type="a">
+<li>The set of all \((x, y) \in \mathbb{R}^2\) with \(x \cos\theta + y \sin\theta \le 1\) for all <span class="nw">\(\theta \in [0, \pi/2]\),</span> <span class="nw">\(x \ge 0\),</span> and <span class="nw">\(y \ge 0\).</span></li>
+<li>The set of all \(x \in \mathbb{R}\) with <span class="nw">\(x^2 - 8x + 15 \le 0\).</span></li>
+<li>The empty set.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>(a) For <span class="nw">\(x, y \ge 0\),</span> what is the largest value of \(x \cos\theta + y \sin\theta\) over \(\theta \in [0, \pi/2]\)? Then count extreme points, using <a href="#cor-finite">Corollary 1</a>. (b) Factor the quadratic.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Not a polyhedron. For <span class="nw">\(x, y \ge 0\),</span> write \((x, y) = r(\cos\varphi, \sin\varphi)\) with \(r \ge 0\) and <span class="nw">\(\varphi \in [0, \pi/2]\).</span> Then <span class="nw">\(x \cos\theta + y \sin\theta = r \cos(\theta - \varphi)\),</span> which is largest, equal to <span class="nw">\(r\),</span> at <span class="nw">\(\theta = \varphi\).</span> So the set is the quarter disk <span class="nw">\(S = \{(x, y) \ge 0 : x^2 + y^2 \le 1\}\).</span> Every point \(p\) with \(\|p\| = 1\) is an extreme point of <span class="nw">\(S\):</span> if \(p = \lambda u + (1 - \lambda) w\) with \(u, w \in S\) different from \(p\) (so \(u \ne w\) and \(0 &lt; \lambda &lt; 1\)), then</p>
+\[ \|p\|^2 = \lambda \|u\|^2 + (1 - \lambda) \|w\|^2 - \lambda (1 - \lambda) \|u - w\|^2 &lt; \lambda + (1 - \lambda) = 1, \]
+<p>a contradiction. So \(S\) has infinitely many extreme points, while a polyhedron has finitely many (<a href="#cor-finite">Corollary 1</a> and <a href="#thm-equiv">Theorem 3</a>).</p>
+<p>(b) A polyhedron: \(x^2 - 8x + 15 = (x - 3)(x - 5) \le 0\) exactly when <span class="nw">\(3 \le x \le 5\),</span> that is, <span class="nw">\(\{x : x \ge 3,\ -x \ge -5\}\).</span></p>
+<p>(c) A polyhedron, for example <span class="nw">\(\{x \in \mathbb{R} : x \ge 1,\ -x \ge 0\}\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Lines and corners).</b> For each polyhedron, decide whether it has an extreme point. If it does, find one; if not, find a line contained in it.</p>
+\[ P_1 = \{x \in \mathbb{R}^3 : x_1 + x_2 \ge 1,\ x_1 - x_2 \ge -1,\ x_3 \ge 0\}, \qquad P_2 = \{x \in \mathbb{R}^3 : x_1 + x_2 + x_3 \ge 1,\ x_1 - x_2 \ge 0,\ 2x_1 + x_3 \ge 0\}. \]
+<details class="hint"><summary>Hint</summary>
+<p>Use condition (c) of <a href="#thm-exist">Theorem 4</a>: are there three linearly independent constraint vectors? For a line, find \(d \ne 0\) orthogonal to all of them.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p><span class="nw">\(P_1\):</span> the vectors <span class="nw">\((1, 1, 0)\),</span> <span class="nw">\((1, -1, 0)\),</span> and \((0, 0, 1)\) are linearly independent (their determinant is \(-2\)), and \(P_1\) is nonempty, so it has an extreme point. Making all three constraints active gives <span class="nw">\(x_1 + x_2 = 1\),</span> <span class="nw">\(x_1 - x_2 = -1\),</span> <span class="nw">\(x_3 = 0\),</span> so <span class="nw">\(x = (0, 1, 0)\),</span> which is feasible: a basic feasible solution, hence an extreme point (the only one, since there are only three constraints).</p>
+<p><span class="nw">\(P_2\):</span> <span class="nw">\((1, 1, 1) + (1, -1, 0) = (2, 0, 1)\),</span> so the three vectors span only a plane, and \(P_2\) has no extreme point. A vector orthogonal to all three is <span class="nw">\(d = (1, 1, -2)\).</span> The point \(x = (1, 0, 0)\) is in <span class="nw">\(P_2\),</span> and for every <span class="nw">\(\lambda\),</span> \(x + \lambda d = (1 + \lambda, \lambda, -2\lambda)\) gives the constraint values <span class="nw">\(1 \ge 1\),</span> <span class="nw">\(1 \ge 0\),</span> and <span class="nw">\(2 \ge 0\).</span> So the whole line \(x + \lambda d\) lies in <span class="nw">\(P_2\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (Basic solutions by hand).</b> Let \(P = \{x \in \mathbb{R}^4 : Ax = b,\ x \ge 0\}\) with</p>
+\[ A = \begin{bmatrix} 1 & 2 & 1 & 0 \\ 2 & 4 & 0 & 1 \end{bmatrix}, \qquad b = \begin{bmatrix} 2 \\ 3 \end{bmatrix}. \]
+<p>(a) For each of the six choices of two basic variables, decide whether the columns form a basis, and if so compute the basic solution and say whether it is feasible. (b) Which basic feasible solutions are degenerate? (c) Repeat with <span class="nw">\(b = (2, 4)\).</span> Which basic feasible solutions are degenerate now, and how many bases give each?</p>
+<details class="hint"><summary>Hint</summary>
+<p>Columns \(A_1 = (1, 2)\) and \(A_2 = (2, 4)\) are proportional. For each basis, set the other two variables to zero and solve a \(2 \times 2\) system.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) With <span class="nw">\(b = (2, 3)\):</span></p>
+<div class="tw"><table class="cp">
+<tr><th>Basic</th><th>Basis?</th><th>Basic solution</th><th>Feasible?</th></tr>
+<tr><td>\(x_1, x_2\)</td><td>no: \(A_2 = 2A_1\)</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>\(x_1, x_3\)</td><td>yes</td><td><span class="nw">\(2x_1 = 3\),</span> <span class="nw">\(x_1 + x_3 = 2\):</span> \((\tfrac{3}{2}, 0, \tfrac{1}{2}, 0)\)</td><td>yes</td></tr>
+<tr><td>\(x_1, x_4\)</td><td>yes</td><td><span class="nw">\(x_1 = 2\),</span> <span class="nw">\(2x_1 + x_4 = 3\):</span> \((2, 0, 0, -1)\)</td><td>no</td></tr>
+<tr><td>\(x_2, x_3\)</td><td>yes</td><td><span class="nw">\(4x_2 = 3\),</span> <span class="nw">\(2x_2 + x_3 = 2\):</span> \((0, \tfrac{3}{4}, \tfrac{1}{2}, 0)\)</td><td>yes</td></tr>
+<tr><td>\(x_2, x_4\)</td><td>yes</td><td><span class="nw">\(2x_2 = 2\),</span> <span class="nw">\(4x_2 + x_4 = 3\):</span> \((0, 1, 0, -1)\)</td><td>no</td></tr>
+<tr><td>\(x_3, x_4\)</td><td>yes</td><td>\((0, 0, 2, 3)\)</td><td>yes</td></tr>
+</table></div>
+<p>(b) None: each basic feasible solution has exactly \(n - m = 2\) zero components.</p>
+<p>(c) With <span class="nw">\(b = (2, 4)\):</span> \(\{x_1, x_2\}\) is still not a basis. The bases \(\{x_1, x_3\}\) and \(\{x_1, x_4\}\) both give <span class="nw">\((2, 0, 0, 0)\);</span> the bases \(\{x_2, x_3\}\) and \(\{x_2, x_4\}\) both give <span class="nw">\((0, 1, 0, 0)\);</span> and \(\{x_3, x_4\}\) gives <span class="nw">\((0, 0, 2, 4)\).</span> All three are feasible. The first two have three zero components, more than <span class="nw">\(n - m = 2\),</span> so they are degenerate, each with two bases; \((0, 0, 2, 4)\) is nondegenerate.</p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Two bases, one point).</b> Consider a standard form polyhedron <span class="nw">\(\{x : Ax = b,\ x \ge 0\}\),</span> where \(A\) has linearly independent rows. (a) Show that if two different bases lead to the same basic solution, that basic solution is degenerate. (b) Is every degenerate basic solution obtained from two or more different bases? Prove it or give a counterexample.</p>
+<details class="hint"><summary>Hint</summary>
+<p>(a) Take an index that is basic in one basis but not in the other. (b) Try <span class="nw">\(m = 1\),</span> <span class="nw">\(n = 2\),</span> with a zero column.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Let the two bases have index sets <span class="nw">\(\mathcal{B} \ne \mathcal{B}'\),</span> both of size <span class="nw">\(m\),</span> so there is an index <span class="nw">\(j \in \mathcal{B} \setminus \mathcal{B}'\).</span> Since \(j\) is nonbasic for <span class="nw">\(\mathcal{B}'\),</span> <span class="nw">\(x_j = 0\).</span> For the basis <span class="nw">\(\mathcal{B}\),</span> the \(n - m\) nonbasic variables are zero, and \(x_j\) is a basic variable that is also zero. So more than \(n - m\) components are zero, and \(x\) is degenerate.</p>
+<p>(b) No. Take \(A = \begin{bmatrix} 1 & 0 \end{bmatrix}\) and <span class="nw">\(b = 0\),</span> so \(m = 1\) and <span class="nw">\(n = 2\).</span> The only basis is <span class="nw">\(\{1\}\),</span> since the column \(A_2 = 0\) is not linearly independent. It gives <span class="nw">\(x = (0, 0)\),</span> which has two zero components, more than <span class="nw">\(n - m = 1\):</span> a degenerate basic solution with exactly one basis.</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (True or false?).</b> Let <span class="nw">\(P = \{x : Ax = b,\ x \ge 0\}\),</span> where \(A\) is \(m \times n\) with linearly independent rows, and consider minimizing \(c^\mathsf{T} x\) over <span class="nw">\(P\).</span> Decide whether each statement is true or false, and give a proof or a counterexample.</p>
+<ol type="a">
+<li>If <span class="nw">\(n = m + 1\),</span> then \(P\) has at most two basic feasible solutions.</li>
+<li>The set of all optimal solutions is bounded.</li>
+<li>At every optimal solution, no more than \(m\) variables can be positive.</li>
+<li>If there is more than one optimal solution, then there are uncountably many.</li>
+<li>If there are several optimal solutions, then at least two basic feasible solutions are optimal.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>For (a), the solutions of \(Ax = b\) form a line. For the false statements, small examples with \(m = 1\) suffice, such as \(P = \{x \ge 0 : x_1 - x_2 = 0\}\) or <span class="nw">\(\{x \ge 0 : x_1 + x_2 + x_3 = 1\}\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) True. The solutions of \(Ax = b\) form an affine set of dimension <span class="nw">\(n - m = 1\),</span> a line (<a href="/teaching/ie521/preliminaries/linear-algebra/index.html#prop-solset">particular solution plus null space</a>). \(P\) is the part of this line where <span class="nw">\(x \ge 0\):</span> empty, a point, a segment, or a ray (not the whole line, since a standard form polyhedron contains no line). These have at most two extreme points, and extreme points are the basic feasible solutions.</p>
+<p>(b) False. With \(P = \{x \in \mathbb{R}^2 : x_1 - x_2 = 0,\ x \ge 0\}\) and <span class="nw">\(c = (1, -1)\),</span> every point <span class="nw">\((t, t)\),</span> <span class="nw">\(t \ge 0\),</span> has cost \(0\) and is optimal.</p>
+<p>(c) False. With \(P = \{x \in \mathbb{R}^3 : x_1 + x_2 + x_3 = 1,\ x \ge 0\}\) (\(m = 1\)) and <span class="nw">\(c = (0, 0, 1)\),</span> the point \((\tfrac{1}{2}, \tfrac{1}{2}, 0)\) is optimal with two positive variables.</p>
+<p>(d) True. If \(x \ne y\) are optimal with cost <span class="nw">\(v\),</span> then every <span class="nw">\(\lambda x + (1 - \lambda) y\),</span> <span class="nw">\(\lambda \in [0, 1]\),</span> is in \(P\) (convexity) and has cost <span class="nw">\(\lambda v + (1 - \lambda) v = v\).</span> These are uncountably many optimal solutions.</p>
+<p>(e) False. In the example of (b), every point is optimal, but the only basic feasible solution is <span class="nw">\((0, 0)\):</span> with one equation, a basis is a single nonzero column, and either choice forces <span class="nw">\(x = 0\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (What is wrong with this argument?).</b> &ldquo;Every linear program can be converted to an equivalent problem in standard form. Nonempty polyhedra in standard form have at least one extreme point. Hence every nonempty polyhedron has at least one extreme point.&rdquo; Explain the flaw.</p>
+<details class="hint"><summary>Hint</summary>
+<p>What does the conversion do to free variables, and what does &ldquo;equivalent&rdquo; promise?</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Equivalence preserves optimal values and lets us translate solutions, but the standard form polyhedron is a different set, in a different space, and its extreme points need not correspond to extreme points of the original. For example, the halfplane \(P = \{x \in \mathbb{R}^2 : x_1 + x_2 \ge 1\}\) has no extreme point (one constraint, \(n = 2\)). Its standard form uses <span class="nw">\(x_1 = x_1^+ - x_1^-\),</span> <span class="nw">\(x_2 = x_2^+ - x_2^-\),</span> and a surplus <span class="nw">\(s\):</span> <span class="nw">\(x_1^+ - x_1^- + x_2^+ - x_2^- - s = 1\),</span> all variables nonnegative. This polyhedron has the basic feasible solution <span class="nw">\((x_1^+, x_1^-, x_2^+, x_2^-, s) = (1, 0, 0, 0, 0)\),</span> which corresponds to <span class="nw">\(x = (1, 0)\).</span> But \((1, 0)\) is not an extreme point of <span class="nw">\(P\):</span> it is the midpoint of \((2, -1)\) and <span class="nw">\((0, 1)\),</span> both in <span class="nw">\(P\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (The cube).</b> Let <span class="nw">\(C_n = \{x \in \mathbb{R}^n : 0 \le x_i \le 1,\ i = 1, \dots, n\}\).</span> (a) Show that the basic feasible solutions of \(C_n\) are exactly the \(2^n\) vectors with all entries in <span class="nw">\(\{0, 1\}\).</span> (b) Show that none of them is degenerate. (c) Compare \(2^n\) with the bound \(\binom{2n}{n}\) from <a href="#cor-finite">Corollary 1</a> for \(n = 3\) and <span class="nw">\(n = 10\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>The constraints \(x_i \ge 0\) and \(x_i \le 1\) have parallel vectors, and they cannot both be active at the same point.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) The vector of both \(x_i \ge 0\) and \(x_i \le 1\) is a multiple of <span class="nw">\(e_i\),</span> and at most one of them is active at any point. So the active constraint vectors at \(x\) are multiples of \(e_i\) for the indices \(i\) with <span class="nw">\(x_i \in \{0, 1\}\),</span> and \(n\) of them are linearly independent exactly when every \(x_i\) is \(0\) or <span class="nw">\(1\).</span> Such points are feasible, so the basic feasible solutions are the \(2^n\) vectors with entries in <span class="nw">\(\{0, 1\}\).</span></p>
+<p>(b) At such a vector exactly one constraint per coordinate is active, \(n\) in total, so it is nondegenerate.</p>
+<p>(c) For <span class="nw">\(n = 3\):</span> \(8\) corners against <span class="nw">\(\binom{6}{3} = 20\).</span> For <span class="nw">\(n = 10\):</span> \(1{,}024\) against <span class="nw">\(\binom{20}{10} = 184{,}756\).</span> The bound counts every set of \(n\) constraints, including the many that contain both \(x_i \ge 0\) and \(x_i \le 1\) for some <span class="nw">\(i\),</span> which are not independent.</p>
+</details>
+</div>
+<div class="exr" id="exercise-8">
+<p><b>Exercise 8 (Exactly \(m\) positive components).</b> Consider <span class="nw">\(P = \{x : Ax = b,\ x \ge 0\}\),</span> where \(A\) is \(m \times n\) with linearly independent rows, and suppose every basic feasible solution of \(P\) is nondegenerate. (a) Let \(x \in P\) have exactly \(m\) positive components. Show that \(x\) is a basic feasible solution. (b) Show that (a) can fail without the nondegeneracy assumption.</p>
+<details class="hint"><summary>Hint</summary>
+<p>(a) Let \(J\) be the set of indices of the positive components. If the columns <span class="nw">\(A_j\),</span> <span class="nw">\(j \in J\),</span> were dependent, move from \(x\) along a direction \(d\) with \(Ad = 0\) and \(d_j = 0\) for \(j \notin J\) until a component reaches zero. (b) Try <span class="nw">\(m = 1\),</span> <span class="nw">\(n = 2\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Let <span class="nw">\(J = \{j : x_j &gt; 0\}\),</span> with <span class="nw">\(|J| = m\).</span> Suppose the columns <span class="nw">\(A_j\),</span> <span class="nw">\(j \in J\),</span> are linearly dependent: there is \(d \ne 0\) with \(Ad = 0\) and \(d_j = 0\) for <span class="nw">\(j \notin J\);</span> replacing \(d\) by \(-d\) if needed, some <span class="nw">\(d_j &lt; 0\).</span> Let \(\theta^* = \min\{x_j / (-d_j) : d_j &lt; 0\} &gt; 0\) and <span class="nw">\(y = x + \theta^* d\).</span> Then <span class="nw">\(Ay = b\),</span> <span class="nw">\(y \ge 0\),</span> and \(y\) has at most \(m - 1\) positive components. Repeating this while the columns of the positive components are dependent, we reach \(z \in P\) whose positive components, at most \(m - 1\) of them, have linearly independent columns. Extending these columns to a basis (as in the proof of <a href="#thm-std">Theorem 7</a>) shows that \(z\) is a basic feasible solution with more than \(n - m\) zero components, a degenerate one, which contradicts the assumption. So the columns <span class="nw">\(A_j\),</span> <span class="nw">\(j \in J\),</span> are linearly independent, and by <a href="#thm-std">Theorem 7</a> (with \(\{B(1), \dots, B(m)\} = J\)), \(x\) is a basic solution; it is feasible because <span class="nw">\(x \in P\).</span></p>
+<p>(b) Take \(A = \begin{bmatrix} 1 & 0 \end{bmatrix}\) and <span class="nw">\(b = 0\).</span> Then <span class="nw">\(P = \{(0, t) : t \ge 0\}\),</span> and \(x = (0, 1)\) has exactly \(m = 1\) positive component, but its column \(A_2 = 0\) is dependent, so \(x\) is not basic. The assumption fails here: the only basic feasible solution, <span class="nw">\((0, 0)\),</span> is degenerate.</p>
+</details>
+</div>
+<div class="exr" id="exercise-9">
+<p><b>Exercise 9 (Enumerating bases in Python).</b> Write a Python function that lists all basic solutions of \(Ax = b\) (with \(A\) of full row rank) and flags which are feasible and which are degenerate. Test it on <a href="#ex-module">Example 4</a>, and on the system of <a href="#ex-degen-std">Example 5</a>: how many basic feasible solutions does that system have, and how many bases give \((4, 0, 2, 0, 0, 0, 6)\)?</p>
+<details class="hint"><summary>Hint</summary>
+<p>Loop over <code>itertools.combinations(range(n), m)</code>, skip singular basis matrices, and solve \(Bx_B = b\) with <code>numpy.linalg.solve</code>. Compare floating-point numbers with a small tolerance.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<pre class="code">import itertools
+import numpy as np
+
+def basic_solutions(A, b, tol=1e-9):
+    A, b = np.asarray(A, float), np.asarray(b, float)
+    m, n = A.shape
+    result = []
+    for cols in itertools.combinations(range(n), m):
+        B = A[:, cols]
+        if np.linalg.matrix_rank(B, tol) &lt; m:      # dependent columns: not a basis
+            continue
+        x = np.zeros(n)
+        x[list(cols)] = np.linalg.solve(B, b)
+        feasible = bool(np.all(x &gt;= -tol))
+        degenerate = int(np.sum(np.abs(x) &lt;= tol)) &gt; n - m
+        result.append((cols, x, feasible, degenerate))
+    return result</pre>
+<p>For <a href="#ex-module">Example 4</a> the function finds 9 bases (the choice \(\{x_2, x_3, x_4\}\) is skipped) and 5 basic feasible solutions, none degenerate, matching Table 1. For <a href="#ex-degen-std">Example 5</a> it finds 8 distinct basic feasible solutions; two of them are degenerate, \((4, 0, 2, 0, 0, 0, 6)\) and <span class="nw">\((0, 6, 1, 0, 0, 4, 0)\),</span> and each is produced by 4 different bases. Exact rational arithmetic (for example with Python&rsquo;s <code>fractions</code> module) avoids tolerance issues on small examples.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Carath&eacute;odory&rsquo;s theorem).</b> Let \(A_1, \dots, A_n \in \mathbb{R}^m\) and <span class="nw">\(C = \{\sum_{i=1}^{n} \lambda_i A_i : \lambda_1, \dots, \lambda_n \ge 0\}\).</span> (a) Show that every \(y \in C\) can be written as \(\sum_i \lambda_i A_i\) with all \(\lambda_i \ge 0\) and at most \(m\) of them nonzero. (b) Deduce that every point of \(\operatorname{conv}\{A_1, \dots, A_n\}\) is a convex combination of at most \(m + 1\) of the <span class="nw">\(A_i\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>(a) Consider the polyhedron <span class="nw">\(\Lambda = \{\lambda \in \mathbb{R}^n : \sum_i \lambda_i A_i = y,\ \lambda \ge 0\}\).</span> (b) Apply (a) in \(\mathbb{R}^{m+1}\) to the vectors <span class="nw">\((A_i, 1)\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) \(\Lambda\) is a polyhedron in standard form, with constraint matrix \([A_1 \ \cdots\ A_n]\) and right-hand side <span class="nw">\(y\),</span> and it is nonempty because <span class="nw">\(y \in C\).</span> After dropping redundant rows (<a href="#thm-rank">Theorem 8</a>), it has \(k \le m\) linearly independent equality constraints. By <a href="#cor-exist">Corollary 2</a> it has a basic feasible solution <span class="nw">\(\lambda^*\),</span> and by <a href="#thm-std">Theorem 7</a> all but at most \(k\) components of \(\lambda^*\) are zero. So \(y = \sum_i \lambda_i^* A_i\) with at most \(m\) nonzero weights.</p>
+<p>(b) A point \(y\) is a convex combination of the \(A_i\) exactly when \((y, 1) = \sum_i \lambda_i (A_i, 1)\) with <span class="nw">\(\lambda \ge 0\):</span> the last coordinate says <span class="nw">\(\sum_i \lambda_i = 1\).</span> Applying (a) in \(\mathbb{R}^{m+1}\) gives such \(\lambda\) with at most \(m + 1\) nonzero components.</p>
+</details>
+</div>
+</div>
+<h2 id="later">12. Where this leads in IE 521</h2>
+<ul>
+<li><b>The simplex method</b> (next topic) starts at a basic feasible solution and moves to an adjacent one, by exchanging one basic variable, as long as the cost decreases. <a href="#thm-opt2">Theorem 6</a> guarantees that when it stops at a corner with no better neighbor, the optimal cost has been found or shown to be <span class="nw">\(-\infty\).</span> Degeneracy is where the method can stall, and anti-cycling rules deal with it. Finding a first basic feasible solution is itself an LP (Phase I).</li>
+<li><b>Duality theory</b> turns the vector \(c = \sum_{i \in I} a_i\) in the proof of <a href="#thm-equiv">Theorem 3</a> into a general certificate of optimality, proves Farkas&rsquo; lemma, and gives the representation of unbounded polyhedra by extreme points and directions.</li>
+<li><b>Sensitivity analysis</b> studies how the optimal basis, and hence <span class="nw">\(x_B = B^{-1} b\),</span> changes as \(b\) and \(c\) change.</li>
+</ul>
+<h2 id="references">13. References and further reading</h2>
+<ul>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Chapter 2. The definitions, theorems, proofs, and most examples and exercises on this page follow Sections 2.1&ndash;2.6; Section 9 summarizes Sections 2.7 and 2.8.</li>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014, Chapter 3 (degeneracy) and Chapter 10 (convex analysis), the course textbook.</li>
+<li>M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, <i>Linear Programming and Network Flows</i>, 4th edition, Wiley, 2010, Chapter 2 (convex analysis and polyhedral sets) and Chapter 3 (extreme points and basic feasible solutions).</li>
+<li>G.M. Ziegler, <i>Lectures on Polytopes</i>, Springer, 1995, for much more on the geometry of polyhedra, including the representation theorem and Fourier&ndash;Motzkin elimination.</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
+<span class="soon">Next topic: The Simplex Method (coming soon)</span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+~~~
