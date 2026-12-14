@@ -1,0 +1,53 @@
+/* IE 521 The Geometry of Linear Programming (additions to ../preliminaries/prelim.css) */
+.bk { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.45em 0.9em; margin: 0.9em 0 0.4em 0; }
+.bk p { margin: 0.2em 0; }
+.pn mjx-container[display="true"][width="full"] { min-width: 0 !important; }
+.pn .fig svg.plot text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.plot path.frs { fill: #dbe5f2; stroke: #8aa2c4; stroke-width: 1; }
+.plot .seg { stroke: #c8462b; stroke-width: 1.8; }
+.plot .hl { stroke-linecap: round; }
+.pn ol[type="a"] { list-style: none; counter-reset: pa; padding-left: 2.3em; }
+.pn ol[type="a"] > li { counter-increment: pa; position: relative; }
+.pn ol[type="a"] > li::before { content: "(" counter(pa, lower-alpha) ")"; position: absolute; left: -2.3em; width: 1.9em; text-align: right; }
+.blk > ol:last-child, .blk > ul:last-child { margin-bottom: 0.2em; }
+pre.code { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.5em 0.8em; overflow-x: auto; font-size: 88%; line-height: 1.35; }
+.exr details table.cp { font-size: 95%; }
+
+/* bases and corners widget */
+.bx { display: grid; grid-template-columns: auto minmax(16em, 1fr); gap: 0.6em 1.6em; align-items: start; margin: 0.9em 0 0.5em 0; }
+.bx-fig { display: flex; justify-content: center; }
+.bx-fig svg { max-width: 100%; height: auto; }
+.bx-fig svg text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.plot .bx-act { stroke: #c8462b; stroke-width: 2.6; }
+.plot text.bx-ll { fill: #555; font-size: 12px; }
+.plot text.bx-lact { fill: #c8462b; font-size: 12px; font-weight: bold; }
+.plot text.bx-pl { fill: #8f2f1b; font-weight: bold; }
+.plot text.bx-pli { fill: #777; font-style: italic; }
+.plot text.tk { fill: #555; font-size: 11px; }
+.plot circle.bx-ring { fill: none; stroke: #c8462b; stroke-width: 1.5; }
+.bx-ctl p { margin: 0.25em 0; }
+.bx-vars { display: flex; flex-wrap: wrap; gap: 0.4em; }
+.bx-vars button, .bx-opt button { font: inherit; padding: 3px 11px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.bx-opt button { font-size: 88%; padding: 3px 8px; }
+.bx-vars button:hover, .bx-opt button:hover { background: #f0f4fa; }
+.bx-vars button[aria-pressed="true"] { background: #f6dcd3; border-color: #c8462b; color: #8f2f1b; }
+.bx-opt button[aria-pressed="true"] { background: #e8eef8; border-color: #224b8d; }
+.bx-st { border: 1px solid #d5deec; background: #f7f9fc; border-radius: 4px; padding: 0.45em 0.8em; margin-top: 0.5em; min-height: 9.5em; }
+.bx-st p { margin: 0.25em 0; }
+.bx-sys { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3em; margin: 0.3em 0; }
+.bx-mw { position: relative; display: inline-block; padding: 0 5px; margin: 0 0.15em; }
+.bx-mw::before, .bx-mw::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; border: 1.4px solid #333; }
+.bx-mw::before { left: 0; border-right: none; }
+.bx-mw::after { right: 0; border-left: none; }
+table.bx-m, table.bx-m tr, table.bx-m td { border: none; background: none; }
+table.bx-m { border-collapse: collapse; margin: 0; }
+table.bx-m td { padding: 0 0.4em; text-align: center; font-size: 93%; line-height: 1.35; }
+.bx-good { color: #1f3f73; }
+.bx-bad { color: #8f2f1b; }
+.bx-deg { color: #6b4e00; }
+table.bxt tr[data-nb] { cursor: pointer; }
+table.bxt tr[data-nb]:hover td { background: #f3f6fb; }
+table.bxt tr.on td { background: #f6dcd3; }
+table.bxt tr[data-nb]:focus-visible { outline: 2px solid #224b8d; outline-offset: -2px; }
+table.bxt tr.bfs td:first-child b { color: #8f2f1b; }
+@media (max-width: 1000px) { .bx { grid-template-columns: 1fr; } }
