@@ -483,7 +483,7 @@
 <p><i>Inexact methods</i> solve each step only approximately, within an error tolerance that the method itself controls. Early steps can be rough and cheap; as the method approaches the solution, the tolerance tightens. The mathematical challenge is to choose these tolerances so that the method still provably reaches the right answer, ideally as fast as if every step were exact.</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Contour lines of a bowl-shaped function with the solution marked by a star. A red path of inexact steps approaches the solution. Around each exact-step target there is a shaded circle of allowed error, and the circles shrink as the path gets closer to the solution." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="in-svg" data-steps="{&quot;p&quot;:[[39.9,98.6],[179.9,143.0],[199.3,178.6],[254.6,174.3],[277.3,186.0],[283.4,178.0],[294.8,178.2],[298.0,171.1],[299.9,170.4]],&quot;t&quot;:[[128.6,161.2],[222.0,168.7],[238.9,188.1],[272.9,177.4],[288.6,181.4],[291.4,175.6],[298.5,174.0],[299.6,169.1]],&quot;r&quot;:[72.3,32.9,27.4,12.5,8.2,5.6,3.7,1.7]}" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Contour lines of a bowl-shaped function with the solution marked by a star. A red path of inexact steps approaches the solution. Around each exact-step target there is a shaded circle of allowed error, and the circles shrink as the path gets closer to the solution." xmlns="http://www.w3.org/2000/svg">
 <rect x="10" y="10" width="580" height="310" rx="6" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
 <defs><clipPath id="inclip"><rect x="10" y="10" width="580" height="310" rx="6"/></clipPath></defs>
 <g clip-path="url(#inclip)"><ellipse cx="300" cy="165" rx="54.2" ry="22" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
@@ -493,33 +493,36 @@
 <ellipse cx="300" cy="165" rx="271" ry="110.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
 <ellipse cx="300" cy="165" rx="325.2" ry="132.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
 <ellipse cx="300" cy="165" rx="383.2" ry="155.8" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/></g>
-<circle cx="128.6" cy="161.2" r="72.3" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="222" cy="168.7" r="32.9" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="238.9" cy="188.1" r="27.4" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="272.9" cy="177.4" r="12.5" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="288.6" cy="181.4" r="8.2" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="291.4" cy="175.6" r="5.6" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="298.5" cy="174" r="3.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="299.6" cy="169.1" r="1.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<circle cx="128.6" cy="161.2" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="222" cy="168.7" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="238.9" cy="188.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="272.9" cy="177.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="288.6" cy="181.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="291.4" cy="175.6" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="298.5" cy="174" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<circle cx="299.6" cy="169.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<polyline points="39.9,98.6 179.9,143 199.3,178.6 254.6,174.3 277.3,186 283.4,178 294.8,178.2 298,171.1 299.9,170.4" fill="none" stroke="#c8462b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="39.9" cy="98.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="179.9" cy="143" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="199.3" cy="178.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="254.6" cy="174.3" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="277.3" cy="186" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="283.4" cy="178" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="294.8" cy="178.2" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="298" cy="171.1" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="299.9" cy="170.4" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
+<circle cx="128.6" cy="161.2" r="72.3" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="0"/>
+<circle cx="222" cy="168.7" r="32.9" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="1"/>
+<circle cx="238.9" cy="188.1" r="27.4" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="2"/>
+<circle cx="272.9" cy="177.4" r="12.5" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="3"/>
+<circle cx="288.6" cy="181.4" r="8.2" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="4"/>
+<circle cx="291.4" cy="175.6" r="5.6" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="5"/>
+<circle cx="298.5" cy="174" r="3.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="6"/>
+<circle cx="299.6" cy="169.1" r="1.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="7"/>
+<line id="in-guide" stroke="#6f7d91" stroke-width="1.4" stroke-dasharray="4 3" opacity="0"/>
+<circle cx="128.6" cy="161.2" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="0"/>
+<circle cx="222" cy="168.7" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="1"/>
+<circle cx="238.9" cy="188.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="2"/>
+<circle cx="272.9" cy="177.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="3"/>
+<circle cx="288.6" cy="181.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="4"/>
+<circle cx="291.4" cy="175.6" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="5"/>
+<circle cx="298.5" cy="174" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="6"/>
+<circle cx="299.6" cy="169.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="7"/>
+<polyline id="in-path" points="39.9,98.6 179.9,143 199.3,178.6 254.6,174.3 277.3,186 283.4,178 294.8,178.2 298,171.1 299.9,170.4" fill="none" stroke="#c8462b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39.9" cy="98.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="0"/>
+<circle cx="179.9" cy="143" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="1"/>
+<circle cx="199.3" cy="178.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="2"/>
+<circle cx="254.6" cy="174.3" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="3"/>
+<circle cx="277.3" cy="186" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="4"/>
+<circle cx="283.4" cy="178" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="5"/>
+<circle cx="294.8" cy="178.2" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="6"/>
+<circle cx="298" cy="171.1" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="7"/>
+<circle cx="299.9" cy="170.4" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="8"/>
+<circle cx="300" cy="165" r="10" fill="none" stroke="#224b8d" stroke-width="1.6" id="in-ring" opacity="0"/>
 <polygon points="300,156 302.4,161.8 308.6,162.2 303.8,166.2 305.3,172.3 300,169 294.7,172.3 296.2,166.2 291.4,162.2 297.6,161.8" fill="#224b8d" stroke="none" stroke-width="1"/>
+<circle cx="39.9" cy="98.6" r="5" fill="#c8462b" stroke="#fff" stroke-width="1.6" id="in-pt" opacity="0"/>
 <text x="37.9" y="86.6" class="b">start</text>
 <text x="296" y="149" class="b m" style="fill:#224b8d">solution</text>
 <rect x="362" y="218" width="214" height="82" rx="4" fill="#fff" stroke="#d5deec" stroke-width="1"/>
@@ -531,7 +534,87 @@
 <text x="390" y="281" class="s">where the inexact step lands</text>
 </svg>
 </div>
+<p class="anim-ctl"><button type="button" id="in-replay" class="abtn" hidden>&#8635; Replay</button></p>
 <p class="cap">Inexact steps on a bowl-shaped function. At each step, the white circle marks where an exact step would go, and the new point (red) may land anywhere in the shaded circle around it. The allowed error shrinks as the method approaches the solution (star), so the final answer is accurate while the early steps are cheap.</p>
+<script>
+(function () {
+  var svg = document.getElementById("in-svg"); if (!svg || !window.requestAnimationFrame) return;
+  var D = JSON.parse(svg.getAttribute("data-steps"));   // {p: points, t: targets, r: radii}
+  var P = D.p, Tg = D.t, R = D.r, n = Tg.length;
+  var path = document.getElementById("in-path"), pt = document.getElementById("in-pt"), guide = document.getElementById("in-guide");
+  var ring = document.getElementById("in-ring"), btn = document.getElementById("in-replay");
+  var disks = svg.querySelectorAll(".in-d"), tgts = svg.querySelectorAll(".in-t"), dots = svg.querySelectorAll(".in-p");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STEP = 1000, raf = null, t0 = null;
+  function clamp(u) { return Math.min(1, Math.max(0, u)); }
+  function ease(u) { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  function pts(k, x, y) {
+    var a = [];
+    for (var i = 0; i <= k; i++) a.push(P[i][0] + "," + P[i][1]);
+    if (x !== undefined) a.push(x.toFixed(1) + "," + y.toFixed(1));
+    return a.join(" ");
+  }
+  function state(k) {   // steps 0..k-1 finished
+    for (var i = 0; i < n; i++) {
+      disks[i].setAttribute("r", i < k ? R[i] : 0); disks[i].setAttribute("opacity", i < k ? 1 : 0);
+      tgts[i].setAttribute("opacity", i < k ? 1 : 0);
+    }
+    for (var j = 0; j < dots.length; j++) dots[j].setAttribute("opacity", j <= k ? 1 : 0);
+    path.setAttribute("points", pts(k));
+  }
+  function final() {
+    state(n); pt.setAttribute("opacity", 0); guide.setAttribute("opacity", 0); ring.setAttribute("opacity", 0);
+  }
+  var T = n * STEP;
+  function frame(ts) {
+    if (t0 === null) t0 = ts;
+    var t = ts - t0;
+    if (t >= T) {
+      final();
+      var u = clamp((t - T) / 900);
+      ring.setAttribute("r", (10 + 18 * u).toFixed(1)); ring.setAttribute("opacity", (1 - u).toFixed(2));
+      if (u < 1) { raf = requestAnimationFrame(frame); } else { raf = null; }
+      return;
+    }
+    var k = Math.floor(t / STEP), r = t - k * STEP;
+    state(k);
+    var a = P[k], g = Tg[k], b = P[k + 1];
+    // the exact step: a dashed guide toward the target, which appears
+    var e1 = ease(r / 260);
+    guide.setAttribute("x1", a[0]); guide.setAttribute("y1", a[1]);
+    guide.setAttribute("x2", (a[0] + (g[0] - a[0]) * e1).toFixed(1)); guide.setAttribute("y2", (a[1] + (g[1] - a[1]) * e1).toFixed(1));
+    guide.setAttribute("opacity", r < 850 ? 1 : clamp((1000 - r) / 150));
+    tgts[k].setAttribute("opacity", clamp((r - 150) / 150));
+    // the error allowed in this step
+    disks[k].setAttribute("opacity", r > 220 ? 1 : 0);
+    disks[k].setAttribute("r", (R[k] * ease((r - 220) / 300)).toFixed(1));
+    // the inexact step lands somewhere in the disk
+    var e2 = ease((r - 540) / 330), x = a[0] + (b[0] - a[0]) * e2, y = a[1] + (b[1] - a[1]) * e2;
+    pt.setAttribute("cx", x.toFixed(1)); pt.setAttribute("cy", y.toFixed(1));
+    path.setAttribute("points", r > 540 ? pts(k, x, y) : pts(k));
+    if (r > 870) dots[k + 1].setAttribute("opacity", 1);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    t0 = null; state(0); pt.setAttribute("opacity", 1); ring.setAttribute("opacity", 0);
+    pt.setAttribute("cx", P[0][0]); pt.setAttribute("cy", P[0][1]);
+    raf = requestAnimationFrame(frame);
+  }
+  btn.hidden = false;
+  btn.addEventListener("click", play);
+  if (reduce) { final(); return; }
+  state(0); pt.setAttribute("opacity", 1); guide.setAttribute("opacity", 0);
+  var started = false;
+  function start() { if (!started) { started = true; play(); } }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(start, 400); } });
+    }, { threshold: 0.6 });
+    io.observe(svg);
+  } else { start(); }
+})();
+</script>
 
 <h2 id="guarantees">What I look for in a method</h2>
 <div class="tc"><div class="tx">
@@ -615,7 +698,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 15:21:56 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 15:51:17 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
