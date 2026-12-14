@@ -118,6 +118,7 @@
 \]
 <p>Solving this LP with software gives the schedule: produce 100 units in month 1, 440 in month 2 (for months 2 and 3), and 470 in month 4 (for months 4, 5, and 6), at a total cost of $10,605. Production happens only in the cheap months, and storage is worth paying for because it costs less than the difference in production costs.</p>
 <h2>Standard Form and Other Forms</h2>
+<span id="forms" style="display:block;position:relative;top:-3.4em;visibility:hidden"></span>
 <p>An LP with \(n\) variables and \(m\) functional constraints is in <b>standard form</b> when it maximizes, all functional constraints are <span class="nw">\(\le\),</span> and all variables are non-negative:</p>
 \[
 \begin{array}{l@{\quad}l}
@@ -129,6 +130,7 @@
 \max \{\, c^T x : Ax \le b,\; x \ge 0 \,\}.
 \]
 <p>Standard form matters for the simplex method, which starts from it. Other LPs are just as legitimate: they may minimize, have \(\ge\) or \(=\) constraints, or have variables that can be negative. The <a href="/teaching/ie425/simplex/index.html">simplex method</a> topic shows how to convert them.</p>
+<p class="gf"><b>Names vary between textbooks.</b> IE 425 and Vanderbei call the form above standard form. In IE 521, and in many other texts, it is called <i>canonical form</i>, and <i>standard form</i> means equality constraints \(Ax = b\) with <span class="nw">\(x \ge 0\),</span> which is the augmented form of the simplex method topic; Bertsimas and Tsitsiklis also minimize in their standard form. <i>Going further (IE 521):</i> the graduate page <a href="/teaching/ie521/intro-lp/index.html#forms">Introduction to Linear Programming</a> proves that every LP can be converted to either form without changing its optimal solutions.</p>
 <h2>Abstract Notation</h2>
 <p>If the profits change, a plant gains capacity, or a new product is added, we do not want to rewrite the model. <b>Abstract</b> (or generic) notation uses symbols for the data, so one formulation fits every data set; plugging in numbers gives an <i>instance</i> of the model.</p>
 <dl class="terms">
@@ -188,7 +190,7 @@
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-12 19:58:41 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-13 16:05:19 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

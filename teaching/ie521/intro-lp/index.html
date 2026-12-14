@@ -1,0 +1,794 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../preliminaries/prelim.css" type="text/css" />
+<link rel="stylesheet" href="lp.css" type="text/css" />
+<title>Introduction to Linear Programming</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Introduction to Linear Programming</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/index.html">Back to IE 521</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/preliminaries/index.html" rel="prev">&larr; Previous topic: Mathematical Preliminaries</a></span>
+<span class="soon">Next topic: The Geometry of Linear Programming (coming soon)</span>
+</nav>
+<p>A <b>linear program</b> (LP) asks for the best value of a linear function of finitely many real variables, subject to finitely many linear equations and inequalities. This topic explains why a problem that simple deserves a whole course, sketches how the subject grew, and fixes the language used for the rest of IE 521: the general linear program, feasible and optimal solutions, canonical and standard forms and the conversions between them, the possible outcomes of an LP, and how objectives such as absolute values and maxima of linear functions become linear programs.</p>
+<div class="bk">
+<p><b>Coming from IE 425?</b> This page builds on the modeling basics covered there: the parts of a formulation and the four assumptions of linear programming (proportionality, additivity, divisibility, and certainty) on <a href="/teaching/ie425/lp-formulations/index.html">Linear Programming Formulations</a>, and solving two-variable LPs on <a href="/teaching/ie425/graphical/index.html">The Graphical Method</a>, whose interactive figure shows the feasible region, level lines, and corner points. Review those pages first if they are new to you. Notation follows the <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a>: vectors are columns, \(x^\mathsf{T} y\) is the inner product, and inequalities between vectors hold componentwise.</p>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#why">Why linear programming?</a></li>
+<li><a href="#history">A short history</a></li>
+<li><a href="#first">A first example and the production problem</a></li>
+<li><a href="#general">The general linear program</a></li>
+<li><a href="#forms">Canonical and standard forms</a></li>
+<li><a href="#columns">Reading standard form by columns</a></li>
+<li><a href="#outcomes">What can happen: the possible outcomes</a></li>
+<li><a href="#pwl">Piecewise linear convex objectives</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads in IE 521</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="why">1. Why linear programming?</h2>
+<p>In a linear program, the objective and every constraint are linear (more precisely, affine) functions of the decision variables. LP is also called <b>linear optimization</b>, and it is the simplest case of <b>convex optimization</b>. Four reasons put it at the center of operations research.</p>
+<div class="cards why">
+<div class="card"><p><b>It models a great deal.</b></p><p>Resource allocation, blending, production and inventory planning, transportation and network flows, scheduling, and finance all lead to LPs, and so do problems that do not look linear at first, such as minimizing a sum of absolute errors (<a href="#pwl">Section 8</a>).</p></div>
+<div class="card"><p><b>It can be solved at scale.</b></p><p>The simplex method is fast in practice, and the ellipsoid and interior-point methods solve LPs in polynomial time. Solvers such as Gurobi, which this course uses, can handle LPs with millions of variables and constraints.</p></div>
+<div class="card"><p><b>The theory explains the answer.</b></p><p>When an LP has an optimal solution, one can be found at a corner of the feasible region; duality gives a certificate that a solution is optimal together with prices for the resources; sensitivity analysis says how the answer changes when the data change.</p></div>
+<div class="card"><p><b>It powers harder problems.</b></p><p>Integer programs are solved by branch and bound, which solves a long sequence of LP relaxations, and many methods for nonlinear and stochastic problems solve LPs as subproblems.</p></div>
+</div>
+<p>A few places where LPs appear, with what the LP decides:</p>
+<div class="tw"><table class="cp">
+<tr><th>Area</th><th>What the linear program decides</th></tr>
+<tr><td>Supply chains and manufacturing</td><td>How much of each product to make, store, and ship in each plant and period; storage layouts that reduce handling.</td></tr>
+<tr><td>Retail</td><td>How much shelf space each product receives, given the space available and the expected profit per unit of space.</td></tr>
+<tr><td>Delivery networks</td><td>How much freight moves on each link of a network so that every origin&ndash;destination demand is met at minimum cost (network and multicommodity flows, <a href="#exercise-7">Exercise 7</a>).</td></tr>
+<tr><td>Energy</td><td>How much power each generator produces to meet demand at minimum cost within transmission limits (see the <a href="/research/applications/index.html#energy">energy applications</a> on my research pages).</td></tr>
+<tr><td>Machine learning and statistics</td><td>Linear classifiers that separate labeled examples (<a href="#exercise-6">Exercise 6</a>), and regression lines that minimize the sum or the largest of the absolute errors (<a href="#ex-fit">Example 7</a>).</td></tr>
+<tr><td>Game theory</td><td>Optimal mixed strategies in two-person zero-sum games, such as rock&ndash;paper&ndash;scissors (<a href="#exercise-5">Exercise 5</a>).</td></tr>
+<tr><td>Sports scheduling</td><td>League schedules, which are integer programs that solvers attack through LP relaxations.</td></tr>
+</table></div>
+<h2 id="history">2. A short history</h2>
+<p>The word <i>programming</i> in linear programming means planning, as in a military or production program; it has nothing to do with computer programming. The subject took shape in the 1940s, but its mathematics is older.</p>
+<ol class="tl">
+<li class="era">Roots, before 1939</li>
+<li><span class="yr">1820s</span><p><b>Fourier</b> describes how to eliminate the variables of a system of linear inequalities one at a time. Motzkin rediscovered the method in 1936, and it is now called Fourier&ndash;Motzkin elimination.</p></li>
+<li><span class="yr">1902</span><p><b>Farkas</b> publishes his lemma on when a system of linear inequalities has no solution. It is the result behind LP duality.</p></li>
+<li><span class="yr">1911</span><p><b>De la Vall&eacute;e Poussin</b> gives a method, close in spirit to the simplex method, for choosing \(x\) to minimize the largest error <span class="nw">\(|b_i - a_i^\mathsf{T} x|\),</span> the fitting problem of <a href="#ex-fit">Example 7</a>.</p></li>
+<li><span class="yr">1928</span><p><b>Von Neumann</b> proves the minimax theorem for two-person zero-sum games, which later turned out to be a close relative of LP duality.</p></li>
+<li class="era">The field takes shape, 1939&ndash;1949</li>
+<li><span class="yr">1939</span><p><b>Kantorovich</b>, consulted in 1938 by a plywood trust in Leningrad on how to assign work to its lathes, writes production planning problems as LPs, proposes a solution method, and reads the multipliers of the constraints as prices. His work stayed largely unknown in the West until an English translation appeared in 1960.</p></li>
+<li><span class="yr">1941</span><p><b>Hitchcock</b> formulates the transportation problem. During the war, <b>Koopmans</b> studies the same problem for Allied shipping and publishes his solution in 1947.</p></li>
+<li><span class="yr">1945</span><p><b>Stigler</b> poses the diet problem: the cheapest combination of foods that meets given nutritional requirements. He finds a good diet by trial and error and remarks that no direct method seems to exist.</p></li>
+<li><span class="yr">1947</span><p><b>Dantzig</b>, working on planning for the US Air Force, formulates the general LP and proposes the simplex method. Dantzig was born in Portland, Oregon, in 1914.</p></li>
+<li><span class="yr">1947</span><p>In October, Dantzig explains his model to <b>von Neumann</b>, who sees the connection with zero-sum games and stresses duality. A month later von Neumann circulates a note that states and proves the duality theorem.</p></li>
+<li><span class="yr">1948</span><p>Koopmans suggests shortening Dantzig&rsquo;s title &ldquo;Programming in a Linear Structure&rdquo; to <b>&ldquo;linear programming,&rdquo;</b> and the name stays.</p></li>
+<li><span class="yr">1949</span><p>Koopmans organizes the first conference on the subject, in Chicago.</p></li>
+<li class="era">Algorithms and complexity, 1950&ndash;today</li>
+<li><span class="yr">1950s</span><p>Running on the first digital computers, LP spreads to oil refining, transportation, military operations, and economic planning. Dantzig&rsquo;s book <i>Linear Programming and Extensions</i> appears in 1963.</p></li>
+<li><span class="yr">1972</span><p><b>Klee and Minty</b> build LPs on a distorted cube in \(\mathbb{R}^n\) on which the simplex method with Dantzig&rsquo;s pivoting rule takes \(2^n - 1\) steps, so its worst case is exponential, even though it is fast on the problems that arise in practice.</p></li>
+<li><span class="yr">1975</span><p><b>Kantorovich and Koopmans</b> share the Nobel Prize in economics for their contributions to the theory of the optimal allocation of resources. Koopmans, unhappy that Dantzig was not included, gave a third of his prize money to the International Institute for Applied Systems Analysis in Dantzig&rsquo;s honor.</p></li>
+<li><span class="yr">1979</span><p><b>Khachiyan</b> uses the ellipsoid method to show that LPs can be solved in polynomial time. The result reached the front page of the <i>New York Times</i>, although the method is slow in practice.</p></li>
+<li><span class="yr">1984</span><p><b>Karmarkar</b> presents an interior-point method that is polynomial and also competitive in practice, opening the era of interior-point methods.</p></li>
+<li><span class="yr">Today</span><p>Solvers combine the simplex method with interior-point (barrier) methods, and solving an LP has become a routine step inside integer programming and many other algorithms.</p></li>
+</ol>
+<p>The three pillars of this course are already visible in this history: the geometry of polyhedra (Fourier), the walk from corner to corner (Dantzig), and duality (Farkas and von Neumann).</p>
+<h2 id="first">3. A first example and the production problem</h2>
+<div class="blk ex" id="ex-tables">
+<p><span class="bl">Example 1 (Tables and chairs).</span> A factory makes tables and chairs. Each table earns a profit of $200 and uses 1 unit of metal and 3 units of wood; each chair earns $100 and uses 2 units of metal and 1 unit of wood. The factory has 6,000 units of metal and 9,000 units of wood. How many tables and chairs should it make to maximize profit?</p>
+<p>The four ingredients of the model are the same as in IE 425:</p>
+<ol>
+<li><b>Decision variables:</b> \(x_1\) and <span class="nw">\(x_2\),</span> the numbers of tables and chairs to make, in thousands.</li>
+<li><b>Objective:</b> the profit \(200x_1 + 100x_2\) (thousands of dollars), or equivalently \(2x_1 + x_2\) in units of $100,000.</li>
+<li><b>Constraints:</b> metal, <span class="nw">\(x_1 + 2x_2 \le 6\),</span> and wood, <span class="nw">\(3x_1 + x_2 \le 9\).</span></li>
+<li><b>Sign restrictions:</b> <span class="nw">\(x_1, x_2 \ge 0\),</span> since production cannot be negative.</li>
+</ol>
+\[
+\begin{array}{l@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}l}
+\text{maximize} & 2x_1 & + & x_2 & & \\
+\text{subject to} & x_1 & + & 2x_2 & \le & 6 \\
+ & 3x_1 & + & x_2 & \le & 9 \\
+ & x_1, & & x_2 & \ge & 0.
+\end{array}
+\]
+<p>The feasible region has the four corners <span class="nw">\((0, 0)\),</span> <span class="nw">\((3, 0)\),</span> <span class="nw">\((2.4, 1.8)\),</span> and <span class="nw">\((0, 3)\),</span> where the objective equals <span class="nw">\(0\),</span> <span class="nw">\(6\),</span> <span class="nw">\(6.6\),</span> and <span class="nw">\(3\).</span> The best is the corner <span class="nw">\(x^* = (2.4, 1.8)\),</span> where both resources are used up (Figure 1): make 2,400 tables and 1,800 chairs, for a profit of $660,000.</p>
+</div>
+<div class="fig"><svg width="360" height="254" viewBox="0 0 360 254" class="plot" role="img" aria-label="Feasible region of the tables and chairs problem with corners (0, 0), (3, 0), (2.4, 1.8) and (0, 3); the level line 2 x1 + x2 = 6.6 touches the region only at (2.4, 1.8)." aria-describedby="cap-tables"><defs><marker id="tak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="tab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="tar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="40.0,222.0 196.0,222.0 164.8,128.4 40.0,66.0" class="fr"/><line x1="40.0" y1="222.0" x2="268.8" y2="222.0" class="ax" marker-end="url(#tak)"/><line x1="40.0" y1="222.0" x2="40.0" y2="14.0" class="ax" marker-end="url(#tak)"/><line x1="92.0" y1="222.0" x2="92.0" y2="226.0" class="ax"/><text x="92.0" y="238.0" class="m">1</text><line x1="144.0" y1="222.0" x2="144.0" y2="226.0" class="ax"/><text x="144.0" y="238.0" class="m">2</text><line x1="196.0" y1="222.0" x2="196.0" y2="226.0" class="ax"/><text x="196.0" y="238.0" class="m">3</text><line x1="248.0" y1="222.0" x2="248.0" y2="226.0" class="ax"/><text x="248.0" y="238.0" class="m">4</text><line x1="36.0" y1="170.0" x2="40.0" y2="170.0" class="ax"/><text x="33.0" y="174.0" class="e">1</text><line x1="36.0" y1="118.0" x2="40.0" y2="118.0" class="ax"/><text x="33.0" y="122.0" class="e">2</text><line x1="36.0" y1="66.0" x2="40.0" y2="66.0" class="ax"/><text x="33.0" y="70.0" class="e">3</text><text x="272.8" y="237.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="46.0" y="20.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="40.0" y1="66.0" x2="268.8" y2="180.4" class="cl"/><line x1="196.0" y1="222.0" x2="130.0" y2="24.4" class="cl"/><text x="272.8" y="174.4">metal: x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + 2x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 6</text><text x="136.0" y="28.4">wood: 3x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 9</text><line x1="118.0" y1="34.8" x2="211.6" y2="222.0" class="lv"/><line x1="66.0" y1="92.0" x2="131.0" y2="222.0" class="dsh"/><text x="214.7" y="210.6" class="r">2x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 6.6</text><line x1="209.0" y1="89.4" x2="240.2" y2="73.8" class="hl" style="stroke-width:2" marker-end="url(#tar)"/><text x="244.2" y="77.8" class="r">c = (2, 1)</text><circle cx="164.8" cy="128.4" r="4.5" class="cp"/><text x="172.8" y="120.4" class="r">x* = (2.4, 1.8)</text><circle cx="40.0" cy="222.0" r="3" class="pt"/><text x="46.0" y="216.0">(0, 0)</text><circle cx="196.0" cy="222.0" r="3" class="pt"/><text x="190.0" y="216.0" class="e">(3, 0)</text><circle cx="40.0" cy="66.0" r="3" class="pt"/><text x="46.0" y="80.0">(0, 3)</text></svg></div>
+<p class="cap" id="cap-tables"><b>Figure 1.</b> The feasible region of the tables and chairs problem (shaded). Level lines \(2x_1 + x_2 = z\) are perpendicular to <span class="nw">\(c = (2, 1)\);</span> the dashed line is a lower level, and the highest level that still touches the region, <span class="nw">\(z = 6.6\),</span> touches it only at the corner <span class="nw">\(x^*\).</span></p>
+<div class="blk ex" id="ex-production">
+<p><span class="bl">Example 2 (The production problem).</span> A firm makes \(n\) goods from \(m\) raw materials. It has \(b_i\) units of material <span class="nw">\(i\),</span> one unit of good \(j\) uses \(a_{ij}\) units of material \(i\) and brings a revenue of <span class="nw">\(c_j\),</span> and \(x_j\) is the amount of good \(j\) to produce. The revenue-maximizing plan solves</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{maximize} & \displaystyle\sum_{j=1}^{n} c_j x_j \\[8pt]
+\text{subject to} & \displaystyle\sum_{j=1}^{n} a_{ij} x_j \le b_i, \quad i = 1, \dots, m, \\[8pt]
+ & x_j \ge 0, \quad j = 1, \dots, n,
+\end{array}
+\qquad\text{or}\qquad
+\max\{\, c^\mathsf{T} x : Ax \le b,\ x \ge 0 \,\}.
+\]
+<p>Row \(i\) of \(A\) lists how much of material \(i\) each good uses, and column \(j\) is the &ldquo;recipe&rdquo; of good <span class="nw">\(j\).</span> <a href="#ex-tables">Example 1</a> is the case <span class="nw">\(n = m = 2\).</span></p>
+</div>
+<h2 id="general">4. The general linear program</h2>
+<p>Real models mix maximization and minimization, inequalities in both directions, equations, and variables of any sign. Following Bertsimas and Tsitsiklis, a single template covers all of them. Let <span class="nw">\(M_1\),</span> <span class="nw">\(M_2\),</span> and \(M_3\) be finite index sets of constraints, and let \(N_1, N_2 \subseteq \{1, \dots, n\}\) be disjoint sets of variable indices.</p>
+\[
+\begin{array}{l@{\quad}l@{\qquad}l}
+\text{minimize} & c^\mathsf{T} x & \\
+\text{subject to} & a_i^\mathsf{T} x \ge b_i, & i \in M_1, \\
+ & a_i^\mathsf{T} x \le b_i, & i \in M_2, \\
+ & a_i^\mathsf{T} x = b_i, & i \in M_3, \\
+ & x_j \ge 0, & j \in N_1, \\
+ & x_j \le 0, & j \in N_2.
+\end{array}
+\tag{1}
+\]
+<div class="blk def" id="def-lp">
+<p><span class="bl">Definition 1 (Linear program).</span> Given \(c \in \mathbb{R}^n\) and, for each constraint index <span class="nw">\(i\),</span> a vector \(a_i \in \mathbb{R}^n\) and a scalar <span class="nw">\(b_i\),</span> problem (1) is a <b>linear program in general form</b>. The components \(x_1, \dots, x_n\) are the <b>decision variables</b>, \(c^\mathsf{T} x\) is the <b>objective function</b> (or <b>cost function</b>), and the conditions are the <b>constraints</b>. Constraints on a single variable, \(x_j \ge 0\) or <span class="nw">\(x_j \le 0\),</span> are <b>sign constraints</b>. A variable with no sign constraint (\(j \notin N_1 \cup N_2\)) is <b>free</b>, or unrestricted. The same problem with &ldquo;maximize&rdquo; is also a linear program.</p>
+</div>
+<div class="blk def" id="def-feas">
+<p><span class="bl">Definition 2 (Feasible and optimal solutions).</span> A vector \(x\) that satisfies all the constraints is a <b>feasible solution</b>, and the set of all feasible solutions is the <b>feasible set</b> (or feasible region). For a minimization problem:</p>
+<ul>
+<li>a feasible \(x^*\) is an <b>optimal solution</b> if \(c^\mathsf{T} x^* \le c^\mathsf{T} x\) for every feasible <span class="nw">\(x\),</span> and \(c^\mathsf{T} x^*\) is then the <b>optimal value</b> (or optimal cost);</li>
+<li>if for every real number \(K\) some feasible \(x\) has <span class="nw">\(c^\mathsf{T} x &lt; K\),</span> the optimal cost is \(-\infty\) and the problem is <b>unbounded</b>;</li>
+<li>if the feasible set is empty, the problem is <b>infeasible</b>, and by convention its optimal cost is <span class="nw">\(+\infty\).</span></li>
+</ul>
+<p>For a maximization problem, the inequalities are reversed and an unbounded problem has optimal value <span class="nw">\(+\infty\).</span></p>
+</div>
+<p>Two remarks make the general form easier to handle. First, maximizing and minimizing are the same task: \(c^\mathsf{T} x\) is largest exactly where \(-c^\mathsf{T} x\) is smallest, so the two problems have the same optimal solutions, and
+\[
+\max_{x \in P}\, c^\mathsf{T} x = -\min_{x \in P}\, (-c)^\mathsf{T} x
+\]
+for any feasible set <span class="nw">\(P\).</span> Second, every constraint of (1) can be written as an inequality of the form <span class="nw">\(\ge\):</span> an equation \(a_i^\mathsf{T} x = b_i\) is the pair \(a_i^\mathsf{T} x \ge b_i\) and <span class="nw">\((-a_i)^\mathsf{T} x \ge -b_i\);</span> a constraint \(a_i^\mathsf{T} x \le b_i\) is <span class="nw">\((-a_i)^\mathsf{T} x \ge -b_i\);</span> and a sign constraint \(x_j \ge 0\) is \(e_j^\mathsf{T} x \ge 0\) with the unit vector <span class="nw">\(e_j\).</span> Stacking the rows \(a_i^\mathsf{T}\) into a matrix \(A\) gives the compact form</p>
+\[
+\text{minimize } c^\mathsf{T} x \quad \text{subject to} \quad Ax \ge b,
+\]
+<p>with the inequality read componentwise. So the feasible set of any LP is an intersection of finitely many halfspaces, a <b>polyhedron</b>; the next topic studies these sets.</p>
+<div class="blk def" id="def-equiv">
+<p><span class="bl">Definition 3 (Equivalent problems).</span> Two optimization problems with the same sense (both minimize, or both maximize) are <b>equivalent</b> if, from any feasible solution of either problem, we can construct a feasible solution of the other with the same objective value. Equivalent problems have the same optimal value, and an optimal solution of one yields an optimal solution of the other. A problem &ldquo;minimize \(c^\mathsf{T} x\)&rdquo; is compared with maximization problems after it is rewritten as &ldquo;maximize <span class="nw">\(-c^\mathsf{T} x\),</span>&rdquo; which has the same feasible and optimal solutions.</p>
+</div>
+<h2 id="forms">5. Canonical and standard forms</h2>
+<p>Theory and algorithms are easier to state for problems with a fixed shape. IE 521 uses the two shapes below, the same names as the course slides.</p>
+<div class="blk def" id="def-forms">
+<p><span class="bl">Definition 4 (Canonical and standard forms).</span> Let <span class="nw">\(c \in \mathbb{R}^n\),</span> <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> and <span class="nw">\(b \in \mathbb{R}^m\).</span> An LP is in <b>canonical form</b> if it is</p>
+\[ \text{maximize } c^\mathsf{T} x \quad \text{subject to} \quad Ax \le b,\ \ x \ge 0, \]
+<p>that is, a maximization with only \(\le\) constraints and nonnegative variables. It is in <b>standard form</b> if it is</p>
+\[ \text{maximize } c^\mathsf{T} x \quad \text{subject to} \quad Ax = b,\ \ x \ge 0, \]
+<p>that is, a maximization with only equality constraints and nonnegative variables.</p>
+</div>
+<p>Canonical form is natural for modeling and for duality, since each constraint is a halfspace; the production problem of <a href="#ex-production">Example 2</a> is already in canonical form. Standard form is what the simplex method works with: its constraints are a system of linear equations <span class="nw">\(Ax = b\),</span> and the basic solutions of that system will turn out to be the corners of the feasible region.</p>
+<p><b>Same ideas, different names.</b> Textbooks do not agree on these names, so check the convention before using a result from another source.</p>
+<div class="tw"><table class="cp nm">
+<tr><th>Source</th><th>\(\max\, c^\mathsf{T} x,\ Ax \le b,\ x \ge 0\)</th><th>\(Ax = b,\ x \ge 0\)</th></tr>
+<tr><td>IE 521 (this page and the course slides)</td><td>canonical form</td><td>standard form (maximize)</td></tr>
+<tr><td>IE 425 (<a href="/teaching/ie425/lp-formulations/index.html#forms">LP formulations</a>, after Hillier and Lieberman)</td><td>standard form</td><td>augmented form, after adding slack variables</td></tr>
+<tr><td>Vanderbei, the course&rsquo;s main text</td><td>standard form</td><td>&mdash;</td></tr>
+<tr><td>Bertsimas and Tsitsiklis</td><td>(works with the general form, minimize \(c^\mathsf{T} x\) subject to \(Ax \ge b\))</td><td>standard form, but minimize</td></tr>
+</table></div>
+<div class="blk prop" id="prop-convert">
+<p><span class="bl">Proposition 1 (Every LP has both forms).</span> Every linear program is equivalent to a linear program in canonical form and to a linear program in standard form. Both are obtained by the following moves.</p>
+<ol type="a">
+<li><b>Objective.</b> Replace &ldquo;minimize \(c^\mathsf{T} x\)&rdquo; by &ldquo;maximize <span class="nw">\((-c)^\mathsf{T} x\).</span>&rdquo;</li>
+<li><b>Direction of a constraint.</b> Replace \(a^\mathsf{T} x \ge \beta\) by <span class="nw">\((-a)^\mathsf{T} x \le -\beta\),</span> and an equation \(a^\mathsf{T} x = \beta\) by the pair \(a^\mathsf{T} x \le \beta\) and <span class="nw">\((-a)^\mathsf{T} x \le -\beta\).</span></li>
+<li><b>Inequality to equation.</b> Replace \(a^\mathsf{T} x \le \beta\) by \(a^\mathsf{T} x + s = \beta\) with a new <b>slack variable</b> <span class="nw">\(s \ge 0\),</span> and \(a^\mathsf{T} x \ge \beta\) by \(a^\mathsf{T} x - s = \beta\) with a new <b>surplus variable</b> <span class="nw">\(s \ge 0\).</span></li>
+<li><b>Sign of a variable.</b> If <span class="nw">\(x_j \le 0\),</span> substitute \(x_j = -x_j^-\) with <span class="nw">\(x_j^- \ge 0\).</span> If \(x_j\) is free, substitute \(x_j = x_j^+ - x_j^-\) with <span class="nw">\(x_j^+, x_j^- \ge 0\).</span> The substitution is made everywhere, in the objective and in every constraint.</li>
+</ol>
+<p>Moves (a), (b), and (d) give canonical form; moves (a), (c), and (d) give standard form.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Move (a) does not change the feasible set and turns each objective value into its negative, as remarked above. Each remaining move replaces a problem by an equivalent one in the sense of <a href="#def-equiv">Definition 3</a>, and a chain of equivalent problems ends in a problem equivalent to the first, so it is enough to check the moves one at a time. Move (b) does not change the feasible set at all, because each new constraint describes exactly the same points as the old one. For move (c) with <span class="nw">\(a^\mathsf{T} x \le \beta\):</span> if \(x\) is feasible for the old problem, then <span class="nw">\(s = \beta - a^\mathsf{T} x \ge 0\),</span> so \((x, s)\) is feasible for the new one; conversely, if \((x, s)\) is feasible for the new problem, then <span class="nw">\(a^\mathsf{T} x = \beta - s \le \beta\).</span> In both directions the objective value is unchanged, because \(s\) has cost <span class="nw">\(0\).</span> The surplus case is the same with <span class="nw">\(s = a^\mathsf{T} x - \beta\).</span> For move (d) with a free <span class="nw">\(x_j\):</span> given a feasible <span class="nw">\(x\),</span> set \(x_j^+ = \max\{x_j, 0\}\) and <span class="nw">\(x_j^- = \max\{-x_j, 0\}\),</span> which are nonnegative with <span class="nw">\(x_j^+ - x_j^- = x_j\);</span> conversely, given feasible values <span class="nw">\(x_j^+, x_j^- \ge 0\),</span> the number \(x_j = x_j^+ - x_j^-\) satisfies the original constraints, which involve \(x_j\) only through this difference. The costs agree because <span class="nw">\(c_j x_j = c_j x_j^+ - c_j x_j^-\).</span> The case \(x_j \le 0\) is the same with <span class="nw">\(x_j^- = -x_j\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="rem">
+<p><span class="bl">Remark.</span> The split of a free variable is not unique: \((x_j^+, x_j^-) = (3, 1)\) and \((2, 0)\) both represent <span class="nw">\(x_j = 2\).</span> Equivalence only asks that we can construct <i>some</i> solution with the same cost, so this does no harm. It is a device for the theory; solvers handle free variables directly.</p>
+</div>
+<div class="blk ex" id="ex-convert">
+<p><span class="bl">Example 3 (Converting an LP).</span> Write the LP below in canonical form and in standard form, and give <span class="nw">\(c\),</span> <span class="nw">\(x\),</span> <span class="nw">\(A\),</span> and \(b\) in each case.</p>
+\[
+\begin{array}{l@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}l}
+\text{minimize} & 2x_1 & - & 4x_2 & & \\
+\text{subject to} & x_1 & + & x_2 & \ge & 3 \\
+ & 3x_1 & + & 2x_2 & = & 14 \\
+ & x_1 & & & \ge & 0.
+\end{array}
+\]
+<p>The variable \(x_2\) has no sign constraint, so it is free: substitute <span class="nw">\(x_2 = x_2^+ - x_2^-\).</span> The objective becomes &ldquo;maximize <span class="nw">\(-2x_1 + 4x_2^+ - 4x_2^-\).</span>&rdquo;</p>
+<p><i>Canonical form.</i> Flip the \(\ge\) constraint and split the equation into two \(\le\) constraints:</p>
+\[
+\begin{array}{l@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
+\text{maximize} & -2x_1 & + & 4x_2^+ & - & 4x_2^- & & \\
+\text{subject to} & -x_1 & - & x_2^+ & + & x_2^- & \le & -3 \\
+ & 3x_1 & + & 2x_2^+ & - & 2x_2^- & \le & 14 \\
+ & -3x_1 & - & 2x_2^+ & + & 2x_2^- & \le & -14 \\
+ & x_1, & & x_2^+, & & x_2^- & \ge & 0,
+\end{array}
+\qquad
+c = \begin{bmatrix} -2 \\ 4 \\ -4 \end{bmatrix}\!,\ \
+x = \begin{bmatrix} x_1 \\ x_2^+ \\ x_2^- \end{bmatrix}\!,\ \
+A = \begin{bmatrix} -1 & -1 & 1 \\ 3 & 2 & -2 \\ -3 & -2 & 2 \end{bmatrix}\!,\ \
+b = \begin{bmatrix} -3 \\ 14 \\ -14 \end{bmatrix}\!.
+\]
+<p><i>Standard form.</i> Keep the equation, and give the \(\ge\) constraint a surplus variable <span class="nw">\(x_3 \ge 0\):</span></p>
+\[
+\begin{array}{l@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
+\text{maximize} & -2x_1 & + & 4x_2^+ & - & 4x_2^- & & & & \\
+\text{subject to} & x_1 & + & x_2^+ & - & x_2^- & - & x_3 & = & 3 \\
+ & 3x_1 & + & 2x_2^+ & - & 2x_2^- & & & = & 14 \\
+ & x_1, & & x_2^+, & & x_2^-, & & x_3 & \ge & 0,
+\end{array}
+\qquad
+c = \begin{bmatrix} -2 \\ 4 \\ -4 \\ 0 \end{bmatrix}\!,\ \
+x = \begin{bmatrix} x_1 \\ x_2^+ \\ x_2^- \\ x_3 \end{bmatrix}\!,\ \
+A = \begin{bmatrix} 1 & 1 & -1 & -1 \\ 3 & 2 & -2 & 0 \end{bmatrix}\!,\ \
+b = \begin{bmatrix} 3 \\ 14 \end{bmatrix}\!.
+\]
+<p><i>Matching solutions.</i> The feasible point \((x_1, x_2) = (6, -2)\) of the original problem, with cost <span class="nw">\(2 \cdot 6 - 4 \cdot (-2) = 20\),</span> gives \((x_1, x_2^+, x_2^-, x_3) = (6, 0, 2, 1)\) in standard form, where the objective is <span class="nw">\(-20\).</span> Conversely, \((8, 1, 6, 0)\) is feasible in standard form and gives back <span class="nw">\((x_1, x_2) = (8, -5)\).</span> To find the optimum, use the equation to eliminate <span class="nw">\(x_2 = 7 - 1.5x_1\):</span> the cost becomes \(8x_1 - 28\) and the first constraint becomes <span class="nw">\(x_1 \le 8\),</span> so the optimal solution is \((x_1, x_2) = (0, 7)\) with optimal cost <span class="nw">\(-28\),</span> that is, \((0, 7, 0, 4)\) with objective \(28\) in standard form.</p>
+</div>
+<h2 id="columns">6. Reading standard form by columns</h2>
+<p>Write \(A_1, \dots, A_n\) for the columns of <span class="nw">\(A\).</span> The product \(Ax\) is a combination of the columns with the entries of \(x\) as weights, so the constraints of standard form say</p>
+\[
+\sum_{j=1}^{n} A_j x_j = b, \qquad x_1, \dots, x_n \ge 0 .
+\]
+<p>Read this way, each column is an <i>activity</i>: one unit of activity \(j\) contributes the vector <span class="nw">\(A_j\),</span> and its weight \(x_j\) is its level. The problem is to reach the target vector \(b\) by running nonnegative amounts of the activities, at the best total value. A standard-form LP is therefore feasible exactly when \(b\) is a nonnegative combination of the columns, that is, when \(b\) lies in the <b>cone</b> generated by \(A_1, \dots, A_n\) (Figure 2).</p>
+<div class="blk ex" id="ex-diet">
+<p><span class="bl">Example 4 (The diet problem).</span> There are \(n\) foods and \(m\) nutrients, and \(a_{ij}\) is the amount of nutrient \(i\) in one unit of food <span class="nw">\(j\),</span> so column \(A_j\) is the nutritional content of food <span class="nw">\(j\).</span> The vector \(b\) lists the nutrients of an ideal diet, and food \(j\) costs \(c_j\) per unit. Mixing amounts \(x_j \ge 0\) of the foods so that <span class="nw">\(Ax = b\),</span> at minimum cost \(c^\mathsf{T} x\) (maximize \(-c^\mathsf{T} x\) in our standard form), synthesizes the ideal diet from the available foods as cheaply as possible. In the more realistic variant, \(b\) gives minimum requirements and the constraints are <span class="nw">\(Ax \ge b\);</span> a surplus variable for each nutrient brings it back to standard form. This is the problem Stigler posed in 1945.</p>
+</div>
+<div class="fig"><svg width="359" height="285" viewBox="0 0 359 285" class="plot" role="img" aria-label="Three columns A1 = (3, 1), A2 = (1, 2) and A3 = (-1, 2) drawn as arrows from the origin; the shaded cone between A1 and A3 contains b = (4, 3) = A1 + A2, while b prime = (-1.5, -1.2) lies outside the cone." aria-describedby="cap-cone"><defs><marker id="kak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="kab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="kar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><clipPath id="cclip"><rect x="14.0" y="14.0" width="331.2" height="257.6"/></clipPath><g clip-path="url(#cclip)"><polygon points="133.6,188.8 526.4,57.9 547.6,-225.2 -280.4,-225.2 -51.5,-181.5" class="fr"/></g><line x1="14.0" y1="188.8" x2="345.2" y2="188.8" class="ax"/><line x1="133.6" y1="271.6" x2="133.6" y2="14.0" class="ax"/><line x1="133.6" y1="188.8" x2="271.6" y2="142.8" class="ax" style="stroke:#224b8d;stroke-width:2" marker-end="url(#kab)"/><text x="277.6" y="146.8" class="b">A<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><line x1="133.6" y1="188.8" x2="179.6" y2="96.8" class="ax" style="stroke:#224b8d;stroke-width:2" marker-end="url(#kab)"/><text x="185.6" y="94.8" class="b">A<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="133.6" y1="188.8" x2="87.6" y2="96.8" class="ax" style="stroke:#224b8d;stroke-width:2" marker-end="url(#kab)"/><text x="63.6" y="94.8" class="b">A<tspan baseline-shift="sub" font-size="9.5">3</tspan></text><line x1="271.6" y1="142.8" x2="317.6" y2="50.8" class="dsh"/><line x1="179.6" y1="96.8" x2="317.6" y2="50.8" class="dsh"/><line x1="133.6" y1="188.8" x2="317.6" y2="50.8" class="hl" style="stroke-width:2.2" marker-end="url(#kar)"/><text x="307.6" y="41.8" class="r e">b = A<tspan baseline-shift="sub" font-size="9.5">1</tspan> + A<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><line x1="133.6" y1="188.8" x2="64.6" y2="244.0" class="dsh" style="stroke:#c8462b" marker-end="url(#kar)"/><text x="64.6" y="260.0" class="r m">b&#8242; = (&#8722;1.5, &#8722;1.2)</text><text x="60.0" y="41.6" class="b">cone of the columns</text></svg></div>
+<p class="cap" id="cap-cone"><b>Figure 2.</b> The columns <span class="nw">\(A_1 = (3, 1)\),</span> <span class="nw">\(A_2 = (1, 2)\),</span> and \(A_3 = (-1, 2)\) of a \(2 \times 3\) matrix and the cone they generate (shaded). For <span class="nw">\(b = (4, 3) = A_1 + A_2\),</span> the vector \(x = (1, 1, 0)\) solves <span class="nw">\(Ax = b,\ x \ge 0\).</span> For <span class="nw">\(b' = (-1.5, -1.2)\),</span> outside the cone, no nonnegative \(x\) exists, whatever the objective.</p>
+<p>This column view returns twice later in the course. The simplex method chooses which \(m\) columns to use, and duality explains why the LP is infeasible when \(b\) lies outside the cone: some hyperplane through the origin separates \(b\) from all the columns, and its normal vector is a certificate of infeasibility (Farkas&rsquo; lemma).</p>
+<h2 id="outcomes">7. What can happen: the possible outcomes</h2>
+<p>The <a href="/teaching/ie521/preliminaries/real-analysis/index.html#outcomes">real analysis page</a> separates the possible outcomes of a general optimization problem. For linear programs, a single feasible set already shows all of them. Bertsimas and Tsitsiklis use the set</p>
+\[
+P = \{\, x \in \mathbb{R}^2 : -x_1 + x_2 \le 1,\ \ x_1 \ge 0,\ \ x_2 \ge 0 \,\},
+\]
+<p>which has two corners, \((0, 0)\) and <span class="nw">\((0, 1)\),</span> and extends without limit to the right. Minimize \(c^\mathsf{T} x\) over \(P\) for different cost vectors <span class="nw">\(c\).</span> Only the direction of \(c\) matters, since multiplying \(c\) by a positive number does not change which points are optimal, so the figure uses <span class="nw">\(c = (\cos\theta, \sin\theta)\).</span></p>
+<div class="blk ex" id="ex-outcomes">
+<p><span class="bl">Example 5 (One feasible set, every outcome).</span> Turn the cost vector with the slider or by dragging the arrow on the dial (it snaps to the special directions), or pick one of the cases (a)&ndash;(e) of Bertsimas and Tsitsiklis&rsquo;s Example 1.8. Level lines \(c^\mathsf{T} x = z\) are dashed; the red line is the lowest level that still meets <span class="nw">\(P\),</span> and minimizing means sliding the level line in the direction \(-c\) for as long as it meets <span class="nw">\(P\).</span></p>
+<div class="ow" id="ow">
+<div class="ow-fig">
+<svg id="ow-svg" class="plot" role="img" aria-labelledby="ow-cap" width="362" height="322" viewBox="0 0 362 322"></svg>
+</div>
+<div class="ow-ctl">
+<div class="ow-top">
+<svg id="ow-dial" width="124" height="124" viewBox="0 0 124 124" role="img" aria-label="Dial showing the direction of the cost vector c; drag the arrow to turn it"></svg>
+<div class="ow-read">
+<p class="ow-lab"><label for="ow-th">Direction of the cost vector <i>c</i></label></p>
+<input type="range" id="ow-th" min="-180" max="180" step="1" value="45">
+<p class="ow-c" id="ow-c"></p>
+</div>
+</div>
+<p class="ow-pre" role="group" aria-label="Cases of Example 1.8">
+<button type="button" data-th="45">(a) <i>c</i> = (1, 1)</button>
+<button type="button" data-th="0">(b) <i>c</i> = (1, 0)</button>
+<button type="button" data-th="90">(c) <i>c</i> = (0, 1)</button>
+<button type="button" data-th="-135">(d) <i>c</i> = (&minus;1, &minus;1)</button>
+<button type="button" data-th="-45"><i>c</i> = (1, &minus;1)</button>
+<button type="button" id="ow-inf" aria-pressed="false">(e) add <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> &le; &minus;2</button>
+</p>
+<div class="ow-st" id="ow-st" aria-live="polite"></div>
+</div>
+</div>
+<noscript><p><i>This figure needs JavaScript. Without it: for c = (1, 1) the unique optimum is (0, 0); for c = (1, 0) every point (0, x<sub>2</sub>) with 0 &le; x<sub>2</sub> &le; 1 is optimal; for c = (0, 1) every point (x<sub>1</sub>, 0) with x<sub>1</sub> &ge; 0 is optimal; for c = (&minus;1, &minus;1) the optimal cost is &minus;&infin;; and adding x<sub>1</sub> + x<sub>2</sub> &le; &minus;2 makes the problem infeasible.</i></p></noscript>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var X0 = -2.4, X1 = 4.4, Y0 = -2.4, Y1 = 3.6, S = 48, ML = 18, MT = 14;
+  function PX(x) { return ML + (x - X0) * S; }
+  function PY(y) { return MT + (Y1 - y) * S; }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, cls, dx, dy) {
+    var t = el("text", { x: (PX(x) + (dx || 0)).toFixed(1), y: (PY(y) + (dy || 0)).toFixed(1) }, parent);
+    if (cls) t.setAttribute("class", cls);
+    // "x_1" -> x with subscript 1
+    var parts = s.split(/(_[0-9a-z])/);
+    parts.forEach(function (p) {
+      if (!p) return;
+      if (p.charAt(0) === "_") { var ts = el("tspan", { "baseline-shift": "sub", "font-size": "9.5" }, t); ts.textContent = p.charAt(1); }
+      else t.appendChild(document.createTextNode(p));
+    });
+    return t;
+  }
+  function seg(parent, a, b, cls, style) {
+    var l = el("line", { x1: PX(a[0]).toFixed(1), y1: PY(a[1]).toFixed(1), x2: PX(b[0]).toFixed(1), y2: PY(b[1]).toFixed(1) }, parent);
+    if (cls) l.setAttribute("class", cls);
+    if (style) l.setAttribute("style", style);
+    return l;
+  }
+  // clip the line c1 x + c2 y = z to the window; returns two points or null
+  function clipLine(c1, c2, z) {
+    var pts = [], eps = 1e-12;
+    if (Math.abs(c2) > eps) {
+      [X0, X1].forEach(function (x) { var y = (z - c1 * x) / c2; if (y >= Y0 - 1e-9 && y <= Y1 + 1e-9) pts.push([x, y]); });
+    }
+    if (Math.abs(c1) > eps) {
+      [Y0, Y1].forEach(function (y) { var x = (z - c2 * y) / c1; if (x >= X0 - 1e-9 && x <= X1 + 1e-9) pts.push([x, y]); });
+    }
+    if (pts.length < 2) return null;
+    var best = null, d = -1;
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+      var dd = Math.pow(pts[i][0] - pts[j][0], 2) + Math.pow(pts[i][1] - pts[j][1], 2);
+      if (dd > d) { d = dd; best = [pts[i], pts[j]]; }
+    }
+    return d > 1e-9 ? best : null;
+  }
+  var svg = document.getElementById("ow-svg"), dial = document.getElementById("ow-dial");
+  var slider = document.getElementById("ow-th"), out = document.getElementById("ow-c"), st = document.getElementById("ow-st");
+  var infBtn = document.getElementById("ow-inf");
+  var defs = el("defs", {}, svg);
+  [["owk", "#555"], ["owr", "#c8462b"], ["owb", "#224b8d"]].forEach(function (m) {
+    var mk = el("marker", { id: m[0], viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto" }, defs);
+    el("path", { d: "M0,1 L10,5 L0,9 z", style: "fill:" + m[1] + ";stroke:none" }, mk);
+  });
+  var cp = el("clipPath", { id: "owclip" }, defs);
+  el("rect", { x: PX(X0), y: PY(Y1), width: (X1 - X0) * S, height: (Y1 - Y0) * S }, cp);
+  var gInf = el("g", { "clip-path": "url(#owclip)" }, svg);
+  var region = el("polygon", { "class": "fr", points: [[0, 0], [X1, 0], [X1, Y1], [Y1 - 1, Y1], [0, 1]].map(function (p) { return PX(p[0]).toFixed(1) + "," + PY(p[1]).toFixed(1); }).join(" ") }, svg);
+  seg(svg, [X0, 0], [X1, 0], "ax", "").setAttribute("marker-end", "url(#owk)");
+  seg(svg, [0, Y0], [0, Y1], "ax", "").setAttribute("marker-end", "url(#owk)");
+  [-2, -1, 1, 2, 3, 4].forEach(function (t) { el("line", { x1: PX(t), y1: PY(0), x2: PX(t), y2: PY(0) + 4, "class": "ax" }, svg); if (Math.abs(t) > 1) txt(svg, t, 0, String(t).replace("-", "−"), "m", 0, 16); });
+  [-2, -1, 1, 2, 3].forEach(function (t) { el("line", { x1: PX(0) - 4, y1: PY(t), x2: PX(0), y2: PY(t), "class": "ax" }, svg); if (Math.abs(t) > 1) txt(svg, 0, t, String(t).replace("-", "−"), "e", -7, 4); });
+  txt(svg, X1, 0, "x_1", "", -12, -8);
+  txt(svg, 0, Y1, "x_2", "", 7, 8);
+  seg(svg, [X0, X0 + 1], [Y1 - 1, Y1], "cl", "");
+  var gLab = el("g", {}, svg);
+  var gLev = el("g", { "clip-path": "url(#owclip)" }, svg);
+  var gOpt = el("g", {}, svg);
+  el("circle", { cx: PX(0), cy: PY(0), r: 3, "class": "pt" }, svg);
+  el("circle", { cx: PX(0), cy: PY(1), r: 3, "class": "pt" }, svg);
+  txt(gLab, 0, 1, "(0, 1)", "e", -9, 15);
+  txt(gLab, 0, 0, "(0, 0)", "", 6, 16);
+  txt(gLab, 2.55, 3.38, "−x_1 + x_2 = 1", "e", -6, 0);
+  txt(gLab, 3.3, 1.2, "P", "b", 0, 0).setAttribute("style", "font-size:15px;font-style:italic");
+
+  // dial
+  var R = 44, CX = 62, CY = 62;
+  el("circle", { cx: CX, cy: CY, r: R, style: "fill:#f7f9fc;stroke:#c9d4e6;stroke-width:1" }, dial);
+  el("line", { x1: CX - R, y1: CY, x2: CX + R, y2: CY, style: "stroke:#dde4ef;stroke-width:1" }, dial);
+  el("line", { x1: CX, y1: CY - R, x2: CX, y2: CY + R, style: "stroke:#dde4ef;stroke-width:1" }, dial);
+  var dArrow = el("line", { x1: CX, y1: CY, style: "stroke:#c8462b;stroke-width:2.6", "marker-end": "url(#owr2)" }, dial);
+  var dDefs = el("defs", {}, dial);
+  var mk2 = el("marker", { id: "owr2", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto" }, dDefs);
+  el("path", { d: "M0,1 L10,5 L0,9 z", style: "fill:#c8462b;stroke:none" }, mk2);
+  var dKnob = el("circle", { r: 9, style: "fill:#c8462b;fill-opacity:0.18;stroke:#c8462b;stroke-width:1.2;cursor:grab" }, dial);
+  var dLab = el("text", { style: "font: italic 13px Georgia, serif; fill:#c8462b" }, dial);
+  dLab.textContent = "c";
+
+  var th = 45, inf = false;
+  var SNAP = [0, 90, -45];
+  function fc(v) { return Math.abs(v) < 0.005 ? "0" : f2(v); }
+  function f2(v) { var s = (Math.abs(v) < 0.005 ? 0 : v).toFixed(2); return s.replace("-", "−"); }
+  function sub(s) { return s.replace(/x([12])/g, "<i>x</i><sub>$1</sub>"); }
+  function draw() {
+    var t = th * Math.PI / 180, c1 = Math.cos(t), c2 = Math.sin(t), eps = 1e-9;
+    if (Math.abs(c1) < eps) c1 = 0;
+    if (Math.abs(c2) < eps) c2 = 0;
+    slider.value = th;
+    out.innerHTML = "θ = " + String(th).replace("-", "−") + "°, &nbsp; <i>c</i> = (" + f2(c1) + ", " + f2(c2) + ")";
+    var ax = CX + R * Math.cos(t), ay = CY - R * Math.sin(t);
+    dArrow.setAttribute("x2", (CX + (R - 4) * Math.cos(t)).toFixed(1));
+    dArrow.setAttribute("y2", (CY - (R - 4) * Math.sin(t)).toFixed(1));
+    dKnob.setAttribute("cx", ax.toFixed(1)); dKnob.setAttribute("cy", ay.toFixed(1));
+    dLab.setAttribute("x", (CX + (R + 9) * Math.cos(t) - 4).toFixed(1));
+    dLab.setAttribute("y", (CY - (R + 9) * Math.sin(t) + 5).toFixed(1));
+    while (gLev.firstChild) gLev.removeChild(gLev.firstChild);
+    while (gOpt.firstChild) gOpt.removeChild(gOpt.firstChild);
+    while (gInf.firstChild) gInf.removeChild(gInf.firstChild);
+    infBtn.setAttribute("aria-pressed", inf ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll("#ow .ow-pre button[data-th]"), function (b) {
+      b.classList.toggle("on", !inf && +b.getAttribute("data-th") === th);
+    });
+    region.setAttribute("style", inf ? "fill-opacity:0.45" : "");
+    if (inf) {
+      el("polygon", { points: [[X0, Y0], [-2 - Y0, Y0], [X0, -2 - X0]].map(function (p) { return PX(p[0]).toFixed(1) + "," + PY(p[1]).toFixed(1); }).join(" "), style: "fill:#f6dcd3;stroke:none" }, gInf);
+      seg(gInf, [X0, -2 - X0], [-2 - Y0, Y0], "", "stroke:#c8462b;stroke-width:1.6");
+      txt(gInf, -2.33, -2.22, "x_1 + x_2 ≤ −2", "r", 0, 0);
+      st.innerHTML = "<p><b>Infeasible.</b> No point satisfies all the constraints: every point with " + sub("x1") + " &ge; 0 and " + sub("x2") + " &ge; 0 has " +
+        sub("x1 + x2") + " &ge; 0 &gt; &minus;2. The new half-plane (red) does not meet <i>P</i> (blue), so the problem is infeasible whatever the cost vector is.</p>";
+      return;
+    }
+    var r1 = c1, r2 = c1 + c2;   // rates of change of c'x along the edge directions (1,0) and (1,1)
+    var html = "", z = null, opt = null;
+    if (r1 < -eps || r2 < -eps) {
+      var d = r1 < -eps ? [1, 0] : [1, 1], from = r1 < -eps ? [0, 0] : [0, 1], rate = r1 < -eps ? r1 : r2;
+      for (var k = 0; k < 6; k++) {
+        var zz = c1 * from[0] + c2 * from[1] + rate * 0.9 * k;
+        var L = clipLine(c1, c2, zz); if (L) seg(gLev, L[0], L[1], k === 0 ? "dsh" : "dsh", "stroke:#c8462b;stroke-opacity:" + (1 - k * 0.12).toFixed(2));
+      }
+      var e = [from[0] + d[0] * 3.6, from[1] + d[1] * 2.5];
+      if (d[1] === 1) e = [from[0] + 2.5, from[1] + 2.5];
+      seg(gOpt, from, e, "", "stroke:#c8462b;stroke-width:3").setAttribute("marker-end", "url(#owr)");
+      html = "<p><b>Unbounded: the optimal cost is &minus;&infin;.</b> Along the ray from (" + from.join(", ") + ") in the direction <i>d</i> = (" + d.join(", ") +
+        "), every point is feasible and the cost changes at the rate <i>c</i>&#7488;<i>d</i> = " + f2(rate) + " &lt; 0 per unit step, so it decreases without limit. No feasible solution is optimal.</p>";
+    } else {
+      if (Math.abs(r1) < eps) { z = 0; opt = "ray0"; }
+      else if (Math.abs(r2) < eps) { z = c2; opt = "ray1"; }
+      else if (Math.abs(c2) < eps) { z = 0; opt = "seg"; }
+      else if (c2 > 0) { z = 0; opt = "v0"; }
+      else { z = c2; opt = "v1"; }
+      for (var k = 1; k < 6; k++) { var L = clipLine(c1, c2, z + 0.8 * k); if (L) seg(gLev, L[0], L[1], "dsh", "stroke-opacity:0.6"); }
+      var L0 = clipLine(c1, c2, z); if (L0) seg(gLev, L0[0], L0[1], "lv", "");
+      if (opt === "v0" || opt === "v1") {
+        var p = opt === "v0" ? [0, 0] : [0, 1];
+        el("circle", { cx: PX(p[0]), cy: PY(p[1]), r: 6, "class": "cp" }, gOpt);
+        html = "<p><b>Unique optimal solution</b> <i>x</i>* = (" + p.join(", ") + "), with optimal cost " + fc(z) + ". Sliding the level line in the direction &minus;<i>c</i>, the last point of <i>P</i> it touches is the corner (" + p.join(", ") + ").</p>";
+      } else if (opt === "seg") {
+        seg(gOpt, [0, 0], [0, 1], "", "stroke:#c8462b;stroke-width:5;stroke-linecap:round");
+        html = "<p><b>Multiple optimal solutions, bounded set.</b> Every point (0, " + sub("x2") + ") with 0 &le; " + sub("x2") + " &le; 1 is optimal, with optimal cost 0. The level line is parallel to the edge between the two corners.</p>";
+      } else if (opt === "ray0") {
+        seg(gOpt, [0, 0], [X1 - 0.15, 0], "", "stroke:#c8462b;stroke-width:5;stroke-linecap:round");
+        html = "<p><b>Multiple optimal solutions, unbounded set.</b> Every point (" + sub("x1") + ", 0) with " + sub("x1") + " &ge; 0 is optimal, with optimal cost 0. The set of optimal solutions is unbounded, yet the optimal cost is finite.</p>";
+      } else {
+        seg(gOpt, [0, 1], [Y1 - 1 - 0.1, Y1 - 0.1], "", "stroke:#c8462b;stroke-width:5;stroke-linecap:round");
+        html = "<p><b>Multiple optimal solutions, unbounded set.</b> Every point (" + sub("x1") + ", 1 + " + sub("x1") + ") with " + sub("x1") + " &ge; 0 is optimal, with optimal cost " + fc(z) + ". The level line is parallel to the edge &minus;" + sub("x1") + " + " + sub("x2") + " = 1, which goes on forever.</p>";
+      }
+    }
+    // -c arrow, drawn from the corner (0,0)
+    var mc = [-0.75 * c1, -0.75 * c2];
+    var base = (opt === "v1" || opt === "ray1") ? [0, 1] : [0, 0];
+    seg(gOpt, base, [base[0] + mc[0], base[1] + mc[1]], "", "stroke:#224b8d;stroke-width:2").setAttribute("marker-end", "url(#owb)");
+    txt(gOpt, base[0] + mc[0], base[1] + mc[1], "−c", "b", mc[0] >= 0 ? 5 : -18, mc[1] >= 0 ? -4 : 14).setAttribute("style", "font-style:italic");
+    st.innerHTML = html;
+    svg.appendChild(gLab);
+  }
+  function setTh(v, snap) {
+    v = Math.round(v);
+    if (v > 180) v -= 360;
+    if (v <= -180) v += 360;
+    if (snap) SNAP.forEach(function (s) { if (Math.abs(v - s) <= 3) v = s; });
+    th = v; draw();
+  }
+  slider.addEventListener("input", function () { inf = false; setTh(+slider.value, false); });
+  Array.prototype.forEach.call(document.querySelectorAll("#ow .ow-pre button[data-th]"), function (b) {
+    b.addEventListener("click", function () { inf = false; setTh(+b.getAttribute("data-th"), false); });
+  });
+  infBtn.addEventListener("click", function () { inf = !inf; draw(); });
+  var dragging = false;
+  function fromEvent(ev) {
+    var r = dial.getBoundingClientRect(), sx = 124 / r.width;
+    var x = (ev.clientX - r.left) * sx - CX, y = CY - (ev.clientY - r.top) * sx;
+    if (x * x + y * y < 36) return;
+    inf = false; setTh(Math.atan2(y, x) * 180 / Math.PI, true);
+  }
+  dial.addEventListener("pointerdown", function (ev) { dragging = true; dial.setPointerCapture(ev.pointerId); fromEvent(ev); ev.preventDefault(); });
+  dial.addEventListener("pointermove", function (ev) { if (dragging) fromEvent(ev); });
+  dial.addEventListener("pointerup", function () { dragging = false; });
+  dial.addEventListener("pointercancel", function () { dragging = false; });
+  draw();
+})();
+</script>
+<p class="cap" id="ow-cap"><b>Figure 3.</b> Minimizing \(c^\mathsf{T} x\) over the unbounded set \(P\) (blue). The optimal set is shown in red: a single corner, a bounded edge, or an unbounded edge. When the cost is unbounded below, the red arrow shows a direction along which it decreases forever.</p>
+</div>
+<p>The widget shows the following possibilities, and they are the only ones.</p>
+<ol>
+<li><b>A unique optimal solution</b>, as in case (a), <span class="nw">\(c = (1, 1)\),</span> where <span class="nw">\(x^* = (0, 0)\).</span></li>
+<li><b>Multiple optimal solutions</b>, which form a bounded set, as in case (b), <span class="nw">\(c = (1, 0)\),</span> where the optimal set is the edge from \((0, 0)\) to <span class="nw">\((0, 1)\);</span> or an unbounded set, as in case (c), <span class="nw">\(c = (0, 1)\),</span> where every point \((x_1, 0)\) with \(x_1 \ge 0\) is optimal and the optimal cost is still finite.</li>
+<li><b>Optimal cost \(-\infty\)</b>, as in case (d), <span class="nw">\(c = (-1, -1)\):</span> no feasible solution is optimal, because the cost keeps decreasing along the ray of points <span class="nw">\((t, 0)\),</span> <span class="nw">\(t \ge 0\).</span></li>
+<li><b>No feasible solution</b>, as in case (e), where the extra constraint \(x_1 + x_2 \le -2\) cannot hold together with <span class="nw">\(x \ge 0\).</span></li>
+</ol>
+<p>Here the cost is bounded below on \(P\) exactly when \(c_1 \ge 0\) and <span class="nw">\(c_1 + c_2 \ge 0\),</span> that is, when \(c^\mathsf{T} d \ge 0\) for the two directions \(d = (1, 0)\) and \(d = (1, 1)\) along which \(P\) goes on forever. Two more facts are worth noting now; both are proved in the next topic.</p>
+<ul>
+<li>A general optimization problem can have a finite optimal value that no feasible point attains, such as minimizing \(1/x\) over <span class="nw">\(x &gt; 0\).</span> <a href="/teaching/ie521/preliminaries/real-analysis/index.html#preview-lp">This never happens for an LP</a>: every LP is infeasible, unbounded, or has an optimal solution.</li>
+<li>If an LP has two optimal solutions, every point of the segment between them is feasible (the feasible set is convex) and has the same cost (the objective is linear), so an LP has either no optimal solution, exactly one, or infinitely many. And in every example above that has an optimal solution, a corner of \(P\) is optimal. When the feasible set has at least one corner, this is always true, and it is the reason the simplex method can search among corners.</li>
+</ul>
+<h2 id="pwl">8. Piecewise linear convex objectives</h2>
+<p>Some objectives that are not linear can still be optimized with linear programming. The key property is convexity.</p>
+<div class="blk def" id="def-convex">
+<p><span class="bl">Definition 5 (Convex and concave functions).</span> A function \(f : \mathbb{R}^n \to \mathbb{R}\) is <b>convex</b> if for all \(x, y \in \mathbb{R}^n\) and all <span class="nw">\(\lambda \in [0, 1]\),</span></p>
+\[ f(\lambda x + (1 - \lambda) y) \le \lambda f(x) + (1 - \lambda) f(y), \]
+<p>and <b>concave</b> if the reverse inequality holds for all such <span class="nw">\(x\),</span> <span class="nw">\(y\),</span> and <span class="nw">\(\lambda\),</span> that is, if \(-f\) is convex.</p>
+</div>
+<p>Geometrically, the points \(\lambda x + (1 - \lambda) y\) with \(\lambda \in [0, 1]\) form the segment from \(y\) to <span class="nw">\(x\),</span> and convexity says that over this segment the graph of \(f\) lies on or below the chord joining \((x, f(x))\) and <span class="nw">\((y, f(y))\).</span> An affine function \(f(x) = a^\mathsf{T} x + a_0\) satisfies the inequality with equality, so it is both convex and concave; the <a href="#challenge">challenge exercise</a> shows that these are the only such functions. A picture of a convex-looking graph is not a proof, as the next example shows.</p>
+<div class="blk ex" id="ex-square">
+<p><span class="bl">Example 6 (\(f(x) = x^2\) is convex).</span> Let \(x, y \in \mathbb{R}\) and <span class="nw">\(\lambda \in [0, 1]\).</span> Expanding the square,</p>
+\[
+\lambda x^2 + (1 - \lambda) y^2 - \bigl(\lambda x + (1 - \lambda) y\bigr)^2
+= \lambda (1 - \lambda) x^2 - 2\lambda(1 - \lambda) xy + \lambda(1 - \lambda) y^2
+= \lambda (1 - \lambda)(x - y)^2 \ge 0,
+\]
+<p>because <span class="nw">\(\lambda \ge 0\),</span> <span class="nw">\(1 - \lambda \ge 0\),</span> and a square is nonnegative. This is the inequality of <a href="#def-convex">Definition 5</a>.</p>
+</div>
+<div class="blk prop" id="prop-max">
+<p><span class="bl">Proposition 2 (The maximum of convex functions is convex).</span> If \(f_1, \dots, f_m : \mathbb{R}^n \to \mathbb{R}\) are convex, then \(f(x) = \max\{f_1(x), \dots, f_m(x)\}\) is convex.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Let \(x, y \in \mathbb{R}^n\) and <span class="nw">\(\lambda \in [0, 1]\),</span> and let <span class="nw">\(z = \lambda x + (1 - \lambda) y\).</span> Choose an index \(j\) at which the maximum defining \(f(z)\) is attained, so <span class="nw">\(f(z) = f_j(z)\).</span> By convexity of <span class="nw">\(f_j\),</span> and because \(f_j \le f\) at every point,</p>
+\[
+f(z) = f_j(z) \le \lambda f_j(x) + (1 - \lambda) f_j(y) \le \lambda f(x) + (1 - \lambda) f(y). \]
+<p>The second inequality uses \(\lambda \ge 0\) and <span class="nw">\(1 - \lambda \ge 0\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk def" id="def-pwl">
+<p><span class="bl">Definition 6 (Piecewise linear convex function).</span> For vectors \(c_1, \dots, c_m \in \mathbb{R}^n\) and scalars <span class="nw">\(d_1, \dots, d_m\),</span> the function</p>
+\[ f(x) = \max_{i = 1, \dots, m}\, \bigl(c_i^\mathsf{T} x + d_i\bigr) \]
+<p>is a <b>piecewise linear convex function</b>. It is convex by <a href="#prop-max">Proposition 2</a>, since each affine piece is convex. The absolute value \(|x| = \max\{x, -x\}\) is the simplest example.</p>
+</div>
+<div class="fig"><svg width="300" height="304" viewBox="0 0 300 304" class="plot" role="img" aria-label="A smooth convex function g (gray) and the piecewise linear convex function f (red), the maximum of four tangent lines of g (dashed); f lies below g and touches it at the four tangency points." aria-describedby="cap-pwl"><defs><marker id="pak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="pab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="par" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="18.0" y1="214.4" x2="282.0" y2="214.4" class="ax" marker-end="url(#pak)"/><line x1="150.0" y1="280.4" x2="150.0" y2="12.0" class="ax" marker-end="url(#pak)"/><text x="286.0" y="229.4">x</text><line x1="18.0" y1="38.4" x2="139.0" y2="280.4" class="dsh"/><line x1="18.0" y1="132.8" x2="228.9" y2="280.4" class="dsh"/><line x1="71.1" y1="280.4" x2="282.0" y2="132.8" class="dsh"/><line x1="161.0" y1="280.4" x2="282.0" y2="38.4" class="dsh"/><polyline points="18.0,16.4 20.2,22.9 22.4,29.4 24.6,35.7 26.8,41.9 29.0,48.0 31.2,54.0 33.4,59.9 35.6,65.7 37.8,71.3 40.0,76.9 42.2,82.3 44.4,87.7 46.6,92.9 48.8,98.0 51.0,103.0 53.2,107.9 55.4,112.7 57.6,117.4 59.8,121.9 62.0,126.4 64.2,130.7 66.4,135.0 68.6,139.1 70.8,143.1 73.0,147.0 75.2,150.8 77.4,154.5 79.6,158.1 81.8,161.5 84.0,164.9 86.2,168.1 88.4,171.3 90.6,174.3 92.8,177.2 95.0,180.0 97.2,182.7 99.4,185.3 101.6,187.8 103.8,190.1 106.0,192.4 108.2,194.5 110.4,196.6 112.6,198.5 114.8,200.3 117.0,202.0 119.2,203.6 121.4,205.1 123.6,206.5 125.8,207.7 128.0,208.9 130.2,209.9 132.4,210.9 134.6,211.7 136.8,212.4 139.0,213.0 141.2,213.5 143.4,213.9 145.6,214.2 147.8,214.3 150.0,214.4 152.2,214.3 154.4,214.2 156.6,213.9 158.8,213.5 161.0,213.0 163.2,212.4 165.4,211.7 167.6,210.9 169.8,209.9 172.0,208.9 174.2,207.7 176.4,206.5 178.6,205.1 180.8,203.6 183.0,202.0 185.2,200.3 187.4,198.5 189.6,196.6 191.8,194.5 194.0,192.4 196.2,190.1 198.4,187.8 200.6,185.3 202.8,182.7 205.0,180.0 207.2,177.2 209.4,174.3 211.6,171.3 213.8,168.1 216.0,164.9 218.2,161.5 220.4,158.1 222.6,154.5 224.8,150.8 227.0,147.0 229.2,143.1 231.4,139.1 233.6,135.0 235.8,130.7 238.0,126.4 240.2,121.9 242.4,117.4 244.6,112.7 246.8,107.9 249.0,103.0 251.2,98.0 253.4,92.9 255.6,87.7 257.8,82.3 260.0,76.9 262.2,71.3 264.4,65.7 266.6,59.9 268.8,54.0 271.0,48.0 273.2,41.9 275.4,35.7 277.6,29.4 279.8,22.9 282.0,16.4" class="cl" style="stroke-width:2"/><polyline points="18.0,38.4 90.6,183.6 150.0,225.2 209.4,183.6 282.0,38.4" class="hl"/><circle cx="62.0" cy="126.4" r="3" class="op"/><circle cx="119.2" cy="203.6" r="3" class="op"/><circle cx="180.8" cy="203.6" r="3" class="op"/><circle cx="238.0" cy="126.4" r="3" class="op"/><text x="279.0" y="52.1">g(x)</text><text x="163.2" y="260.6" class="r">f(x) = max<tspan baseline-shift="sub" font-size="9.5">i</tspan> (c<tspan baseline-shift="sub" font-size="9.5">i</tspan>x + d<tspan baseline-shift="sub" font-size="9.5">i</tspan>)</text></svg></div>
+<p class="cap" id="cap-pwl"><b>Figure 4.</b> The maximum of finitely many affine functions (red) is piecewise linear and convex. Taking tangent lines of a smooth convex function \(g\) (gray) gives piecewise linear approximations of \(g\) from below, which improve as more pieces are added.</p>
+<p>To minimize such a function, introduce one extra variable \(z\) for its value. The idea is that \(\max_i (c_i^\mathsf{T} x + d_i)\) is the smallest number \(z\) with \(z \ge c_i^\mathsf{T} x + d_i\) for every <span class="nw">\(i\).</span></p>
+<div class="blk prop" id="prop-epi">
+<p><span class="bl">Proposition 3 (Minimizing a maximum of affine functions).</span> The problem</p>
+\[ \text{minimize } \max_{i = 1, \dots, m}\, \bigl(c_i^\mathsf{T} x + d_i\bigr) \quad \text{subject to} \quad Ax \ge b \tag{2} \]
+<p>has the same optimal value as the linear program</p>
+\[ \text{minimize } z \quad \text{subject to} \quad z \ge c_i^\mathsf{T} x + d_i,\ \ i = 1, \dots, m, \qquad Ax \ge b, \tag{3} \]
+<p>in the variables \(x\) and <span class="nw">\(z\).</span> If \((x^*, z^*)\) is optimal for (3), then \(x^*\) is optimal for (2) and <span class="nw">\(z^* = f(x^*)\).</span></p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Write <span class="nw">\(f(x) = \max_i (c_i^\mathsf{T} x + d_i)\).</span> If \(x\) is feasible for (2), then \((x, f(x))\) is feasible for (3) with the same objective value. If \((x, z)\) is feasible for (3), then \(x\) is feasible for (2) and <span class="nw">\(z \ge f(x)\),</span> so its value in (3) is at least the value \(f(x)\) in (2). Hence every value achievable in one problem is matched or beaten in the other, and the optimal values agree. If \((x^*, z^*)\) is optimal for (3), then \(f(x^*) \le z^*\) and, since \((x^*, f(x^*))\) is feasible for (3), also <span class="nw">\(z^* \le f(x^*)\);</span> so <span class="nw">\(z^* = f(x^*)\),</span> and no feasible \(x\) has <span class="nw">\(f(x) &lt; z^*\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>A constraint \(\max_i (f_i^\mathsf{T} x + g_i) \le h\) is handled the same way: it holds exactly when \(f_i^\mathsf{T} x + g_i \le h\) for every <span class="nw">\(i\),</span> which is a list of linear constraints.</p>
+<h3 id="abs">Absolute values</h3>
+<p>Sums of absolute values appear in robust regression, in tracking a target, and in many cost models. Consider</p>
+\[ \text{minimize } \sum_{i=1}^{n} c_i |x_i| \quad \text{subject to} \quad Ax \ge b, \qquad \text{with } c_i \ge 0 \text{ for all } i. \tag{4} \]
+<div class="blk prop" id="prop-abs">
+<p><span class="bl">Proposition 4 (Two LP reformulations of absolute values).</span> When every <span class="nw">\(c_i \ge 0\),</span> problem (4) has the same optimal value as each of the linear programs</p>
+\[
+\text{(I)}\quad
+\begin{array}{l@{\quad}l}
+\text{minimize} & \sum_i c_i z_i \\
+\text{subject to} & Ax \ge b, \\
+ & x_i \le z_i,\ \ -x_i \le z_i \ \text{ for all } i,
+\end{array}
+\qquad\qquad
+\text{(II)}\quad
+\begin{array}{l@{\quad}l}
+\text{minimize} & \sum_i c_i (x_i^+ + x_i^-) \\
+\text{subject to} & A x^+ - A x^- \ge b, \\
+ & x^+, x^- \ge 0,
+\end{array}
+\]
+<p>and an optimal solution of either one gives an optimal solution of (4): take \(x\) in (I), and \(x = x^+ - x^-\) in (II).</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> Consider (II); the argument for (I) is the same with \(z_i\) in place of <span class="nw">\(x_i^+ + x_i^-\).</span> If \(x\) is feasible for (4), then \(x^+ = \max\{x, 0\}\) and \(x^- = \max\{-x, 0\}\) (componentwise) are feasible for (II), and since <span class="nw">\(x_i^+ + x_i^- = |x_i|\),</span> the two costs are equal. Conversely, if \((x^+, x^-)\) is feasible for (II), then \(x = x^+ - x^-\) is feasible for (4) and</p>
+\[ \sum_i c_i |x_i| = \sum_i c_i \bigl|x_i^+ - x_i^-\bigr| \le \sum_i c_i (x_i^+ + x_i^-), \]
+<p>because \(|x_i^+ - x_i^-| \le x_i^+ + x_i^-\) for nonnegative numbers and each <span class="nw">\(c_i \ge 0\).</span> So every cost achievable in one problem is matched or beaten in the other, the optimal values agree, and an optimal \((x^+, x^-)\) gives an \(x\) whose cost in (4) is at most the common optimal value, which makes it optimal. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="rem">
+<p><span class="bl">Remark.</span> The sign condition \(c_i \ge 0\) is essential. With a negative coefficient the objective is no longer convex, and the reformulations break: \(\min\{-|x| : -1 \le x \le 1\}\) has optimal value <span class="nw">\(-1\),</span> but reformulation (II), minimize \(-x^+ - x^-\) subject to \(-1 \le x^+ - x^- \le 1\) and <span class="nw">\(x^+, x^- \ge 0\),</span> is unbounded, since \(x^+ = x^- = t\) is feasible for every <span class="nw">\(t \ge 0\).</span> In (II) with <span class="nw">\(c_i &gt; 0\),</span> an optimal solution never has both \(x_i^+ &gt; 0\) and <span class="nw">\(x_i^- &gt; 0\):</span> lowering both by the same amount keeps \(x_i\) and feasibility and lowers the cost. So no constraint \(x_i^+ x_i^- = 0\) is needed.</p>
+</div>
+<div class="blk ex" id="ex-fit">
+<p><span class="bl">Example 7 (Fitting a line to data).</span> Given data points <span class="nw">\((a_i, b_i)\),</span> <span class="nw">\(i = 1, \dots, m\),</span> with <span class="nw">\(a_i \in \mathbb{R}^n\),</span> we want a linear model <span class="nw">\(b \approx a^\mathsf{T} x\).</span> The residual at point \(i\) is <span class="nw">\(|b_i - a_i^\mathsf{T} x|\).</span> Two natural criteria lead to LPs:</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{minimize} & z_1 + \cdots + z_m \\
+\text{subject to} & b_i - a_i^\mathsf{T} x \le z_i, \\
+ & -b_i + a_i^\mathsf{T} x \le z_i, \quad i = 1, \dots, m,
+\end{array}
+\qquad\qquad
+\begin{array}{l@{\quad}l}
+\text{minimize} & z \\
+\text{subject to} & b_i - a_i^\mathsf{T} x \le z, \\
+ & -b_i + a_i^\mathsf{T} x \le z, \quad i = 1, \dots, m.
+\end{array}
+\]
+<p>The first minimizes the sum of the absolute residuals; the second minimizes the largest one, which is the problem de la Vall&eacute;e Poussin studied in 1911. Least squares, <span class="nw">\(\min \sum_i (b_i - a_i^\mathsf{T} x)^2\),</span> is not an LP, but it has a closed-form solution. Figure 5 fits \(b \approx x_0 + x_1 a\) to eight points, the last of which is an outlier. The sum criterion gives <span class="nw">\(b = 1 + 0.5a\),</span> with total residual <span class="nw">\(4.0\),</span> and stays close to the seven regular points; the maximum criterion gives <span class="nw">\(b = -1.05 + a\),</span> with largest residual <span class="nw">\(1.55\),</span> and tilts toward the outlier; least squares, <span class="nw">\(b \approx 0.16 + 0.78a\),</span> lies in between. The robustness of the sum of absolute errors is one reason it is popular in statistics and machine learning.</p>
+</div>
+<div class="fig"><svg width="454" height="318" viewBox="0 0 454 318" class="plot" role="img" aria-label="Eight data points, the last one an outlier, with three fitted lines: the line minimizing the sum of absolute residuals passes close to the seven regular points, the line minimizing the largest residual is pulled toward the outlier, and the least squares line lies in between." aria-describedby="cap-fit"><defs><marker id="fak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="fab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="far" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="34.0" y1="288.0" x2="304.0" y2="288.0" class="ax" marker-end="url(#fak)"/><line x1="34.0" y1="288.0" x2="34.0" y2="12.0" class="ax" marker-end="url(#fak)"/><line x1="94.0" y1="288.0" x2="94.0" y2="292.0" class="ax"/><text x="94.0" y="304.0" class="m">2</text><line x1="154.0" y1="288.0" x2="154.0" y2="292.0" class="ax"/><text x="154.0" y="304.0" class="m">4</text><line x1="214.0" y1="288.0" x2="214.0" y2="292.0" class="ax"/><text x="214.0" y="304.0" class="m">6</text><line x1="274.0" y1="288.0" x2="274.0" y2="292.0" class="ax"/><text x="274.0" y="304.0" class="m">8</text><line x1="30.0" y1="228.0" x2="34.0" y2="228.0" class="ax"/><text x="27.0" y="232.0" class="e">2</text><line x1="30.0" y1="168.0" x2="34.0" y2="168.0" class="ax"/><text x="27.0" y="172.0" class="e">4</text><line x1="30.0" y1="108.0" x2="34.0" y2="108.0" class="ax"/><text x="27.0" y="112.0" class="e">6</text><line x1="30.0" y1="48.0" x2="34.0" y2="48.0" class="ax"/><text x="27.0" y="52.0" class="e">8</text><text x="308.0" y="303.0">a</text><text x="40.0" y="18.0">b</text><line x1="43.0" y1="253.5" x2="304.0" y2="123.0" class="hl"/><line x1="43.0" y1="310.5" x2="304.0" y2="49.5" class="cl" style="stroke:#224b8d;stroke-width:2"/><line x1="43.0" y1="276.1" x2="304.0" y2="72.3" class="dsh"/><circle cx="64.0" cy="243.0" r="3.6" class="pt"/><circle cx="94.0" cy="225.0" r="3.6" class="pt"/><circle cx="124.0" cy="216.0" r="3.6" class="pt"/><circle cx="154.0" cy="195.0" r="3.6" class="pt"/><circle cx="184.0" cy="186.0" r="3.6" class="pt"/><circle cx="214.0" cy="168.0" r="3.6" class="pt"/><circle cx="244.0" cy="156.0" r="3.6" class="pt"/><circle cx="274.0" cy="33.0" r="3.6" class="pt"/><text x="265.0" y="37.0" class="e">outlier</text><line x1="318.0" y1="22.0" x2="344.0" y2="22.0" class="hl"/><text x="350.0" y="26.0">minimize the sum</text><text x="350.0" y="40.0" style="font-size:11px;fill:#666">of |residuals| (LP)</text><line x1="318.0" y1="56.0" x2="344.0" y2="56.0" class="cl" style="stroke:#224b8d;stroke-width:2"/><text x="350.0" y="60.0">minimize the largest</text><text x="350.0" y="74.0" style="font-size:11px;fill:#666">|residual| (LP)</text><line x1="318.0" y1="90.0" x2="344.0" y2="90.0" class="dsh"/><text x="350.0" y="94.0">least squares</text><text x="350.0" y="108.0" style="font-size:11px;fill:#666">(not an LP)</text></svg></div>
+<p class="cap" id="cap-fit"><b>Figure 5.</b> Three lines fitted to the same data. Both LP criteria are solved by linear programming; least squares is solved with calculus.</p>
+<h2 id="mistakes">9. Common mistakes</h2>
+<ul class="mist">
+<li><b>Forgetting a free variable.</b> A variable with no sign constraint must be split as \(x_j^+ - x_j^-\) before using canonical or standard form. Treating it as nonnegative silently changes the problem.</li>
+<li><b>Substituting only in some places.</b> The substitutions \(x_j = -x_j^-\) and \(x_j = x_j^+ - x_j^-\) must be made in the objective and in every constraint.</li>
+<li><b>Flipping an inequality halfway.</b> Multiplying \(a^\mathsf{T} x \ge \beta\) by \(-1\) changes the left side, the right side, and the direction: <span class="nw">\((-a)^\mathsf{T} x \le -\beta\).</span></li>
+<li><b>Mixing up names.</b> &ldquo;Standard form&rdquo; means different things in different books (see the <a href="#forms">table above</a>).</li>
+<li><b>Confusing an unbounded feasible set with an unbounded LP.</b> In case (c) of <a href="#ex-outcomes">Example 5</a>, the feasible set and even the optimal set are unbounded, yet the optimal cost is finite.</li>
+<li><b>Using the absolute value tricks without convexity.</b> They are valid for minimizing \(\sum_i c_i |x_i|\) with <span class="nw">\(c_i \ge 0\),</span> or a maximum of affine functions. Maximizing <span class="nw">\(|x|\),</span> or minimizing a sum with a negative coefficient, is not an LP.</li>
+<li><b>Adding <span class="nw">\(x_j^+ x_j^- = 0\).</span></b> It is not needed, and it is not a linear constraint.</li>
+</ul>
+<h2 id="practice">10. Practice exercises</h2>
+<p>These exercises are for self-study and are not graded. Try each one before opening the hint, and the hint before the solution.</p>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="exlist">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Converting, and spotting infeasibility).</b> Consider the LP</p>
+\[
+\begin{array}{l@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
+\text{minimize} & 2x_1 & - & x_2 & + & 4x_3 & & & & \\
+\text{subject to} & x_1 & + & x_2 & & & + & x_4 & \le & 2 \\
+ & & & 3x_2 & - & x_3 & & & = & 5 \\
+ & & & & & x_3 & + & x_4 & \ge & 3 \\
+ & x_1 & & & & & & & \ge & 0 \\
+ & & & & & x_3 & & & \le & 0.
+\end{array}
+\]
+<p>(a) Write it in canonical form and give <span class="nw">\(c\),</span> <span class="nw">\(A\),</span> and <span class="nw">\(b\).</span> (b) Write it in standard form. (c) Show that it has no feasible solution by adding suitable multiples of the constraints.</p>
+<details class="hint"><summary>Hint</summary>
+<p>The variables \(x_2\) and \(x_4\) are free and <span class="nw">\(x_3 \le 0\).</span> For (c), divide the equation by <span class="nw">\(-3\),</span> flip the third constraint, and add both to the first constraint.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Substitute <span class="nw">\(x_2 = x_2^+ - x_2^-\),</span> <span class="nw">\(x_3 = -x_3^-\),</span> <span class="nw">\(x_4 = x_4^+ - x_4^-\).</span> With <span class="nw">\(x = (x_1, x_2^+, x_2^-, x_3^-, x_4^+, x_4^-) \ge 0\),</span> the problem is: maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax \le b\),</span> with</p>
+\[
+c = \begin{bmatrix} -2 \\ 1 \\ -1 \\ 4 \\ 0 \\ 0 \end{bmatrix}\!,\quad
+A = \begin{bmatrix} 1 & 1 & -1 & 0 & 1 & -1 \\ 0 & 3 & -3 & 1 & 0 & 0 \\ 0 & -3 & 3 & -1 & 0 & 0 \\ 0 & 0 & 0 & 1 & -1 & 1 \end{bmatrix}\!,\quad
+b = \begin{bmatrix} 2 \\ 5 \\ -5 \\ -3 \end{bmatrix}\!.
+\]
+<p>The objective \(-(2x_1 - x_2 + 4x_3) = -2x_1 + x_2^+ - x_2^- + 4x_3^-\) gives <span class="nw">\(c\);</span> rows 2 and 3 are the equation \(3x_2^+ - 3x_2^- + x_3^- = 5\) written as two inequalities; row 4 is <span class="nw">\(x_3 + x_4 \ge 3\),</span> that is, <span class="nw">\(-x_3^- + x_4^+ - x_4^- \ge 3\),</span> multiplied by <span class="nw">\(-1\).</span></p>
+<p>(b) Add a slack \(s_1 \ge 0\) to the first constraint and a surplus \(s_3 \ge 0\) to the third: maximize \(-2x_1 + x_2^+ - x_2^- + 4x_3^-\) subject to <span class="nw">\(x_1 + x_2^+ - x_2^- + x_4^+ - x_4^- + s_1 = 2\),</span> <span class="nw">\(3x_2^+ - 3x_2^- + x_3^- = 5\),</span> <span class="nw">\(-x_3^- + x_4^+ - x_4^- - s_3 = 3\),</span> and all eight variables nonnegative.</p>
+<p>(c) From the original constraints: the first is <span class="nw">\(x_1 + x_2 + x_4 \le 2\);</span> the third, multiplied by <span class="nw">\(-1\),</span> is <span class="nw">\(-x_3 - x_4 \le -3\);</span> the equation, multiplied by <span class="nw">\(-1/3\),</span> is <span class="nw">\(-x_2 + \tfrac{1}{3}x_3 = -\tfrac{5}{3}\).</span> Adding the three gives</p>
+\[ x_1 - \tfrac{2}{3} x_3 \le 2 - 3 - \tfrac{5}{3} = -\tfrac{8}{3}. \]
+<p>But \(x_1 \ge 0\) and \(x_3 \le 0\) force <span class="nw">\(x_1 - \tfrac{2}{3}x_3 \ge 0\),</span> a contradiction. So the LP is infeasible. The multipliers \((1, -\tfrac{1}{3}, 1)\) are a <i>certificate</i> of infeasibility; finding such multipliers systematically is part of duality theory.</p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (Absolute values).</b> Write both LP reformulations of <a href="#prop-abs">Proposition 4</a> for the problem: minimize \(2|x_1| + x_2\) subject to <span class="nw">\(x_1 + x_2 \ge 4\),</span> with \(x_1\) and \(x_2\) free. Then find the optimal solution.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Only \(x_1\) is inside an absolute value, so only \(x_1\) needs <span class="nw">\(z_1\),</span> or the split <span class="nw">\(x_1^+ - x_1^-\).</span> For the optimum, use <span class="nw">\(x_2 \ge 4 - x_1\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(I) minimize \(2z_1 + x_2\) subject to <span class="nw">\(x_1 + x_2 \ge 4\),</span> <span class="nw">\(x_1 \le z_1\),</span> <span class="nw">\(-x_1 \le z_1\).</span> (II) minimize \(2x_1^+ + 2x_1^- + x_2\) subject to <span class="nw">\(x_1^+ - x_1^- + x_2 \ge 4\),</span> <span class="nw">\(x_1^+, x_1^- \ge 0\),</span> with \(x_2\) free.</p>
+<p>For any feasible point, <span class="nw">\(x_2 \ge 4 - x_1\),</span> so the cost is at least <span class="nw">\(2|x_1| - x_1 + 4 \ge |x_1| + 4 \ge 4\),</span> using <span class="nw">\(|x_1| \ge x_1\).</span> The point \((x_1, x_2) = (0, 4)\) is feasible with cost <span class="nw">\(4\),</span> so it is optimal, with optimal value <span class="nw">\(4\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (Road lighting).</b> A road is divided into \(n\) segments lit by \(m\) lamps. Lamp \(j\) has power <span class="nw">\(p_j \ge 0\),</span> and the illumination of segment \(i\) is \(I_i = \sum_{j=1}^{m} a_{ij} p_j\) with known coefficients <span class="nw">\(a_{ij}\).</span> Segment \(i\) should have illumination close to a desired value <span class="nw">\(I_i^*\).</span> Give an LP that chooses the powers. (The wording is loose; more than one reasonable formulation exists.)</p>
+<details class="hint"><summary>Hint</summary>
+<p>Measure &ldquo;close&rdquo; by \(\sum_i |I_i - I_i^*|\) or by <span class="nw">\(\max_i |I_i - I_i^*|\),</span> and use one auxiliary variable per absolute value, or a single one for the maximum.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Minimizing the total deviation:</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{minimize} & \sum_{i=1}^{n} t_i \\
+\text{subject to} & \sum_{j=1}^{m} a_{ij} p_j - I_i^* \le t_i, \quad I_i^* - \sum_{j=1}^{m} a_{ij} p_j \le t_i, \quad i = 1, \dots, n, \\
+ & p_j \ge 0, \quad j = 1, \dots, m.
+\end{array}
+\]
+<p>At an optimal solution, <span class="nw">\(t_i = |I_i - I_i^*|\).</span> Minimizing the worst deviation instead uses one variable <span class="nw">\(s\):</span> minimize \(s\) subject to \(-s \le \sum_j a_{ij} p_j - I_i^* \le s\) for all <span class="nw">\(i\),</span> and <span class="nw">\(p \ge 0\).</span> Bounds such as \(p_j \le \bar p_j\) on the lamp powers can be added as linear constraints.</p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Nurse scheduling).</b> A hospital plans the night shift for a week. On day \(j\) it needs at least \(d_j\) nurses, <span class="nw">\(j = 1, \dots, 7\),</span> and every nurse works 5 nights in a row (the week wraps around, so a nurse who starts on day 5 works days 5, 6, 7, 1, and 2). Formulate a model that finds the smallest number of nurses to hire.</p>
+<details class="hint"><summary>Hint</summary>
+<p>A variable &ldquo;number of nurses working on day \(j\)&rdquo; cannot express the five-nights-in-a-row rule. Count nurses by the day on which their block starts.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Let \(x_j\) be the number of nurses whose 5-night block starts on day <span class="nw">\(j\).</span> The nurses working on day \(j\) are those who started on days <span class="nw">\(j, j-1, \dots, j-4\),</span> counted modulo 7:</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{minimize} & x_1 + x_2 + \cdots + x_7 \\
+\text{subject to} & x_j + x_{j-1} + x_{j-2} + x_{j-3} + x_{j-4} \ge d_j, \quad j = 1, \dots, 7 \ (\text{indices modulo } 7), \\
+ & x_j \ge 0 \text{ and integer}.
+\end{array}
+\]
+<p>For example, the constraint for day 1 is <span class="nw">\(x_1 + x_7 + x_6 + x_5 + x_4 \ge d_1\).</span> The integrality requirement makes this an <i>integer</i> program. Dropping it gives the <b>LP relaxation</b>, whose optimal value is a lower bound on the number of nurses; rounding an optimal LP solution up gives a feasible, though not necessarily optimal, schedule.</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Rock, paper, scissors).</b> In rock&ndash;paper&ndash;scissors, the row player wins 1 when her choice beats the column player&rsquo;s, loses 1 when it is beaten, and gets 0 on a tie. She plays rock, paper, and scissors with probabilities <span class="nw">\(p_1, p_2, p_3\).</span> Write an LP that maximizes the expected payoff she can guarantee, whatever the column player does, and show that \(p = (\tfrac13, \tfrac13, \tfrac13)\) is optimal.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Use a free variable \(v\) for the guaranteed payoff, and require that each of the column player&rsquo;s three choices gives her an expected payoff of at least <span class="nw">\(v\).</span> For the optimality proof, add the three constraints.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>With the payoff matrix (rows: her choice; columns: his choice; order rock, paper, scissors)</p>
+\[ \begin{bmatrix} 0 & -1 & 1 \\ 1 & 0 & -1 \\ -1 & 1 & 0 \end{bmatrix}, \]
+<p>the LP is: maximize \(v\) subject to \(p_2 - p_3 \ge v\) (he plays rock), \(-p_1 + p_3 \ge v\) (paper), \(p_1 - p_2 \ge v\) (scissors), <span class="nw">\(p_1 + p_2 + p_3 = 1\),</span> <span class="nw">\(p \ge 0\),</span> with \(v\) free. Adding the first three constraints gives <span class="nw">\(0 \ge 3v\),</span> so \(v \le 0\) for every feasible point. The uniform strategy satisfies all three with <span class="nw">\(v = 0\),</span> so it is optimal and the value of the game is <span class="nw">\(0\).</span> This is von Neumann&rsquo;s minimax theorem in miniature, and the column player&rsquo;s problem is the dual of this LP.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (A linear classifier).</b> We have \(m\) examples with feature vectors <span class="nw">\(a_1, \dots, a_m \in \mathbb{R}^n\);</span> the examples in a set \(S\) belong to the first class and the others to the second. A linear classifier \((x, x_{n+1})\) assigns a feature vector \(a\) to the first class if \(a^\mathsf{T} x \ge x_{n+1}\) and to the second if <span class="nw">\(a^\mathsf{T} x &lt; x_{n+1}\).</span> Show how to find a classifier that is correct on all examples, when one exists, by solving an LP.</p>
+<details class="hint"><summary>Hint</summary>
+<p>The strict inequality is not allowed in an LP. If a correct classifier exists, scale it so that the gap for the second class is at least 1.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Find \((x, x_{n+1})\) satisfying</p>
+\[ a_i^\mathsf{T} x \ge x_{n+1} \ \ (i \in S), \qquad a_i^\mathsf{T} x \le x_{n+1} - 1 \ \ (i \notin S), \]
+<p>for example as an LP with objective <span class="nw">\(0\);</span> any feasible point is a correct classifier. Conversely, if \((x, x_{n+1})\) is correct, the gaps \(x_{n+1} - a_i^\mathsf{T} x\) for \(i \notin S\) are positive; let \(\delta &gt; 0\) be the smallest. Dividing \(x\) and \(x_{n+1}\) by \(\delta\) keeps the first set of constraints and makes every gap at least 1, so the system above is feasible. The constant 1 also rules out the useless &ldquo;classifier&rdquo; <span class="nw">\(x = 0\),</span> <span class="nw">\(x_{n+1} = 0\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-7">
+<p><b>Exercise 7 (Routing data in a network).</b> A communication network has \(n\) nodes and a set \(\mathcal{A}\) of one-way links <span class="nw">\((i, j)\).</span> Link \((i, j)\) carries at most \(u_{ij}\) bits per second, at a cost of \(c_{ij} &gt; 0\) per bit. Node \(k\) must send \(b_{k\ell}\) bits per second to node <span class="nw">\(\ell\),</span> possibly along several paths, and data from different origin&ndash;destination pairs share the links. Formulate an LP that routes all the data at minimum cost.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Use one flow variable per link and per origin&ndash;destination pair, a flow-conservation equation at every node for every pair, and one capacity constraint per link that adds up all pairs.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Let \(x_{ij}^{k\ell} \ge 0\) be the rate of data from origin \(k\) to destination \(\ell\) on link <span class="nw">\((i, j)\),</span> and let \(b_i^{k\ell} = b_{k\ell}\) if <span class="nw">\(i = k\),</span> \(-b_{k\ell}\) if <span class="nw">\(i = \ell\),</span> and \(0\) otherwise. Then</p>
+\[
+\begin{array}{l@{\quad}l}
+\text{minimize} & \displaystyle\sum_{(i,j) \in \mathcal{A}} c_{ij} \sum_{k=1}^{n} \sum_{\ell=1}^{n} x_{ij}^{k\ell} \\[10pt]
+\text{subject to} & \displaystyle\sum_{j : (i,j) \in \mathcal{A}} x_{ij}^{k\ell} - \sum_{j : (j,i) \in \mathcal{A}} x_{ji}^{k\ell} = b_i^{k\ell}, \quad i, k, \ell = 1, \dots, n, \\[10pt]
+ & \displaystyle\sum_{k=1}^{n} \sum_{\ell=1}^{n} x_{ij}^{k\ell} \le u_{ij}, \quad (i, j) \in \mathcal{A}, \\[10pt]
+ & x_{ij}^{k\ell} \ge 0 .
+\end{array}
+\]
+<p>The first constraint says that, for each pair <span class="nw">\((k, \ell)\),</span> what leaves node \(i\) minus what enters it equals what the outside world injects there. This is the <b>multicommodity flow problem</b>; a parcel carrier moving many shipments through one network faces the same model.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Convex and concave means affine).</b> Prove that a function \(f : \mathbb{R}^n \to \mathbb{R}\) that is both convex and concave is affine: \(f(x) = a^\mathsf{T} x + a_0\) for some \(a \in \mathbb{R}^n\) and <span class="nw">\(a_0 \in \mathbb{R}\).</span></p>
+<details class="hint"><summary>Hint</summary>
+<p>Let <span class="nw">\(g(x) = f(x) - f(0)\).</span> Then \(g(\lambda x + (1 - \lambda) y) = \lambda g(x) + (1 - \lambda) g(y)\) and <span class="nw">\(g(0) = 0\).</span> Show that \(g(tx) = t g(x)\) for every real <span class="nw">\(t\),</span> then that <span class="nw">\(g(x + y) = g(x) + g(y)\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Being convex and concave, \(f\) satisfies the defining inequality in both directions, hence with equality, and so does <span class="nw">\(g = f - f(0)\),</span> which also has <span class="nw">\(g(0) = 0\).</span> For <span class="nw">\(t \in [0, 1]\),</span> <span class="nw">\(g(tx) = g(tx + (1 - t) 0) = t g(x)\).</span> For <span class="nw">\(t &gt; 1\),</span> \(x = \tfrac1t (tx) + (1 - \tfrac1t) 0\) gives <span class="nw">\(g(x) = \tfrac1t g(tx)\).</span> For negative scalars, <span class="nw">\(0 = g(0) = g(\tfrac12 x + \tfrac12 (-x)) = \tfrac12 g(x) + \tfrac12 g(-x)\),</span> so <span class="nw">\(g(-x) = -g(x)\),</span> and then \(g(tx) = |t|\, g(-x) = t g(x)\) for <span class="nw">\(t &lt; 0\).</span> Additivity follows from</p>
+\[ g(x + y) = g\bigl(\tfrac12 (2x) + \tfrac12 (2y)\bigr) = \tfrac12 g(2x) + \tfrac12 g(2y) = g(x) + g(y). \]
+<p>So \(g\) is linear, and \(g(x) = \sum_j x_j g(e_j) = a^\mathsf{T} x\) with <span class="nw">\(a_j = g(e_j)\).</span> Therefore <span class="nw">\(f(x) = a^\mathsf{T} x + f(0)\).</span></p>
+</details>
+</div>
+</div>
+<h2 id="later">11. Where this leads in IE 521</h2>
+<ul>
+<li><b>The geometry of linear programming</b> (next topic) studies polyhedra, defines corners precisely as extreme points and as basic feasible solutions of standard form, and proves the facts previewed in <a href="#outcomes">Section 7</a>: every LP is infeasible, unbounded, or has an optimal solution, and if the feasible set has a corner and an optimal solution exists, some corner is optimal.</li>
+<li><b>The simplex method</b> walks from corner to corner of the feasible region, choosing at each step which columns of \(A\) to use (<a href="#columns">Section 6</a>).</li>
+<li><b>Duality theory</b> turns the multipliers of <a href="#exercise-1">Exercise 1</a> and the game of <a href="#exercise-5">Exercise 5</a> into a general theory: certificates of optimality and infeasibility, and prices for resources.</li>
+<li><b>Sensitivity analysis</b> asks how the optimal solution and value change with \(b\) and <span class="nw">\(c\).</span></li>
+<li><b>Integer programming</b> takes up models such as <a href="#exercise-4">Exercise 4</a>, which are solved through their LP relaxations.</li>
+</ul>
+<h2 id="references">12. References and further reading</h2>
+<ul>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Chapter 1 (Sections 1.1&ndash;1.4 and the historical notes in Section 1.8). The general form, Example 1.8, and several exercises above follow this chapter.</li>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014, Chapter 1 (the course textbook).</li>
+<li>G.B. Dantzig, <a href="https://apps.dtic.mil/sti/pdfs/ADA182708.pdf">&ldquo;Origins of the simplex method&rdquo;</a>, Technical Report SOL 87-5, Stanford University, 1987.</li>
+<li>L.V. Kantorovich, &ldquo;Mathematical methods of organizing and planning production&rdquo; (1939), English translation in <i>Management Science</i> 6(4), 1960, 366&ndash;422, <a href="https://doi.org/10.1287/mnsc.6.4.366">doi:10.1287/mnsc.6.4.366</a>.</li>
+<li>H.P. Williams, &ldquo;Fourier&rsquo;s method of linear programming and its dual,&rdquo; <i>The American Mathematical Monthly</i> 93(9), 1986, 681&ndash;695.</li>
+<li>N. Karmarkar, &ldquo;A new polynomial-time algorithm for linear programming,&rdquo; <i>Combinatorica</i> 4, 1984, 373&ndash;395, <a href="https://doi.org/10.1007/BF02579150">doi:10.1007/BF02579150</a>.</li>
+<li>INFORMS, <a href="https://www.informs.org/Explore/History-of-O.R.-Excellence/O.R.-Methodologies/Mathematical-Programming">History of optimization and mathematical programming</a>, a source for several dates in the timeline.</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/preliminaries/index.html" rel="prev">&larr; Previous topic: Mathematical Preliminaries</a></span>
+<span class="soon">Next topic: The Geometry of Linear Programming (coming soon)</span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-13 16:05:18 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
