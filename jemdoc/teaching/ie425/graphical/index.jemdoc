@@ -362,6 +362,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <li>If a CPF solution has no adjacent CPF solution that is better, then it is optimal.</li>
 </ol>
 <p>So, to solve a linear program, it is enough to search among the CPF solutions, and property 4 tells us when to stop. This is exactly what the simplex method does.</p>
+<p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/geometry/index.html#optimality">The Geometry of Linear Programming</a> defines corner points precisely in any number of dimensions, and proves that some corner is optimal whenever the feasible region has a corner and the optimal value is finite, even when the region is unbounded.</p>
 ~~~
 
 == Possible Outcomes
