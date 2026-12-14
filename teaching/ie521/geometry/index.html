@@ -36,7 +36,7 @@
 <div class="pnw"><div class="pn">
 <nav class="pager" aria-label="Previous and next topic">
 <span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
-<span class="soon">Next topic: The Simplex Method (coming soon)</span>
+<span><a href="/teaching/ie521/simplex-1/index.html" rel="next">Next topic: The Simplex Method I &rarr;</a></span>
 </nav>
 <p>The previous topic showed, in pictures, that when a linear program has an optimal solution, one of them seems to sit at a corner of the feasible region. This topic makes that statement precise in any number of dimensions, where pictures are no longer available. It defines polyhedra and convex sets, gives three definitions of a corner (extreme point, vertex, and basic feasible solution) and proves that they agree, shows how to compute the corners of a standard form problem by choosing a basis, explains degeneracy, and proves the two facts on which the simplex method rests: a nonempty polyhedron has a corner exactly when it contains no line, and if an LP over such a polyhedron has an optimal solution, then some corner is optimal.</p>
 <div class="bk">
@@ -795,7 +795,7 @@ def basic_solutions(A, b, tol=1e-9):
 </div>
 <h2 id="later">12. Where this leads in IE 521</h2>
 <ul>
-<li><b>The simplex method</b> (next topic) starts at a basic feasible solution and moves to an adjacent one, by exchanging one basic variable, as long as the cost decreases. <a href="#thm-opt2">Theorem 6</a> guarantees that when it stops at a corner with no better neighbor, the optimal cost has been found or shown to be <span class="nw">\(-\infty\).</span> Degeneracy is where the method can stall, and anti-cycling rules deal with it. Finding a first basic feasible solution is itself an LP (Phase I).</li>
+<li><b>The simplex method</b> (next topic, in two parts: <a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a> and <a href="/teaching/ie521/simplex-2/index.html">II</a>) starts at a basic feasible solution and moves to an adjacent one, by exchanging one basic variable, as long as the cost decreases. <a href="#thm-opt2">Theorem 6</a> guarantees that when it stops at a corner with no better neighbor, the optimal cost has been found or shown to be <span class="nw">\(-\infty\).</span> Degeneracy is where the method can stall, and anti-cycling rules deal with it. Finding a first basic feasible solution is itself an LP (Phase I).</li>
 <li><b>Duality theory</b> turns the vector \(c = \sum_{i \in I} a_i\) in the proof of <a href="#thm-equiv">Theorem 3</a> into a general certificate of optimality, proves Farkas&rsquo; lemma, and gives the representation of unbounded polyhedra by extreme points and directions.</li>
 <li><b>Sensitivity analysis</b> studies how the optimal basis, and hence <span class="nw">\(x_B = B^{-1} b\),</span> changes as \(b\) and \(c\) change.</li>
 </ul>
@@ -808,7 +808,7 @@ def basic_solutions(A, b, tol=1e-9):
 </ul>
 <nav class="pager bottom" aria-label="Previous and next topic">
 <span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
-<span class="soon">Next topic: The Simplex Method (coming soon)</span>
+<span><a href="/teaching/ie521/simplex-1/index.html" rel="next">Next topic: The Simplex Method I &rarr;</a></span>
 </nav>
 </div></div>
 <script>
@@ -827,7 +827,7 @@ def basic_solutions(A, b, tol=1e-9):
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-13 18:08:23 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-13 20:06:57 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

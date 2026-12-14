@@ -1,0 +1,880 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../preliminaries/prelim.css" type="text/css" />
+<link rel="stylesheet" href="../simplex-1/sx.css" type="text/css" />
+<title>The Simplex Method II</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>The Simplex Method II</h1>
+<div id="subtitle">IE 521: Industrial Systems Optimization I</div>
+</div>
+<p>&larr; <a href="/teaching/ie521/index.html">Back to IE 521</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/simplex-1/index.html" rel="prev">&larr; Previous: The Simplex Method I</a></span>
+<span class="soon">Next topic: Duality Theory (coming soon)</span>
+</nav>
+<p><a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a> developed the simplex method from a given basic feasible solution, and proved that it stops when no basic feasible solution is degenerate. This page removes both assumptions. It shows how to find a first basic feasible solution, or to prove that none exists (<b>Phase I</b>); what degeneracy does to the method, and two pivoting rules that guarantee termination in every case; and what is known about the number of pivots the method needs. The notation is that of Simplex I: maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax = b\),</span> <span class="nw">\(x \ge 0\),</span> with row 0 of the tableau holding \(\bar{c}^\mathsf{T}\) and <span class="nw">\(-\zeta\).</span> Definitions, theorems, propositions, examples, figures, and tables are numbered on from Simplex I, so that the theorem numbers match the slides.</p>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#start">Where does the first corner come from?</a></li>
+<li><a href="#phase1">Phase I with artificial variables</a></li>
+<li><a href="#artificial">Artificial variables left in the basis</a></li>
+<li><a href="#one">Phase I with a single artificial variable</a></li>
+<li><a href="#twophase">The two-phase simplex method</a></li>
+<li><a href="#degeneracy">Degeneracy and cycling</a></li>
+<li><a href="#bland">Bland's rule</a></li>
+<li><a href="#lex">The lexicographic rule</a></li>
+<li><a href="#efficiency">How many pivots?</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads</a></li>
+<li><a href="#references">References and further reading</a></li>
+</ol>
+</nav>
+<h2 id="start">1. Where does the first corner come from?</h2>
+<p>When an LP is in canonical form, maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax \le b\),</span> <span class="nw">\(x \ge 0\),</span> with <span class="nw">\(b \ge 0\),</span> the slack variables give a first basic feasible solution: <span class="nw">\(x = 0\),</span> with the slacks equal to <span class="nw">\(b\).</span> That was the case in all the examples of Simplex I. It is not always the case.</p>
+<div class="blk ex" id="ex-six">
+<p><span class="bl">Example 6 (A problem whose slack basis is infeasible).</span> Consider the LP below, and its standard form with slack variables <span class="nw">\(x_3, x_4, x_5\):</span></p>
+\[
+\begin{array}{rl} \max & -2x_1 - x_2 \\ \text{s.t.} & -x_1 + x_2 \le -1 \\ & -x_1 - 2x_2 \le -2 \\ & x_2 \le 1 \\ & x_1, x_2 \ge 0 \end{array}
+\qquad \Longleftrightarrow \qquad
+\begin{array}{rl} \max & -2x_1 - x_2 \\ \text{s.t.} & -x_1 + x_2 + x_3 = -1 \\ & -x_1 - 2x_2 + x_4 = -2 \\ & x_2 + x_5 = 1 \\ & x_1, \dots, x_5 \ge 0. \end{array}
+\]
+<p>The slack basis \(\{x_3, x_4, x_5\}\) gives the basic solution <span class="nw">\((0, 0, -1, -2, 1)\),</span> which is not feasible: the origin violates the first two constraints. The feasible region (Figure 2a) is unbounded, with corners <span class="nw">\((2, 0)\),</span> <span class="nw">\((\tfrac{4}{3}, \tfrac{1}{3})\),</span> and <span class="nw">\((2, 1)\).</span> The optimum is <span class="nw">\((\tfrac{4}{3}, \tfrac{1}{3})\),</span> with <span class="nw">\(\zeta = -3\).</span></p>
+</div>
+<p>Finding a feasible point is itself an optimization problem. Both methods below build an <b>auxiliary problem</b> that has an obvious basic feasible solution and whose optimal value tells whether the original problem is feasible. Solving it with the simplex method is <b>Phase I</b>. There are two possible outcomes: a basic feasible solution of the original problem, from which <b>Phase II</b> (the method of Simplex I) continues, or a proof that the problem is <b>infeasible</b>. Figure 2 shows both methods on two examples.</p>
+<div class="fig"><svg width="612" height="238" viewBox="0 0 612 238" class="plot" role="img" aria-label="Two panels. (a) The feasible region of Example 6, unbounded to the right, with corners (2, 0), (4/3, 1/3) and (2, 1); Procedure 1 moves from (0, 0) to (1, 0) to (4/3, 1/3), Procedure 2 from (0, 0) to (0, 1/3) to (4/3, 1/3). (b) Example 7: the region x1 + x2 at most 12 and the quadrant x1 at least 7, x2 at least 6 do not meet; Procedure 1 stops at (7, 5) and Procedure 2 at (20/3, 17/3)." aria-describedby="cap-phase1"><defs><marker id="qak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="qab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="qar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><g transform="translate(0,42)"><polygon points="190.0,150.0 302.0,150.0 302.0,70.0 190.0,70.0 136.7,123.3" class="fr"/><line x1="30.0" y1="70.0" x2="206.0" y2="158.0" class="cl"/><line x1="110.0" y1="150.0" x2="246.0" y2="14.0" class="cl"/><line x1="30.0" y1="70.0" x2="302.0" y2="70.0" class="cl"/><line x1="30.0" y1="150.0" x2="302.0" y2="150.0" class="ax" marker-end="url(#qak)"/><line x1="30.0" y1="150.0" x2="30.0" y2="14.0" class="ax" marker-end="url(#qak)"/><line x1="110.0" y1="150.0" x2="110.0" y2="154.0" class="ax"/><text x="110.0" y="166.0" class="m">1</text><line x1="190.0" y1="150.0" x2="190.0" y2="154.0" class="ax"/><text x="190.0" y="166.0" class="m">2</text><line x1="270.0" y1="150.0" x2="270.0" y2="154.0" class="ax"/><text x="270.0" y="166.0" class="m">3</text><line x1="26.0" y1="70.0" x2="30.0" y2="70.0" class="ax"/><text x="23.0" y="74.0" class="e">1</text><text x="306.0" y="165.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="36.0" y="20.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><text x="250.0" y="26.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> − x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 1</text><text x="52.0" y="100.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + 2x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 2</text><text x="300.0" y="64.0" class="e">x<tspan baseline-shift="sub" font-size="9.5">2</tspan> = 1</text><line x1="35.0" y1="147.0" x2="104.0" y2="147.0" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#qar)"/><line x1="115.5" y1="144.5" x2="134.4" y2="125.6" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#qar)"/><line x1="34.0" y1="146.0" x2="34.0" y2="128.3" style="stroke:#224b8d;stroke-width:2.0;stroke-dasharray:5 4" marker-end="url(#qab)"/><line x1="35.0" y1="120.3" x2="130.7" y2="120.3" style="stroke:#224b8d;stroke-width:2.0;stroke-dasharray:5 4" marker-end="url(#qab)"/><circle cx="30.0" cy="150.0" r="3.5" class="op"/><circle cx="136.7" cy="123.3" r="4.5" class="cp"/><text x="146.7" y="137.3" class="r">(4/3, 1/3)</text><text x="246.0" y="114.0" class="m b">feasible</text></g><text x="159.0" y="234" class="m">(a) Example 6</text><g transform="translate(342,0)"><polygon points="30.0,192.5 240.0,192.5 240.0,150.5 103.5,14.0 30.0,14.0" class="fr"/><polygon points="177.0,66.5 240.0,66.5 240.0,14.0 177.0,14.0" style="fill:#f6e3d8;stroke:none"/><line x1="177.0" y1="192.5" x2="177.0" y2="14.0" class="cl"/><line x1="30.0" y1="66.5" x2="240.0" y2="66.5" class="cl"/><line x1="103.5" y1="14.0" x2="240.0" y2="150.5" class="cl"/><line x1="30.0" y1="192.5" x2="240.0" y2="192.5" class="ax" marker-end="url(#qak)"/><line x1="30.0" y1="192.5" x2="30.0" y2="14.0" class="ax" marker-end="url(#qak)"/><line x1="72.0" y1="192.5" x2="72.0" y2="196.5" class="ax"/><text x="72.0" y="208.5" class="m">2</text><line x1="114.0" y1="192.5" x2="114.0" y2="196.5" class="ax"/><text x="114.0" y="208.5" class="m">4</text><line x1="156.0" y1="192.5" x2="156.0" y2="196.5" class="ax"/><text x="156.0" y="208.5" class="m">6</text><line x1="198.0" y1="192.5" x2="198.0" y2="196.5" class="ax"/><text x="198.0" y="208.5" class="m">8</text><line x1="26.0" y1="150.5" x2="30.0" y2="150.5" class="ax"/><text x="23.0" y="154.5" class="e">2</text><line x1="26.0" y1="108.5" x2="30.0" y2="108.5" class="ax"/><text x="23.0" y="112.5" class="e">4</text><line x1="26.0" y1="66.5" x2="30.0" y2="66.5" class="ax"/><text x="23.0" y="70.5" class="e">6</text><line x1="26.0" y1="24.5" x2="30.0" y2="24.5" class="ax"/><text x="23.0" y="28.5" class="e">8</text><text x="244.0" y="207.5">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><text x="36.0" y="20.0">x<tspan baseline-shift="sub" font-size="9.5">2</tspan></text><text x="208.5" y="35.0" class="m">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> ≥ 7,</text><text x="208.5" y="50.0" class="m">x<tspan baseline-shift="sub" font-size="9.5">2</tspan> ≥ 6</text><text x="84.6" y="146.3" class="m b">x<tspan baseline-shift="sub" font-size="9.5">1</tspan> + x<tspan baseline-shift="sub" font-size="9.5">2</tspan> ≤ 12</text><circle cx="177.0" cy="87.5" r="4.5" class="cp"/><text x="184.0" y="101.5" class="r">(7, 5)</text><circle cx="170.0" cy="73.5" r="4.5" style="fill:#224b8d"/><text x="162.0" y="64.5" class="e b">(20/3, 17/3)</text></g><text x="477.0" y="234" class="m">(b) Example 7</text></svg></div>
+<p class="cap" id="cap-phase1"><b>Figure 2.</b> (a) Example 6. The origin (hollow dot) is not feasible. Phase I with artificial variables (Section 2) moves through <span class="nw">\((1, 0)\),</span> which is not feasible either, to the corner \((\tfrac{4}{3}, \tfrac{1}{3})\) (solid arrows); Phase I with a single artificial variable (Section 4) moves through \((0, \tfrac{1}{3})\) (dashed arrows). Both happen to end at the optimum. (b) Example 7, which is infeasible. Phase I stops at <span class="nw">\((7, 5)\),</span> which violates \(x_2 \ge 6\) by <span class="nw">\(1\),</span> or at <span class="nw">\((\tfrac{20}{3}, \tfrac{17}{3})\),</span> which violates each constraint by <span class="nw">\(\tfrac{1}{3}\).</span></p>
+<h2 id="phase1">2. Phase I with artificial variables</h2>
+<p>The first method, which the slides call Procedure 1 (Bertsimas and Tsitsiklis, Section 3.5; Bazaraa, Jarvis, and Sherali, Chapter 4), gives every equation its own artificial variable.</p>
+<div class="tmpl algo">
+<p><b>Phase I with artificial variables (Procedure 1)</b></p>
+<ol>
+<li>Write the LP in standard form, and multiply by \(-1\) every equation with <span class="nw">\(b_i &lt; 0\),</span> so that <span class="nw">\(b \ge 0\).</span></li>
+<li>Introduce <b>artificial variables</b> \(z_1, \dots, z_m\) and solve, with the simplex method started at the basis <span class="nw">\(z\),</span> the auxiliary problem \[ \text{maximize } -\textstyle\sum_{i=1}^{m} z_i \quad \text{subject to } Ax + z = b,\ \ x \ge 0,\ \ z \ge 0. \tag{5} \] Once an artificial variable leaves the basis, its column can be deleted.</li>
+<li>If the optimal value of (5) is <span class="nw">\(0\),</span> so that <span class="nw">\(z = 0\),</span> the optimal \(x^*\) is a feasible solution of the original problem, and a basic feasible one once no artificial variable is basic (Section 3).</li>
+<li>Otherwise, the optimal value is negative, and the original problem is <b>infeasible</b>.</li>
+</ol>
+</div>
+<p>The starting basis of (5) is \(B = I\) with <span class="nw">\(c_B = (-1, \dots, -1)\),</span> so the first row 0 is easy to write down. The reduced cost of \(x_j\) is <span class="nw">\(0 - c_B^\mathsf{T} A_j = \sum_{i} a_{ij}\),</span> the sum of column <span class="nw">\(j\);</span> artificial variables have reduced cost <span class="nw">\(0\);</span> and the corner holds <span class="nw">\(-\zeta = \sum_i b_i\).</span> If some equation already has a variable with coefficient \(1\) there and \(0\) in every other equation, such as a slack variable of a \(\le\) constraint with <span class="nw">\(b_i \ge 0\),</span> that variable can serve as the equation&rsquo;s basic variable, and the equation needs no artificial variable. Then the sums run only over the equations that have one.</p>
+<div class="blk prop" id="prop-phase1">
+<p><span class="bl">Proposition 6 (Phase I decides feasibility).</span> Consider problem (5), with <span class="nw">\(b \ge 0\).</span></p>
+<ol type="a">
+<li>Problem (5) has an optimal solution, and its optimal value is at most <span class="nw">\(0\).</span></li>
+<li>The original problem is feasible if and only if the optimal value of (5) is <span class="nw">\(0\).</span></li>
+<li>If the simplex method ends Phase I with an optimal basis that contains no artificial variable, then this basis is a feasible basis of the original problem.</li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) The point \((x, z) = (0, b)\) is feasible for (5), and the objective \(-\sum_i z_i\) is at most \(0\) on the feasible set. A feasible LP whose objective is bounded has an optimal solution (<a href="/teaching/ie521/geometry/index.html#cor-attain">Corollary 3</a> of the geometry topic).</p>
+<p>(b) If \(\hat{x}\) is feasible for the original problem, then \((\hat{x}, 0)\) is feasible for (5) with value <span class="nw">\(0\),</span> so the optimal value is <span class="nw">\(0\).</span> Conversely, if \((x^*, z^*)\) is optimal with value <span class="nw">\(0\),</span> then <span class="nw">\(z^* = 0\),</span> because \(z^* \ge 0\) and <span class="nw">\(\sum_i z_i^* = 0\).</span> Hence \(Ax^* = b\) and <span class="nw">\(x^* \ge 0\).</span></p>
+<p>(c) The basic columns are then columns of <span class="nw">\(A\),</span> linearly independent, and the basic solution is \((x^*, 0)\) with \(Ax^* = b\) and <span class="nw">\(x^* \ge 0\).</span> So \(x^*\) is the basic feasible solution of this basis in the original problem. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Deleting the column of an artificial variable that has left the basis is safe: it fixes that variable at zero. If the original problem is feasible, the point \((\hat{x}, 0)\) of the proof is still available, so the smaller problem still has optimal value <span class="nw">\(0\);</span> if not, its optimal value is negative too.</p>
+<div class="blk ex" id="ex-six-p1">
+<p><span class="bl">Example 6, continued: Phase I with artificial variables.</span> Multiply the first two equations of <a href="#ex-six">Example 6</a> by <span class="nw">\(-1\):</span> \(x_1 - x_2 - x_3 = 1\) and <span class="nw">\(x_1 + 2x_2 - x_4 = 2\).</span> The third equation, <span class="nw">\(x_2 + x_5 = 1\),</span> already has its basic variable <span class="nw">\(x_5\),</span> so only the first two equations get artificial variables, \(z_1\) and <span class="nw">\(z_2\).</span> The auxiliary problem maximizes <span class="nw">\(-z_1 - z_2\).</span> Row 0 starts with the sums of the first two rows, and the method needs two pivots (largest coefficient rule):</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase I, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">2</td><td>1</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>0</td><td>0</td><td class="r">3</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td class="pv">1</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="r">1</td><td class="rt">1</td></tr>
+<tr><td class="b">\(z_2\)</td><td class="ec">1</td><td>2</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td class="r">2</td><td class="rt">2</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="ec">0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">1</td><td class="rt"></td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the first pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">3</td><td>1</td><td>&minus;1</td><td>0</td><td>&minus;2</td><td>0</td><td class="r">1</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">&minus;1</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="r">1</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_2\)</td><td>0</td><td class="pv">3</td><td>1</td><td>&minus;1</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">1</td><td class="rt">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td class="ec">1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">1</td><td class="rt">1</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td>\(\tfrac{2}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">\(\tfrac{4}{3}\)</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">\(\tfrac{2}{3}\)</td></tr>
+</table></div>
+</div>
+<p>Phase I ends with optimal value \(0\) and the basis <span class="nw">\(x_1, x_2, x_5\),</span> which contains no artificial variable: \(x = (\tfrac{4}{3}, \tfrac{1}{3}, 0, 0, \tfrac{2}{3})\) is a basic feasible solution of the original problem. In the \((x_1, x_2)\) plane the method moved from \((0, 0)\) through \((1, 0)\) to \((\tfrac{4}{3}, \tfrac{1}{3})\) (Figure 2a); the first two points violate the original constraints and are feasible only for (5).</p>
+<p>For Phase II, delete the artificial columns and replace row 0 by <span class="nw">\(c^\mathsf{T} \mid 0 = (-2, -1, 0, 0, 0 \mid 0)\).</span> This row is not yet in the right form, since the basic variables \(x_1\) and \(x_2\) have nonzero entries; subtracting \(c_{B(i)}\) times row \(i\) for each basic variable (equivalently, pivoting on each basic column) gives the reduced costs:</p><div class="sbs">
+<div class="sbi"><table class="tab sm"><caption>Phase II, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td class="r">3</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{4}{3}\)</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td>1</td><td class="r">\(\tfrac{2}{3}\)</td></tr>
+</table></div>
+</div>
+<p>No reduced cost is positive, so Phase II stops at once: \((\tfrac{4}{3}, \tfrac{1}{3})\) is optimal, with <span class="nw">\(\zeta = -3\).</span> In general Phase II needs some pivots, as in Exercise 1.</p>
+</div>
+<div class="blk ex" id="ex-seven">
+<p><span class="bl">Example 7 (An infeasible problem).</span> Maximize \(x_1 + x_2\) subject to <span class="nw">\(x_1 \ge 7\),</span> <span class="nw">\(x_2 \ge 6\),</span> <span class="nw">\(x_1 + x_2 \le 12\),</span> and <span class="nw">\(x_1, x_2 \ge 0\).</span> The problem is clearly infeasible, since the first two constraints force <span class="nw">\(x_1 + x_2 \ge 13\);</span> the point is to see how Phase I discovers it. In standard form, <span class="nw">\(x_1 - x_3 = 7\),</span> <span class="nw">\(x_2 - x_4 = 6\),</span> and <span class="nw">\(x_1 + x_2 + x_5 = 12\),</span> with surplus variables \(x_3, x_4\) and slack <span class="nw">\(x_5\).</span> The first two equations get artificial variables:</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase I, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>1</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>0</td><td>0</td><td class="r">13</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td class="pv">1</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="r">7</td><td class="rt">7</td></tr>
+<tr><td class="b">\(z_2\)</td><td class="ec">0</td><td>1</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_5\)</td><td class="ec">1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">12</td><td class="rt">12</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the first pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">1</td><td>0</td><td>&minus;1</td><td>0</td><td>&minus;1</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="r">7</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_2\)</td><td>0</td><td class="ec">1</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td class="r">6</td><td class="rt">6</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td class="pv">1</td><td>1</td><td>0</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">5</td><td class="rt">5</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>0</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="r">7</td></tr>
+<tr><td class="b">\(z_2\)</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>&minus;1</td><td>1</td><td>1</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">5</td></tr>
+</table></div>
+</div>
+<p>Phase I ends with <span class="nw">\(\bar{c} \le 0\),</span> so the basis is optimal for (5), but the optimal value is <span class="nw">\(-1 &lt; 0\):</span> the problem is infeasible. The final basic solution is \(x = (7, 5)\) with <span class="nw">\(z_2 = 1\),</span> the shortfall in the constraint \(x_2 \ge 6\) (Figure 2b).</p>
+</div>
+<h2 id="artificial">3. Artificial variables left in the basis</h2>
+<p>Phase I can end with optimal value \(0\) while an artificial variable is still basic. Its value is then <span class="nw">\(0\),</span> so the basic feasible solution is degenerate, and \(x^*\) is feasible, but the basis contains a column that is not a column of <span class="nw">\(A\).</span> Phase II needs a basis made of columns of <span class="nw">\(A\).</span> There are two cases.</p>
+<div class="blk prop" id="prop-driveout">
+<p><span class="bl">Proposition 7 (Driving artificial variables out of the basis).</span> Suppose Phase I ends with optimal value \(0\) and an artificial variable is basic in row \(\ell\) of the final tableau.</p>
+<ol type="a">
+<li>If row \(\ell\) has a nonzero entry, of either sign, in the column of some original variable <span class="nw">\(x_j\),</span> then a pivot on that entry replaces the artificial variable by \(x_j\) in the basis and leaves every basic variable&rsquo;s value unchanged.</li>
+<li>If row \(\ell\) is zero in every column of the original variables, then the equations \(Ax = b\) are linearly dependent, and deleting row \(\ell\) (and the artificial variable) leaves a tableau of an equivalent system with one equation fewer.</li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) The right-hand side of row \(\ell\) is the value of the artificial variable, <span class="nw">\(0\).</span> The pivot divides row \(\ell\) by the pivot element and subtracts multiples of it from the other rows, so the right-hand side column does not change, whatever the sign of the pivot element: the basic solution stays the same, and it stays feasible. The new basic columns are linearly independent by the argument of <a href="/teaching/ie521/simplex-1/index.html#thm-newbfs">Theorem 2</a>(a), which only used that the pivot element is nonzero. The entry \(x_j\) is necessarily nonbasic, since basic columns are unit vectors with a zero in row <span class="nw">\(\ell\).</span></p>
+<p>(b) Let \(B\) be the final basis matrix of (5), and let \(g^\mathsf{T}\) be row \(\ell\) of <span class="nw">\(B^{-1}\).</span> The entries of row \(\ell\) in the columns of the original variables form <span class="nw">\(g^\mathsf{T} A\),</span> which is zero by assumption, and \(g \ne 0\) because \(B^{-1}\) is invertible. So the rows of \(A\) are linearly dependent. The original variables satisfy \(Ax = b\) exactly when they satisfy <span class="nw">\(B^{-1} A x = B^{-1} b\),</span> the equations of the tableau with the artificial variables at zero; and equation \(\ell\) of this system reads <span class="nw">\(0 = 0\),</span> so it can be deleted. The other basic columns are still unit vectors in the remaining rows. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>Part (b) also tells which original equations are redundant: since \(g^\mathsf{T} A = 0\) and <span class="nw">\(g^\mathsf{T} b = 0\),</span> every equation \(i\) with \(g_i \ne 0\) is a linear combination of the others. The vector \(g\) can be read off the final tableau, in the columns of the artificial variables, which start as the identity.</p>
+<div class="blk ex" id="ex-driveout">
+<p><span class="bl">Example 8 (An artificial variable left in the basis).</span> Find a basic feasible solution of <span class="nw">\(2x_1 + 3x_2 - 2x_3 = 4\),</span> <span class="nw">\(x_1 - x_2 - x_3 = 2\),</span> <span class="nw">\(x \ge 0\).</span> Phase I starts with \(z_1, z_2\) basic. With the largest coefficient rule, \(x_1\) enters; the ratios \(4/2\) and \(2/1\) tie, and \(z_1\) leaves (smallest subscript):</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase I, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">3</td><td>2</td><td>&minus;3</td><td>0</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td class="pv">2</td><td>3</td><td>&minus;2</td><td>1</td><td>0</td><td class="r">4</td><td class="rt">2</td></tr>
+<tr><td class="b">\(z_2\)</td><td class="ec">1</td><td>&minus;1</td><td>&minus;1</td><td>0</td><td>1</td><td class="r">2</td><td class="rt">2</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">\(-\tfrac{5}{2}\)</td><td>0</td><td>\(-\tfrac{3}{2}\)</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">\(\tfrac{3}{2}\)</td><td>&minus;1</td><td>\(\tfrac{1}{2}\)</td><td>0</td><td class="r">2</td></tr>
+<tr><td class="b">\(z_2\)</td><td>0</td><td class="pv">\(-\tfrac{5}{2}\)</td><td>0</td><td>\(-\tfrac{1}{2}\)</td><td>1</td><td class="r">0</td></tr>
+</table></div>
+</div>
+<p>No reduced cost is positive, and the optimal value is <span class="nw">\(0\),</span> but \(z_2\) is still basic, at value <span class="nw">\(0\).</span> Its row has the entry \(-\tfrac{5}{2}\) in the column of <span class="nw">\(x_2\).</span> Pivoting on this negative entry is allowed here, because the right-hand side of the row is zero:</p><div class="sbs">
+<div class="sbi"><table class="tab sm"><caption>After driving \(z_2\) out</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>&minus;1</td><td>\(\tfrac{1}{5}\)</td><td>\(\tfrac{3}{5}\)</td><td class="r">2</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{5}\)</td><td>\(-\tfrac{2}{5}\)</td><td class="r">0</td></tr>
+</table></div>
+</div>
+<p>The basis \(x_1, x_2\) contains no artificial variable, and \(x = (2, 0, 0)\) is a basic feasible solution, a degenerate one.</p>
+</div>
+<div class="blk ex" id="ex-redundant">
+<p><span class="bl">Example 9 (A redundant equation).</span> Find a basic feasible solution of</p>
+\[ x_1 + x_2 = 2, \qquad x_2 - x_3 = 1, \qquad x_1 + 2x_2 - x_3 = 3, \qquad x \ge 0. \]
+<p>Phase I, with an artificial variable in each equation:</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase I, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th>\(z_3\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>2</td><td class="ec">4</td><td>&minus;2</td><td>0</td><td>0</td><td>0</td><td class="r">6</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td>1</td><td class="ec">1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">2</td><td class="rt">2</td></tr>
+<tr><td class="b">\(z_2\)</td><td>0</td><td class="pv">1</td><td>&minus;1</td><td>0</td><td>1</td><td>0</td><td class="r">1</td><td class="rt">1</td></tr>
+<tr><td class="b">\(z_3\)</td><td>1</td><td class="ec">2</td><td>&minus;1</td><td>0</td><td>0</td><td>1</td><td class="r">3</td><td class="rt">\(\tfrac{3}{2}\)</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the first pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th>\(z_3\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">2</td><td>0</td><td>2</td><td>0</td><td>&minus;4</td><td>0</td><td class="r">2</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td class="pv">1</td><td>0</td><td>1</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">1</td><td class="rt">1</td></tr>
+<tr><td class="b">\(x_2\)</td><td class="ec">0</td><td>1</td><td>&minus;1</td><td>0</td><td>1</td><td>0</td><td class="r">1</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_3\)</td><td class="ec">1</td><td>0</td><td>1</td><td>0</td><td>&minus;2</td><td>1</td><td class="r">1</td><td class="rt">1</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th>\(z_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>&minus;2</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>1</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>&minus;1</td><td>0</td><td>1</td><td>0</td><td class="r">1</td></tr>
+<tr><td class="b">\(z_3\)</td><td>0</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>1</td><td class="r">0</td></tr>
+</table></div>
+</div>
+<p>The optimal value is <span class="nw">\(0\),</span> and \(z_3\) is basic in the last row, which is zero in the columns of <span class="nw">\(x_1, x_2, x_3\).</span> By <a href="#prop-driveout">Proposition 7</a>(b), that row can be deleted. Its entries in the artificial columns give <span class="nw">\(g = (-1, -1, 1)\):</span> minus the first equation, minus the second, plus the third is <span class="nw">\(0 = 0\),</span> so the third equation is the sum of the first two. Deleting the row leaves the basis \(x_1, x_2\) with the basic feasible solution <span class="nw">\((1, 1, 0)\).</span></p>
+</div>
+<h2 id="one">4. Phase I with a single artificial variable</h2>
+<p>The second method, Procedure 2 on the slides (Vanderbei, Section 2.3), works with the canonical form, maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax \le b\),</span> <span class="nw">\(x \ge 0\),</span> and needs only one artificial variable, whatever the number of constraints.</p>
+<div class="tmpl algo">
+<p><b>Phase I with a single artificial variable (Procedure 2)</b></p>
+<ol>
+<li>Write the LP in canonical form. If <span class="nw">\(b \ge 0\),</span> the slack basis is feasible, and Phase I is not needed.</li>
+<li>Otherwise, let \(\mathbf{1} \in \mathbb{R}^m\) be the vector of ones, and consider the auxiliary problem \[ \text{maximize } -x_0 \quad \text{subject to } Ax - x_0 \mathbf{1} \le b,\ \ x \ge 0,\ \ x_0 \ge 0. \tag{8} \] Add slack variables <span class="nw">\(w\).</span> Starting from the slack basis, which is infeasible, pivot \(x_0\) into the basis in the row \(r\) with the most negative <span class="nw">\(b_r\).</span> The result is a feasible basis; solve (8) from it with the simplex method.</li>
+<li>If the optimal value of (8) is \(0\) (\(x_0 = 0\)), the optimal <span class="nw">\(x^*\),</span> with its slacks, is a basic feasible solution of the original problem once \(x_0\) is nonbasic.</li>
+<li>Otherwise (\(x_0 &gt; 0\) at the optimum), the original problem is <b>infeasible</b>.</li>
+</ol>
+</div>
+<div class="blk prop" id="prop-one">
+<p><span class="bl">Proposition 8 (The single artificial variable).</span> Assume <span class="nw">\(b_r = \min_i b_i &lt; 0\).</span></p>
+<ol type="a">
+<li>After the pivot on the entry of \(x_0\) in row <span class="nw">\(r\),</span> every right-hand side is nonnegative, so the basis is feasible for (8).</li>
+<li>Problem (8) has an optimal solution, and the original problem is feasible if and only if its optimal value is <span class="nw">\(0\).</span></li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) Before the pivot, row \(i\) reads <span class="nw">\(a_i^\mathsf{T} x - x_0 + w_i = b_i\),</span> and the column of \(x_0\) has \(-1\) in every row. The pivot divides row \(r\) by <span class="nw">\(-1\),</span> so its new right-hand side is <span class="nw">\(-b_r &gt; 0\);</span> then it adds the new row \(r\) to every other row \(i\) (to make the entry \(-1\) zero), so the right-hand side of row \(i\) becomes <span class="nw">\(b_i - b_r \ge 0\),</span> because \(b_r\) is the smallest.</p>
+<p>(b) Problem (8) is feasible by (a), and its objective \(-x_0\) is at most <span class="nw">\(0\),</span> so it has an optimal solution (<a href="/teaching/ie521/geometry/index.html#cor-attain">Corollary 3</a> of the geometry topic). If \(\hat{x}\) is feasible for the original problem, then \((\hat{x}, 0)\) is feasible for (8) with value <span class="nw">\(0\).</span> Conversely, a solution of (8) with \(x_0 = 0\) satisfies \(Ax \le b\) and <span class="nw">\(x \ge 0\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>The variable \(x_0\) relaxes every constraint by the same amount, and Phase I looks for the smallest relaxation that makes the constraints consistent. When \(x_0\) reaches zero it may tie with other variables in the ratio test; choosing \(x_0\) to leave in such ties ensures that Phase I ends with \(x_0\) nonbasic, ready for Phase II. If \(x_0\) is nevertheless basic at value \(0\) at the end, it can be driven out as in <a href="#prop-driveout">Proposition 7</a>(a).</p>
+<div class="blk ex" id="ex-six-p2">
+<p><span class="bl">Example 6, continued: a single artificial variable.</span> For <a href="#ex-six">Example 6</a>, <span class="nw">\(b = (-1, -2, 1)\),</span> so \(x_0\) enters in the second row, where \(b_2 = -2\) is the most negative. Then the simplex method takes over (largest coefficient rule):</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Slack basis (infeasible)</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th>\(w_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">&minus;1</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(w_1\)</td><td>&minus;1</td><td>1</td><td class="ec">&minus;1</td><td>1</td><td>0</td><td>0</td><td class="r">&minus;1</td></tr>
+<tr><td class="b">\(w_2\)</td><td>&minus;1</td><td>&minus;2</td><td class="pv">&minus;1</td><td>0</td><td>1</td><td>0</td><td class="r">&minus;2</td></tr>
+<tr><td class="b">\(w_3\)</td><td>0</td><td>1</td><td class="ec">&minus;1</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After pivoting \(x_0\) in</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th>\(w_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>1</td><td class="ec">2</td><td>0</td><td>0</td><td>&minus;1</td><td>0</td><td class="r">2</td></tr>
+<tr><td class="b">\(w_1\)</td><td>0</td><td class="pv">3</td><td>0</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_0\)</td><td>1</td><td class="ec">2</td><td>1</td><td>0</td><td>&minus;1</td><td>0</td><td class="r">2</td></tr>
+<tr><td class="b">\(w_3\)</td><td>1</td><td class="ec">3</td><td>0</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">3</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the second pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th>\(w_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>0</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{4}{3}\)</td></tr>
+<tr><td class="b">\(x_2\)</td><td class="ec">0</td><td>1</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_0\)</td><td class="pv">1</td><td>0</td><td>1</td><td>\(-\tfrac{2}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{4}{3}\)</td></tr>
+<tr><td class="b">\(w_3\)</td><td class="ec">1</td><td>0</td><td>0</td><td>&minus;1</td><td>0</td><td>1</td><td class="r">2</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th>\(w_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>1</td><td>\(-\tfrac{2}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td class="r">\(\tfrac{4}{3}\)</td></tr>
+<tr><td class="b">\(w_3\)</td><td>0</td><td>0</td><td>&minus;1</td><td>\(-\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td>1</td><td class="r">\(\tfrac{2}{3}\)</td></tr>
+</table></div>
+</div>
+<p>After \(x_0\) enters, the right-hand sides are <span class="nw">\(1, 2, 3 \ge 0\),</span> as <a href="#prop-one">Proposition 8</a> promises. Then \(x_2\) enters (ratios <span class="nw">\(\tfrac{1}{3}\),</span> <span class="nw">\(1\),</span> <span class="nw">\(1\);</span> \(w_1\) leaves), and \(x_1\) enters (ratios \(\tfrac{4}{3}\) and <span class="nw">\(2\);</span> \(x_0\) leaves). Phase I ends with \(x_0 = 0\) nonbasic, at the same corner \((\tfrac{4}{3}, \tfrac{1}{3})\) as before but along a different path, through \((0, \tfrac{1}{3})\) (Figure 2a). With the original objective in row 0, Phase II again stops at once.</p>
+</div>
+<p>For <a href="#ex-seven">Example 7</a> (\(b = (-7, -6, 12)\) in canonical form), the same procedure ends with the final tableau below: the optimal value is <span class="nw">\(-\tfrac{1}{3}\),</span> so the problem is infeasible. The final point \(x = (\tfrac{20}{3}, \tfrac{17}{3})\) with \(x_0 = \tfrac{1}{3}\) violates each of the three constraints by exactly \(\tfrac{1}{3}\) (Figure 2b): <span class="nw">\(\tfrac{20}{3} = 7 - \tfrac{1}{3}\),</span> <span class="nw">\(\tfrac{17}{3} = 6 - \tfrac{1}{3}\),</span> and <span class="nw">\(\tfrac{37}{3} = 12 + \tfrac{1}{3}\).</span> No smaller uniform relaxation makes the constraints consistent. Procedure 1 measures infeasibility differently, by the sum of the violations, which is \(1\) at <span class="nw">\((7, 5)\).</span></p><div class="sbs">
+<div class="sbi"><table class="tab sm"><caption>End of Phase I for Example 7</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th>\(w_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>\(-\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_0\)</td><td>0</td><td>0</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td>\(-\tfrac{1}{3}\)</td><td class="r">\(\tfrac{1}{3}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">\(\tfrac{20}{3}\)</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td>\(-\tfrac{2}{3}\)</td><td>\(\tfrac{1}{3}\)</td><td class="r">\(\tfrac{17}{3}\)</td></tr>
+</table></div>
+</div>
+<div class="tw"><table class="cp">
+<caption><b>Table 3.</b> The two Phase I methods.</caption>
+<tr><th></th><th>Artificial variables (Procedure 1)</th><th>Single artificial variable (Procedure 2)</th></tr>
+<tr><td>Starting form</td><td>standard form, with \(b \ge 0\)</td><td>canonical form, any \(b\)</td></tr>
+<tr><td>Artificial variables</td><td>one per equation without a basic variable</td><td>one, \(x_0\)</td></tr>
+<tr><td>First feasible basis</td><td>the artificial variables</td><td>one pivot of \(x_0\) into the row of the most negative \(b_r\)</td></tr>
+<tr><td>Measures infeasibility by</td><td>the sum of the violations</td><td>the largest violation</td></tr>
+<tr><td>Sources</td><td>Bertsimas and Tsitsiklis; Bazaraa, Jarvis, and Sherali</td><td>Vanderbei</td></tr>
+</table></div>
+<h2 id="twophase">5. The two-phase simplex method</h2>
+<p>Putting the pieces together gives the method summarized on the slides.</p>
+<div class="tmpl algo">
+<p><b>The two-phase simplex method</b></p>
+<ol>
+<li><i>Phase I.</i> Write the problem in canonical form. If <span class="nw">\(b \ge 0\),</span> take the slack basis and go to Phase II. Otherwise, solve the auxiliary problem (8), starting with the pivot of \(x_0\) into the row of the most negative <span class="nw">\(b_r\).</span> If its optimal value is negative (\(x_0 &gt; 0\)), stop: the problem is infeasible. (Problem (8) cannot be unbounded, since <span class="nw">\(-x_0 \le 0\).</span>) Otherwise, take the final basis, with \(x_0\) nonbasic, to Phase II.</li>
+<li><i>Phase II.</i> Delete the column of <span class="nw">\(x_0\),</span> and compute the reduced costs \(\bar{c}^\mathsf{T} = c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A\) of the current basis.</li>
+<li>If <span class="nw">\(\bar{c} \le 0\),</span> stop: the current basis is optimal.</li>
+<li>Otherwise, let the smallest \(j\) with \(\bar{c}_j &gt; 0\) enter. If <span class="nw">\(\Delta x_B = B^{-1} A_j \le 0\),</span> stop: the problem is unbounded.</li>
+<li>Otherwise, the basic variable \(x_k\) whose ratio \(x_k / \Delta x_k\) is the smallest among those with \(\Delta x_i &gt; 0\) leaves, with ties broken by the smallest <span class="nw">\(k\).</span> Update the basis and return to step 2.</li>
+</ol>
+</div>
+<p>Steps 4 and 5 use Bland&rsquo;s rule (Section 7), which guarantees that Phase II terminates; the same rule can be used in Phase I. With <a href="#thm-bland">Theorem 4</a>, the two phases prove the <b>fundamental theorem</b> of linear programming in standard form: every LP is infeasible, unbounded, or has an optimal basic feasible solution, and the simplex method finds out which.</p>
+<p>IE 425 used the <a href="/teaching/ie425/simplex/index.html">Big M method</a> instead, which merges the two phases: the artificial variables stay in a single problem with a huge penalty \(-M\) in the objective. The slides mention it but do not cover it. The two-phase method avoids choosing <span class="nw">\(M\),</span> and the round-off errors that a very large \(M\) causes in floating-point arithmetic.</p>
+<h2 id="degeneracy">6. Degeneracy and cycling</h2>
+<p>Recall from the geometry topic that a basic solution is <b>degenerate</b> if more than \(n\) constraints are active at it or, in standard form, if more than \(n - m\) of its components are zero (<a href="/teaching/ie521/geometry/index.html#def-degen-std">Definition 14</a> there): some basic variable is zero. Degeneracy matters in the ratio test. If a basic variable \(x_i = 0\) has <span class="nw">\(\Delta x_i &gt; 0\),</span> the step is <span class="nw">\(t^* = 0\):</span> the pivot changes the basis but not the point, and \(\zeta\) does not increase. This is a <b>degenerate pivot</b>. Simplex I&rsquo;s proof of termination (<a href="/teaching/ie521/simplex-1/index.html#thm-term">Theorem 3</a>) relied on \(\zeta\) increasing at every pivot, and degenerate pivots break it. Two things can happen:</p>
+<ul>
+<li><b>Stalling:</b> a long run of degenerate pivots at one corner before the method moves again. This is common in practice, especially for problems with a combinatorial structure.</li>
+<li><b>Cycling:</b> a run of degenerate pivots returns to a basis that was already visited. With a deterministic rule, the method then repeats the same pivots forever.</li>
+</ul>
+<div class="blk ex" id="ex-cycle">
+<p><span class="bl">Example 10 (Cycling).</span> The tableau below is the example of the slides (from Vanderbei, Section 3.2, written there as a dictionary). The basic variables are <span class="nw">\(x_5, x_6, x_7\),</span> and the basic feasible solution is <span class="nw">\(x = (0, 0, 0, 0, 0, 0, 1)\),</span> with <span class="nw">\(\zeta = 0\);</span> it is degenerate, since <span class="nw">\(x_5 = x_6 = 0\).</span> Use the largest coefficient rule to choose the entering variable, and break ties in the ratio test by the smallest subscript. Then every ratio test finds a basic variable that is zero, so every pivot is degenerate, and after six pivots the method is back at the starting basis <span class="nw">\(\{x_5, x_6, x_7\}\),</span> with \(\zeta = 0\) throughout. Step through it below, with the first button selected.</p>
+</div>
+<style>
+.cyw { margin: 0.9em 0 0.4em 0; }
+.cyw-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.6em 0; }
+.cyw button.b, .cyw button.vb { font: inherit; font-size: 88%; padding: 3px 10px; border: 1px solid #9fb3d6; border-radius: 4px; background: #fff; color: #224b8d; cursor: pointer; }
+.cyw button.b:hover, .cyw button.vb:hover { background: #f0f4fa; }
+.cyw button.b:disabled { opacity: 0.45; cursor: default; background: #fff; }
+.cyw button.go { background: #224b8d; border-color: #224b8d; color: #fff; min-width: 9.5em; }
+.cyw button.go:hover { background: #1b3d73; }
+.cyw button.vb[aria-pressed="true"] { background: #224b8d; border-color: #224b8d; color: #fff; }
+.cyw-st { display: grid; }
+.cyw-s { grid-area: 1 / 1; visibility: hidden; min-width: 0; }
+.cyw-s.on { visibility: visible; }
+.cyw.ready .cyw-s:not(.on) { display: none; }
+.cyw-s .tw { display: flex; justify-content: center; }
+.cyw-s table.tab { margin: 0.2em 0 0.3em 0; }
+p.cyw-i { max-width: 40em; margin: 0.2em auto 0.5em auto; min-height: 2.9em; text-align: center; }
+.cyw-h { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 4px; margin: 0.5em 0 0 0; font-size: 90%; }
+.cyw-h span { padding: 1px 6px; border: 1px solid #d5deec; border-radius: 3px; background: #f7f9fc; color: #444; }
+.cyw-h span.cur { background: #fff3cd; border-color: #e6cf8a; }
+.cyw-h span.rep { background: #f6d9cc; border-color: #d9a48c; color: #7a2e12; font-weight: bold; }
+.cyw-h span.opt { background: #d9eed9; border-color: #9cc79c; color: #1d5e1d; font-weight: bold; }
+.cyw-h .ar { border: none; background: none; padding: 1px 0; color: #999; }
+</style>
+<div class="cyw" id="cyw">
+<div class="cyw-bar" role="group" aria-label="Pivoting rule"><button type="button" class="vb" data-r="dz" aria-pressed="true">Largest coefficient</button><button type="button" class="vb" data-r="bl" aria-pressed="false">Bland</button><button type="button" class="vb" data-r="lx" aria-pressed="false">Lexicographic</button></div>
+<div class="cyw-bar"><button type="button" class="b" id="cyw-back">&#9664; Back</button><button type="button" class="b go" id="cyw-next">Next pivot &#9654;</button><button type="button" class="b" id="cyw-run">Run</button><button type="button" class="b" id="cyw-reset">Reset</button></div>
+<div class="cyw-st" aria-live="polite">
+<div class="cyw-s" data-r="dz" data-k="0"><p class="cyw-i">Tableau 0, basis {5, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{1}\) enters, \(x_{5}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="pv">0.5</td><td>&minus;3.5</td><td>&minus;2</td><td>4</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td class="ec">0.5</td><td>&minus;1</td><td>&minus;0.5</td><td>0.5</td><td>0</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td class="ec">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="1"><p class="cyw-i">Tableau 1, basis {1, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{2}\) enters, \(x_{6}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">5</td><td>4</td><td>&minus;10</td><td>&minus;2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">&minus;7</td><td>&minus;4</td><td>8</td><td>2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td>0</td><td class="pv">2.5</td><td>1.5</td><td>&minus;3.5</td><td>&minus;1</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td class="ec">7</td><td>4</td><td>&minus;8</td><td>&minus;2</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="2"><p class="cyw-i">Tableau 2, basis {1, 2, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{3}\) enters, \(x_{1}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;3</td><td>0</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td class="pv">0.2</td><td>&minus;1.8</td><td>&minus;0.8</td><td>2.8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td class="ec">0.6</td><td>&minus;1.4</td><td>&minus;0.4</td><td>0.4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td>0</td><td class="ec">&minus;0.2</td><td>1.8</td><td>0.8</td><td>&minus;2.8</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="3"><p class="cyw-i">Tableau 3, basis {2, 3, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{4}\) enters, \(x_{2}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;5</td><td>0</td><td>0</td><td class="ec">6</td><td>4</td><td>&minus;16</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>5</td><td>0</td><td>1</td><td class="ec">&minus;9</td><td>&minus;4</td><td>14</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>&minus;3</td><td>1</td><td>0</td><td class="pv">4</td><td>2</td><td>&minus;8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td class="ec">0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="4"><p class="cyw-i">Tableau 4, basis {3, 4, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{5}\) enters, \(x_{3}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;0.5</td><td>&minus;1.5</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>&minus;1.75</td><td>2.25</td><td>1</td><td>0</td><td class="pv">0.5</td><td>&minus;4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_4\)</td><td>&minus;0.75</td><td>0.25</td><td>0</td><td>1</td><td class="ec">0.5</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="ec">0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="5"><p class="cyw-i">Tableau 5, basis {4, 5, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{6}\) enters, \(x_{4}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>3</td><td>&minus;6</td><td>&minus;2</td><td>0</td><td>0</td><td class="ec">4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td>&minus;3.5</td><td>4.5</td><td>2</td><td>0</td><td>1</td><td class="ec">&minus;8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_4\)</td><td>1</td><td>&minus;2</td><td>&minus;1</td><td>1</td><td>0</td><td class="pv">2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="ec">0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="dz" data-k="6"><p class="cyw-i">Tableau 6, basis {5, 6, 7}: the starting basis again, after six degenerate pivots. With this rule the method repeats the same six pivots forever, and \(\zeta = 0\) throughout.</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>1</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0.5</td><td>&minus;3.5</td><td>&minus;2</td><td>4</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td>0.5</td><td>&minus;1</td><td>&minus;0.5</td><td>0.5</td><td>0</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="0"><p class="cyw-i">Tableau 0, basis {5, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{1}\) enters, \(x_{5}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="pv">0.5</td><td>&minus;3.5</td><td>&minus;2</td><td>4</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td class="ec">0.5</td><td>&minus;1</td><td>&minus;0.5</td><td>0.5</td><td>0</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td class="ec">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="1"><p class="cyw-i">Tableau 1, basis {1, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{2}\) enters, \(x_{6}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">5</td><td>4</td><td>&minus;10</td><td>&minus;2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">&minus;7</td><td>&minus;4</td><td>8</td><td>2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td>0</td><td class="pv">2.5</td><td>1.5</td><td>&minus;3.5</td><td>&minus;1</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td class="ec">7</td><td>4</td><td>&minus;8</td><td>&minus;2</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="2"><p class="cyw-i">Tableau 2, basis {1, 2, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{3}\) enters, \(x_{1}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;3</td><td>0</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td class="pv">0.2</td><td>&minus;1.8</td><td>&minus;0.8</td><td>2.8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td class="ec">0.6</td><td>&minus;1.4</td><td>&minus;0.4</td><td>0.4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td>0</td><td class="ec">&minus;0.2</td><td>1.8</td><td>0.8</td><td>&minus;2.8</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="3"><p class="cyw-i">Tableau 3, basis {2, 3, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{4}\) enters, \(x_{2}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;5</td><td>0</td><td>0</td><td class="ec">6</td><td>4</td><td>&minus;16</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>5</td><td>0</td><td>1</td><td class="ec">&minus;9</td><td>&minus;4</td><td>14</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>&minus;3</td><td>1</td><td>0</td><td class="pv">4</td><td>2</td><td>&minus;8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td class="ec">0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="4"><p class="cyw-i">Tableau 4, basis {3, 4, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{5}\) enters, \(x_{3}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;0.5</td><td>&minus;1.5</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>&minus;1.75</td><td>2.25</td><td>1</td><td>0</td><td class="pv">0.5</td><td>&minus;4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_4\)</td><td>&minus;0.75</td><td>0.25</td><td>0</td><td>1</td><td class="ec">0.5</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="ec">0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="5"><p class="cyw-i">Tableau 5, basis {4, 5, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{1}\) enters, \(x_{4}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">3</td><td>&minus;6</td><td>&minus;2</td><td>0</td><td>0</td><td>4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="ec">&minus;3.5</td><td>4.5</td><td>2</td><td>0</td><td>1</td><td>&minus;8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_4\)</td><td class="pv">1</td><td>&minus;2</td><td>&minus;1</td><td>1</td><td>0</td><td>2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td class="ec">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="6"><p class="cyw-i">Tableau 6, basis {1, 5, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{3}\) enters, \(x_{7}\) leaves, \(t^* = 1\) (the point moves).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;3</td><td>0</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>&minus;2.5</td><td class="ec">&minus;1.5</td><td>3.5</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>&minus;2</td><td class="ec">&minus;1</td><td>1</td><td>0</td><td>2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td>2</td><td class="pv">1</td><td>&minus;1</td><td>0</td><td>&minus;2</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="bl" data-k="7"><p class="cyw-i">Tableau 7, basis {1, 3, 5}: no reduced cost is positive, so this basis is optimal, with \(x = (1, 0, 1, 0, \tfrac{3}{2}, 0, 0)\) and <span class="nw">\(\zeta = 1\).</span></p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>&minus;1</td><td class="r">&minus;1</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>0.5</td><td>0</td><td>2</td><td>1</td><td>&minus;4</td><td>1.5</td><td class="r">1.5</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td>2</td><td>1</td><td>&minus;1</td><td>0</td><td>&minus;2</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="lx" data-k="0"><p class="cyw-i">Tableau 0, basis {5, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{1}\) enters, \(x_{5}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_5\)</td><td class="pv">0.5</td><td>&minus;3.5</td><td>&minus;2</td><td>4</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td class="ec">0.5</td><td>&minus;1</td><td>&minus;0.5</td><td>0.5</td><td>0</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td class="ec">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="lx" data-k="1"><p class="cyw-i">Tableau 1, basis {1, 6, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{2}\) enters, \(x_{6}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">5</td><td>4</td><td>&minus;10</td><td>&minus;2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">&minus;7</td><td>&minus;4</td><td>8</td><td>2</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_6\)</td><td>0</td><td class="pv">2.5</td><td>1.5</td><td>&minus;3.5</td><td>&minus;1</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td class="ec">7</td><td>4</td><td>&minus;8</td><td>&minus;2</td><td>0</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="lx" data-k="2"><p class="cyw-i">Tableau 2, basis {1, 2, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{3}\) enters, \(x_{2}\) leaves, \(t^* = 0\) (a degenerate pivot).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">1</td><td>&minus;3</td><td>0</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td class="ec">0.2</td><td>&minus;1.8</td><td>&minus;0.8</td><td>2.8</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td class="pv">0.6</td><td>&minus;1.4</td><td>&minus;0.4</td><td>0.4</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td>0</td><td class="ec">&minus;0.2</td><td>1.8</td><td>0.8</td><td>&minus;2.8</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="lx" data-k="3"><p class="cyw-i">Tableau 3, basis {1, 3, 7}, <span class="nw">\(\zeta = 0\).</span> Next pivot: \(x_{5}\) enters, \(x_{7}\) leaves, \(t^* = 1.5\) (the point moves).</p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>\(-\tfrac{5}{3}\)</td><td>0</td><td>\(-\tfrac{2}{3}\)</td><td class="ec">\(\tfrac{2}{3}\)</td><td>\(-\tfrac{8}{3}\)</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td>0</td><td>\(-\tfrac{4}{3}\)</td><td class="ec">\(-\tfrac{2}{3}\)</td><td>\(\tfrac{8}{3}\)</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td>\(\tfrac{5}{3}\)</td><td>1</td><td>\(-\tfrac{7}{3}\)</td><td class="ec">\(-\tfrac{2}{3}\)</td><td>\(\tfrac{2}{3}\)</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_7\)</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td>0</td><td>\(\tfrac{4}{3}\)</td><td class="pv">\(\tfrac{2}{3}\)</td><td>\(-\tfrac{8}{3}\)</td><td>1</td><td class="r">1</td></tr></table></div></div>
+<div class="cyw-s" data-r="lx" data-k="4"><p class="cyw-i">Tableau 4, basis {1, 3, 5}: no reduced cost is positive, so this basis is optimal, with \(x = (1, 0, 1, 0, \tfrac{3}{2}, 0, 0)\) and <span class="nw">\(\zeta = 1\).</span></p><div class="tw"><table class="tab sm"><tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th>\(x_6\)</th><th>\(x_7\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>&minus;2</td><td>0</td><td>&minus;2</td><td>0</td><td>0</td><td>&minus;1</td><td class="r">&minus;1</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_3\)</td><td>0</td><td>2</td><td>1</td><td>&minus;1</td><td>0</td><td>&minus;2</td><td>1</td><td class="r">1</td></tr>
+<tr><td class="b">\(x_5\)</td><td>0</td><td>0.5</td><td>0</td><td>2</td><td>1</td><td>&minus;4</td><td>1.5</td><td class="r">1.5</td></tr></table></div></div>
+</div>
+<div class="cyw-h" id="cyw-h" aria-label="Bases visited"></div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("cyw"); if (!root) return;
+  var D = {"dz": {"n": 7, "bases": ["{5, 6, 7}", "{1, 6, 7}", "{1, 2, 7}", "{2, 3, 7}", "{3, 4, 7}", "{4, 5, 7}", "{5, 6, 7}"], "end": "cycle"}, "bl": {"n": 8, "bases": ["{5, 6, 7}", "{1, 6, 7}", "{1, 2, 7}", "{2, 3, 7}", "{3, 4, 7}", "{4, 5, 7}", "{1, 5, 7}", "{1, 3, 5}"], "end": "opt"}, "lx": {"n": 5, "bases": ["{5, 6, 7}", "{1, 6, 7}", "{1, 2, 7}", "{1, 3, 7}", "{1, 3, 5}"], "end": "opt"}};
+  var rule = "dz", k = 0, timer = null;
+  var nextB = document.getElementById("cyw-next"), backB = document.getElementById("cyw-back"), hist = document.getElementById("cyw-h");
+  function render() {
+    var n = D[rule].n;
+    Array.prototype.forEach.call(root.querySelectorAll(".cyw-s"), function (e) {
+      e.classList.toggle("on", e.getAttribute("data-r") === rule && +e.getAttribute("data-k") === k);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("button.vb"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-r") === rule ? "true" : "false");
+    });
+    var h = [];
+    for (var i = 0; i <= k; i++) {
+      var cls = i === k ? "cur" : "";
+      if (i === k && i === n - 1) cls = D[rule].end === "cycle" ? "rep" : "opt";
+      if (i > 0) h.push('<span class="ar" aria-hidden="true">&rarr;</span>');
+      h.push('<span class="' + cls + '">' + D[rule].bases[i] + "</span>");
+    }
+    hist.innerHTML = h.join("");
+    backB.disabled = k === 0; nextB.disabled = k === n - 1;
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    if (b.classList.contains("vb")) { stop(); rule = b.getAttribute("data-r"); k = 0; render(); return; }
+    if (b.id === "cyw-next") { stop(); k = Math.min(k + 1, D[rule].n - 1); render(); return; }
+    if (b.id === "cyw-back") { stop(); k = Math.max(k - 1, 0); render(); return; }
+    if (b.id === "cyw-reset") { stop(); k = 0; render(); return; }
+    if (b.id === "cyw-run") {
+      stop(); if (k === D[rule].n - 1) k = 0; render();
+      timer = setInterval(function () { if (k >= D[rule].n - 1) { stop(); return; } k++; render(); }, 1200);
+    }
+  });
+  render();
+  var tries = 0;
+  (function ready() {
+    var M = window.MathJax;
+    if (M && M.startup && M.startup.promise) { M.startup.promise.then(function () { root.classList.add("ready"); }); return; }
+    if (++tries > 80) { root.classList.add("ready"); return; }
+    setTimeout(ready, 100);
+  })();
+})();
+</script>
+<p>All six bases describe the same point: the method spins in place at one corner, where more constraints are active than needed to define it. Cycling is rare in practice, and production solvers prevent it with small random perturbations of \(b\) or of the bounds. But an algorithm whose termination rests on luck is not an algorithm; the next two sections give pivoting rules that make the method terminate on every problem. The other two buttons above run them on this example: Bland&rsquo;s rule leaves the cycle at the sixth pivot, and the lexicographic rule at the third.</p>
+<h2 id="bland">7. Bland's rule</h2>
+<div class="blk def" id="def-bland">
+<p><span class="bl">Definition 4 (Bland&rsquo;s rule).</span> The <b>smallest subscript rule</b>, or <b>Bland&rsquo;s rule</b>, chooses</p>
+<ol type="a">
+<li>as the entering variable, the \(x_j\) with the smallest index \(j\) among those with <span class="nw">\(\bar{c}_j &gt; 0\);</span></li>
+<li>as the leaving variable, among all variables tied in the ratio test, the \(x_k\) with the smallest index <span class="nw">\(k\).</span></li>
+</ol>
+</div>
+<div class="blk prop" id="thm-bland">
+<p><span class="bl">Theorem 4 (Bland, 1977).</span> The simplex method terminates after finitely many iterations, from any starting basic feasible solution, provided that both the entering and the leaving variable are chosen by Bland&rsquo;s rule.</p>
+</div>
+<p>The slides refer to the text for the proof (Vanderbei, Theorem 3.3). Here is a version for the notation of this course.</p>
+<div class="pf">
+<p><span class="bl">Proof.</span> There are finitely many bases, so if the method does not terminate, it visits some basis twice: it cycles. Suppose it does, and consider the bases of one cycle. Along the cycle, \(\zeta\) never decreases and returns to its starting value, so it is constant; every pivot of the cycle therefore has <span class="nw">\(t^* = 0\),</span> and the basic feasible solution \(x\) does not change. Call a variable <i>fickle</i> if it enters, and hence also leaves, the basis somewhere in the cycle. A fickle variable is nonbasic at some point, so it is zero at <span class="nw">\(x\).</span></p>
+<p>Let \(x_t\) be the fickle variable with the largest index. Let \(D\) be a tableau of the cycle at which \(x_t\) leaves the basis, with \(x_s\) entering, and let \(D^*\) be a tableau of the cycle at which \(x_t\) enters. Since \(x_s\) is fickle too and <span class="nw">\(s \ne t\),</span> we have <span class="nw">\(s &lt; t\).</span> Write \(\mathcal{B}\) for the basis of <span class="nw">\(D\),</span> \(\bar{c}\) and \(\bar{a}_{is}\) for the reduced costs and the column of \(x_s\) in <span class="nw">\(D\),</span> and \(c^*\) for the reduced costs in <span class="nw">\(D^*\).</span> By <a href="/teaching/ie521/simplex-1/index.html#prop-rcbasic">Proposition 1</a>, for every solution of <span class="nw">\(Ax = b\),</span></p>
+\[ \zeta = v + \sum_{j} \bar{c}_j x_j \quad \text{and} \quad \zeta = v + \sum_{j} c^*_j x_j, \]
+<p>with the same constant <span class="nw">\(v\),</span> the common value of \(\zeta\) in the cycle; the sums run over all variables, since reduced costs of basic variables are zero.</p>
+<p>Now take the solutions of \(Ax = b\) given by \(D\) when \(x_s = y\) and the other nonbasic variables of \(D\) are zero: \(x_i = \bar{b}_i - \bar{a}_{is}\, y\) for <span class="nw">\(i \in \mathcal{B}\),</span> where \(\bar{b}_i\) is the value of <span class="nw">\(x_i\).</span> For every real <span class="nw">\(y\),</span> the two expressions for \(\zeta\) agree:</p>
+\[ v + \bar{c}_s\, y = v + c^*_s\, y + \sum_{i \in \mathcal{B}} c^*_i \bigl(\bar{b}_i - \bar{a}_{is}\, y\bigr). \]
+<p>Comparing the coefficients of \(y\) gives</p>
+\[ \bar{c}_s - c^*_s + \sum_{i \in \mathcal{B}} c^*_i\, \bar{a}_{is} = 0. \tag{9} \]
+<p>Since \(x_s\) enters in <span class="nw">\(D\),</span> <span class="nw">\(\bar{c}_s &gt; 0\).</span> In <span class="nw">\(D^*\),</span> Bland&rsquo;s rule chose <span class="nw">\(x_t\),</span> the smallest index with a positive reduced cost, and <span class="nw">\(s &lt; t\),</span> so <span class="nw">\(c^*_s \le 0\).</span> Hence <span class="nw">\(\bar{c}_s - c^*_s &gt; 0\),</span> and by (9) some \(r \in \mathcal{B}\) has <span class="nw">\(c^*_r\, \bar{a}_{rs} &lt; 0\).</span> We collect facts about this <span class="nw">\(r\).</span></p>
+<ul>
+<li><span class="nw">\(c^*_r \ne 0\),</span> so \(x_r\) is nonbasic in <span class="nw">\(D^*\);</span> it is basic in <span class="nw">\(D\).</span> Hence \(x_r\) is fickle, and <span class="nw">\(r \le t\).</span></li>
+<li><span class="nw">\(r \ne t\):</span> in <span class="nw">\(D\),</span> \(x_t\) leaves when \(x_s\) enters, so <span class="nw">\(\bar{a}_{ts} &gt; 0\);</span> in <span class="nw">\(D^*\),</span> \(x_t\) enters, so <span class="nw">\(c^*_t &gt; 0\);</span> thus <span class="nw">\(c^*_t\, \bar{a}_{ts} &gt; 0\).</span> So <span class="nw">\(r &lt; t\).</span></li>
+<li>Since \(r &lt; t\) and Bland&rsquo;s rule chose \(t\) in <span class="nw">\(D^*\),</span> <span class="nw">\(c^*_r \le 0\);</span> as <span class="nw">\(c^*_r \ne 0\),</span> <span class="nw">\(c^*_r &lt; 0\),</span> and therefore <span class="nw">\(\bar{a}_{rs} &gt; 0\).</span></li>
+<li>Since \(x_r\) is fickle, it is zero at <span class="nw">\(x\):</span> <span class="nw">\(\bar{b}_r = 0\).</span></li>
+</ul>
+<p>So in <span class="nw">\(D\),</span> the variable \(x_r\) takes part in the ratio test for \(x_s\) (\(\bar{a}_{rs} &gt; 0\)) with ratio <span class="nw">\(\bar{b}_r / \bar{a}_{rs} = 0\),</span> the minimum, and it ties with <span class="nw">\(x_t\).</span> Bland&rsquo;s rule would then have chosen the smaller index <span class="nw">\(r\),</span> not <span class="nw">\(t\),</span> to leave. This contradiction shows that the method cannot cycle. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<div class="blk prop" id="cor-optbasis">
+<p><span class="bl">Corollary 1 (Optimal bases exist).</span> If an LP in standard form has a nonempty feasible set, then either its optimal value is <span class="nw">\(+\infty\),</span> or it has an optimal basis (<a href="/teaching/ie521/simplex-1/index.html#def-optbasis">Definition 2</a>), and hence an optimal basic feasible solution.</p>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> A nonempty polyhedron in standard form has a basic feasible solution (<a href="/teaching/ie521/geometry/index.html#cor-exist">Corollary 2</a> of the geometry topic). Run the simplex method from it with Bland&rsquo;s rule. By <a href="#thm-bland">Theorem 4</a> it terminates, and by the proof of <a href="/teaching/ie521/simplex-1/index.html#thm-term">Theorem 3</a> it terminates either with an optimal basis or with a direction along which <span class="nw">\(\zeta \to +\infty\).</span> <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>In <a href="/teaching/ie521/simplex-1/index.html#ex-degtest">Example 4</a> of Simplex I, the point \(0\) is optimal and its basis \(\{x_2\}\) fails the optimality test; the corollary guarantees that some other basis of the same point passes it, as \(\{x_1\}\) does. Bland&rsquo;s rule is simple and safe, but it ignores the size of the reduced costs, and on large problems it is usually slow. Solvers do not use it as their main rule.</p>
+<h2 id="lex">8. The lexicographic rule</h2>
+<p>The slides mention a second remedy, the perturbation or lexicographic method (Vanderbei, Section 3.3; Bertsimas and Tsitsiklis, Section 3.4). It keeps any rule for the entering variable and changes only how ties in the ratio test are broken.</p>
+<div class="blk def" id="def-lex">
+<p><span class="bl">Definition 5 (Lexicographic order).</span> A vector \(u \in \mathbb{R}^p\) is <b>lexicographically positive</b>, written <span class="nw">\(u \overset{L}{&gt;} 0\),</span> if \(u \ne 0\) and its first nonzero entry is positive. A vector \(u\) is <b>lexicographically larger</b> than <span class="nw">\(v\),</span> written <span class="nw">\(u \overset{L}{&gt;} v\),</span> if <span class="nw">\(u - v \overset{L}{&gt;} 0\).</span></p>
+</div>
+<p>For example, \((0, 2, -5) \overset{L}{&gt;} 0\) and <span class="nw">\((1, -3, 0) \overset{L}{&gt;} (0, 7, 9)\):</span> words in a dictionary are ordered the same way, letter by letter. Any two different vectors are comparable, so a finite set of distinct vectors has a lexicographically smallest element.</p>
+<p><b>The lexicographic rule.</b> In this section, read each row of the tableau with its right-hand side first: row \(i\) is <span class="nw">\((x_{B(i)}, \bar{a}_{i1}, \dots, \bar{a}_{in})\),</span> and row 0 is <span class="nw">\((-\zeta, \bar{c}_1, \dots, \bar{c}_n)\).</span> When \(x_j\) enters with column <span class="nw">\(u = B^{-1} A_j\),</span> consider the rows \(i\) with <span class="nw">\(u_i &gt; 0\),</span> divide each by <span class="nw">\(u_i\),</span> and let the row \(\ell\) whose quotient is lexicographically smallest leave. The first entry of the quotient is the ratio <span class="nw">\(x_{B(i)} / u_i\),</span> so this is a minimum ratio test whose ties are broken by the later entries.</p>
+<div class="blk prop" id="thm-lex">
+<p><span class="bl">Theorem 5 (The lexicographic rule prevents cycling).</span> Suppose that the simplex method starts with a tableau whose rows <span class="nw">\(1, \dots, m\),</span> read with the right-hand side first, are all lexicographically positive, and that it uses the lexicographic rule for the leaving variable (and any rule with \(\bar{c}_j &gt; 0\) for the entering variable). Then:</p>
+<ol type="a">
+<li>the leaving row is uniquely determined, and rows \(1, \dots, m\) stay lexicographically positive;</li>
+<li>row 0 decreases lexicographically at every pivot;</li>
+<li>no basis is repeated, and the method terminates after finitely many iterations.</li>
+</ol>
+</div>
+<div class="pf">
+<p><span class="bl">Proof.</span> (a) If two rows \(i \ne \ell\) had equal quotients, they would be proportional. But the rows of \(B^{-1} A\) are linearly independent, since \(A\) has linearly independent rows and \(B^{-1}\) is invertible; so the lexicographically smallest quotient is unique. After the pivot, the new row \(\ell\) is the old one divided by <span class="nw">\(u_\ell &gt; 0\),</span> still lexicographically positive. Every other row \(i\) becomes <span class="nw">\(\text{row}_i - \tfrac{u_i}{u_\ell} \text{row}_\ell\).</span> If <span class="nw">\(u_i \le 0\),</span> this adds a nonnegative multiple of a lexicographically positive row to a lexicographically positive row, and the result is lexicographically positive. If <span class="nw">\(u_i &gt; 0\),</span> the choice of \(\ell\) gives <span class="nw">\(\tfrac{1}{u_\ell} \text{row}_\ell \overset{L}{&lt;} \tfrac{1}{u_i} \text{row}_i\);</span> multiplying the difference by \(u_i &gt; 0\) shows that the new row \(i\) is lexicographically positive.</p>
+<p>(b) The pivot subtracts \(\tfrac{\bar{c}_j}{u_\ell} \text{row}_\ell\) from row 0, where <span class="nw">\(\bar{c}_j &gt; 0\),</span> <span class="nw">\(u_\ell &gt; 0\),</span> and <span class="nw">\(\text{row}_\ell \overset{L}{&gt;} 0\).</span> So the new row 0 is lexicographically smaller than the old one.</p>
+<p>(c) Row 0, <span class="nw">\((-c_B^\mathsf{T} B^{-1} b, \ c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A)\),</span> is determined by the basis. By (b), the rows 0 of the visited bases are all different, so no basis is visited twice, and there are finitely many bases. <span class="qed" role="img" aria-label="End of proof">&#8718;</span></p>
+</div>
+<p>The hypothesis on the starting tableau is easy to meet. When the starting basic variables are the slack variables (or any variables), renumber the variables so that they come first; then the starting rows are \((b_i, e_i^\mathsf{T}, \dots)\) with <span class="nw">\(b \ge 0\),</span> and each is lexicographically positive. In the cycling example, the rows already are, without renumbering: their right-hand sides are \(0, 0, 1\) and their first entries <span class="nw">\(\tfrac{1}{2}, \tfrac{1}{2}, 1\).</span></p>
+<p><b>Why &ldquo;perturbation&rdquo;?</b> Replace \(b\) by \(b + (\varepsilon, \varepsilon^2, \dots, \varepsilon^m)\) for a tiny <span class="nw">\(\varepsilon &gt; 0\).</span> The perturbed problem has no degenerate basic feasible solutions, so the simplex method cannot cycle on it, and as \(\varepsilon \to 0\) its pivots are those of the lexicographic rule: comparing \(x_{B(i)}(\varepsilon) / u_i\) for tiny \(\varepsilon\) compares the coefficients of \(1, \varepsilon, \varepsilon^2, \dots\) in turn, that is, the rows of \([B^{-1} b \mid B^{-1}]\) lexicographically, which is the lexicographic rule when the starting basic variables are numbered first. Vanderbei presents the method this way, with symbolic \(\varepsilon\)&rsquo;s.</p>
+<h2 id="efficiency">9. How many pivots?</h2>
+<p>Simplex I showed how to carry out a single pivot. How many pivots are needed? In practice, remarkably few: the number observed on real problems usually grows roughly in proportion to the number of constraints <span class="nw">\(m\),</span> and Vanderbei&rsquo;s Chapter 4 reports experiments of this kind. In the worst case, however, the picture is very different.</p>
+<div class="blk ex" id="ex-km">
+<p><span class="bl">Example 11 (Klee and Minty, 1972).</span> For <span class="nw">\(n \ge 1\),</span> consider</p>
+\[ \text{maximize } \sum_{j=1}^{n} 10^{n-j} x_j \quad \text{subject to } 2 \sum_{j=1}^{i-1} 10^{i-j} x_j + x_i \le 100^{i-1},\ \ i = 1, \dots, n, \qquad x \ge 0. \tag{KM} \]
+<p>For <span class="nw">\(n = 3\),</span> this is: maximize \(100x_1 + 10x_2 + x_3\) subject to <span class="nw">\(x_1 \le 1\),</span> <span class="nw">\(20x_1 + x_2 \le 100\),</span> and <span class="nw">\(200x_1 + 20x_2 + x_3 \le 10{,}000\).</span> The feasible region is a deformed cube with \(2^n\) corners, and the optimum is <span class="nw">\((0, \dots, 0, 100^{n-1})\).</span> Started from the slack basis, the simplex method with the largest coefficient rule visits <i>every</i> corner: it takes \(2^n - 1\) pivots (Table 4, computed with exact arithmetic). For <span class="nw">\(n = 50\),</span> that is about \(10^{15}\) pivots for a problem with 50 constraints.</p>
+</div>
+<div class="tw"><table class="cp">
+<caption><b>Table 4.</b> Pivots of the simplex method on (KM), from the slack basis.</caption>
+<tr><th>\(n\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>Largest coefficient rule</th><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td><td>63</td><td>127</td></tr>
+<tr><th>Bland&rsquo;s rule</th><td>1</td><td>3</td><td>5</td><td>9</td><td>15</td><td>25</td><td>41</td></tr>
+<tr><th>\(2^n - 1\)</th><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td><td>63</td><td>127</td></tr>
+</table></div>
+<div class="fig"><svg width="266" height="248" viewBox="0 0 266 248" class="plot" role="img" aria-label="A deformed cube in three dimensions, the Klee-Minty cube with epsilon 0.2. A path of seven edges visits all eight corners, numbered 1 to 8 in order, and the coordinate x3 increases along every edge." aria-describedby="cap-km"><defs><marker id="kak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="kab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker><marker id="kar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="44.0" y1="214.0" x2="184.4" y2="194.5" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="44.0" y1="214.0" x2="96.0" y2="116.5" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="44.0" y1="214.0" x2="44.0" y2="84.0" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="44.0" y1="84.0" x2="184.4" y2="74.9" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="44.0" y1="84.0" x2="96.0" y2="38.5" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="96.0" y1="116.5" x2="215.6" y2="136.0" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="96.0" y1="116.5" x2="96.0" y2="38.5" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="96.0" y1="38.5" x2="215.6" y2="47.6" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="184.4" y1="194.5" x2="215.6" y2="136.0" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="184.4" y1="194.5" x2="184.4" y2="74.9" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="184.4" y1="74.9" x2="215.6" y2="47.6" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="215.6" y1="136.0" x2="215.6" y2="47.6" style="stroke:#8aa2c4;stroke-width:1.2"/><line x1="49.0" y1="213.3" x2="177.5" y2="195.5" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="186.8" y1="190.1" x2="212.3" y2="142.2" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="210.7" y1="135.2" x2="102.9" y2="117.6" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="96.0" y1="111.5" x2="96.0" y2="45.5" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="101.0" y1="38.9" x2="208.6" y2="47.1" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="211.8" y1="50.9" x2="189.7" y2="70.3" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><line x1="179.4" y1="75.2" x2="51.0" y2="83.5" style="stroke:#c8462b;stroke-width:2.4" marker-end="url(#kar)"/><circle cx="44.0" cy="214.0" r="3.5" class="pt"/><text x="36.0" y="218.0" class="e">1</text><circle cx="184.4" cy="194.5" r="3.5" class="pt"/><text x="192.4" y="198.5">2</text><circle cx="215.6" cy="136.0" r="3.5" class="pt"/><text x="223.6" y="140.0">3</text><circle cx="96.0" cy="116.5" r="3.5" class="pt"/><text x="88.0" y="120.5" class="e">4</text><circle cx="96.0" cy="38.5" r="3.5" class="pt"/><text x="88.0" y="42.5" class="e">5</text><circle cx="215.6" cy="47.6" r="3.5" class="pt"/><text x="223.6" y="51.6">6</text><circle cx="184.4" cy="74.9" r="3.5" class="pt"/><text x="192.4" y="78.9">7</text><circle cx="44.0" cy="84.0" r="3.5" class="pt"/><text x="36.0" y="88.0" class="e">8</text><line x1="44.0" y1="230.0" x2="206.5" y2="230.0" class="ax" marker-end="url(#kak)"/><text x="210.5" y="234.0">x<tspan baseline-shift="sub" font-size="9.5">1</tspan></text><line x1="20.0" y1="214.0" x2="20.0" y2="84.0" class="ax" marker-end="url(#kak)"/><text x="20.0" y="78.0" class="m">x<tspan baseline-shift="sub" font-size="9.5">3</tspan></text></svg></div>
+<p class="cap" id="cap-km"><b>Figure 3.</b> A Klee&ndash;Minty cube in three dimensions: the cube <span class="nw">\(0 \le x_i \le 1\),</span> squashed so that \(\varepsilon x_{1} \le x_2 \le 1 - \varepsilon x_1\) and \(\varepsilon x_{2} \le x_3 \le 1 - \varepsilon x_2\) (here \(\varepsilon = 0.2\)). Along the path of seven edges, \(x_3\) increases at every step, so a method that only follows improving edges can visit all eight corners before reaching the top corner 8, when maximizing <span class="nw">\(x_3\).</span></p>
+<p>The construction in Figure 3 generalizes to every dimension: a squashed cube with \(2^n\) corners and an improving path through all of them. Since 1972, similar examples have been found for most deterministic pivoting rules that have been proposed, including the largest increase rule (Jeroslow, 1973), Bland&rsquo;s rule (Avis and Chv&aacute;tal, 1978), and the steepest edge rule (Goldfarb and Sit, 1979). Table 4 shows that Bland&rsquo;s rule needs fewer pivots than the largest coefficient rule on (KM) itself, but its count grows quickly too.</p>
+<p><b>A limit for every pivoting rule.</b> Whatever the rule, the method moves along edges, so it needs at least as many pivots as the number of edges on the shortest path from the starting corner to the optimal one. The largest such distance between two corners of a polyhedron is the <b>diameter</b> of its graph. In 1957, Warren Hirsch conjectured that a \(d\)-dimensional polytope with \(f\) facets has diameter at most <span class="nw">\(f - d\).</span> For a standard form problem with \(n\) variables and \(m\) equations, this bound is <span class="nw">\(m\).</span> Francisco Santos disproved the conjecture in 2010, with a 43-dimensional polytope with 86 facets whose diameter is at least 44 (published in 2012). The <b>polynomial Hirsch conjecture</b>, that the diameter is at most some polynomial in \(f\) and <span class="nw">\(d\),</span> stayed open; the best known general bound, by Kalai and Kleitman (1992), is quasi-polynomial, <span class="nw">\(f^{\log_2 d + 2}\).</span></p>
+<div class="bk news">
+<p><b>Recent news (November 2026).</b> Papers posted on November 24, 2026 and attributed to OpenAI announce two results: simple \(d\)-dimensional polytopes with \(2d\) facets whose diameter grows faster than any polynomial in <span class="nw">\(d\),</span> which would disprove the polynomial Hirsch conjecture; and a deterministic <i>strongly polynomial</i> algorithm for linear programming, one whose number of arithmetic operations is bounded by a polynomial in \(m\) and \(n\) alone, regardless of the size of the numbers in the data. Gil Kalai reported the announcement on <a href="https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/">his blog</a> on November 28, 2026. As of December 2026, experts are still checking the papers, so the results should be read as announced, not yet established. If the first one holds, then no pivoting rule can guarantee a polynomial number of pivots, since even the shortest edge paths can be too long. A strongly polynomial algorithm for linear programming was one of Stephen Smale&rsquo;s problems for the twenty-first century (1998).</p>
+</div>
+<p><b>Why the method works well anyway.</b> Spielman and Teng (2004) introduced <i>smoothed analysis</i>: if the data of any LP are perturbed by small random noise, the expected number of pivots of a version of the simplex method (the shadow vertex rule) is bounded by a polynomial in the size of the problem and the inverse of the noise level. Worst-case examples such as (KM) are fragile; problems met in practice are not built that way. Methods whose number of operations is polynomial in the size of the input, counted in bits, have been known for decades: the ellipsoid method (Khachiyan, 1979) and interior point methods (Karmarkar, 1984). Interior point methods compete with the simplex method on large problems, and modern solvers offer both.</p>
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Adding artificial variables before making <span class="nw">\(b \ge 0\).</span></b> In Procedure 1, an equation with \(b_i &lt; 0\) must be multiplied by \(-1\) first; otherwise the artificial basis is infeasible.</li>
+<li><b>A wrong first row 0 in Phase I.</b> With the artificial variables basic, row 0 must have zeros in their columns. Its entries are the column sums of the rows with artificial variables, and its corner is the sum of their right-hand sides, not the coefficients \(0\) and \(-1\) of the auxiliary objective.</li>
+<li><b>Declaring infeasibility because an artificial variable is still basic.</b> What decides feasibility is the optimal value of the auxiliary problem. An artificial variable basic at zero is driven out or signals a redundant equation (<a href="#prop-driveout">Proposition 7</a>).</li>
+<li><b>Starting Phase II with the Phase I row 0.</b> Phase II needs the reduced costs of the original objective for the final basis, <span class="nw">\(\bar{c}^\mathsf{T} = c^\mathsf{T} - c_B^\mathsf{T} B^{-1} A\),</span> obtained by writing \(c^\mathsf{T}\) in row 0 and clearing the basic columns.</li>
+<li><b>Forgetting the first pivot of Procedure 2.</b> The slack basis of (8) is infeasible; one pivot of \(x_0\) into the row of the most negative \(b_r\) makes it feasible. Starting the ratio test from the infeasible basis gives meaningless ratios.</li>
+<li><b>Thinking that degeneracy means cycling.</b> Cycling requires degenerate pivots, but degenerate pivots rarely lead to cycling; usually the method leaves the corner after a few of them.</li>
+<li><b>Applying Bland&rsquo;s rule halfway.</b> <a href="#thm-bland">Theorem 4</a> needs the smallest subscript rule for <i>both</i> the entering and the leaving variable. In the cycling example, the smallest subscript rule for the leaving variable alone cycles.</li>
+<li><b>Reading Klee&ndash;Minty as &ldquo;the simplex method is slow.&rdquo;</b> The examples show that the <i>worst case</i> of particular pivoting rules is exponential. On problems met in practice, the method is fast.</li>
+</ul>
+<h2 id="practice">11. Practice exercises</h2>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button> <span class="note">To print the exercises with their solutions, show them all first and then print the page.</span></p>
+<div id="exlist">
+<div class="exr" id="exercise-1">
+<p><b>Exercise 1 (Two phases by hand).</b> Solve with Phase I with artificial variables, followed by Phase II (largest coefficient rule):</p>
+\[ \begin{array}{rl} \max & x_1 + x_2 \\ \text{s.t.} & x_1 + 2x_2 \ge 4 \\ & 3x_1 + x_2 = 6 \\ & x_1, x_2 \ge 0. \end{array} \]
+<p>Draw the feasible set and mark the points visited.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Subtract a surplus variable \(x_3\) from the first constraint. Both equations need an artificial variable, so the first row 0 is <span class="nw">\((4, 3, -1, 0, 0 \mid 10)\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>Phase I (the artificial columns are kept, to show the whole computation):</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase I, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">4</td><td>3</td><td>&minus;1</td><td>0</td><td>0</td><td class="r">10</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td class="ec">1</td><td>2</td><td>&minus;1</td><td>1</td><td>0</td><td class="r">4</td><td class="rt">4</td></tr>
+<tr><td class="b">\(z_2\)</td><td class="pv">3</td><td>1</td><td>0</td><td>0</td><td>1</td><td class="r">6</td><td class="rt">2</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the first pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">\(\tfrac{5}{3}\)</td><td>&minus;1</td><td>0</td><td>\(-\tfrac{4}{3}\)</td><td class="r">2</td><td class="rt"></td></tr>
+<tr><td class="b">\(z_1\)</td><td>0</td><td class="pv">\(\tfrac{5}{3}\)</td><td>&minus;1</td><td>1</td><td>\(-\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt">\(\tfrac{6}{5}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="ec">\(\tfrac{1}{3}\)</td><td>0</td><td>0</td><td>\(\tfrac{1}{3}\)</td><td class="r">2</td><td class="rt">6</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td>\(-\tfrac{3}{5}\)</td><td>\(\tfrac{3}{5}\)</td><td>\(-\tfrac{1}{5}\)</td><td class="r">\(\tfrac{6}{5}\)</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td>\(\tfrac{1}{5}\)</td><td>\(-\tfrac{1}{5}\)</td><td>\(\tfrac{2}{5}\)</td><td class="r">\(\tfrac{8}{5}\)</td></tr>
+</table></div>
+</div>
+<p>Phase I reaches \(\zeta = 0\) at \(x = (\tfrac{8}{5}, \tfrac{6}{5}, 0)\) with no artificial variable basic. For Phase II, delete the artificial columns and compute the reduced costs of <span class="nw">\(c = (1, 1, 0)\):</span></p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase II, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td class="ec">\(\tfrac{2}{5}\)</td><td class="r">\(-\tfrac{14}{5}\)</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_2\)</td><td>0</td><td>1</td><td class="ec">\(-\tfrac{3}{5}\)</td><td class="r">\(\tfrac{6}{5}\)</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>0</td><td class="pv">\(\tfrac{1}{5}\)</td><td class="r">\(\tfrac{8}{5}\)</td><td class="rt">8</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>Optimal</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;2</td><td>0</td><td>0</td><td class="r">&minus;6</td></tr>
+<tr><td class="b">\(x_2\)</td><td>3</td><td>1</td><td>0</td><td class="r">6</td></tr>
+<tr><td class="b">\(x_3\)</td><td>5</td><td>0</td><td>1</td><td class="r">8</td></tr>
+</table></div>
+</div>
+<p>\(x_3\) enters (\(\bar{c}_3 = \tfrac{2}{5}\)), and only the row of \(x_1\) has a positive entry, so \(x_1\) leaves with <span class="nw">\(t^* = 8\).</span> The optimum is <span class="nw">\((x_1, x_2) = (0, 6)\),</span> with surplus \(x_3 = 8\) and <span class="nw">\(\zeta = 6\).</span> The feasible set is the segment of the line \(3x_1 + x_2 = 6\) from \((0, 6)\) to <span class="nw">\((\tfrac{8}{5}, \tfrac{6}{5})\),</span> where it meets <span class="nw">\(x_1 + 2x_2 = 4\).</span> Phase I went from \((0, 0)\) through <span class="nw">\((2, 0)\),</span> which is not feasible, to the end \((\tfrac{8}{5}, \tfrac{6}{5})\) of the segment, and Phase II moved to the other end.</p>
+</details>
+</div>
+<div class="exr" id="exercise-2">
+<p><b>Exercise 2 (A single artificial variable).</b> Solve with Procedure 2 for Phase I, followed by Phase II (largest coefficient rule, smallest subscript on ties):</p>
+\[ \begin{array}{rl} \max & 3x_1 + 2x_2 \\ \text{s.t.} & x_1 + x_2 \ge 3 \\ & 2x_1 + x_2 \le 8 \\ & x_1, x_2 \ge 0. \end{array} \]
+<details class="hint"><summary>Hint</summary>
+<p>In canonical form the first constraint is <span class="nw">\(-x_1 - x_2 \le -3\),</span> so \(b = (-3, 8)\) and \(x_0\) enters in the first row.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>With slacks <span class="nw">\(w_1, w_2\),</span> pivoting \(x_0\) into the first row gives the first tableau below. Then \(x_1\) enters (it ties with \(x_2\) and has the smaller subscript), the ratios are \(3\) for \(x_0\) and \(\tfrac{11}{3}\) for <span class="nw">\(w_2\),</span> and \(x_0\) leaves: Phase I ends at \(x = (3, 0)\) with <span class="nw">\(x_0 = 0\).</span></p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>After pivoting \(x_0\) in</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td class="ec">1</td><td>1</td><td>0</td><td>&minus;1</td><td>0</td><td class="r">3</td></tr>
+<tr><td class="b">\(x_0\)</td><td class="pv">1</td><td>1</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">3</td></tr>
+<tr><td class="b">\(w_2\)</td><td class="ec">3</td><td>2</td><td>0</td><td>&minus;1</td><td>1</td><td class="r">11</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>End of Phase I</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_0\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>&minus;1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>1</td><td>1</td><td>&minus;1</td><td>0</td><td class="r">3</td></tr>
+<tr><td class="b">\(w_2\)</td><td>0</td><td>&minus;1</td><td>&minus;3</td><td>2</td><td>1</td><td class="r">2</td></tr>
+</table></div>
+</div>
+<p>Phase II, with \(c = (3, 2)\) and the column of \(x_0\) deleted:</p><div class="sbs tabs3">
+<div class="sbi"><table class="tab sm"><caption>Phase II, start</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>&minus;1</td><td class="ec">3</td><td>0</td><td class="r">&minus;9</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td>1</td><td class="ec">&minus;1</td><td>0</td><td class="r">3</td><td class="rt"></td></tr>
+<tr><td class="b">\(w_2\)</td><td>0</td><td>&minus;1</td><td class="pv">2</td><td>1</td><td class="r">2</td><td class="rt">1</td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>After the first pivot</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th class="r">rhs</th><th class="rt">ratio</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td class="ec">\(\tfrac{1}{2}\)</td><td>0</td><td>\(-\tfrac{3}{2}\)</td><td class="r">&minus;12</td><td class="rt"></td></tr>
+<tr><td class="b">\(x_1\)</td><td>1</td><td class="pv">\(\tfrac{1}{2}\)</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td class="r">4</td><td class="rt">8</td></tr>
+<tr><td class="b">\(w_1\)</td><td>0</td><td class="ec">\(-\tfrac{1}{2}\)</td><td>1</td><td>\(\tfrac{1}{2}\)</td><td class="r">1</td><td class="rt"></td></tr>
+</table></div>
+<div class="sbi"><table class="tab sm"><caption>Optimal</caption>
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(w_1\)</th><th>\(w_2\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>&minus;1</td><td>0</td><td>0</td><td>&minus;2</td><td class="r">&minus;16</td></tr>
+<tr><td class="b">\(x_2\)</td><td>2</td><td>1</td><td>0</td><td>1</td><td class="r">8</td></tr>
+<tr><td class="b">\(w_1\)</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="r">5</td></tr>
+</table></div>
+</div>
+<p>First \(w_1\) enters (\(\bar{c} = 3\)) and \(w_2\) leaves, which moves from \((3, 0)\) to \((4, 0)\) with <span class="nw">\(\zeta = 12\);</span> then \(x_2\) enters and \(x_1\) leaves, which moves along \(2x_1 + x_2 = 8\) to <span class="nw">\((0, 8)\).</span> The optimum is \((0, 8)\) with <span class="nw">\(\zeta = 16\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-3">
+<p><b>Exercise 3 (Reading the end of Phase I).</b> Phase I with artificial variables, applied to <span class="nw">\(2x_1 + x_2 + 2x_3 = 4\),</span> <span class="nw">\(x_1 - x_2 + 2x_3 = 3\),</span> <span class="nw">\(3x_1 + 4x_3 = 7\),</span> <span class="nw">\(x \ge 0\),</span> ends with the tableau below.</p><div class="sbs">
+<div class="sbi"><table class="tab sm">
+<tr><th class="b"></th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th>\(z_3\)</th><th class="r">rhs</th></tr>
+<tr class="z"><td class="b">\(\bar{c}\)</td><td>0</td><td>0</td><td>0</td><td>&minus;2</td><td>&minus;2</td><td>0</td><td class="r">0</td></tr>
+<tr><td class="b">\(x_2\)</td><td>\(\tfrac{1}{2}\)</td><td>1</td><td>0</td><td>\(\tfrac{1}{2}\)</td><td>\(-\tfrac{1}{2}\)</td><td>0</td><td class="r">\(\tfrac{1}{2}\)</td></tr>
+<tr><td class="b">\(x_3\)</td><td>\(\tfrac{3}{4}\)</td><td>0</td><td>1</td><td>\(\tfrac{1}{4}\)</td><td>\(\tfrac{1}{4}\)</td><td>0</td><td class="r">\(\tfrac{7}{4}\)</td></tr>
+<tr><td class="b">\(z_3\)</td><td>0</td><td>0</td><td>0</td><td>&minus;1</td><td>&minus;1</td><td>1</td><td class="r">0</td></tr>
+</table></div>
+</div>
+<ol type="a">
+<li>Is the system feasible?</li>
+<li>Which equation is redundant, and how does the tableau show it?</li>
+<li>Give a basic feasible solution of the system.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>Look at the optimal value, at the row of <span class="nw">\(z_3\),</span> and at the entries of that row in the artificial columns.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) Yes: the optimal value of the auxiliary problem is \(0\) (the corner of row 0 is \(0\)).</p>
+<p>(b) The row of \(z_3\) is zero in the columns of <span class="nw">\(x_1, x_2, x_3\),</span> so by <a href="#prop-driveout">Proposition 7</a>(b) it can be deleted. Its entries in the artificial columns give <span class="nw">\(g = (-1, -1, 1)\):</span> the third equation equals the sum of the first two (<span class="nw">\(2 + 1 = 3\),</span> <span class="nw">\(1 - 1 = 0\),</span> <span class="nw">\(2 + 2 = 4\),</span> and \(4 + 3 = 7\)).</p>
+<p>(c) Deleting that row leaves the basis \(x_2, x_3\) with <span class="nw">\(x = (0, \tfrac{1}{2}, \tfrac{7}{4})\).</span> Check: \(\tfrac{1}{2} + \tfrac{7}{2} = 4\) and <span class="nw">\(-\tfrac{1}{2} + \tfrac{7}{2} = 3\).</span></p>
+</details>
+</div>
+<div class="exr" id="exercise-4">
+<p><b>Exercise 4 (Bland&rsquo;s rule on the cycling example).</b> Run the cycling example of Section 6 with Bland&rsquo;s rule, by hand or with the interactive figure. At which pivot does Bland&rsquo;s rule first choose differently from the largest coefficient rule, and why? How does it reach the optimum?</p>
+<details class="hint"><summary>Hint</summary>
+<p>The first five pivots are the same. Compare the reduced costs in the sixth tableau.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>In the first five tableaux, the smallest index with a positive reduced cost happens to be the one with the largest reduced cost, so both rules pivot in the same way. In the sixth tableau (basis \(\{x_4, x_5, x_7\}\)), row 0 is <span class="nw">\((3, -6, -2, 0, 0, 4, 0 \mid 0)\).</span> The largest coefficient rule picks \(x_6\) (\(\bar{c}_6 = 4\)), which closes the cycle; Bland&rsquo;s rule picks \(x_1\) (<span class="nw">\(\bar{c}_1 = 3\),</span> the smallest index with \(\bar{c}_j &gt; 0\)). In the column of <span class="nw">\(x_1\),</span> the row of \(x_4\) has ratio \(0\) and the row of \(x_7\) has ratio <span class="nw">\(1\),</span> so \(x_4\) leaves, in a degenerate pivot. In the next tableau, \(x_3\) enters and \(x_7\) leaves with <span class="nw">\(t^* = 1\),</span> a nondegenerate pivot that ends at the optimum \(x = (1, 0, 1, 0, \tfrac{3}{2}, 0, 0)\) with <span class="nw">\(\zeta = 1\):</span> seven pivots in all.</p>
+</details>
+</div>
+<div class="exr" id="exercise-5">
+<p><b>Exercise 5 (Klee&ndash;Minty in the plane).</b> Take \(n = 2\) in (KM): maximize \(10x_1 + x_2\) subject to <span class="nw">\(x_1 \le 1\),</span> <span class="nw">\(20x_1 + x_2 \le 100\),</span> <span class="nw">\(x \ge 0\).</span></p>
+<ol type="a">
+<li>Draw the feasible region and list its corners with their objective values.</li>
+<li>Run the simplex method from the origin with the largest coefficient rule, and list the corners it visits.</li>
+<li>Which entering variable at the origin would reach the optimum in one pivot? Which rule of Simplex I, Section 5, chooses it?</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>The corners are <span class="nw">\((0, 0)\),</span> <span class="nw">\((1, 0)\),</span> <span class="nw">\((1, 80)\),</span> and <span class="nw">\((0, 100)\).</span> For (c), compare the gains \(t^* \bar{c}_j\) of the two candidates.</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) The region is a quadrilateral with corners <span class="nw">\((0, 0)\),</span> <span class="nw">\((1, 0)\),</span> <span class="nw">\((1, 80)\),</span> <span class="nw">\((0, 100)\),</span> with objective values <span class="nw">\(0\),</span> <span class="nw">\(10\),</span> <span class="nw">\(90\),</span> and <span class="nw">\(100\).</span></p>
+<p>(b) With slacks <span class="nw">\(x_3, x_4\):</span> first \(x_1\) enters (\(\bar{c}_1 = 10 &gt; \bar{c}_2 = 1\)) and \(x_3\) leaves, giving <span class="nw">\((1, 0)\);</span> then \(x_2\) enters and \(x_4\) leaves, giving <span class="nw">\((1, 80)\);</span> then \(x_3\) enters (its reduced cost is now \(10\)) and \(x_1\) leaves, giving <span class="nw">\((0, 100)\),</span> which is optimal. Three pivots, <span class="nw">\(2^2 - 1\),</span> through all four corners.</p>
+<p>(c) Letting \(x_2\) enter first: the ratio test gives <span class="nw">\(t^* = 100\),</span> and the method reaches \((0, 100)\) in one pivot. Its gain is <span class="nw">\(t^* \bar{c}_2 = 100 \cdot 1 = 100\),</span> against \(1 \cdot 10 = 10\) for <span class="nw">\(x_1\),</span> so the largest increase rule chooses it.</p>
+</details>
+</div>
+<div class="exr" id="exercise-6">
+<p><b>Exercise 6 (The two-phase method in Python).</b> Extend your code from Simplex I, Exercise 7, to a two-phase method: a function that takes <span class="nw">\(c\),</span> <span class="nw">\(A\),</span> and \(b\) of a standard form problem (any signs in \(b\)), runs Phase I with artificial variables, drives artificial variables out of the basis or deletes redundant rows, and then runs Phase II. Use Bland&rsquo;s rule. Test it on Examples 6, 7, and 9 and on Exercise 1.</p>
+<details class="hint"><summary>Hint</summary>
+<p>Write the pivoting loop as a function that works on a given tableau and basis, so that both phases can call it. In Phase I, row 0 starts as the column sums (Section 2).</p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<pre class="code">from fractions import Fraction
+
+def pivot(T, r, j):
+    '''Pivot the tableau T (a list of rows, row 0 first) on the entry in row r and column j.'''
+    p = T[r][j]
+    T[r] = [v / p for v in T[r]]
+    for i in range(len(T)):
+        if i != r and T[i][j] != 0:
+            f = T[i][j]
+            T[i] = [a - f * b for a, b in zip(T[i], T[r])]
+
+def run(T, basis, n):
+    '''Simplex iterations with Bland's rule on the tableau T, whose row 0 holds the reduced
+    costs of the first n columns; basis[i] is the basic variable of row i + 1.'''
+    while True:
+        cand = [j for j in range(n) if T[0][j] &gt; 0]
+        if not cand:
+            return "optimal"
+        j = min(cand)
+        rows = [(T[i + 1][-1] / T[i + 1][j], basis[i], i) for i in range(len(basis)) if T[i + 1][j] &gt; 0]
+        if not rows:
+            return "unbounded"
+        t, k, i = min(rows)
+        pivot(T, i + 1, j)
+        basis[i] = j
+
+def two_phase(c, A, b):
+    '''Maximize c'x subject to Ax = b, x &gt;= 0. Returns (status, x, zeta).'''
+    m, n = len(A), len(c)
+    rows = []
+    for i in range(m):                                   # make b &gt;= 0
+        s = -1 if b[i] &lt; 0 else 1
+        rows.append([Fraction(s * v) for v in A[i]] + [Fraction(s * b[i])])
+    # Phase I: artificial z_i in column n + i; row 0 holds the column sums
+    T = [[sum(r[j] for r in rows) for j in range(n)] + [Fraction(0)] * m + [sum(r[-1] for r in rows)]]
+    for i, r in enumerate(rows):
+        T.append(r[:n] + [Fraction(int(k == i)) for k in range(m)] + [r[-1]])
+    basis = [n + i for i in range(m)]
+    run(T, basis, n + m)
+    if T[0][-1] != 0:                                    # Phase I optimum -T[0][-1] &lt; 0
+        return "infeasible", None, None
+    i = 0                                                # drive artificials out, drop redundant rows
+    while i &lt; len(basis):
+        if basis[i] &gt;= n:
+            j = next((j for j in range(n) if T[i + 1][j] != 0), None)
+            if j is None:
+                del T[i + 1]
+                del basis[i]
+                continue
+            pivot(T, i + 1, j)
+            basis[i] = j
+        i += 1
+    T = [r[:n] + [r[-1]] for r in T]                     # Phase II: drop artificial columns
+    T[0] = [Fraction(v) for v in c] + [Fraction(0)]
+    for i, j in enumerate(basis):                        # put the reduced costs in row 0
+        pivot(T, i + 1, j)
+    if run(T, basis, n) == "unbounded":
+        return "unbounded", None, None
+    x = [Fraction(0)] * n
+    for i, j in enumerate(basis):
+        x[j] = T[i + 1][-1]
+    return "optimal", x, -T[0][-1]</pre>
+<p>On Example 6 in standard form, <code>two_phase([-2, -1, 0, 0, 0], [[-1, 1, 1, 0, 0], [-1, -2, 0, 1, 0], [0, 1, 0, 0, 1]], [-1, -2, 1])</code> returns <code>optimal</code> with \(x = (\tfrac{4}{3}, \tfrac{1}{3}, 0, 0, \tfrac{2}{3})\) and <span class="nw">\(\zeta = -3\).</span> Example 7 returns <code>infeasible</code>. Exercise 1 returns <span class="nw">\(x = (0, 6, 8)\),</span> <span class="nw">\(\zeta = 6\).</span> The system of Example 9, with the objective <span class="nw">\(x_1 + x_2 + x_3\),</span> returns \(x = (0, 2, 1)\) with <span class="nw">\(\zeta = 3\),</span> after deleting the redundant row.</p>
+</details>
+</div>
+<div class="exr ch" id="challenge">
+<p><b>Challenge (optional) (Phase I certifies infeasibility).</b> Suppose Phase I with artificial variables ends with an optimal basis \(B\) of (5) and a negative optimal value, and let \(p^\mathsf{T} = c_B^\mathsf{T} B^{-1}\) be the simplex multipliers of that basis (costs \(0\) for \(x\) and \(-1\) for \(z\)).</p>
+<ol type="a">
+<li>Show that \(p^\mathsf{T} A \ge 0\) and <span class="nw">\(p^\mathsf{T} b &lt; 0\).</span></li>
+<li>Explain why such a vector \(p\) proves that <span class="nw">\(Ax = b\),</span> \(x \ge 0\) has no solution.</li>
+<li>Compute \(p\) for <a href="#ex-seven">Example 7</a> and interpret it.</li>
+</ol>
+<details class="hint"><summary>Hint</summary>
+<p>(a) Write out the optimality conditions \(\bar{c} \le 0\) for the columns of <span class="nw">\(x\),</span> and the optimal value as <span class="nw">\(c_B^\mathsf{T} B^{-1} b\).</span> (c) The final tableau of <a href="#ex-seven">Example 7</a> has the basis <span class="nw">\(x_1, z_2, x_2\);</span> \(p\) can be read from row 0 in the columns of the starting basic variables <span class="nw">\(z_1, z_2, x_5\).</span></p>
+</details>
+<details class="sol"><summary>Solution</summary>
+<p>(a) For a column \(A_j\) of <span class="nw">\(x\),</span> with cost <span class="nw">\(0\),</span> optimality gives <span class="nw">\(\bar{c}_j = 0 - p^\mathsf{T} A_j \le 0\),</span> so <span class="nw">\(p^\mathsf{T} A \ge 0\).</span> The optimal value is <span class="nw">\(c_B^\mathsf{T} B^{-1} b = p^\mathsf{T} b\),</span> which is negative by assumption.</p>
+<p>(b) If \(Ax = b\) with <span class="nw">\(x \ge 0\),</span> then <span class="nw">\(p^\mathsf{T} b = (p^\mathsf{T} A) x \ge 0\),</span> contradicting <span class="nw">\(p^\mathsf{T} b &lt; 0\).</span> Such a \(p\) is a certificate of infeasibility; Farkas&rsquo; lemma, in the duality module, shows that one always exists when the system is infeasible.</p>
+<p>(c) The starting basic variables have reduced costs \(\bar{c} = c - p^\mathsf{T} [\,\cdot\,]\) with columns <span class="nw">\(e_1, e_2, e_3\):</span> from the final row 0, <span class="nw">\(\bar{c}_{z_1} = -1 - p_1 = 0\),</span> <span class="nw">\(\bar{c}_{z_2} = -1 - p_2 = 0\),</span> and <span class="nw">\(\bar{c}_{x_5} = 0 - p_3 = -1\),</span> so <span class="nw">\(p = (-1, -1, 1)\).</span> Then</p>
+\[ p^\mathsf{T} A = -(1, 0, -1, 0, 0) - (0, 1, 0, -1, 0) + (1, 1, 0, 0, 1) = (0, 0, 1, 1, 1) \ge 0, \]
+<p>and <span class="nw">\(p^\mathsf{T} b = -7 - 6 + 12 = -1 &lt; 0\).</span> In words: subtracting the first two equations from the third gives <span class="nw">\(x_3 + x_4 + x_5 = -1\),</span> which no nonnegative \(x\) satisfies. In terms of the original constraints, \(x_1 \ge 7\) and \(x_2 \ge 6\) force <span class="nw">\(x_1 + x_2 \ge 13 &gt; 12\).</span></p>
+</details>
+</div>
+</div>
+<h2 id="later">12. Where this leads</h2>
+<ul>
+<li><b>Duality theory</b> (the next module) attaches to every LP a dual LP. The simplex multipliers \(p^\mathsf{T} = c_B^\mathsf{T} B^{-1}\) of an optimal basis solve it, Farkas&rsquo; lemma turns the infeasibility certificate of the challenge exercise into a theorem, and the dual simplex method runs the simplex method on the dual while keeping <span class="nw">\(\bar{c} \le 0\).</span></li>
+<li><b>Sensitivity analysis</b> studies how long the optimal basis found by Phase II stays optimal when the data change.</li>
+<li><b>Computational practice.</b> Solvers combine the ideas of these two pages with LU factorizations, perturbations against degeneracy, and the dual simplex method, and they also offer interior point methods.</li>
+</ul>
+<h2 id="references">13. References and further reading</h2>
+<ul>
+<li>R.J. Vanderbei, <i>Linear Programming: Foundations and Extensions</i>, 4th edition, Springer, 2014, the course textbook: Section 2.3 (initialization with one artificial variable), Chapter 3 (degeneracy, the cycling example, the perturbation method, and Bland&rsquo;s rule, Theorem 3.3), and Chapter 4 (efficiency, Klee&ndash;Minty).</li>
+<li>D. Bertsimas and J.N. Tsitsiklis, <i>Introduction to Linear Optimization</i>, Athena Scientific, 1997, Sections 3.4 (anticycling), 3.5 (finding an initial basic feasible solution), and 3.7 (computational efficiency).</li>
+<li>M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, <i>Linear Programming and Network Flows</i>, 4th edition, Wiley, 2010, Chapter 4 (starting solution and convergence).</li>
+<li>R.G. Bland, New finite pivoting rules for the simplex method, <i>Mathematics of Operations Research</i> 2 (1977), 103&ndash;107.</li>
+<li>V. Klee and G.J. Minty, How good is the simplex algorithm?, in <i>Inequalities III</i>, Academic Press, 1972, 159&ndash;175.</li>
+<li>F. Santos, A counterexample to the Hirsch conjecture, <i>Annals of Mathematics</i> 176 (2012), 383&ndash;412.</li>
+<li>D.A. Spielman and S.-H. Teng, Smoothed analysis of algorithms: why the simplex algorithm usually takes polynomial time, <i>Journal of the ACM</i> 51 (2004), 385&ndash;463.</li>
+<li>G. Kalai, <a href="https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/">The polynomial Hirsch conjecture is false, and other big news on linear programming</a>, blog post, November 28, 2026.</li>
+</ul>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/ie521/simplex-1/index.html" rel="prev">&larr; Previous: The Simplex Method I</a></span>
+<span class="soon">Next topic: Duality Theory (coming soon)</span>
+</nav>
+</div></div>
+<script>
+(function () {
+  var bs = document.querySelectorAll("button.tgl");
+  Array.prototype.forEach.call(bs, function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById(b.getAttribute("data-target"));
+      var open = b.getAttribute("aria-pressed") !== "true";
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) { d.open = open; });
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      b.textContent = open ? "Hide all hints and solutions" : "Show all hints and solutions";
+    });
+  });
+})();
+</script>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-13 20:06:58 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
