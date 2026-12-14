@@ -35,7 +35,7 @@ Operations research (OR) techniques are widely used to model complex decision pr
 - [/teaching/ie521/preliminaries/index.html Mathematical preliminaries (real analysis, linear algebra and types of proofs)]
 - [/teaching/ie521/intro-lp/index.html Introduction to linear programming]
 - [/teaching/ie521/geometry/index.html The geometry of linear programming]
-- The simplex method
+- The simplex method: [/teaching/ie521/simplex-1/index.html part I] (development and implementation) and [/teaching/ie521/simplex-2/index.html part II] (initialization, degeneracy, and efficiency)
 - Duality theory
 - Sensitivity analysis
 - Integer programming modeling
