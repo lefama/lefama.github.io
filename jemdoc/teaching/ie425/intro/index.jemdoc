@@ -23,6 +23,7 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <p><b>Operations research (OR)</b> is the discipline of using advanced analytical methods to make better decisions. Its tools include mathematical models, optimization algorithms, simulation, and statistics, and it is often marketed together with <i>analytics</i> (see the professional society INFORMS, <a href="https://www.informs.org">www.informs.org</a>).</p>
 <p>The field started during World War II, when the Allies brought together scientists from many disciplines to decide how to use scarce military resources. Early projects included coordinating radar with antiaircraft batteries during the Battle of Britain, planning aircraft maintenance and inspection, and designing efficient search patterns for submarines. After the war, the same ideas spread to industry and government.</p>
+<p>Linear programming, the main model of this course, has a history of its own, from Fourier&rsquo;s work on linear inequalities in the 1820s to Dantzig&rsquo;s simplex method in 1947 and the interior-point methods of the 1980s. The graduate course IE 521 tells it in a <a href="/teaching/ie521/intro-lp/index.html#history">short timeline</a>.</p>
 <p>The name of this course reflects the two halves of the field: <i>industrial systems</i> are the application area, and <i>optimization</i> is the family of methods, one of the main sub-areas of OR.</p>
 ~~~
 
