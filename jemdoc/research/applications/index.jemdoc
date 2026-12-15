@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}
 # jemdoc: addcss{../../jemdoc.css}
-# jemdoc: addcss{../../research.css}
+# jemdoc: addcss{../../research.css?v=2}
 = Applications
 Where large-scale optimization is used
 
@@ -9,16 +9,11 @@ Where large-scale optimization is used
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
-<nav class="pager" aria-label="Research pages">
-<span><a href="/research.html">&larr; Research overview</a></span>
-<span><a href="/research/algorithms/index.html">Next: Algorithms &rarr;</a></span>
-</nav>
-<div class="lead">
-<p>This page describes some of the problems that motivate my work. Each one is large, each one is important in practice, and each one splits naturally into blocks, which is exactly the setting where decomposition and inexact methods pay off. The list is not complete; the numbered references at the bottom of the page are good starting points for further reading. Under each application, the panel <i>Optimization problem &amp; algorithms</i> opens to show its mathematical formulation and the main algorithms used to solve it.</p>
-</div>
-
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research.html">&larr; Research overview</a>
+<a href="/research/algorithms/index.html">Next: Algorithms &rarr;</a>
+<details>
+<summary id="toc-title">On this page</summary>
 <ol>
 <li><a href="#ml">Machine learning and data science</a></li>
 <li><a href="#consensus">Consensus and distributed optimization</a></li>
@@ -27,7 +22,13 @@ Where large-scale optimization is used
 <li><a href="#data">Data sets and benchmarks</a></li>
 <li><a href="#refs">References</a></li>
 </ol>
+</details>
 </nav>
+<script src="/research.js?v=1" defer="defer"></script>
+
+<div class="lead">
+<p>This page describes some of the problems that motivate my work. Each one is large, each one is important in practice, and each one splits naturally into blocks, which is exactly the setting where decomposition and inexact methods pay off. The list is not complete; the numbered references at the bottom of the page are good starting points for further reading. Under each application, the panel <i>Optimization problem &amp; algorithms</i> opens to show its mathematical formulation and the main algorithms used to solve it.</p>
+</div>
 
 <h2 id="ml">1. Machine learning and data science</h2>
 <h3 id="learning">Learning is optimization</h3>
@@ -672,7 +673,8 @@ This is a projected gradient step; for a small enough step size it converges to 
 <tr><td><a href="https://matpower.org">MATPOWER</a></td><td>power-system software with test cases</td><td>MATLAB and Octave package</td><td>power flow and optimal power flow</td></tr>
 </table></div>
 
-<h2 id="refs">6. References</h2>
+<details class="bibliography" id="refs">
+<summary><h2>6. References</h2></summary>
 <ol class="refs">
 <li id="ref-babaeinejad2019">S. Babaeinejadsarookolaee et al. (IEEE PES Task Force), <a href="https://arxiv.org/abs/1908.02788">The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms</a>, arXiv:1908.02788, 2019.</li>
 <li id="ref-beck2009">A. Beck and M. Teboulle, <a href="https://doi.org/10.1137/080716542">A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems</a>, <i>SIAM Journal on Imaging Sciences</i> 2(1), 183&ndash;202, 2009.</li>
@@ -716,6 +718,7 @@ This is a projected gradient step; for a small enough step size it converges to 
 <li id="ref-yu2012">H.-F. Yu, C.-J. Hsieh, S. Si and I. Dhillon, <a href="https://doi.org/10.1109/ICDM.2012.168">Scalable Coordinate Descent Approaches to Parallel Matrix Factorization for Recommender Systems</a>, <i>Proceedings of the 12th IEEE International Conference on Data Mining (ICDM)</i>, 765&ndash;774, 2012.</li>
 <li id="ref-zimmerman2011">R.D. Zimmerman, C.E. Murillo-S&aacute;nchez and R.J. Thomas, <a href="https://doi.org/10.1109/TPWRS.2010.2051168">MATPOWER: Steady-State Operations, Planning, and Analysis Tools for Power Systems Research and Education</a>, <i>IEEE Transactions on Power Systems</i> 26(1), 12&ndash;19, 2011.</li>
 </ol>
+</details>
 
 <script>
 (function () {
