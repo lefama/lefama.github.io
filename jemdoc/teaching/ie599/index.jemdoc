@@ -8,6 +8,17 @@ Oregon State University, School of Mechanical, Industrial, and Manufacturing Eng
 == Offerings
 - *Coming soon*
 
+== Topics
+The course is organized around the following themes, with the depth of coverage varying by offering.
+- *Mathematical foundations:* Brief review of methods of proof and selected results from real analysis and linear algebra used in optimization.
+- *Convex analysis:* Convex sets and functions, subgradients, projections, and optimality conditions.
+- *First-order methods:* Gradient and subgradient methods, projected gradient methods, and proximal methods; step-size selection, convergence rates, and iteration complexity.
+- *Bregman distances and mirror descent:* Algorithm design using geometries beyond the Euclidean distance.
+- *Block coordinate methods:* Cyclic, randomized, and parallel block updates; exploiting block structure and comparing the cost of different update strategies.
+- *Lagrangian and augmented Lagrangian methods:* Duality, multiplier updates, and methods for constrained optimization.
+- *Alternating direction method of multipliers (ADMM):* Variable splitting, alternating updates, and applications to separable and consensus formulations; convergence under appropriate assumptions and practical stopping criteria.
+- *Inexact methods:* Approximate proximal computations and subproblem solves; accuracy requirements and their effect on convergence and computational cost.
+
 == Course Information
 - *Instructor:* Dr. Leandro F. Maia
 - *Level:* graduate
@@ -30,17 +41,6 @@ Motivating examples include:
 - Inverse problems in imaging and scientific computing, where evaluating a model or solving a subproblem may be computationally expensive.
 
 Throughout the course, mathematical analysis is connected to numerical experiments. We examine convergence guarantees together with practical measures such as solution accuracy, iteration counts, elapsed time, and memory requirements.
-
-== Topics
-The course is organized around the following themes, with the depth of coverage varying by offering.
-- *Mathematical foundations:* Brief review of methods of proof and selected results from real analysis and linear algebra used in optimization.
-- *Convex analysis:* Convex sets and functions, subgradients, projections, and optimality conditions.
-- *First-order methods:* Gradient and subgradient methods, projected gradient methods, and proximal methods; step-size selection, convergence rates, and iteration complexity.
-- *Bregman distances and mirror descent:* Algorithm design using geometries beyond the Euclidean distance.
-- *Block coordinate methods:* Cyclic, randomized, and parallel block updates; exploiting block structure and comparing the cost of different update strategies.
-- *Lagrangian and augmented Lagrangian methods:* Duality, multiplier updates, and methods for constrained optimization.
-- *Alternating direction method of multipliers (ADMM):* Variable splitting, alternating updates, and applications to separable and consensus formulations; convergence under appropriate assumptions and practical stopping criteria.
-- *Inexact methods:* Approximate proximal computations and subproblem solves; accuracy requirements and their effect on convergence and computational cost.
 
 == Learning Outcomes
 By the end of the course, students should be able to:
