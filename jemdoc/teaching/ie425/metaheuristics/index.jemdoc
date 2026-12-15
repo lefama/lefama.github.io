@@ -11,18 +11,13 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Would you ever accept a worse solution to eventually find a better one?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>Some optimization problems are too large, too nonconvex, or too expensive to solve exactly in the time available. <b>Heuristics</b> find good feasible solutions quickly, without a guarantee of optimality; <b>metaheuristics</b> are general search strategies that help heuristics escape local optima. This topic covers construction and improvement heuristics for the traveling salesman problem (nearest neighbor and 2-opt), the main ideas of metaheuristics, and genetic algorithms in detail, with binary and permutation encodings.</p>
-</div>
-</div>
 ~~~
 
 == Why Heuristics?
 ~~~
 {}{raw}
-<p>Many important problems are hard to solve to global optimality: large integer and combinatorial models, nonconvex functions with many local optima, and problems whose objective is expensive to evaluate. Often a good solution is needed before an exact algorithm would finish. The goal then is a high-quality feasible solution with reasonable computational effort.</p>
+<p>A delivery truck leaves in ten minutes. Can you find a good route before it leaves? Proving that you have found the shortest possible route might take much longer.</p>
+<p>A <b>heuristic</b> can help you find a route quickly. If every small change makes the route longer, a <b>metaheuristic</b> such as simulated annealing may accept a longer route temporarily to explore other possibilities.</p>
 <dl class="terms">
 <dt>Heuristic</dt>
 <dd>A practical procedure designed to find a good solution. It may find an optimal solution, but generally cannot certify it; it may also perform poorly or fail to find a feasible solution.</dd>
