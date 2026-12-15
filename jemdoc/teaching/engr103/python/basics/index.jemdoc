@@ -1,63 +1,48 @@
 # jemdoc: menu{MENU}{teaching.html}
+# jemdoc: nodefaultcss
+# jemdoc: addjs{../../viewport}
 # jemdoc: addcss{../../../../jemdoc.css}
 # jemdoc: addcss{../../topic.css}
 = Input, Output, Variables, and Operators in Python
-ENGR 103: Engineering Computation and Algorithmic Thinking {{&middot;}} Python track
-
-{{&larr;}} [/teaching/engr103/index.html Back to ENGR 103]
+ENGR 103: Engineering Computation and Algorithmic Thinking
 
 ~~~
 {}{raw}
-<script src="/teaching/engr103/code.js" defer></script>
+<script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/algorithms/index.html" rel="prev">&larr; Previous topic: Algorithms and Problem Solving</a></span>
-<span><a href="/teaching/engr103/python/strings/index.html" rel="next">Next topic: Strings, Escape Sequences, and the Math Module &rarr;</a></span>
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/basics/index.html">View in C++</a>
 </nav>
-<p class="track">Python track. The same topic in C++: <a href="/teaching/engr103/cpp/basics/index.html">Input, Output, Variables, and Operators in C++</a>.</p>
-<p>This topic covers the first Python you write: printing output, reading input, storing values in variables, and doing arithmetic. It follows Lectures 2 and 3. Every code box is live: change it and press <b>&#9654; Run</b> to see what happens. Breaking the code on purpose is a good way to learn what the error messages mean.</p>
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
-<ol>
-<li><a href="#syntax">Syntax and semantics</a></li>
-<li><a href="#output">Output with print()</a></li>
-<li><a href="#variables">Variables and assignment</a></li>
-<li><a href="#naming">Naming variables</a></li>
-<li><a href="#types">Data types</a></li>
-<li><a href="#input">Input with input()</a></li>
-<li><a href="#operators">Arithmetic operators</a></li>
-<li><a href="#precedence">Precedence: the order of operations</a></li>
-<li><a href="#together">Putting it together</a></li>
-<li><a href="#mistakes">Common mistakes</a></li>
-<li><a href="#practice">Practice exercises</a></li>
-<li><a href="#later">Where this leads</a></li>
-</ol>
-</nav>
-
-<h2 id="syntax">1. Syntax and semantics</h2>
-<div class="blk def">
-<p><span class="bl">Syntax.</span> The rules for writing valid code in a language, like grammar and spelling in English. Spelling matters, order matters, punctuation matters, and in Python even spacing can matter.</p>
-<p><span class="bl">Semantics.</span> What the code means: what happens when it runs.</p>
-</div>
-<p>When code breaks a syntax rule, Python refuses to run it and reports a <b>syntax error</b>. The code below is missing its closing parenthesis. Run it, read the message, then fix the code and run it again.</p>
-<div class="cell" data-lang="py" data-title="A syntax error">
-<pre class="src">print("Hello, ENGR 103!"
+<p>A machine runs for 135 minutes. We want to report the time in hours and minutes. <b>What two numbers will this program print?</b></p>
+<div class="cell" data-lang="py" data-title="Hours and minutes">
+<pre class="src">total_minutes = 135
+hours = total_minutes // 60
+minutes = total_minutes % 60
+print(hours, minutes)
 </pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">  File "main.py", line 1
-    print("Hello, ENGR 103!"
-         ^
-SyntaxError: '(' was never closed</span></pre></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 15
+</pre></div>
 </div>
-<p>The message names the file (<code>main.py</code>), the line, and what went wrong. Code with correct syntax can still be wrong in meaning, and that is harder to spot because Python runs it without complaint. There are three kinds of errors:</p>
-<ul>
-<li><b>Syntax error:</b> the code breaks a rule of the language, so it does not run at all.</li>
-<li><b>Runtime error:</b> the code starts running but hits something impossible, such as adding a number to text, and stops with an error message.</li>
-<li><b>Logic error:</b> the code runs and finishes, but gives the wrong answer. Only testing (P&oacute;lya's step 4) catches these.</li>
-</ul>
-<p>It takes time to learn all the rules. Keep a list of the ones you forget; everyone does at the start.</p>
-
-<h2 id="output">2. Output with print()</h2>
-<p>The <code>print()</code> function displays whatever is inside its parentheses and then moves to a new line. Text in a program is a <b>string literal</b>: a sequence of characters between quotes. Single quotes <code>'...'</code> and double quotes <code>"..."</code> both work. Use double quotes when the text itself contains an apostrophe.</p>
+<p>Check the result by working backward. Two full hours account for 120 minutes, leaving 15 minutes. The output is <code>2 15</code>. What changes if the machine runs for exactly 120 minutes?</p>
+<h2 id="variables">Variables and output</h2>
+<p>A <b>variable</b> is a name for a value. The first line assigns <code>135</code> to <code>total_minutes</code>. The next two lines use <code>//</code> to count complete hours and <code>%</code> to find the remaining minutes.</p>
+<p>In an <b>assignment</b>, Python evaluates the right side of <code>=</code> first. If <code>x</code> is 3, then <code>x = x + 1</code> makes it 4. If we already set <code>y = x + 2</code> before the update, <code>y</code> stays 5 until we assign it another value.</p>
+<div class="trace" data-lang="py" data-title="Step through: assignment">
+<pre class="src">x = 3
+y = x + 2
+x = x + 1
+y = y * x
+print(x, y)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["x","3"]]]],"o":0},{"l":3,"f":[["Global frame",[["x","3"],["y","5"]]]],"o":0},{"l":4,"f":[["Global frame",[["x","4"],["y","5"]]]],"o":0},{"l":5,"f":[["Global frame",[["x","4"],["y","20"]]]],"o":0},{"l":0,"f":[["Global frame",[["x","4"],["y","20"]]]],"o":5}],"out":"4 20\n"}</script>
+<noscript><pre class="out">4 20
+</pre></noscript>
+</div>
+<p id="output"><code>print(hours, minutes)</code> displays the two values with a space between them and ends the line. To display the units too, use <code>print(hours, "h", minutes, "min")</code>. The quoted text appears exactly as written.</p>
+<details class="more"><summary>Spaces, quotes and line breaks</summary>
+<p>Enclose a <b>string literal</b> in single or double quotes. Double quotes make it easy to include an apostrophe, as in <code>"It's Monday."</code>. An empty <code>print()</code> adds a blank line. Using <code>end=" "</code> replaces the usual line break with a space.</p>
 <div class="cell" data-lang="py" data-title="Printing">
 <pre class="src">print("Hello World!")
 print('ENGR 103')
@@ -75,71 +60,27 @@ Total: 3 items
 Hello there. How are you?
 </pre></div>
 </div>
-<ul>
-<li>Several values separated by commas are printed with one space between them.</li>
-<li><code>print()</code> with nothing inside prints an empty line.</li>
-<li><code>end=" "</code> replaces the usual line break with a space, so the next <code>print</code> continues on the same line.</li>
-</ul>
-<p>Whitespace (spaces and blank lines) is part of the output. When an assignment shows the expected output, match it exactly, including every space.</p>
-<div class="qc">
-<p class="qq">What do these two lines print? <code>print("A", "B", end="")</code> and then <code>print("C")</code>.</p>
-<ol class="qo">
-<li><code>A B C</code></li>
-<li data-ok><code>A BC</code></li>
-<li><code>ABC</code></li>
-<li><code>A B</code> on one line and <code>C</code> on the next</li>
-</ol>
-<div class="qe"><p>The comma puts a space between A and B. <code>end=""</code> prints nothing after B (not even a line break), so C follows immediately: <code>A BC</code>. Paste the two lines into any Run box to check.</p></div>
-</div>
-
-<h2 id="variables">3. Variables and assignment</h2>
-<p>A <b>variable</b> is a name that refers to a value stored in the computer's memory. In Python you create a variable simply by assigning a value to it with <code>=</code>; you do not declare it or its type first.</p>
-<div class="blk key">
-<p><code>x = 3</code> is an <b>assignment</b>, not an equation. Python first evaluates the right side, then stores the result under the name on the left. That is why <code>x = x + 1</code> makes sense in a program (&ldquo;take the value of x, add 1, store it back in x&rdquo;) even though it is impossible in algebra.</p>
-</div>
-<p>Step through this program and watch the variables change. Then press <b>Edit and step through</b>, change a line (try <code>x = x * 10</code>), and step through your version.</p>
-<div class="trace" data-lang="py" data-title="Step through: assignment">
-<pre class="src">x = 3
-y = x + 2
-x = x + 1
-y = y * x
-print(x, y)
-</pre>
-<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["x","3"]]]],"o":0},{"l":3,"f":[["Global frame",[["x","3"],["y","5"]]]],"o":0},{"l":4,"f":[["Global frame",[["x","4"],["y","5"]]]],"o":0},{"l":5,"f":[["Global frame",[["x","4"],["y","20"]]]],"o":0},{"l":0,"f":[["Global frame",[["x","4"],["y","20"]]]],"o":5}],"out":"4 20\n"}</script>
-<noscript><pre class="out">4 20
-</pre></noscript>
-</div>
-<p>When line 3 runs, <code>x</code> becomes 4, but <code>y</code> stays 5: <code>y</code> got a copy of the value of <code>x + 2</code> on line 2, not a link to <code>x</code>. The built-in function <code>type()</code> tells you the type of value a variable refers to; Section 5 uses it.</p>
-
-<h2 id="naming">4. Naming variables</h2>
-<p>Python's rules for names (also called <b>identifiers</b>):</p>
-<ul>
-<li>Use only letters (A&ndash;Z, a&ndash;z), digits (0&ndash;9), and underscores (_).</li>
-<li>Start with a letter or an underscore, never a digit. No spaces and no special characters such as <code>-</code>, <code>#</code>, or <code>$</code>.</li>
-<li>Names are case sensitive: <code>total</code>, <code>Total</code>, and <code>TOTAL</code> are three different variables.</li>
-<li>Keywords such as <code>if</code>, <code>for</code>, <code>class</code>, and <code>True</code> cannot be names.</li>
-</ul>
-<p>The style guide for Python code, <a href="https://peps.python.org/pep-0008/">PEP 8</a>, adds conventions that keep programs readable:</p>
-<ul>
-<li>Write variable names in lowercase, with words separated by underscores: <code>process_time</code>, <code>inside_temp</code>. This style is called <b>snake_case</b>.</li>
-<li>Write constants, values that never change, in all capitals: <code>MAX_SCORE = 100</code>.</li>
-<li>Avoid names that differ only by case or by an underscore (<code>foo</code> and <code>FOO</code>, <code>foobar</code> and <code>foo_bar</code>).</li>
-<li>Never use <code>l</code> (lowercase el), <code>O</code> (uppercase oh), or <code>I</code> (uppercase eye) as a one-letter name: in some fonts they look like 1 and 0.</li>
-<li>Names with two underscores at both ends, like <code>__init__</code>, are reserved for special purposes.</li>
-</ul>
+<p>When a problem specifies an output format, check the spaces and line breaks as well as the numbers.</p>
+</details>
+<details class="more" id="naming"><summary>Choosing a variable name</summary>
+<p>For names in this course, use letters, digits and underscores. Begin with a letter or an underscore. Python distinguishes <code>total</code> from <code>Total</code> and reserves keywords such as <code>if</code>, <code>for</code>, <code>class</code> and <code>True</code>.</p>
+<p>Follow <a href="https://peps.python.org/pep-0008/">PEP 8</a> by using lowercase names with underscores between words, such as <code>total_minutes</code>, and capitals for constants, such as <code>MAX_SCORE</code>. Avoid names that are easy to confuse, especially <code>l</code>, <code>O</code> and <code>I</code>. Leave names like <code>__init__</code> for Python’s special methods.</p>
 <div class="namechk" data-lang="py" data-start="final grade" data-examples="final grade,2nd_place,process_time,insideTemp,MAX_SCORE,class,l,print,total$">
 <p class="wtitle">Name checker</p>
 </div>
-
-<h2 id="types">5. Data types</h2>
-<p>Every value has a <b>data type</b>. The type tells Python how the value is stored and what can be done with it: numbers can be multiplied, text can be joined, and comparisons give true-or-false answers.</p>
+</details>
+<h2 id="input">Reading input and choosing a type</h2>
+<p>To use the program for a different run each day, replace the first line with <code>total_minutes = int(input("Minutes: "))</code>. The call to <code>input()</code> returns text, even when you type digits. The call to <code>int()</code> converts that text to an integer.</p>
+<p id="types">The <b>type</b> of a value determines what an operation does. For example, <code>35 + 5</code> gives <code>40</code>, while <code>"35" + "5"</code> joins two strings to give <code>"355"</code>.</p>
 <div class="tw"><table class="cp">
 <tr><th>Type</th><th>What it holds</th><th>Examples</th></tr>
-<tr><td><code>int</code></td><td>Whole numbers, positive or negative</td><td><code>1</code>, <code>66</code>, <code>-5465</code></td></tr>
-<tr><td><code>float</code></td><td>Numbers with a decimal point</td><td><code>0.67</code>, <code>2.1598</code>, <code>-1.0</code></td></tr>
-<tr><td><code>str</code></td><td>Text: a sequence of characters in quotes</td><td><code>"Hello World"</code>, <code>'ENGR 103'</code>, <code>"42"</code></td></tr>
-<tr><td><code>bool</code></td><td>Truth values, used in logic</td><td><code>True</code>, <code>False</code></td></tr>
+<tr><td><code>int</code></td><td>Integers, including zero</td><td><code>1</code>, <code>66</code>, <code>-5465</code></td></tr>
+<tr><td><code>float</code></td><td>Floating-point numbers</td><td><code>0.67</code>, <code>2.1598</code>, <code>-1.0</code></td></tr>
+<tr><td><code>str</code></td><td>Text</td><td><code>"Hello World"</code>, <code>'ENGR 103'</code>, <code>"42"</code></td></tr>
+<tr><td><code>bool</code></td><td>Truth values</td><td><code>True</code>, <code>False</code></td></tr>
 </table></div>
+<details class="more"><summary>Inspecting and converting values</summary>
+<p>Use <code>type()</code> to inspect a value. Compare <code>type(42)</code> with <code>type("42")</code>.</p>
 <div class="cell" data-lang="py" data-title="Checking types">
 <pre class="src">print(type(66))
 print(type(2.1598))
@@ -154,7 +95,7 @@ print(type(True))
 &lt;class 'bool'&gt;
 </pre></div>
 </div>
-<p>Notice that <code>"42"</code> is a <code>str</code>, not an <code>int</code>: the quotes make it text. The functions <code>int()</code>, <code>float()</code>, and <code>str()</code> convert a value to another type, when that makes sense:</p>
+<p>Use <code>int()</code> for integers, <code>float()</code> for measurements with decimals and <code>str()</code> to get text.</p>
 <div class="cell" data-lang="py" data-title="Converting between types">
 <pre class="src">print(int("35") + 5)
 print(float("2.5") * 2)
@@ -167,10 +108,10 @@ print(int(7.9))
 7
 </pre></div>
 </div>
-<p><code>int(7.9)</code> gives 7: converting a float to an int drops the fraction instead of rounding. A conversion that does not make sense stops the program. Try changing the first line to <code>int("3.5")</code> or <code>int("five")</code> to see the <code>ValueError</code>.</p>
-
-<h2 id="input">6. Input with input()</h2>
-<p>The <code>input()</code> function shows a prompt, waits for the user to type something and press Enter, and gives back what was typed. The most important fact about it: <b><code>input()</code> always gives back a string</b>, even when the user types a number. Convert it to the type you need.</p>
+<p>Converting a floating-point value to an integer drops the fractional part, so <code>int(7.9)</code> is <code>7</code>. Calling <code>int("3.5")</code> raises a <code>ValueError</code> because the text contains a decimal point.</p>
+</details>
+<details class="more"><summary>Reading whole numbers and decimals</summary>
+<p>Try entering <code>19</code>. The first line reads the string <code>"19"</code>. The next line converts it to the integer <code>19</code> so we can add 1.</p>
 <div class="cell" data-lang="py" data-title="Integer input">
 <pre class="src">x = input("Enter your age: ")   # x is a string
 y = int(x)                      # convert it to an integer
@@ -182,7 +123,7 @@ Next year you will be 20
 </pre></div>
 <script type="application/json" class="alts">{"19\n": "Enter your age: <span class=\"echo\">19<\/span>\nNext year you will be 20\n", "7\n": "Enter your age: <span class=\"echo\">7<\/span>\nNext year you will be 8\n", "100\n": "Enter your age: <span class=\"echo\">100<\/span>\nNext year you will be 101\n"}</script>
 </div>
-<p>The two steps are usually written as one line, with the call to <code>input()</code> inside the call to <code>int()</code> or <code>float()</code>:</p>
+<p>If the user can enter a decimal such as <code>2.5</code>, use <code>float()</code> instead.</p>
 <div class="cell" data-lang="py" data-title="Float input">
 <pre class="src">y = float(input("Enter any number: "))
 print("Twice your number is", y * 2)
@@ -193,7 +134,7 @@ Twice your number is 5.0
 </pre></div>
 <script type="application/json" class="alts">{"2.5\n": "Enter any number: <span class=\"echo\">2.5<\/span>\nTwice your number is 5.0\n", "10\n": "Enter any number: <span class=\"echo\">10<\/span>\nTwice your number is 20.0\n", "-0.75\n": "Enter any number: <span class=\"echo\">-0.75<\/span>\nTwice your number is -1.5\n"}</script>
 </div>
-<p>Forget the conversion and Python cannot add a number to the text, so the program stops with a runtime error:</p>
+<p>What happens if we omit the conversion? Python raises a <code>TypeError</code> when asked to add an integer to a string.</p>
 <div class="cell" data-lang="py" data-title="Forgetting to convert">
 <pre class="src">age = input("Enter your age: ")
 print("Next year you will be", age + 1)
@@ -205,28 +146,24 @@ print("Next year you will be", age + 1)
     print("Next year you will be", age + 1)
 TypeError: can only concatenate str (not "int") to str</span></pre></div>
 </div>
-<div class="qc">
-<p class="qq">The user types <code>5</code>. What does this print? <code>n = input("Number: ")</code> and then <code>print(n * 3)</code></p>
-<ol class="qo">
-<li><code>15</code></li>
-<li data-ok><code>555</code></li>
-<li>An error message</li>
-</ol>
-<div class="qe"><p><code>n</code> is the string <code>"5"</code>, and multiplying a string by an integer repeats it: <code>"5" * 3</code> is <code>"555"</code>. No error happens, which makes this a logic error, not a runtime error. With <code>n = int(input("Number: "))</code> the program prints 15.</p></div>
-</div>
-
-<h2 id="operators">7. Arithmetic operators</h2>
+</details>
+<h2 id="operators">Arithmetic and the order of operations</h2>
+<p>For the machine, <code>135 / 60</code> gives the time in hours as <code>2.25</code>. The quotient <code>135 // 60</code> and remainder <code>135 % 60</code> give the same time in two units. The fractional part, 0.25 hour, is 15 minutes.</p>
+<details class="more"><summary>Arithmetic operators at a glance</summary>
 <div class="tw"><table class="cp">
 <tr><th class="c">Operator</th><th>Meaning</th><th>Example</th><th class="c">Result</th></tr>
 <tr><td class="c"><code>+</code></td><td>Addition</td><td><code>7 + 2</code></td><td class="c"><code>9</code></td></tr>
-<tr><td class="c"><code>-</code></td><td>Subtraction, and negation (unary minus)</td><td><code>7 - 2</code>, <code>-x</code></td><td class="c"><code>5</code></td></tr>
+<tr><td class="c"><code>-</code></td><td>Subtraction</td><td><code>7 - 2</code></td><td class="c"><code>5</code></td></tr>
 <tr><td class="c"><code>*</code></td><td>Multiplication</td><td><code>7 * 2</code></td><td class="c"><code>14</code></td></tr>
-<tr><td class="c"><code>/</code></td><td>Division. The result is <b>always a float</b>.</td><td><code>7 / 2</code>, <code>8 / 2</code></td><td class="c"><code>3.5</code>, <code>4.0</code></td></tr>
+<tr><td class="c"><code>/</code></td><td>Division of integers gives a float</td><td><code>7 / 2</code>, <code>8 / 2</code></td><td class="c"><code>3.5</code>, <code>4.0</code></td></tr>
 <tr><td class="c"><code>**</code></td><td>Exponent (power)</td><td><code>7 ** 2</code></td><td class="c"><code>49</code></td></tr>
-<tr><td class="c"><code>//</code></td><td>Floor division: divides and <b>rounds down</b> to a whole number. If either number is a float, the result is a float.</td><td><code>7 // 2</code>, <code>7.0 // 2</code></td><td class="c"><code>3</code>, <code>3.0</code></td></tr>
-<tr><td class="c"><code>%</code></td><td>Modulo: the <b>remainder</b> of the division</td><td><code>7 % 2</code></td><td class="c"><code>1</code></td></tr>
+<tr><td class="c"><code>//</code></td><td>Floor division rounds down</td><td><code>7 // 2</code>, <code>7.0 // 2</code></td><td class="c"><code>3</code>, <code>3.0</code></td></tr>
+<tr><td class="c"><code>%</code></td><td>Remainder</td><td><code>7 % 2</code></td><td class="c"><code>1</code></td></tr>
 </table></div>
-<p>The remainder is easier to see with more examples: <code>24 % 10</code> is 4 (24 &divide; 10 is 2 with remainder 4), <code>50 % 50</code> is 0 (1 with remainder 0), and <code>1 % 2</code> is 1 (0 with remainder 1). Together, <code>//</code> and <code>%</code> split a quantity into whole units and what is left over:</p>
+<p>Use <code>**</code> for powers. The operator <code>^</code> performs a bitwise operation.</p>
+</details>
+<details class="more"><summary>Remainders, even numbers and negative values</summary>
+<p>A whole number is even when its remainder after division by 2 is zero. The comparison <code>17 % 2 == 0</code> is false because the remainder is 1.</p>
 <div class="cell" data-lang="py" data-title="// and % together">
 <pre class="src">total_minutes = 135
 hours = total_minutes // 60
@@ -240,49 +177,20 @@ Is 17 even? False
 -4 1
 </pre></div>
 </div>
-<p>The last line shows what &ldquo;rounds down&rdquo; means for negative numbers: &minus;3.5 rounds down to &minus;4, not to &minus;3. A number is even exactly when its remainder after dividing by 2 is 0, which the next-to-last line tests with <code>==</code> (&ldquo;is equal to&rdquo;).</p>
-
-<h2 id="precedence">8. Precedence: the order of operations</h2>
-<p>When an expression has several operators, Python follows rules of <b>precedence</b> to decide which to do first, just as in algebra.</p>
-<div class="tw"><table class="cp">
-<tr><th class="c">Order</th><th class="c">Operators</th><th>Rule</th><th>Example</th></tr>
-<tr><td class="c">1</td><td class="c"><code>( )</code></td><td>Parentheses first</td><td>In <code>2 * (x + 1)</code>, <code>x + 1</code> is computed first, then multiplied by 2.</td></tr>
-<tr><td class="c">2</td><td class="c"><code>**</code></td><td>Exponent</td><td>In <code>x ** y * 3</code>, <code>x ** y</code> is computed first, then multiplied by 3.</td></tr>
-<tr><td class="c">3</td><td class="c"><code>-x</code></td><td>Unary minus (negation)</td><td>In <code>2 * -x</code>, <code>-x</code> is computed first, then multiplied by 2.</td></tr>
-<tr><td class="c">4</td><td class="c"><code>* / // %</code></td><td>Multiplication and the divisions, with equal precedence</td><td>In <code>3 + 2 * x</code>, <code>2 * x</code> is computed first.</td></tr>
-<tr><td class="c">5</td><td class="c"><code>+ -</code></td><td>Addition and subtraction, with equal precedence</td><td>Spacing does not matter: <code>3+2 * x</code> still computes <code>2 * x</code> first.</td></tr>
-</table></div>
-<p>Operators with equal precedence are evaluated <b>left to right</b>: in <code>x * 2 / 3</code>, <code>x * 2</code> comes first. The exception is <code>**</code>, which goes <b>right to left</b>: <code>2 ** 3 ** 2</code> is <code>2 ** 9</code>, which is 512.</p>
+<p>Floor division rounds down, so <code>-7 // 2</code> gives <code>-4</code>. The remainder is 1 because &minus;7 = (&minus;4) &times; 2 + 1.</p>
+</details>
+<p id="precedence"><b>Precedence</b> determines how Python groups operations. To average three scores, write <code>(90 + 85 + 80) / 3</code>. Without the parentheses, only 80 is divided by 3.</p>
+<details class="more"><summary>Which operation comes first?</summary>
+<p>Use parentheses to group terms. Multiplication, division and remainder take priority over addition and subtraction. Within each of these groups, operations associate from left to right. Powers group from right to left, so <code>2 ** 3 ** 2</code> means <code>2 ** (3 ** 2)</code> and gives 512.</p>
+<p>When a minus sign precedes a power, <code>-2 ** 2</code> means <code>-(2 ** 2)</code>. A negative exponent also works, as in <code>2 ** -2</code>, which gives <code>0.25</code>.</p>
+</details>
+<details class="more"><summary>Evaluate an expression one step at a time</summary>
 <div class="exprs" data-lang="py" data-start="3 + 2 * 4" data-examples="3 + 2 * 4|(3 + 2) * 4|90 + 85 + 80 / 3|(90 + 85 + 80) / 3|7 // 2 * 2 + 7 % 2|2 ** 3 ** 2|-2 ** 2|10 / 4 * 2|10 / (4 * 2)">
-<p class="wtitle">Expression stepper: type an expression with numbers, or pick one, and see the order Python follows</p>
+<p class="wtitle">Enter an expression or try one below.</p>
 </div>
-<p>Parentheses also make an expression easier to read when the order is not obvious, and they prevent mistakes from a wrong guess about precedence. Adding them where they are not required is a matter of style, not a rule.</p>
-<div class="qc">
-<p class="qq">What is the value of <code>-2 ** 2</code> in Python?</p>
-<ol class="qo">
-<li><code>4</code></li>
-<li data-ok><code>-4</code></li>
-<li><code>-4.0</code></li>
-</ol>
-<div class="qe"><p>The exponent binds more tightly than the unary minus, so Python computes <code>2 ** 2 = 4</code> first and then negates it. Write <code>(-2) ** 2</code> to square &minus;2. Check it in the stepper above.</p></div>
-</div>
-
-<h2 id="together">9. Putting it together</h2>
-<p>This program reads a number of seconds and splits it into hours, minutes, and seconds. It uses input, conversion, variables, <code>//</code>, and <code>%</code>. Step through it to see each value as it is computed.</p>
-<div class="trace" data-lang="py" data-title="Step through: seconds to hours, minutes, and seconds" data-stdin="4000&#10;">
-<pre class="src">total = int(input("Enter a number of seconds: "))
-hours = total // 3600
-remaining = total % 3600
-minutes = remaining // 60
-seconds = remaining % 60
-print(total, "seconds is", hours, "h", minutes, "min", seconds, "s")
-</pre>
-<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["total","4000"]]]],"o":34},{"l":3,"f":[["Global frame",[["total","4000"],["hours","1"]]]],"o":34},{"l":4,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"]]]],"o":34},{"l":5,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"]]]],"o":34},{"l":6,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":34},{"l":0,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":65}],"out":"Enter a number of seconds: \u00014000\u0002\n4000 seconds is 1 h 6 min 40 s\n"}</script>
-<noscript><pre class="out">Enter a number of seconds: <span class="echo">4000</span>
-4000 seconds is 1 h 6 min 40 s
-</pre></noscript>
-</div>
-<p>The same program, live, so you can try other inputs:</p>
+</details>
+<h2 id="together">Converting a time in seconds</h2>
+<p>Now the machine reports its running time in seconds. If the display reads <b>4,000 seconds</b>, how many hours, minutes and seconds should we report? After finding the complete hours, use only the remaining seconds to calculate minutes.</p>
 <div class="cell" data-lang="py" data-title="Seconds to hours, minutes, and seconds">
 <pre class="src">total = int(input("Enter a number of seconds: "))
 hours = total // 3600
@@ -297,23 +205,70 @@ print(total, "seconds is", hours, "h", minutes, "min", seconds, "s")
 </pre></div>
 <script type="application/json" class="alts">{"4000\n": "Enter a number of seconds: <span class=\"echo\">4000<\/span>\n4000 seconds is 1 h 6 min 40 s\n", "59\n": "Enter a number of seconds: <span class=\"echo\">59<\/span>\n59 seconds is 0 h 0 min 59 s\n", "3600\n": "Enter a number of seconds: <span class=\"echo\">3600<\/span>\n3600 seconds is 1 h 0 min 0 s\n", "86399\n": "Enter a number of seconds: <span class=\"echo\">86399<\/span>\n86399 seconds is 23 h 59 min 59 s\n"}</script>
 </div>
-
-<h2 id="mistakes">10. Common mistakes</h2>
-<ul class="mist">
-<li><b>Forgetting to convert input.</b> <code>input()</code> returns a string, so <code>input() + 1</code> is an error and <code>input() * 3</code> repeats text. Wrap it in <code>int()</code> or <code>float()</code>.</li>
-<li><b>Using <code>^</code> for powers.</b> In Python, <code>2 ^ 3</code> is not 8 (it is 1, a bit operation). The power operator is <code>**</code>.</li>
-<li><b>Expecting <code>/</code> to give an integer.</b> <code>8 / 2</code> is <code>4.0</code>. Use <code>//</code> when you want a whole number.</li>
-<li><b>Missing parentheses in averages.</b> <code>a + b + c / 3</code> divides only <code>c</code>. Write <code>(a + b + c) / 3</code>.</li>
-<li><b>Capital letters in the wrong place.</b> <code>Print("hi")</code> fails with <code>NameError: name 'Print' is not defined</code>; so does using <code>Total</code> after creating <code>total</code>.</li>
-<li><b>Mismatched quotes.</b> <code>'It's'</code> ends the string after <code>It</code>. Use <code>"It's"</code>.</li>
-<li><b>Output that is almost right.</b> An extra or missing space, or a missing blank line, makes output differ from what was asked.</li>
-</ul>
-
-<h2 id="practice">11. Practice exercises</h2>
+<div class="trace" data-lang="py" data-title="Step through: seconds to hours, minutes, and seconds" data-stdin="4000&#10;">
+<pre class="src">total = int(input("Enter a number of seconds: "))
+hours = total // 3600
+remaining = total % 3600
+minutes = remaining // 60
+seconds = remaining % 60
+print(total, "seconds is", hours, "h", minutes, "min", seconds, "s")
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["total","4000"]]]],"o":34},{"l":3,"f":[["Global frame",[["total","4000"],["hours","1"]]]],"o":34},{"l":4,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"]]]],"o":34},{"l":5,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"]]]],"o":34},{"l":6,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":34},{"l":0,"f":[["Global frame",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":65}],"out":"Enter a number of seconds: \u00014000\u0002\n4000 seconds is 1 h 6 min 40 s\n"}</script>
+<noscript><pre class="out">Enter a number of seconds: <span class="echo">4000</span>
+4000 seconds is 1 h 6 min 40 s
+</pre></noscript>
+</div>
+<p>For 4,000 seconds, the first division gives 1 hour and 400 seconds left over. Dividing those 400 seconds by 60 gives 6 minutes and 40 seconds. Check that 1 &times; 3,600 + 6 &times; 60 + 40 = 4,000. Try 59, 60 and 3,600 seconds to test what happens when a unit changes.</p>
+<details class="more" id="mistakes"><summary>Debugging a program</summary>
+<p id="syntax"><b>Syntax</b> describes the rules for writing code. <b>Semantics</b> describes what the code means. If a program fails, first check when the problem occurs.</p>
+<ul><li>A <b>syntax error</b> prevents Python from starting the script. Try adding the missing parenthesis in the example below.</li>
+<li>A <b>runtime error</b> interrupts a running program. Adding <code>1</code> to the string <code>"19"</code> causes a <code>TypeError</code>.</li>
+<li>A <b>logic error</b> produces an incorrect result. Using <code>total // 60</code> for the minutes in the seconds program would count the first hour twice.</li></ul>
+<div class="cell" data-lang="py" data-title="A syntax error">
+<pre class="src">print("Hello, ENGR 103!"
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">  File "main.py", line 1
+    print("Hello, ENGR 103!"
+         ^
+SyntaxError: '(' was never closed</span></pre></div>
+</div>
+<p>Start with the reported line and check the punctuation. Then compare the result with a case you can solve by hand.</p>
+</details>
+<h2 id="practice">Practice exercises</h2>
+<details class="more checks"><summary>Quick checks (3)</summary>
+<div class="qc">
+<p class="qq">What do these two lines print? <code>print("A", "B", end="")</code> and then <code>print("C")</code>.</p>
+<ol class="qo">
+<li><code>A B C</code></li>
+<li data-ok><code>A BC</code></li>
+<li><code>ABC</code></li>
+<li><code>A B</code> on one line and <code>C</code> on the next</li>
+</ol>
+<div class="qe"><p>By default, <code>print</code> inserts a space between the first two arguments. The empty string in <code>end=""</code> leaves the cursor just after B, so C follows it immediately.</p></div>
+</div>
+<div class="qc">
+<p class="qq">The user types <code>5</code>. What does this print? <code>n = input("Number: ")</code> and then <code>print(n * 3)</code></p>
+<ol class="qo">
+<li><code>15</code></li>
+<li data-ok><code>555</code></li>
+<li>An error message</li>
+</ol>
+<div class="qe"><p>Multiplying the string <code>"5"</code> by 3 repeats it three times. To get 15, read the number with <code>n = int(input("Number: "))</code>.</p></div>
+</div>
+<div class="qc">
+<p class="qq">What is the value of <code>-2 ** 2</code> in Python?</p>
+<ol class="qo">
+<li><code>4</code></li>
+<li data-ok><code>-4</code></li>
+<li><code>-4.0</code></li>
+</ol>
+<div class="qe"><p>The power gives 4 before the minus sign is applied. To square the number &minus;2, write <code>(-2) ** 2</code>.</p></div>
+</div>
+</details>
 <p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
 <div id="exlist">
 <div class="exr">
-<p><b>1.</b> This program has three syntax errors. Run it, fix one error at a time using the messages, and run it again until it works.</p>
+<p><b>1.</b> Find two syntax errors and one runtime error. Which ones must you correct before Python can run the program?</p>
 <div class="cell" data-lang="py" data-title="Fix the errors">
 <pre class="src">print("Welcome to ENGR 103)
 Print("Let's start.")
@@ -324,8 +279,8 @@ print('It's Monday.')
           ^
 SyntaxError: unterminated string literal (detected at line 1)</span></pre></div>
 </div>
-<details><summary>Solution</summary>
-<p>Line 1 is missing its closing quote. Line 2 has a capital P: <code>Print</code> is not defined (this one is a runtime error, found only after the first is fixed). Line 3 uses single quotes around text that contains an apostrophe.</p>
+<details><summary>Show solution</summary>
+<p>Line 1 needs a closing double quote. Line 3 needs double quotes around the text because it contains an apostrophe. Once the syntax errors are fixed, Python reaches line 2 and raises a <code>NameError</code>. Change <code>Print</code> to <code>print</code>.</p>
 <div class="cell" data-lang="py" data-title="Fixed">
 <pre class="src">print("Welcome to ENGR 103")
 print("Let's start.")
@@ -339,8 +294,8 @@ It's Monday.
 </details>
 </div>
 <div class="exr">
-<p><b>2.</b> With <code>a = 7</code> and <code>b = 2</code>, write down the value and the type of each expression before checking: <code>a / b</code>, <code>a // b</code>, <code>a % b</code>, <code>a ** b</code>, <code>-a // b</code>, <code>a / b * b</code>.</p>
-<details><summary>Solution</summary>
+<p><b>2.</b> Let <code>a = 7</code> and <code>b = 2</code>. Predict the value and type of <code>a / b</code>, <code>a // b</code>, <code>a % b</code>, <code>a ** b</code>, <code>-a // b</code> and <code>a / b * b</code>.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Check">
 <pre class="src">a = 7
 b = 2
@@ -349,13 +304,13 @@ print(a / b, a // b, a % b, a ** b, -a // b, a / b * b)
 <div class="io-out"><div class="io-label o">Output</div><pre class="out">3.5 3 1 49 -4 7.0
 </pre></div>
 </div>
-<p>3.5 (float), 3 (int), 1 (int), 49 (int), &minus;4 (int: &minus;3.5 rounds down to &minus;4), 7.0 (float: once <code>/</code> produces a float, the rest of the expression is float).</p>
+<p>In order, the results are 3.5 (float), 3 (int), 1 (int), 49 (int), &minus;4 (int) and 7.0 (float). The fifth expression rounds down. The last expression multiplies a float by an integer.</p>
 </details>
 </div>
 <div class="exr">
 <p><b>3.</b> Write a program that reads the length and the width of a rectangular room in meters (they can have decimals) and prints its area and its perimeter.</p>
-<details><summary>Hint</summary><p>Use <code>float(input(...))</code> twice. Area is length &times; width; perimeter is 2 &times; (length + width).</p></details>
-<details><summary>Solution</summary>
+<details><summary>Hint</summary><p>Use <code>float(input(...))</code> twice. Multiply the dimensions for the area and double their sum for the perimeter.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Room">
 <pre class="src">length = float(input("Length (m): "))
 width = float(input("Width (m): "))
@@ -376,8 +331,8 @@ Perimeter: 15.0 meters
 </details>
 </div>
 <div class="exr">
-<p><b>4.</b> Evaluate <code>2 + 3 * 4 ** 2 // 5 - 1</code> by hand, writing each step. Then check your steps in the expression stepper in Section 8.</p>
-<details><summary>Solution</summary><p><code>4 ** 2</code> = 16, then <code>3 * 16</code> = 48, then <code>48 // 5</code> = 9, then <code>2 + 9</code> = 11, then <code>11 - 1</code> = 10.</p></details>
+<p><b>4.</b> Evaluate <code>2 + 3 * 4 ** 2 // 5 - 1</code> by hand. Check your steps with the <a href="#precedence">expression tool</a>.</p>
+<details><summary>Show solution</summary><p><code>4 ** 2</code> = 16, then <code>3 * 16</code> = 48, then <code>48 // 5</code> = 9, then <code>2 + 9</code> = 11, then <code>11 - 1</code> = 10.</p></details>
 </div>
 <div class="exr">
 <p><b>5.</b> This program should print the sum of two numbers, but for the inputs 10 and 20 it prints <code>1020</code>. Find the bug and fix it.</p>
@@ -393,12 +348,12 @@ Second number: <span class="echo">20</span>
 Sum: 1020
 </pre></div>
 </div>
-<details><summary>Solution</summary><p>Both values are strings, and <code>+</code> joins strings. Convert them: <code>first = int(input("First number: "))</code> and the same for <code>second</code> (or <code>float</code> to allow decimals). Then the program prints <code>Sum: 30</code>.</p></details>
+<details><summary>Show solution</summary><p>Both inputs are strings, so <code>+</code> joins them. Convert each entry using <code>int(input(...))</code> to obtain <code>Sum: 30</code>. Use <code>float</code> if the inputs may have decimals.</p></details>
 </div>
 <div class="exr">
 <p><b>6.</b> <i>(Challenge.)</i> A vending machine gives change using as few coins as possible. Write a program that reads an amount in cents (for example 87) and prints how many quarters (25&cent;), dimes (10&cent;), nickels (5&cent;), and pennies (1&cent;) to give.</p>
-<details><summary>Hint</summary><p>Same idea as the seconds program: <code>//</code> gives how many coins of one kind fit, and <code>%</code> gives what is left for the smaller coins.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Hint</summary><p>Use <code>//</code> to count the coins of one denomination and <code>%</code> to find the amount left for smaller coins.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Change maker">
 <pre class="src">cents = int(input("Amount in cents: "))
 quarters = cents // 25
@@ -424,12 +379,10 @@ Pennies: 2
 </details>
 </div>
 </div>
-
-<h2 id="later">12. Where this leads</h2>
-<p>You can now write a complete sequence program: read input, compute, print. The next topic, <a href="/teaching/engr103/python/strings/index.html">Strings, Escape Sequences, and the Math Module</a>, adds comments, special characters in strings, more operators, the functions in Python's math module (like <code>math.ceil</code> from the stamps problem), and a closer look at strings.</p>
+<span id="later"></span>
 <nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/algorithms/index.html" rel="prev">&larr; Previous topic: Algorithms and Problem Solving</a></span>
-<span><a href="/teaching/engr103/python/strings/index.html" rel="next">Next topic: Strings, Escape Sequences, and the Math Module &rarr;</a></span>
+<a rel="prev" href="/teaching/engr103/python/algorithms/index.html">&larr; Algorithms</a>
+<a rel="next" href="/teaching/engr103/python/strings/index.html">Strings and math functions &rarr;</a>
 </nav>
 </div></div>
 ~~~
