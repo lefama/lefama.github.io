@@ -16,6 +16,19 @@ In this course, we'll turn real decisions into mathematical problems, solve them
 - *Fall 2027* --- upcoming
 - [/teaching/ie425/fall2026/index.html *Fall 2026*] --- schedule, grading, project, and exams
 
+== Topics and Study Guides
+Each study guide includes worked examples and practice problems.
+- [/teaching/ie425/intro/index.html Introduction to operations research]
+- Mathematical programming formulations: [/teaching/ie425/lp-formulations/index.html linear programming] and [/teaching/ie425/ip-nlp-formulations/index.html integer and nonlinear programming]
+- [/teaching/ie425/computer/index.html Computer solution of mathematical programs]
+- [/teaching/ie425/graphical/index.html Graphical solution method for linear programs]
+- [/teaching/ie425/simplex/index.html The simplex method]
+- [/teaching/ie425/sensitivity/index.html Sensitivity analysis and linear programming under uncertainty]
+- [/teaching/ie425/networks/index.html Network optimization algorithms]
+- [/teaching/ie425/metaheuristics/index.html Metaheuristics]
+
+If you spot an error or have a suggestion, shoot me an email at leandro dot maia at oregonstate dot edu.
+
 == Course Information
 - *Instructor:* Dr. Leandro F. Maia
 - *Level:* undergraduate
@@ -35,18 +48,7 @@ Students successfully completing this course should be able to:
 . Apply metaheuristic algorithms to complex optimization problems.
 . Apply sensitivity analysis to deal with uncertainty in linear programs, and identify different techniques that can be used to solve optimization problems under uncertainty.
 
-== Topics
-Each topic has a study page with a summary, worked examples, and practice problems. Please, if you find any error or have any comment, just shoot me an email at leandro dot maia at oregonstate dot edu.
-- [/teaching/ie425/intro/index.html Introduction to operations research]
-- Mathematical programming formulations: [/teaching/ie425/lp-formulations/index.html linear programming] and [/teaching/ie425/ip-nlp-formulations/index.html integer and nonlinear programming]
-- [/teaching/ie425/computer/index.html Computer solution of mathematical programs]
-- [/teaching/ie425/graphical/index.html Graphical solution method for linear programs]
-- [/teaching/ie425/simplex/index.html The simplex method]
-- [/teaching/ie425/sensitivity/index.html Sensitivity analysis and linear programming under uncertainty]
-- [/teaching/ie425/networks/index.html Network optimization algorithms]
-- [/teaching/ie425/metaheuristics/index.html Metaheuristics]
-
-== Textbook
+== Textbooks and References
 - F.S. Hillier and G.J. Lieberman, /Introduction to Operations Research: 2024 Release/, McGraw-Hill ([http://www.mhhe.com/hillier www.mhhe.com\/hillier]). Previous editions also work.
 
 == Course Format
