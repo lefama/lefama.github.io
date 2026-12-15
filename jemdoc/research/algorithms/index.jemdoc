@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}
 # jemdoc: addcss{../../jemdoc.css}
-# jemdoc: addcss{../../research.css}
+# jemdoc: addcss{../../research.css?v=2}
 = Algorithms
 How the main methods work, in code and in experiments
 
