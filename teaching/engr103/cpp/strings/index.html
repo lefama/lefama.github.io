@@ -4,10 +4,10 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../topic.css" type="text/css" />
-<title>Strings, Escape Sequences, and the cmath Library in C++</title>
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Strings, Escape Sequences, and Math Functions in C++</title>
 </head>
 <body>
 <table summary="Table for page layout." id="tlayout">
@@ -26,72 +26,118 @@
 </td>
 <td id="layout-content">
 <div id="toptitle">
-<h1>Strings, Escape Sequences, and the cmath Library in C++</h1>
-<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; C++ track</div>
+<h1>Strings, Escape Sequences, and Math Functions in C++</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
 </div>
-<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
-<script src="/teaching/engr103/code.js" defer></script>
+<script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/cpp/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
-<span><a href="/teaching/engr103/cpp/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/strings/index.html">View in Python</a>
 </nav>
-<p class="track">C++ track. The same topic in Python: <a href="/teaching/engr103/python/strings/index.html">Strings, Escape Sequences, and the Math Module in Python</a>.</p>
-<p>This topic follows Lecture 4, translated to C++. It covers how to comment code, how to put special characters such as quotes and line breaks inside strings, shorthand operators like <code>+=</code> and <code>++</code>, the math functions in the <code>&lt;cmath&gt;</code> library, how to control how many digits <code>cout</code> prints, and how to work with the characters of a <code>string</code> one at a time.</p>
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
-<ol>
-<li><a href="#comments">Comments</a></li>
-<li><a href="#escapes">Escape sequences</a></li>
-<li><a href="#raw">Raw strings</a></li>
-<li><a href="#compound">Compound operators, ++ and --</a></li>
-<li><a href="#math">The cmath library</a></li>
-<li><a href="#digits">How many digits cout prints</a></li>
-<li><a href="#strings">Working with strings</a></li>
-<li><a href="#tracing">Tracing your own code</a></li>
-<li><a href="#mistakes">Common mistakes</a></li>
-<li><a href="#practice">Practice exercises</a></li>
-<li><a href="#later">Where this leads</a></li>
-</ol>
-</nav>
-
-<h2 id="comments">1. Comments</h2>
-<p>A <b>comment</b> is a note for people reading the code; the compiler ignores it. C++ has two kinds: <code>//</code> starts a comment that runs to the end of the line, and <code>/* ... */</code> encloses a comment that can span several lines.</p>
-<div class="cell" data-lang="cpp" data-title="Comments">
+<p>Two sensors are labeled A17 and B42. We want each label on its own line. <b>How many characters does the string contain? Which character is at index 4?</b></p>
+<div class="cell" data-lang="cpp" data-title="Sensor labels">
 <pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
 using namespace std;
 
-/* Convert a distance from miles to kilometers.
-   One mile is exactly 1.609344 kilometers. */
-const double KM_PER_MILE = 1.609344;
-
 int main() {
-    double miles = 26.2;  // Length of a marathon
-    double km = miles * KM_PER_MILE;
-    cout &lt;&lt; miles &lt;&lt; " miles is " &lt;&lt; km &lt;&lt; " km" &lt;&lt; endl;
+    string labels = "A17\nB42";
+    cout &lt;&lt; labels &lt;&lt; endl;
+    cout &lt;&lt; labels.length() &lt;&lt; endl;
+    cout &lt;&lt; labels[4] &lt;&lt; endl;
     return 0;
 }
 </pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">26.2 miles is 42.1648 km
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">A17
+B42
+7
+B
 </pre></div>
 </div>
-<p>The rules for good comments are the same in every language:</p>
-<ol>
-<li><b>Comments that contradict the code are worse than no comments.</b> When you change the code, update its comments too.</li>
-<li><b>Write comments as complete sentences,</b> starting with a capital letter and ending with a period.</li>
-<li><b>Explain <i>why</i>, not what.</b> <code>x = x + 1;  // Add 1 to x</code> adds nothing; <code>tries = tries + 1;  // Count this attempt toward the limit of 3</code> helps.</li>
-</ol>
+<h2 id="strings">Reading a string by position</h2>
+<p>A <b>string</b> is a sequence of characters. We count positions, or <b>indices</b>, from zero. The first label occupies positions 0, 1, and 2. The newline <code>\n</code> counts as one character at position 3. That puts <code>B</code> at position 4 and gives us seven characters in all.</p>
+<p>Include <code>&lt;string&gt;</code> to use <code>std::string</code>. For the ASCII labels here, <code>s.length()</code> and <code>s.size()</code> both count characters. For nonempty <code>s</code>, the first character is <code>s[0]</code> and the last is <code>s[s.size() - 1]</code>. Change the first label to <code>A107</code>. Where does <code>B</code> move?</p>
+<details class="more"><summary>Try other indices with the word Corvallis</summary>
+<div class="strx" data-lang="cpp" data-var="city" data-start="Corvallis">
+<p class="wtitle">Change the word or select a position.</p>
+</div>
+</details>
+<p>Each element has type <code>char</code>. Assigning <code>labels[0] = 'C';</code> changes the first label to <code>C17</code>. To join strings, use <code>+</code> or append text with <code>+=</code>. For example, <code>"A" + to_string(17)</code> gives <code>"A17"</code>.</p>
+<details class="more"><summary>Join strings and change a letter</summary>
+<div class="cell" data-lang="cpp" data-title="Strings">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
 
-<h2 id="escapes">2. Escape sequences</h2>
-<p>Some characters cannot be typed directly inside a string: a double quote would end the string, and pressing Enter would break the line of code. An <b>escape sequence</b>, a backslash <code>\</code> followed by a character, stands for a special character or action. C++ uses the same escape sequences as Python:</p>
-<div class="tw"><table class="cp">
-<tr><th class="c">Escape</th><th>Meaning</th><th>Example code</th><th>Output</th></tr>
-<tr><td class="c"><code>\\</code></td><td>Backslash</td><td><code>cout &lt;&lt; "\\home\\users\\";</code></td><td><code>\home\users\</code></td></tr>
-<tr><td class="c"><code>\'</code></td><td>Single quote (needed in a <code>char</code>: <code>'\''</code>)</td><td><code>cout &lt;&lt; "Name: John O\'Donald";</code></td><td><code>Name: John O'Donald</code></td></tr>
-<tr><td class="c"><code>\"</code></td><td>Double quote</td><td><code>cout &lt;&lt; "He said, \"Hello friend!\"";</code></td><td><code>He said, "Hello friend!"</code></td></tr>
-<tr><td class="c"><code>\n</code></td><td>Newline: start a new line</td><td><code>cout &lt;&lt; "My name...\nIs John...";</code></td><td>two lines</td></tr>
-<tr><td class="c"><code>\t</code></td><td>Tab: indent</td><td><code>cout &lt;&lt; "1. Bake cookies\n\t1.1. Preheat oven";</code></td><td>the second line is indented</td></tr>
-</table></div>
+int main() {
+    string city = "Corvallis";
+    cout &lt;&lt; city.length() &lt;&lt; endl;
+    cout &lt;&lt; city[0] &lt;&lt; " " &lt;&lt; city[4] &lt;&lt; " " &lt;&lt; city[city.length() - 1] &lt;&lt; endl;
+    string greeting = "Go ";
+    greeting += "Beavs";
+    greeting = greeting + "!";
+    cout &lt;&lt; greeting &lt;&lt; endl;
+    cout &lt;&lt; "Room " + to_string(112) &lt;&lt; endl;
+    city[0] = 'c';
+    cout &lt;&lt; city &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">9
+C a s
+Go Beavs!
+Room 112
+corvallis
+</pre></div>
+</div>
+</details>
+<details class="more"><summary>What happens at the end of a string?</summary>
+<p>The nine letters of <code>"Corvallis"</code> occupy indices 0 through 8. Calling <code>city.at(9)</code> throws <code>std::out_of_range</code>. This example stops because it does not catch the exception.</p>
+<div class="cell" data-lang="cpp" data-title="at checks the index">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string city = "Corvallis";
+    cout &lt;&lt; city.at(9) &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">terminate called after throwing an instance of 'std::out_of_range'
+  what():  basic_string::at: __n (which is 9) &gt;= this-&gt;size() (which is 9)</span></pre></div>
+</div>
+<p>For <code>std::string</code>, reading <code>city[9]</code> gives the terminating null character <code>'\0'</code>. Reading beyond that point with <code>[]</code> leads to undefined behavior. Use <code>.at()</code> when you want a bounds check.</p>
+</details>
+<details class="more"><summary>Why does adding two quoted strings fail?</summary>
+<p>In <code>"Go " + "Beavs"</code>, both operands are string literals. To concatenate with <code>+</code>, make one operand a <code>string</code>. Try replacing the expression below with <code>string("Go ") + "Beavs"</code>.</p>
+<div class="cell" data-lang="cpp" data-title="Adding two literals">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string greeting = "Go " + "Beavs";
+    cout &lt;&lt; greeting &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Compiler error:
+main.cpp: In function ‘int main()’:
+main.cpp:6:29: error: invalid operands of types ‘const char [4]’ and ‘const char [6]’ to binary ‘operator+’
+    6 |     string greeting = "Go " + "Beavs";
+      |                       ~~~~~ ^ ~~~~~~~
+      |                       |       |
+      |                       |       const char [6]
+      |                       const char [4]</span></pre></div>
+</div>
+</details>
+<h2 id="escapes">Newlines, quotes, and backslashes</h2>
+<p>The two symbols <code>\n</code> in the source code form an <b>escape sequence</b>. Replacing <code>\n</code> with <code>\t</code> in the sensor labels puts a tab between the labels. Would that change the length of the string?</p>
+<p>Use <code>\\</code> for a literal backslash, <code>\"</code> for a double quote inside double quotes, and <code>\'</code> for a single quote inside single quotes.</p>
+<details class="more"><summary>Try the five escape sequences</summary>
 <div class="cell" data-lang="cpp" data-title="Escape sequences">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -114,7 +160,32 @@ Is John...
 	1.1. Preheat oven
 </pre></div>
 </div>
-<p>Inside double quotes a single quote needs no escape, as line 6 shows. The page colors escape sequences inside strings so you can spot them. The next box has three bugs from the class activity. Read the compiler's messages, then work out how to fix each line.</p>
+</details>
+<p id="raw">In a file path, <code>\n</code> often means a backslash followed by the letter <code>n</code>. Write <code>R"(C:\new_folder\test)"</code> to keep the backslashes. This is a <b>raw string</b>.</p>
+<details class="more"><summary>Compare an ordinary string with a raw string</summary>
+<div class="cell" data-lang="cpp" data-title="Raw strings">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s = R"(C:\new_folder\test)";
+    cout &lt;&lt; s &lt;&lt; endl;
+    cout &lt;&lt; R"(C:\new_folder\test)" &lt;&lt; endl;
+    cout &lt;&lt; "C:\new_folder\test" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">C:\new_folder\test
+C:\new_folder\test
+C:
+ew_folder	est
+</pre></div>
+</div>
+<p>The first two outputs preserve the path. The last one contains a line break and a tab.</p>
+</details>
+<details class="more"><summary>Find three mistakes in a program</summary>
+<p>Fix the quotes around Leandro, preserve both backslashes in the path, and print the final message on three lines.</p>
 <div class="cell" data-lang="cpp" data-title="Find the bugs">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -135,53 +206,23 @@ main.cpp:7:13: warning: unknown escape sequence: '\T'
     7 |     cout &lt;&lt; "First line\nSecond line\Third line" &lt;&lt; endl;
       |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></pre></div>
 </div>
-<p>The message for line 5 is confusing: g++ reads <code>Leandro</code>, stuck right after the closing quote of <code>"My name is "</code>, as a special suffix called a literal operator. The real problem is simpler: the inner quotes end the string early. Escape them: <code>"My name is \"Leandro\""</code>. Compiler messages often describe the symptom rather than the cause, so always look at the code the message points to.</p>
-<div class="qc">
-<p class="qq">Line 6 compiles without complaint. What does it print once line 5 is fixed?</p>
-<ol class="qo">
-<li><code>Path: C:\new_folder\test</code></li>
-<li data-ok>The path broken by a line break and a tab</li>
-<li>A compiler error</li>
-</ol>
-<div class="qe"><p>C++ sees <code>\n</code> in <code>\new_folder</code> and <code>\t</code> in <code>\test</code> as escape sequences. Fix it by doubling each backslash (<code>"C:\\new_folder\\test"</code>) or with a raw string, next section. On line 7, <code>\T</code> is not an escape sequence; g++ warns about it and prints just <code>T</code>, so write <code>\n</code> as intended.</p></div>
-</div>
-
-<h2 id="raw">3. Raw strings</h2>
-<p>A <b>raw string</b> treats every backslash as an ordinary character. In C++, a raw string is written <code>R"(</code> &hellip; <code>)"</code>: everything between the parentheses is taken literally. Raw strings are handy for Windows file paths:</p>
-<div class="cell" data-lang="cpp" data-title="Raw strings">
-<pre class="src">#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-int main() {
-    string s = R"(C:\new_folder\test)";
-    cout &lt;&lt; s &lt;&lt; endl;
-    cout &lt;&lt; R"(C:\new_folder\test)" &lt;&lt; endl;
-    cout &lt;&lt; "C:\new_folder\test" &lt;&lt; endl;
-    return 0;
-}
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">C:\new_folder\test
-C:\new_folder\test
-C:
-ew_folder	est
-</pre></div>
-</div>
-<p>The first two lines print the path exactly as written. The last line, an ordinary string, turns <code>\n</code> into a line break and <code>\t</code> into a tab.</p>
-
-<h2 id="compound">4. Compound operators, ++ and --</h2>
-<p>Updating a variable from its own value is so common that C++ has shorthand for it. A <b>compound operator</b> combines an arithmetic operator with <code>=</code>:</p>
+<p>Use <code>\"Leandro\"</code> inside the quoted string. For the path, double both backslashes or use the raw string above. In the last message, write <code>\nThird line</code> to start a new line before the T.</p>
+</details>
+<h2 id="compound">Updating a variable</h2>
+<p>Suppose a sensor has recorded 10 readings. Three more arrive. The <b>compound assignment</b> <code>count += 3;</code> uses the current value of <code>count</code> and stores 13. To add or subtract one, write <code>count++;</code> or <code>count--;</code> on its own line.</p>
+<details class="more"><summary>Compare the shorthand with the full calculation</summary>
 <div class="tw"><table class="cp">
-<tr><th>Operator</th><th>With the shorthand</th><th>Same as</th></tr>
-<tr><td>Addition</td><td><code>age += 1;</code></td><td><code>age = age + 1;</code></td></tr>
-<tr><td>Subtraction</td><td><code>age -= 1;</code></td><td><code>age = age - 1;</code></td></tr>
-<tr><td>Multiplication</td><td><code>age *= 2;</code></td><td><code>age = age * 2;</code></td></tr>
-<tr><td>Division</td><td><code>age /= 2;</code></td><td><code>age = age / 2;</code> (integer division if <code>age</code> is an int)</td></tr>
-<tr><td>Modulo</td><td><code>age %= 2;</code></td><td><code>age = age % 2;</code></td></tr>
-<tr><td>Increment</td><td><code>age++;</code></td><td><code>age = age + 1;</code></td></tr>
-<tr><td>Decrement</td><td><code>age--;</code></td><td><code>age = age - 1;</code></td></tr>
+<tr><th>Operator</th><th>With the shorthand</th><th>Equivalent for these numbers</th></tr>
+<tr><td>Addition</td><td><code>count += 1;</code></td><td><code>count = count + 1;</code></td></tr>
+<tr><td>Subtraction</td><td><code>count -= 1;</code></td><td><code>count = count - 1;</code></td></tr>
+<tr><td>Multiplication</td><td><code>count *= 2;</code></td><td><code>count = count * 2;</code></td></tr>
+<tr><td>Division</td><td><code>count /= 2;</code></td><td><code>count = count / 2;</code> (integer division if <code>count</code> is an int)</td></tr>
+<tr><td>Modulo</td><td><code>count %= 2;</code></td><td><code>count = count % 2;</code></td></tr>
+<tr><td>Increment</td><td><code>count++;</code></td><td><code>count = count + 1;</code></td></tr>
+<tr><td>Decrement</td><td><code>count--;</code></td><td><code>count = count - 1;</code></td></tr>
 </table></div>
-<p>The increment <code>++</code> and decrement <code>--</code> operators, which Python does not have, are everywhere in C++ loops (and are where the language's name comes from). Use them on a line of their own; putting <code>x++</code> inside a bigger expression is legal but easy to misread. Work out what this program prints before you step through it (this is the class activity):</p>
+</details>
+<p>Start with <code>x = 10</code>. Add 3, double the result, then subtract 4. Predict the final value of <code>x</code> before opening the trace. Watch how <code>y /= 4;</code> uses integer division because both <code>y</code> and <code>4</code> are integers.</p>
 <div class="trace" data-lang="cpp" data-title="Step through: compound operators">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -205,10 +246,53 @@ int main() {
 13
 </pre></noscript>
 </div>
-<p>Because <code>y</code> is an int, <code>y /= 4</code> is integer division: 25 / 4 is 6, not 6.25.</p>
+<details class="more" id="tracing"><summary>Trace your own program</summary>
+<p>Write down the value you expect after each line. Choose C++ in <a href="https://pythontutor.com/">Python Tutor</a> or set a breakpoint in your debugger. Look for the first line where the value differs from your prediction.</p>
+</details>
+<h2 id="math">Calculating distance and angle</h2>
+<p>Sensor B42 is 3 m east and 4 m north of A17. How far apart are the sensors? What angle does the line from A17 to B42 make with the eastward direction?</p>
+<div class="cell" data-lang="cpp" data-title="Distance and angle">
+<pre class="src">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+#include &lt;numbers&gt;
+using namespace std;
 
-<h2 id="math">5. The cmath library</h2>
-<p>C++ comes with a <b>standard library</b> of ready-made functions. The math functions are in <code>&lt;cmath&gt;</code>: add <code>#include &lt;cmath&gt;</code> at the top of the program, then call them by name, for example <code>sqrt(9)</code>. They work with <code>double</code> values.</p>
+int main() {
+    double east = 3, north = 4;  // Distances in meters.
+    double distance_m = hypot(east, north);
+    double angle = atan2(north, east) * 180 / numbers::pi;
+    cout &lt;&lt; distance_m &lt;&lt; " " &lt;&lt; angle &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5 53.1301
+</pre></div>
+</div>
+<p>The header <code>&lt;cmath&gt;</code> provides <code>hypot</code> and <code>atan2</code>. The distance is &radic;(3&sup2; + 4&sup2;) = 5 m. Notice that <code>atan2(north, east)</code> takes the vertical displacement first. It returns an angle in <b>radians</b>. Multiplying by 180/&pi; gives about 53.13&deg;.</p>
+<p>The examples use C++20 for <code>std::numbers::pi</code>. On an older compiler, remove the <code>&lt;numbers&gt;</code> header and replace <code>numbers::pi</code> with <code>acos(-1.0)</code>.</p>
+<p id="comments">The <b>comment</b> after <code>//</code> records the units. The compiler ignores the rest of that line. To span several lines, use <code>/* ... */</code>.</p>
+<details class="more"><summary>Document a unit conversion</summary>
+<div class="cell" data-lang="cpp" data-title="Comments">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+/* Convert a distance from miles to kilometers.
+   One mile is exactly 1.609344 kilometers. */
+const double KM_PER_MILE = 1.609344;
+
+int main() {
+    double miles = 26.2;  // Approximate marathon distance in miles.
+    double km = miles * KM_PER_MILE;
+    cout &lt;&lt; miles &lt;&lt; " miles is " &lt;&lt; km &lt;&lt; " km" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">26.2 miles is 42.1648 km
+</pre></div>
+</div>
+<p>Put a short comment beside the value it explains. Use a block of comments above the calculation for an assumption that affects several lines. Keep comments up to date when you change the code.</p>
+</details>
+<details class="more"><summary>Math functions and constants</summary>
 <div class="tw"><table class="cp">
 <tr><th>Function</th><th>What it does</th><th>Example</th><th>Result</th></tr>
 <tr><td><code>sqrt(x)</code></td><td>Square root</td><td><code>sqrt(16)</code></td><td><code>4</code></td></tr>
@@ -218,14 +302,17 @@ int main() {
 <tr><td><code>round(x)</code></td><td>Round to the nearest whole number (halves away from zero)</td><td><code>round(2.5)</code></td><td><code>3</code></td></tr>
 <tr><td><code>fabs(x)</code></td><td>Absolute value</td><td><code>fabs(-3.5)</code></td><td><code>3.5</code></td></tr>
 <tr><td><code>exp(x)</code></td><td>e<sup>x</sup></td><td><code>exp(1)</code></td><td><code>2.71828</code></td></tr>
-<tr><td><code>log(x)</code>, <code>log10(x)</code>, <code>log2(x)</code></td><td>Natural logarithm; base 10; base 2</td><td><code>log10(100)</code></td><td><code>2</code></td></tr>
+<tr><td><code>log(x)</code>, <code>log10(x)</code>, <code>log2(x)</code></td><td>Logarithms in bases e, 10, and 2</td><td><code>log10(100)</code></td><td><code>2</code></td></tr>
 <tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>Trigonometry, with x in <b>radians</b></td><td><code>cos(0)</code></td><td><code>1</code></td></tr>
 <tr><td><code>asin(x)</code>, <code>acos(x)</code>, <code>atan(x)</code></td><td>Inverse trigonometry (result in radians)</td><td><code>acos(-1)</code></td><td><code>3.14159</code></td></tr>
 <tr><td><code>atan2(y, x)</code></td><td>Angle of the point (x, y), in radians</td><td><code>atan2(1, 1)</code></td><td><code>0.785398</code></td></tr>
 <tr><td><code>hypot(x, y)</code></td><td>Length of the vector (x, y)</td><td><code>hypot(3, 4)</code></td><td><code>5</code></td></tr>
-<tr><td><code>fmod(x, y)</code></td><td>Remainder of x / y for doubles (<code>%</code> works only with ints)</td><td><code>fmod(7.5, 2)</code></td><td><code>1.5</code></td></tr>
+<tr><td><code>fmod(x, y)</code></td><td>Remainder of x / y for doubles (<code>%</code> works with integral operands)</td><td><code>fmod(7.5, 2)</code></td><td><code>1.5</code></td></tr>
 </table></div>
-<p>The constant &pi; is not part of <code>&lt;cmath&gt;</code> in standard C++. Since C++20 it is <code>std::numbers::pi</code> from <code>&lt;numbers&gt;</code>; with an older compiler, compute it once as <code>const double PI = acos(-1.0);</code>. (Many compilers also offer <code>M_PI</code>, but it is not standard.) There is no function to convert degrees to radians: multiply by &pi; / 180. See <a href="https://en.cppreference.com/w/cpp/header/cmath">cppreference</a> for every function in the library.</p>
+<p>See the <a href="https://en.cppreference.com/w/cpp/header/cmath">C++ math reference</a> for more functions.</p>
+</details>
+<details class="more"><summary>Try a circle area and a ramp angle</summary>
+<p>Use a radius of 5 m and a ramp angle of 30&deg;. Predict the area rounded up and down, then check the sine of the angle. Convert degrees to radians before calling <code>sin</code>.</p>
 <div class="cell" data-lang="cpp" data-title="Using cmath">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -259,22 +346,10 @@ Rounded up: 79  Rounded down: 78
 </pre></div>
 <script type="application/json" class="alts">{"5\n30\n": "Radius of the circle (m): <span class=\"echo\">5<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">30<\/span>\nCircle area: 78.5398 m^2\nHypotenuse of a 3-4 right triangle: 5\nsin of the angle: 0.5\nRounded up: 79  Rounded down: 78\n", "10\n45\n": "Radius of the circle (m): <span class=\"echo\">10<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">45<\/span>\nCircle area: 314.159 m^2\nHypotenuse of a 3-4 right triangle: 5\nsin of the angle: 0.707107\nRounded up: 315  Rounded down: 314\n", "2\n90\n": "Radius of the circle (m): <span class=\"echo\">2<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">90<\/span>\nCircle area: 12.5664 m^2\nHypotenuse of a 3-4 right triangle: 5\nsin of the angle: 1\nRounded up: 13  Rounded down: 12\n"}</script>
 </div>
-<div class="qc">
-<p class="qq">You need the number of 12-egg cartons for <code>int eggs</code> eggs (a partly filled carton still counts). Which expression is right?</p>
-<ol class="qo">
-<li><code>eggs / 12</code></li>
-<li><code>ceil(eggs / 12)</code></li>
-<li data-ok><code>ceil(eggs / 12.0)</code></li>
-</ol>
-<div class="qe"><p>Like the stamps problem, round up. But <code>eggs / 12</code> is integer division, which already dropped the fraction before <code>ceil</code> sees it: 13 / 12 is 1, and <code>ceil(1)</code> is 1. Dividing by <code>12.0</code> keeps the fraction (1.083...), which <code>ceil</code> rounds up to 2.</p></div>
-</div>
-
-<h2 id="digits">6. How many digits cout prints</h2>
-<p>The circle area above printed as <code>78.5398</code>, although the computer stores about 16 significant digits. By default, <code>cout</code> prints at most <b>6 significant digits</b> and drops trailing zeros. The <code>&lt;iomanip&gt;</code> library changes this:</p>
-<ul>
-<li><code>cout &lt;&lt; setprecision(n)</code> prints up to n significant digits from then on.</li>
-<li><code>cout &lt;&lt; fixed &lt;&lt; setprecision(n)</code> prints exactly n digits <b>after the decimal point</b>, which is what you want for money.</li>
-</ul>
+</details>
+<p id="digits"><b>Output precision.</b> By default, <code>cout</code> shows up to six significant digits for a floating-point value. To display an angle as <code>53.13</code>, include <code>&lt;iomanip&gt;</code> and use <code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; angle;</code>. This changes how the value appears. The stored value stays the same.</p>
+<details class="more"><summary>Compare significant digits and decimal places</summary>
+<p>In the default format, <code>setprecision(17)</code> requests up to 17 significant digits. With <code>fixed</code>, <code>setprecision(2)</code> gives two digits after the decimal point.</p>
 <div class="cell" data-lang="cpp" data-title="Controlling the digits">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iomanip&gt;
@@ -296,82 +371,22 @@ int main() {
 78.54  19.50
 </pre></div>
 </div>
-<p>The second line reveals something the default hid: the sine of 30&deg; is not exactly 0.5 but 0.49999999999999994. Computers store most decimal numbers in binary with a tiny rounding error, so results with doubles are often off in the last digits. Never test two doubles for exact equality; that comes back when you study conditions.</p>
-
-<h2 id="strings">7. Working with strings</h2>
-<p>A <code>string</code> (from <code>#include &lt;string&gt;</code>) is a sequence of characters, and each character has a position called its <b>index</b>. Indexing starts at <b>0</b>. You can:</p>
-<ul>
-<li>get the number of characters with <code>s.length()</code> or <code>s.size()</code> (the same thing),</li>
-<li>get the character at index <code>i</code> with <code>s[i]</code> or <code>s.at(i)</code>; it is a <code>char</code>. The last character is <code>s[s.length() - 1]</code>,</li>
-<li>join (<b>concatenate</b>) strings with <code>+</code>, and add to the end of one with <code>+=</code>,</li>
-<li><b>change</b> a character: <code>s[0] = 'c';</code>. Unlike Python's strings, C++ strings can be modified.</li>
+<p>The exact sine of 30&deg; is 0.5. The conversion to radians and the sine calculation use finite precision, so more digits may reveal a small rounding error.</p>
+</details>
+<details class="more" id="mistakes"><summary>Check your code for common mistakes</summary>
+<ul class="mist">
+<li><b>Single backslashes in paths.</b> <code>"C:\new"</code> contains a newline. Use <code>"C:\\new"</code> or <code>R"(C:\new)"</code>.</li>
+<li><b>Forgetting <code>#include &lt;cmath&gt;</code></b> (or <code>&lt;string&gt;</code>, or <code>&lt;iomanip&gt;</code>) can leave a name undeclared.</li>
+<li><b>Integer division inside a math function.</b> <code>ceil(13 / 12)</code> is 1, because the division happens first, with ints.</li>
+<li><b>Degrees in trigonometry.</b> <code>sin(30)</code> is the sine of 30 <i>radians</i>. Multiply degrees by &pi; / 180 first.</li>
+<li><b>Counting indices from 1,</b> or using <code>s[s.length()]</code>: the last index is <code>s.length() - 1</code>, and <code>[]</code> does not warn you.</li>
+<li><b>Mixing up <code>'a'</code> and <code>"a"</code>.</b> Use single quotes for one <code>char</code> and double quotes for a string literal.</li>
+<li><b>Adding two string literals.</b> <code>"a" + "b"</code> fails to compile. Convert one operand to a <code>string</code>.</li>
+<li><b>Forgetting that <code>fixed</code> and <code>setprecision</code> stay in effect</b> for later floating-point values printed with <code>cout</code>.</li>
 </ul>
-<div class="strx" data-lang="cpp" data-var="city" data-start="Corvallis">
-<p class="wtitle">String explorer: type any text, click an index, or type one</p>
-</div>
-<div class="cell" data-lang="cpp" data-title="Strings">
-<pre class="src">#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-int main() {
-    string city = "Corvallis";
-    cout &lt;&lt; city.length() &lt;&lt; endl;
-    cout &lt;&lt; city[0] &lt;&lt; " " &lt;&lt; city[4] &lt;&lt; " " &lt;&lt; city[city.length() - 1] &lt;&lt; endl;
-    string greeting = "Go ";
-    greeting += "Beavs";
-    greeting = greeting + "!";
-    cout &lt;&lt; greeting &lt;&lt; endl;
-    cout &lt;&lt; "Room " + to_string(112) &lt;&lt; endl;
-    city[0] = 'c';
-    cout &lt;&lt; city &lt;&lt; endl;
-    return 0;
-}
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">9
-C a s
-Go Beavs!
-Room 112
-corvallis
-</pre></div>
-</div>
-<p>The difference between <code>s[i]</code> and <code>s.at(i)</code> shows when the index is outside the string. <code>at</code> checks the index and stops the program with an error; <code>[]</code> does not check, and reads whatever memory comes after the string (<b>undefined behavior</b>: anything can happen). Try an index such as 9 or &minus;1 in the explorer.</p>
-<div class="cell" data-lang="cpp" data-title="at checks the index">
-<pre class="src">#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-int main() {
-    string city = "Corvallis";
-    cout &lt;&lt; city.at(9) &lt;&lt; endl;
-    return 0;
-}
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">terminate called after throwing an instance of 'std::out_of_range'
-  what():  basic_string::at: __n (which is 9) &gt;= this-&gt;size() (which is 9)</span></pre></div>
-</div>
-<p>One more trap: <code>+</code> needs at least one <code>string</code> next to it. Two string literals in quotes are not <code>string</code> objects, so <code>"Go " + "Beavs"</code> is a compiler error:</p>
-<div class="cell" data-lang="cpp" data-title="Adding two literals">
-<pre class="src">#include &lt;iostream&gt;
-#include &lt;string&gt;
-using namespace std;
-
-int main() {
-    string greeting = "Go " + "Beavs";
-    cout &lt;&lt; greeting &lt;&lt; endl;
-    return 0;
-}
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Compiler error:
-main.cpp: In function ‘int main()’:
-main.cpp:6:29: error: invalid operands of types ‘const char [4]’ and ‘const char [6]’ to binary ‘operator+’
-    6 |     string greeting = "Go " + "Beavs";
-      |                       ~~~~~ ^ ~~~~~~~
-      |                       |       |
-      |                       |       const char [6]
-      |                       const char [4]</span></pre></div>
-</div>
-<p>Write <code>string("Go ") + "Beavs"</code>, or build the string in steps as in the <code>Strings</code> example above.</p>
+</details>
+<h2 id="practice">Practice exercises</h2>
+<details class="more checks"><summary>Quick checks (3)</summary>
 <div class="qc">
 <p class="qq">With <code>string city = "Corvallis";</code>, what is <code>city[4]</code>?</p>
 <ol class="qo">
@@ -379,34 +394,36 @@ main.cpp:6:29: error: invalid operands of types ‘const char [4]’ and ‘cons
 <li data-ok><code>'a'</code></li>
 <li><code>"a"</code></li>
 </ol>
-<div class="qe"><p>Counting from 0: C is 0, o is 1, r is 2, v is 3, a is 4. It is the <code>char</code> <code>'a'</code> (single quotes), not the string <code>"a"</code>.</p></div>
+<div class="qe"><p>Index 4 selects the fifth letter. Its type is <code>char</code>, so write <code>'a'</code> with single quotes.</p></div>
 </div>
-
-<h2 id="tracing">8. Tracing your own code</h2>
-<p>The step-through boxes on these pages show one program each. To step through <i>your own</i> C++ code the same way, use <a href="https://pythontutor.com/">Python Tutor</a>, which also handles C++: choose C++ in its language menu, paste a program, and move forward and back one line at a time while it draws every variable. In VS Code, the debugger does the same: set a breakpoint and step line by line.</p>
-
-<h2 id="mistakes">9. Common mistakes</h2>
-<ul class="mist">
-<li><b>Single backslashes in paths.</b> <code>"C:\new"</code> contains a newline. Use <code>"C:\\new"</code> or <code>R"(C:\new)"</code>.</li>
-<li><b>Forgetting <code>#include &lt;cmath&gt;</code></b> (or <code>&lt;string&gt;</code>, or <code>&lt;iomanip&gt;</code>): the compiler reports that the name was not declared.</li>
-<li><b>Integer division inside a math function.</b> <code>ceil(13 / 12)</code> is 1, because the division happens first, with ints.</li>
-<li><b>Degrees in trigonometry.</b> <code>sin(30)</code> is the sine of 30 <i>radians</i>. Multiply degrees by &pi; / 180 first.</li>
-<li><b>Counting indices from 1,</b> or using <code>s[s.length()]</code>: the last index is <code>s.length() - 1</code>, and <code>[]</code> does not warn you.</li>
-<li><b>Mixing up <code>'a'</code> and <code>"a"</code>.</b> Single quotes are one <code>char</code>; double quotes are a string.</li>
-<li><b>Adding two string literals.</b> <code>"a" + "b"</code> does not compile; one side must be a <code>string</code>.</li>
-<li><b>Forgetting that <code>fixed</code> and <code>setprecision</code> stay in effect</b> for every later number printed with <code>cout</code>.</li>
-</ul>
-
-<h2 id="practice">10. Practice exercises</h2>
+<div class="qc">
+<p class="qq">What does <code>cout &lt;&lt; "C:\new_folder\test";</code> do?</p>
+<ol class="qo">
+<li>It displays the full path on one line.</li>
+<li data-ok>It displays a newline after <code>C:</code> and a tab before <code>est</code>.</li>
+<li>It produces a syntax error.</li>
+</ol>
+<div class="qe"><p>In an ordinary string, <code>\n</code> and <code>\t</code> represent a newline and a tab. Use <code>R"(C:\new_folder\test)"</code> to preserve both backslashes.</p></div>
+</div>
+<div class="qc">
+<p class="qq">You need the number of 12-egg cartons for <code>int eggs</code> eggs (a partly filled carton still counts). Which expression is right?</p>
+<ol class="qo">
+<li><code>eggs / 12</code></li>
+<li><code>ceil(eggs / 12)</code></li>
+<li data-ok><code>ceil(eggs / 12.0)</code></li>
+</ol>
+<div class="qe"><p>Thirteen eggs need two cartons. Integer division gives <code>13 / 12</code> a value of 1 before <code>ceil</code> runs. Dividing by <code>12.0</code> preserves the fraction so <code>ceil</code> can round up to 2.</p></div>
+</div>
+</details>
 <p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
 <div id="exlist">
 <div class="exr">
-<p><b>1.</b> Write one <code>cout</code> statement (using escape sequences) that produces exactly this output:</p>
+<p><b>1.</b> Use escape sequences to produce the following output with one <code>cout</code> statement.</p>
 <pre class="out">Item	Price
 "Pen"	$1.50
 C:\store\list</pre>
 <details><summary>Hint</summary><p>The gap between the columns is a tab (<code>\t</code>), the lines are separated by <code>\n</code>, and the quotes and backslashes need escapes.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="One cout statement">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -439,12 +456,12 @@ int main() {
 }</pre>
 <details class="out"><summary>Show the output</summary><pre class="out">3
 </pre></details>
-<details><summary>Solution</summary><p>n goes 7 &rarr; 21 &rarr; 10 (integer division) &rarr; 2 &rarr; 3, so it prints 3.</p></details>
+<details><summary>Show solution</summary><p>n goes 7 &rarr; 21 &rarr; 10 (integer division) &rarr; 2 &rarr; 3, so it prints 3.</p></details>
 </div>
 <div class="exr">
 <p><b>3.</b> A ladder 6 m long leans against a wall at 70&deg; from the ground. Write a program that prints how high up the wall it reaches (height = length &times; sin(angle)), rounded <b>down</b> to a whole number of centimeters.</p>
-<details><summary>Hint</summary><p>Convert the angle to radians with &pi; / 180. The height in centimeters is 100 times the height in meters; round down with <code>floor</code>. To print it without a decimal point, store the result in an <code>int</code>.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Hint</summary><p>Convert the angle to radians with &pi; / 180. The height in centimeters is 100 times the height in meters. Round down with <code>floor</code>. To print it without a decimal point, store the result in an <code>int</code>.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Ladder">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -466,8 +483,8 @@ int main() {
 </details>
 </div>
 <div class="exr">
-<p><b>4.</b> Write a program that reads a word and prints its first letter, its last letter, and its length, like this for <code>Oregon</code>: <code>First: O, last: n, length: 6</code>.</p>
-<details><summary>Solution</summary>
+<p><b>4.</b> Write a program that reads a nonempty word and prints its first letter, last letter, and length. For <code>Oregon</code>, the output should be <code>First: O, last: n, length: 6</code>.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="First and last letters">
 <pre class="src">#include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -491,9 +508,9 @@ First: O, last: n, length: 6
 </details>
 </div>
 <div class="exr">
-<p><b>5.</b> <i>(Challenge.)</i> Read a person's first name and last name and print their initials with periods, in capital letters, for example <code>leandro maia</code> &rarr; <code>L.M.</code></p>
-<details><summary>Hint</summary><p>The function <code>toupper</code> (from <code>&lt;cctype&gt;</code>) gives the uppercase version of a character, but returns it as an <code>int</code>; convert it back with <code>static_cast&lt;char&gt;(...)</code>. Build the result in a <code>string</code> with <code>+=</code>.</p></details>
-<details><summary>Solution</summary>
+<p><b>5.</b> <i>(Challenge.)</i> Read a person's first and last names using English letters and print their initials with periods, in capital letters, for example <code>leandro maia</code> &rarr; <code>L.M.</code></p>
+<details><summary>Hint</summary><p>The function <code>toupper</code> (from <code>&lt;cctype&gt;</code>) gives the uppercase version of a character, but returns it as an <code>int</code>. Pass the letter as an <code>unsigned char</code>, then convert the result back with <code>static_cast&lt;char&gt;(...)</code>. Build the result in a <code>string</code> with <code>+=</code>.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Initials">
 <pre class="src">#include &lt;cctype&gt;
 #include &lt;iostream&gt;
@@ -505,9 +522,9 @@ int main() {
     cout &lt;&lt; "First and last name: ";
     cin &gt;&gt; first &gt;&gt; last;
     string initials = "";
-    initials += static_cast&lt;char&gt;(toupper(first[0]));
+    initials += static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(first[0])));
     initials += ".";
-    initials += static_cast&lt;char&gt;(toupper(last[0]));
+    initials += static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(last[0])));
     initials += ".";
     cout &lt;&lt; initials &lt;&lt; endl;
     return 0;
@@ -522,17 +539,15 @@ L.M.
 </details>
 </div>
 </div>
-
-<h2 id="later">11. Where this leads</h2>
-<p>The programs so far put all their work in <code>main</code>. The next topic, <a href="/teaching/engr103/cpp/functions/index.html">Functions</a>, shows how to break a program into named pieces that each do one job, the way <code>sqrt</code> does one job for you.</p>
+<p id="later">If you had to repeat the distance calculation for 100 pairs of sensors, which inputs would change? In the next lesson, you will write a function to reuse a calculation with new inputs.</p>
 <nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/cpp/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
-<span><a href="/teaching/engr103/cpp/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+<a rel="prev" href="/teaching/engr103/cpp/basics/index.html">&larr; Input and output</a>
+<a rel="next" href="/teaching/engr103/cpp/functions/index.html">Functions &rarr;</a>
 </nav>
 </div></div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:35:38 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 21:43:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
