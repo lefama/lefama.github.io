@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../research.css?v=3" type="text/css" />
+<title>Introduction to Optimization</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+</head>
+<body class="site-page">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html" class="current">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Introduction to Optimization</h1>
+<div id="subtitle">Decisions, algorithms, and convergence</div>
+</div>
+<div class="rw research-primer" lang="en">
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research.html">&larr; Research overview</a>
+<a href="/research/algorithms/gradient-descent/index.html">Gradient descent &rarr;</a>
+<details>
+<summary id="toc-title">On this page</summary>
+<ol>
+<li><a href="#what">What is optimization?</a></li>
+<li><a href="#big">When problems get big</a></li>
+<li><a href="#guarantees">What can an algorithm guarantee?</a></li>
+</ol>
+</details>
+</nav>
+<script src="/research.js?v=1" defer="defer"></script>
+
+<h2 id="what">What is optimization?</h2>
+<p>How much electricity should each power plant generate tomorrow? A grid operator wants to meet demand at the lowest possible cost while respecting the limits of each plant and transmission line.</p>
+<p>This is an <i>optimization problem</i>. The power output of each plant gives us the <i>variables</i> we can choose. Total cost is the <i>objective</i> we want to minimize. Demand and operating limits define the <i>constraints</i> our choices must satisfy.</p>
+<p>An <i>algorithm</i> tells us how to search for a good solution. Imagine hiking downhill in thick fog. You can feel the slope under your feet, but you cannot see the entire landscape. In a smooth problem without constraints, <a href="/research/algorithms/gradient-descent/index.html">gradient descent</a> follows a similar rule. At each step, it moves opposite the gradient, in the direction of steepest local decrease.</p>
+
+<div class="fig">
+<svg class="sv" id="ls-svg" data-steps="[[327.2,23.4,-5.5,67.2],[326.1,37.1,-8.1,66.2],[324.5,49.7,-10.8,65.1],[322.6,61.4,-13.6,63.8],[320.3,72.3,-16.6,62.4],[317.6,82.4,-19.5,60.7],[314.5,91.9,-22.4,59.0],[311.2,100.7,-25.1,57.2],[307.5,109.0,-27.8,55.2],[303.6,116.8,-30.3,53.0],[299.5,124.1,-32.7,50.6],[295.2,130.8,-35.1,47.8],[290.7,136.9,-37.5,44.5],[286.1,142.3,-39.9,40.5],[281.4,147.1,-42.4,35.8],[276.6,151.1,-44.8,30.3],[271.7,154.4,-47.2,24.0],[266.8,156.9,-49.4,16.7],[261.7,158.7,-51.5,8.6],[256.4,159.5,-53.2,-0.4],[250.7,159.5,-54.6,-9.9],[244.5,158.4,-55.7,-19.3],[237.5,155.9,-56.5,-27.6],[229.0,151.8,-57.1,-33.8],[218.3,145.5,-57.8,-36.4],[204.9,137.0,-59.8,-33.7],[190.5,128.9,-60.8,-20.6],[180.7,125.6,-40.1,-1.7],[177.0,125.3,0.0,0.0]]" viewBox="0 0 600 360" width="600" height="360" role="img" aria-label="A landscape seen from above, with darker colors for lower ground. A point starts near the top and takes steps downhill, leaving a red path, until it reaches the floor of the valley on the left. A deeper valley lies to the right." xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="lsclip"><rect x="10" y="10" width="580" height="340" rx="6"/></clipPath></defs>
+<g clip-path="url(#lsclip)">
+<rect x="10" y="10" width="580" height="340" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
+<path d="M402 248L418 251L429 249L443 241L448 234L450 228L450 221L446 211L440 205L433 201L418 198L403 201L392 208L385 218L384 228L386 234L391 241L401 247Z" fill="#37588b" fill-rule="evenodd" stroke="none"/>
+<path d="M402 261L423 262L440 257L451 251L458 244L464 234L466 224L464 211L458 201L445 191L438 188L423 185L407 185L396 188L388 191L378 198L366 214L365 231L372 244L383 254L396 260L399 260ZM401 247L391 241L385 232L384 221L389 211L403 201L418 198L433 201L440 205L448 214L450 221L450 228L448 234L443 241L434 247L418 251L402 248ZM171 146L177 147L189 146L200 139L202 136L204 132L204 123L200 116L193 109L177 105L170 106L162 109L153 119L152 126L156 136L160 140L171 146Z" fill="#446498" fill-rule="evenodd" stroke="none"/>
+<path d="M396 271L412 273L429 271L443 267L450 264L468 251L476 237L479 228L479 214L473 199L462 186L449 178L434 173L407 172L381 178L360 191L353 198L347 208L344 218L344 228L347 237L352 246L359 254L369 261L381 267L392 270ZM399 260L396 260L383 254L372 244L365 231L366 214L378 198L388 191L396 188L407 185L423 185L438 188L445 191L458 201L464 211L466 221L464 234L458 244L451 251L440 257L423 262L402 261ZM177 163L193 164L210 159L219 152L226 139L227 132L226 126L224 119L218 109L211 103L193 94L177 92L159 96L149 102L142 109L138 118L137 129L139 136L145 146L149 150L163 159L173 162ZM171 146L166 144L156 136L152 126L153 119L162 109L170 106L177 105L193 109L200 116L204 123L204 132L202 136L200 139L189 146L182 147L171 146Z" fill="#5071a4" fill-rule="evenodd" stroke="none"/>
+<path d="M385 280L412 283L434 280L453 274L465 267L480 254L487 244L493 228L493 211L488 195L484 188L475 178L451 163L423 157L402 157L374 162L352 170L335 178L314 191L305 198L299 211L305 228L315 241L325 251L341 263L362 274L384 280ZM392 270L374 264L359 254L352 246L347 237L344 228L344 218L347 208L353 198L360 191L381 178L407 172L434 173L449 178L456 182L462 186L473 199L479 214L479 228L476 237L468 251L450 264L443 267L429 271L412 273L396 271ZM226 195L242 198L253 197L259 194L261 191L263 185L262 162L255 132L242 109L228 96L210 86L188 81L177 81L160 84L154 86L139 96L130 106L125 119L125 132L127 140L131 149L139 159L151 169L178 182L225 195ZM173 162L163 159L149 150L145 146L138 133L137 129L138 118L142 109L149 102L159 96L177 92L193 94L206 100L218 109L224 119L226 126L227 132L226 139L219 152L210 159L193 164L177 163Z" fill="#5c7db0" fill-rule="evenodd" stroke="none"/>
+<path d="M396 293L423 292L446 287L456 283L469 277L478 271L498 251L508 228L509 208L504 188L495 173L488 165L472 152L450 142L434 138L418 136L347 137L330 134L305 123L269 100L265 96L237 80L215 72L188 68L160 72L149 76L133 86L123 96L117 106L112 123L112 132L115 146L126 165L138 179L166 205L198 244L215 258L231 268L246 274L264 278L314 281L374 292L395 293ZM384 280L362 274L341 263L325 251L315 241L305 228L299 211L305 198L318 188L335 178L352 170L374 162L402 157L423 157L445 161L455 165L473 176L484 188L488 195L493 211L493 228L487 244L480 254L465 267L453 274L434 280L412 283L385 280ZM225 195L178 182L151 169L139 159L131 149L127 140L125 132L125 119L130 106L135 100L144 92L154 86L177 81L188 81L204 84L215 88L228 96L242 109L255 132L262 162L263 185L261 191L259 194L253 197L242 198L226 195Z" fill="#688abc" fill-rule="evenodd" stroke="none"/>
+<path d="M259 313L270 315L292 315L347 308L418 304L450 297L474 287L500 269L516 251L524 234L527 224L528 218L527 188L519 165L506 144L495 132L484 123L459 109L445 105L418 100L380 97L341 90L259 64L259 63L231 56L209 53L182 53L171 55L149 62L130 73L116 86L105 102L102 109L99 123L100 146L108 169L129 205L149 237L159 251L171 264L198 287L214 297L231 305L248 311L258 313ZM395 293L374 292L314 281L264 278L246 274L231 268L215 258L198 244L166 205L138 179L126 165L115 146L112 132L112 123L117 106L123 96L133 86L149 76L160 72L188 68L215 72L237 80L265 96L269 100L305 123L330 134L347 137L418 136L434 138L450 142L462 147L477 155L488 165L495 173L504 188L509 208L508 228L498 251L478 271L469 277L456 283L446 287L429 291L412 293L396 293Z" fill="#7496c8" fill-rule="evenodd" stroke="none"/>
+<path d="M270 343L292 344L314 341L369 326L440 312L476 300L501 287L517 275L528 264L539 250L544 241L552 218L554 205L554 185L552 172L548 155L543 142L531 119L524 109L513 96L498 83L483 73L462 64L462 63L429 56L363 54L341 52L262 37L215 31L182 33L157 40L137 50L119 63L108 73L92 96L84 119L82 129L83 157L86 172L93 195L102 218L116 243L141 274L167 297L201 320L231 334L267 343ZM258 313L242 309L214 297L198 287L171 264L159 251L149 237L129 205L108 169L100 146L99 139L100 116L105 102L116 86L130 73L147 63L160 58L182 53L209 53L231 56L259 63L259 64L341 90L380 97L418 100L445 105L459 109L484 123L495 132L506 144L519 165L527 188L528 195L527 224L524 234L516 251L500 269L474 287L450 297L418 304L347 308L292 315L270 315L259 313Z" fill="#83a3d3" fill-rule="evenodd" stroke="none"/>
+<path d="M231 358L236 359L342 359L396 339L451 324L491 310L518 297L534 287L546 277L558 264L567 251L575 234L581 208L582 198L581 175L579 162L572 137L559 109L550 95L532 73L522 63L505 50L483 37L456 27L429 22L330 21L237 9L198 8L171 12L155 17L135 27L109 47L94 63L83 77L72 96L64 116L60 132L57 155L57 178L59 195L65 218L72 233L85 254L102 274L127 297L149 314L182 335L209 349L226 356ZM267 343L231 334L201 320L167 297L141 274L124 254L107 228L94 198L86 172L82 149L83 123L92 96L108 73L119 63L137 50L157 40L182 33L204 31L237 33L341 52L363 54L429 56L462 63L462 64L483 73L498 83L513 96L524 109L539 133L548 155L552 172L554 185L554 205L552 218L544 241L539 250L528 264L517 275L501 287L476 300L440 312L369 326L314 341L292 344L270 343Z" fill="#96b1da" fill-rule="evenodd" stroke="none"/>
+<path d="M182 358L184 359L236 359L209 349L182 335L149 314L119 290L102 274L85 254L71 231L65 218L61 205L57 178L57 155L63 119L72 96L83 77L94 63L109 47L135 27L155 17L171 12L198 8L237 9L330 21L347 22L412 21L441 24L456 27L483 37L505 50L522 63L532 73L550 95L559 109L572 137L579 162L582 185L581 208L575 234L567 251L553 270L534 287L518 297L500 306L473 317L396 339L342 359L402 359L445 343L480 333L518 320L540 310L561 297L583 275L594 257L599 244L599 141L594 126L583 103L561 70L532 40L515 27L499 17L478 7L460 1L137 1L116 13L99 27L86 40L72 57L52 86L51 90L39 111L30 132L21 162L18 185L19 205L22 218L28 234L38 251L48 264L64 280L101 310L136 333L177 356Z" fill="#a8bfe0" fill-rule="evenodd" stroke="none"/>
+<path d="M138 358L140 359L184 359L155 343L153 343L116 320L94 305L64 280L48 264L38 251L28 234L22 218L18 195L18 185L21 162L28 138L39 111L51 90L52 86L72 57L86 40L99 27L116 13L137 1L98 1L93 4L69 27L49 50L22 86L1 119L1 267L6 274L20 287L50 310L89 333L133 356ZM407 359L462 359L537 336L550 331L572 319L583 311L599 294L599 244L594 257L583 275L561 297L540 310L518 320L480 333L445 343L402 359ZM599 141L599 89L587 70L573 54L572 51L536 17L512 1L460 1L478 7L499 17L515 27L532 40L555 63L572 85L591 119L598 139Z" fill="#bbcde7" fill-rule="evenodd" stroke="none"/>
+<path d="M83 357L89 359L140 359L89 333L50 310L20 287L6 274L1 267L1 313L33 333L81 356ZM462 359L536 359L570 346L581 339L583 339L599 326L599 294L583 311L572 319L550 331L517 343L461 359ZM3 116L22 86L49 50L69 27L93 4L98 1L67 1L50 17L2 70L1 72L1 119ZM599 89L599 55L596 50L575 27L561 14L544 1L512 1L528 11L550 29L572 51L573 54L582 63L598 86Z" fill="#cedbee" fill-rule="evenodd" stroke="none"/>
+<path d="M23 356L28 359L89 359L50 342L17 324L1 313L1 345L21 356ZM539 359L589 359L599 353L599 326L594 331L576 343L561 350L536 359ZM2 70L50 17L67 1L39 1L1 38L1 72ZM599 55L599 27L594 21L572 1L544 1L572 24L596 50L598 54Z" fill="#e1e9f4" fill-rule="evenodd" stroke="none"/>
+<path d="M6 359L28 359L1 345L1 359ZM594 359L599 359L599 353L589 359ZM2 37L39 1L1 1L1 38ZM599 27L599 1L571 1L596 24Z" fill="#f4f7fb" fill-rule="evenodd" stroke="none"/>
+<path d="M402 248L391 241L385 232L384 221L387 214L392 208L403 201L418 198L429 200L440 205L448 214L450 221L450 228L448 234L443 241L429 249L418 251L407 249Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M402 261L396 260L383 254L372 244L365 231L366 214L374 202L388 191L407 185L429 186L445 191L458 201L465 214L466 221L465 231L458 244L446 254L429 261L407 262ZM171 146L166 144L156 136L152 126L153 119L162 109L177 105L184 106L193 109L200 116L204 123L204 132L200 139L193 144L189 146L177 147Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M396 271L374 264L356 251L349 241L344 228L345 214L353 198L368 185L381 178L407 172L429 172L449 178L462 186L467 191L473 199L479 214L479 228L473 244L468 251L450 264L429 271L412 273L402 272ZM177 163L163 159L149 150L142 142L139 136L137 129L137 123L142 109L155 98L166 94L177 92L188 93L199 96L215 106L224 119L227 132L226 139L223 146L219 152L210 159L193 164L182 164Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M385 280L362 274L341 263L325 251L315 241L305 228L299 211L305 198L314 191L335 178L352 170L374 162L402 157L423 157L451 163L475 178L484 188L488 195L493 211L493 228L487 244L480 254L465 267L453 274L434 280L423 282L407 283L391 281ZM226 195L204 190L178 182L151 169L139 159L131 149L125 132L125 119L130 106L144 92L154 86L164 83L177 81L188 81L200 83L210 86L220 91L228 96L242 109L255 132L258 142L263 172L263 185L261 191L259 194L253 197L242 198L231 196Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M396 293L374 292L314 281L286 280L253 276L231 268L215 258L198 244L166 205L138 179L126 165L118 152L113 139L112 123L117 106L123 96L137 83L149 76L160 72L188 68L205 70L219 73L249 86L305 123L330 134L347 137L418 136L434 138L450 142L477 155L495 173L504 188L508 201L509 208L508 228L498 251L478 271L469 277L456 283L446 287L429 291L412 293L396 293" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M259 313L242 309L214 297L198 287L174 267L159 251L149 237L108 169L100 146L99 139L99 123L102 109L105 102L116 86L130 73L138 68L154 60L182 53L220 54L259 63L259 64L341 90L380 97L418 100L445 105L459 109L484 123L495 132L506 144L517 161L524 178L528 195L528 218L524 234L516 251L506 263L494 274L474 287L450 297L418 304L347 308L292 315L270 315L259 313" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M270 343L237 336L201 320L167 297L141 274L124 254L107 228L94 198L86 172L82 149L83 123L92 96L108 73L119 63L137 50L157 40L182 33L204 31L237 33L341 52L363 54L429 56L462 63L462 64L483 73L502 86L513 96L524 109L539 133L550 163L554 185L554 205L552 218L547 234L539 250L528 264L517 275L501 287L476 300L440 312L369 326L314 341L292 344L275 343Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M236 359L209 349L182 335L158 320L127 297L105 277L85 254L72 233L65 218L61 205L58 188L57 155L63 119L72 96L86 73L109 47L135 27L155 17L171 12L198 8L237 9L330 21L347 22L412 21L429 22L456 27L489 40L505 50L522 63L532 73L550 95L559 109L570 132L579 162L581 175L582 185L581 208L577 228L567 251L558 264L546 277L534 287L518 297L484 313L451 324L396 339L342 359" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M184 359L155 343L153 343L116 320L94 305L64 280L48 264L38 251L28 234L22 218L19 205L18 185L21 162L30 132L39 111L51 90L52 86L72 57L86 40L99 27L116 13L137 1M599 244L594 257L583 275L561 297L540 310L518 320L480 333L445 343L402 359M460 1L489 12L515 27L532 40L555 63L572 85L583 103L594 126L599 141" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M140 359L89 333L50 310L20 287L6 274L1 267M599 294L583 311L572 319L550 331L517 343L461 359M1 119L22 86L49 50L69 27L93 4L98 1M512 1L536 17L572 51L573 54L587 70L599 89" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M89 359L50 342L17 324L1 313M599 326L594 331L576 343L561 350L536 359M1 72L6 65L50 17L67 1M544 1L572 24L596 50L599 55" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+<path d="M28 359L1 345M599 353L594 356L589 359M1 38L39 1M571 1L594 21L599 27" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
+</g>
+<rect x="10" y="10" width="580" height="340" rx="6" fill="none" stroke="#8aa2c4" stroke-width="1"/>
+<polyline id="ls-path" points="327.2,23.4 326.1,37.1 324.5,49.7 322.6,61.4 320.3,72.3 317.6,82.4 314.5,91.9 311.2,100.7 307.5,109 303.6,116.8 299.5,124.1 295.2,130.8 290.7,136.9 286.1,142.3 281.4,147.1 276.6,151.1 271.7,154.4 266.8,156.9 261.7,158.7 256.4,159.5 250.7,159.5 244.5,158.4 237.5,155.9 229,151.8 218.3,145.5 204.9,137 190.5,128.9 180.7,125.6 177,125.3" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="ls-dots"><circle cx="326.1" cy="37.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="1"/><circle cx="324.5" cy="49.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="2"/><circle cx="322.6" cy="61.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="3"/><circle cx="320.3" cy="72.3" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="4"/><circle cx="317.6" cy="82.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="5"/><circle cx="314.5" cy="91.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="6"/><circle cx="311.2" cy="100.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="7"/><circle cx="307.5" cy="109" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="8"/><circle cx="303.6" cy="116.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="9"/><circle cx="299.5" cy="124.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="10"/><circle cx="295.2" cy="130.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="11"/><circle cx="290.7" cy="136.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="12"/><circle cx="286.1" cy="142.3" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="13"/><circle cx="281.4" cy="147.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="14"/><circle cx="276.6" cy="151.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="15"/><circle cx="271.7" cy="154.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="16"/><circle cx="266.8" cy="156.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="17"/><circle cx="261.7" cy="158.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="18"/><circle cx="256.4" cy="159.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="19"/><circle cx="250.7" cy="159.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="20"/><circle cx="244.5" cy="158.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="21"/><circle cx="237.5" cy="155.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="22"/><circle cx="229" cy="151.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="23"/><circle cx="218.3" cy="145.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="24"/><circle cx="204.9" cy="137" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="25"/><circle cx="190.5" cy="128.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="26"/><circle cx="180.7" cy="125.6" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="27"/></g>
+<circle cx="327.2" cy="23.4" r="7" fill="#fff" stroke="#224b8d" stroke-width="2"/>
+<text x="339.2" y="28.4" class="b">start</text>
+<g id="ls-arr" opacity="0"><line stroke="#224b8d" stroke-width="5" stroke-linecap="round"/><line stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><polygon fill="#fff" stroke="#224b8d" stroke-width="1.2" stroke-linejoin="round"/></g>
+<circle cx="177" cy="125.3" r="7" fill="none" stroke="#fff" stroke-width="2" id="ls-ring" opacity="0"/>
+<g class="ls-end"><circle cx="177" cy="125.3" r="6.5" fill="#c8462b" stroke="#fff" stroke-width="2"/></g>
+<circle cx="327.2" cy="23.4" r="6.5" fill="#c8462b" stroke="#fff" stroke-width="2" id="ls-pt" opacity="0"/>
+<g class="ls-end"><text x="139" y="155.3" class="w b m">a valley floor:</text><text x="139" y="171.3" class="w s m">the method stops here</text></g>
+<text x="419.6" y="230.5" class="w m b">a deeper valley</text>
+</svg>
+</div>
+<p class="anim-ctl"><button type="button" id="ls-replay" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">Darker shades indicate lower ground. The white arrow points downhill. The red path reaches the valley on the left, even though the valley on the right is deeper.</p>
+<script>
+(function () {
+  var svg = document.getElementById("ls-svg"); if (!svg || !window.requestAnimationFrame) return;
+  var S = JSON.parse(svg.getAttribute("data-steps"));
+  var path = document.getElementById("ls-path"), pt = document.getElementById("ls-pt");
+  var arr = document.getElementById("ls-arr"), al = arr.querySelectorAll("line"), ah = arr.querySelector("polygon");
+  var dots = svg.querySelectorAll("#ls-dots circle"), endg = svg.querySelectorAll(".ls-end");
+  var ring = document.getElementById("ls-ring"), btn = document.getElementById("ls-replay");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HOP = 200, REST = 85, raf = null, t0 = null;
+  function pts(k, x, y) {
+    var a = [];
+    for (var i = 0; i <= k; i++) a.push(S[i][0] + "," + S[i][1]);
+    if (x !== undefined) a.push(x.toFixed(1) + "," + y.toFixed(1));
+    return a.join(" ");
+  }
+  function arrow(i, op) {
+    var s = S[i], len = Math.hypot(s[2], s[3]);
+    if (len < 4 || op <= 0) { arr.setAttribute("opacity", 0); return; }
+    var ux = s[2] / len, uy = s[3] / len, x2 = s[0] + s[2], y2 = s[1] + s[3];
+    var bx = x2 - 9 * ux, by = y2 - 9 * uy, ax = s[0] + 9 * ux, ay = s[1] + 9 * uy;
+    for (var j = 0; j < al.length; j++) {
+      al[j].setAttribute("x1", ax.toFixed(1)); al[j].setAttribute("y1", ay.toFixed(1));
+      al[j].setAttribute("x2", bx.toFixed(1)); al[j].setAttribute("y2", by.toFixed(1));
+    }
+    ah.setAttribute("points", [[x2, y2], [bx - 4.5 * uy, by + 4.5 * ux], [bx + 4.5 * uy, by - 4.5 * ux]].map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
+    arr.setAttribute("opacity", op);
+  }
+  function show(k) {
+    for (var i = 0; i < dots.length; i++) dots[i].setAttribute("opacity", +dots[i].getAttribute("data-k") <= k ? 1 : 0);
+  }
+  function final() {
+    path.setAttribute("points", pts(S.length - 1)); show(S.length);
+    pt.setAttribute("opacity", 0); arr.setAttribute("opacity", 0); ring.setAttribute("opacity", 0);
+    for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 1);
+  }
+  function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  var N = S.length - 1, T = N * (HOP + REST);
+  function frame(ts) {
+    if (t0 === null) t0 = ts;
+    var t = ts - t0;
+    if (t >= T) {
+      final(); pt.setAttribute("cx", S[N][0]); pt.setAttribute("cy", S[N][1]);
+      var u = Math.min(1, (t - T) / 900);
+      ring.setAttribute("r", (7 + 16 * u).toFixed(1)); ring.setAttribute("opacity", (1 - u).toFixed(2));
+      if (u < 1) { raf = requestAnimationFrame(frame); } else { raf = null; }
+      return;
+    }
+    var k = Math.floor(t / (HOP + REST)), r = t - k * (HOP + REST);
+    if (r < HOP) {
+      var e = ease(r / HOP), x = S[k][0] + (S[k + 1][0] - S[k][0]) * e, y = S[k][1] + (S[k + 1][1] - S[k][1]) * e;
+      pt.setAttribute("cx", x.toFixed(1)); pt.setAttribute("cy", y.toFixed(1));
+      path.setAttribute("points", pts(k, x, y)); show(k); arrow(k, Math.max(0, 1 - 2.2 * r / HOP));
+    } else {
+      pt.setAttribute("cx", S[k + 1][0]); pt.setAttribute("cy", S[k + 1][1]);
+      path.setAttribute("points", pts(k + 1)); show(k + 1); arrow(k + 1, Math.min(1, (r - HOP) / REST));
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    t0 = null;
+    for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 0);
+    pt.setAttribute("opacity", 1); show(0); path.setAttribute("points", pts(0));
+    raf = requestAnimationFrame(frame);
+  }
+  btn.hidden = false;
+  btn.addEventListener("click", play);
+  if (reduce) { final(); return; }
+  var started = false;
+  function start() { if (!started) { started = true; play(); } }
+  for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 0);
+  pt.setAttribute("opacity", 1); show(0); path.setAttribute("points", pts(0)); arrow(0, 1);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(start, 500); } });
+    }, { threshold: 0.6 });
+    io.observe(svg);
+  } else { start(); }
+})();
+</script>
+
+<p>The hiker has found a <i>local minimum</i>. Every nearby point is at least as high, yet a different starting point could lead to a lower valley. This distinction between local and global minima matters in many of the nonconvex problems I study.</p>
+
+<h2 id="big">When problems get big</h2>
+<p>Suppose we want to predict how someone will rate a movie. One prediction seems simple. What happens when we try to learn the preferences of hundreds of thousands of viewers? These four public data sets illustrate different ways a problem can grow.</p>
+<div class="stats">
+<div class="stat"><span class="num">32 million</span><span class="unit">movie ratings</span><p>MovieLens 32M records how about 200,000 people rated roughly 87,600 movies. Can we predict how a viewer will rate a movie they have yet to see?</p><p class="src"><a href="https://grouplens.org/datasets/movielens/32m/">GroupLens</a></p></div>
+<div class="stat"><span class="num">20 million</span><span class="unit">unknown weights</span><p>The KDD Cup 2010 algebra data set has 8.4 million training examples. A linear model with one weight for each feature would learn 20.2 million weights to predict student performance.</p><p class="src"><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
+<div class="stat"><span class="num">68 to 1</span><span class="unit">unknowns per example</span><p>In the news20 data set, 1.36 million features describe just 19,996 documents. Which words help a model predict the topic of a document?</p><p class="src"><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
+<div class="stat"><span class="num">45.8 million</span><span class="unit">training examples</span><p>The Criteo advertising challenge asks which ads people will click. Even one pass over the training data involves millions of predictions.</p><p class="src"><a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
+</div>
+<p>Sometimes the data exceed the memory of a single computer. Even when they fit, moving data between processors can take longer than computing with them. I study how to <a href="/research.html#divide">split a problem into smaller pieces</a> and how to <a href="/research.html#inexact">decide when each piece has been solved accurately enough</a>.</p>
+
+<h2 id="guarantees">What can an algorithm guarantee?</h2>
+<div class="tc"><div class="tx">
+<p>A <i>convergence</i> result tells us what happens as we keep taking steps. For a smooth problem without constraints, we might prove that the iterates approach a <i>stationary point</i>, where the gradient is zero. A stationary point can also be a saddle point, with uphill and downhill directions. A zero gradient alone cannot tell us whether we have found a minimum.</p>
+<p>An <i>iteration complexity</i> bound tells us how many steps suffice to meet a specified accuracy under the assumptions of the method. For example, we might ask when the norm of the gradient first falls below a given tolerance.</p>
+<p>To compare convergence rates, suppose we can measure the distance to a solution. If the distance after <i>k</i> steps is 1/<i>k</i>, reaching a distance of 0.0001 takes 10,000 steps. If it is 1/<i>k</i>&sup2;, it takes just 100. When each step reduces the distance by a fixed fraction, gaining each additional digit of accuracy takes about the same number of steps.</p>
+</div><div class="fg"><div class="fig">
+<svg class="sv" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Plot of the distance to the optimum versus the number of steps on a logarithmic scale for three rates, one over k, one over k squared, and a geometric rate that shrinks the distance by a fixed factor each step." xmlns="http://www.w3.org/2000/svg">
+<line x1="62" y1="18" x2="62" y2="248" stroke="#555" stroke-width="1.2"/>
+<line x1="62" y1="248" x2="392" y2="248" stroke="#555" stroke-width="1.2"/>
+<line x1="58" y1="18" x2="392" y2="18" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="22" class="e s">1</text>
+<line x1="58" y1="56.3" x2="392" y2="56.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="60.3" class="e s">10<tspan dy='-6' font-size='9'>&#8722;1</tspan></text>
+<line x1="58" y1="94.7" x2="392" y2="94.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="98.7" class="e s">10<tspan dy='-6' font-size='9'>&#8722;2</tspan></text>
+<line x1="58" y1="133" x2="392" y2="133" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="137" class="e s">10<tspan dy='-6' font-size='9'>&#8722;3</tspan></text>
+<line x1="58" y1="171.3" x2="392" y2="171.3" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="175.3" class="e s">10<tspan dy='-6' font-size='9'>&#8722;4</tspan></text>
+<line x1="58" y1="209.7" x2="392" y2="209.7" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="213.7" class="e s">10<tspan dy='-6' font-size='9'>&#8722;5</tspan></text>
+<line x1="58" y1="248" x2="392" y2="248" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="252" class="e s">10<tspan dy='-6' font-size='9'>&#8722;6</tspan></text>
+<line x1="62" y1="248" x2="62" y2="252" stroke="#555" stroke-width="1.2"/>
+<text x="62" y="265" class="m s">1</text>
+<line x1="142" y1="248" x2="142" y2="252" stroke="#555" stroke-width="1.2"/>
+<text x="142" y="265" class="m s">25</text>
+<line x1="225.3" y1="248" x2="225.3" y2="252" stroke="#555" stroke-width="1.2"/>
+<text x="225.3" y="265" class="m s">50</text>
+<line x1="308.7" y1="248" x2="308.7" y2="252" stroke="#555" stroke-width="1.2"/>
+<text x="308.7" y="265" class="m s">75</text>
+<line x1="392" y1="248" x2="392" y2="252" stroke="#555" stroke-width="1.2"/>
+<text x="392" y="265" class="m s">100</text>
+<text x="227" y="286" class="m">number of steps k</text>
+<text x="16" y="133" class="m" transform="rotate(-90 16 133)">distance to optimum</text>
+<polyline points="62,18 65.3,29.5 68.7,36.3 72,41.1 75.3,44.8 82,50.4 92,56.3 102,60.7 115.3,65.2 132,69.5 152,73.5 175.3,77.2 202,80.6 232,83.8 302,89.4 392,94.7" fill="none" stroke="#6f7d91" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62,18 65.3,41.1 68.7,54.6 72,64.2 75.3,71.6 82,82.8 85.3,87.2 92,94.7 102,103.4 115.3,112.3 132,120.9 152,128.9 175.3,136.4 202,143.2 232,149.6 265.3,155.4 302,160.9 345.3,166.3 392,171.3" fill="none" stroke="#527bbd" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62,18 392,247.5" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="400" y="98.7" style="fill:#555">distance ≈ 1/k</text>
+<text x="400" y="175.3" style="fill:#527bbd">distance ≈ 1/k²</text>
+<text x="390" y="218" style="fill:#c8462b">distance shrinks by a</text>
+<text x="390" y="234" style="fill:#c8462b">fixed factor per step</text>
+</svg>
+</div>
+</div></div>
+<p class="cap">Three examples of how distance to a solution decreases. Moving down one grid line on this logarithmic scale divides the distance by ten.</p>
+
+<p>For more on these topics, see <a href="/teaching/ie599/index.html">IE 599, Large-Scale Optimization for Machine Learning</a>.</p>
+<nav class="pager bottom" aria-label="Related research pages">
+<a href="/research.html">&larr; Research overview</a>
+<a href="/research/applications/index.html">Applications &rarr;</a>
+</nav>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>

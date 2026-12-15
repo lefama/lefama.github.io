@@ -206,3 +206,57 @@ ol.refs li:target { background: #fff8d8; }
   p.cap { break-before: avoid; }
   a { color: #000; }
 }
+
+/* Research overview and the introductory article */
+#layout-content :is(.research-overview, .research-primer, .research-contributions) > p:not(.cap, .anim-ctl),
+#layout-content .research-primer .tx p {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.research-questions { margin: .6em 0 .65em; }
+.research-questions p { margin: .2em 0; }
+#layout-content .research-overview h2 { margin-top: 1em; }
+#layout-content .research-overview .research-nav + script + h2 { margin-top: .5em; }
+.research-overview .bpf {
+  display: grid;
+  grid-template-columns: 214fr 214fr 300fr;
+  max-width: 774px;
+  margin-inline: auto;
+  column-gap: min(2vw, 23px);
+}
+.research-overview .bpf svg { width: 100%; }
+.research-overview .fig { max-width: 550px; margin-inline: auto; }
+#layout-content .research-overview .cap { line-height: 1.4; margin: .35em auto 1em; }
+#layout-content .research-overview > ul { padding-left: 1.35em; margin: .5em 0; }
+#layout-content .research-links {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .38em 1.4em;
+  margin: .45em 0 0;
+  padding: 0;
+}
+#layout-content .research-links :is(dt,dd) { margin: 0; padding: 0; }
+#layout-content .research-links dt { font-weight: normal; }
+.rw.research-primer .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1em 2em; }
+.research-primer .stat { padding: 0; border: 0; background: transparent; }
+.research-primer .stat .num { font-size: 145%; }
+
+@media (max-width: 805px) {
+  .research-overview .bpf {
+    grid-template-columns: repeat(2, minmax(0, 214px));
+    justify-content: center;
+    gap: .6em .25em;
+  }
+  .research-overview #bp-par { grid-column: 1 / -1; justify-self: center; max-width: 300px; }
+  #layout-content .research-overview :is(.research-nav, h2) { scroll-margin-top: 6rem; }
+}
+@media (max-width: 640px) {
+  #layout-content .research-links { grid-template-columns: 1fr; gap: 0; }
+  #layout-content .research-links dd { margin-bottom: .65em; }
+  #layout-content .research-links dt { font-weight: bold; }
+  .rw.research-primer .stats { grid-template-columns: minmax(0,1fr); }
+  .research-questions p + p { margin-top: .5em; }
+  .rw.research-overview .research-nav { justify-content: space-between; }
+  .rw.research-overview .research-nav details { margin-left: 0; }
+}
