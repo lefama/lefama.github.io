@@ -328,10 +328,18 @@
     var status = el('div', 'cell-status');
     status.setAttribute('aria-live', 'polite');
 
-    var dirty = false;
-    var ed = makeEditor(code0, lang, function () { dirty = true; });
+    function markEdited() {
+      outEl.classList.toggle('stale', !!changed());
+      status.textContent = changed() ? 'Run to update the output.' : '';
+    }
+    var ed = makeEditor(code0, lang, markEdited);
+    if (inEl) inEl.addEventListener('input', markEdited);
     srcEl.parentNode.replaceChild(ed.node, srcEl);
     cell.insertBefore(head, cell.firstChild);
+    if (lang === 'cpp' && CFG.cppRun === 'godbolt') {
+      var privacy = el('p', 'run-info', 'The supplied examples use saved output. Running edited C++ or a new input sends the code and input to <a href="https://godbolt.org/" target="_blank" rel="noopener noreferrer">Compiler Explorer</a>. Use sample data only.');
+      cell.insertBefore(privacy, head);
+    }
     if (inEl && altEl) {
       var tr = el('div', 'tries', '<span class="ex-try">Try these inputs:</span> ');
       Object.keys(alts).forEach(function (k) {
@@ -352,6 +360,7 @@
       return ed.get() !== code0 || (inEl && inEl.value !== stdin0);
     }
     function doRun() {
+      if (run.disabled) return;
       var code = ed.get(), stdin = inEl ? inEl.value : '';
       if (stdin && !/\n$/.test(stdin)) stdin += '\n';
       if (lang === 'py') {
@@ -375,9 +384,10 @@
       }
       var key = norm(inEl ? inEl.value : '');
       if (ed.get() === code0 && alts[key] != null) {
+        outEl.classList.remove('stale');
         outEl.innerHTML = alts[key];
         if (outLabel) outLabel.textContent = 'Output';
-        status.textContent = 'This is the output g++ 13 (C++20) produced for this code' + (inEl ? ' and input' : '') + '.' +
+        status.textContent = 'Saved output for this example' + (inEl ? ' and input' : '') + '.' +
           (CFG.cppRun ? ' Change the code or the input and press Run to compile and run your version.' : ' To run your own changes, copy the code into your C++ compiler.');
         return;
       }
@@ -410,7 +420,7 @@
       if (inEl) inEl.value = stdin0;
       outEl.innerHTML = out0;
       if (outLabel) outLabel.textContent = label0;
-      dirty = false;
+      outEl.classList.remove('stale');
       status.textContent = '';
     });
     copy.addEventListener('click', function () {
@@ -688,7 +698,7 @@
     b.addEventListener('click', function () {
       var t = document.getElementById(b.getAttribute('data-target'));
       var open = b.getAttribute('aria-pressed') !== 'true';
-      Array.prototype.forEach.call(t.querySelectorAll('details'), function (d) { d.open = open; });
+      Array.prototype.forEach.call(t.querySelectorAll('.exr > details'), function (d) { d.open = open; });
       b.setAttribute('aria-pressed', open ? 'true' : 'false');
       b.textContent = open ? 'Hide all hints and solutions' : 'Show all hints and solutions';
     });
@@ -834,7 +844,12 @@
     box.appendChild(row); box.appendChild(grid); box.appendChild(res);
     function chr(c) { return lang === 'py' ? "'" + c.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'" : "'" + c.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
     function draw() {
-      var s = inp.value, n = s.length, i = parseInt(iin.value, 10);
+      var s = Array.from(inp.value), n = s.length, i = iin.valueAsNumber;
+      if (lang === 'cpp' && /[^\x00-\x7f]/.test(inp.value)) {
+        grid.textContent = '';
+        res.textContent = 'Use ASCII characters here. A UTF-8 character can occupy several bytes in a C++ string.';
+        return;
+      }
       var h = '<table><tr class="ix"><th>index</th>';
       for (var j = 0; j < n; j++) h += '<td' + (j === i || (lang === 'py' && i < 0 && j === n + i) ? ' class="on"' : '') + '><button type="button" data-i="' + j + '">' + j + '</button></td>';
       h += '</tr><tr class="ch"><th>character</th>';
@@ -852,14 +867,20 @@
       });
       var lenExpr = lang === 'py' ? 'len(' + vname + ')' : vname + '.length()';
       var r = '<p><code>' + lenExpr + '</code> is ' + n + ', so the indices go from 0 to ' + (n - 1) + (lang === 'py' && n ? ' (or from ' + (-n) + ' to -1, counting from the end)' : '') + '.</p>';
-      if (isNaN(i)) { res.innerHTML = r; return; }
+      if (!n) r = '<p>The string is empty. Its length is 0.</p>';
+      if (!Number.isInteger(i)) { res.innerHTML = r + '<p>Enter a whole number for the index.</p>'; return; }
       var expr = vname + '[' + i + ']';
       if (lang === 'py') {
         if (i >= -n && i < n) r += '<p><code>' + expr + '</code> is <code>' + esc(chr(s[(i + n) % n])) + '</code>' + (i < 0 ? ', the same as <code>' + vname + '[' + (n + i) + ']</code>' : '') + '.</p>';
         else r += '<p><code>' + expr + '</code> stops the program with <code class="e">IndexError: string index out of range</code>.</p>';
       } else {
         if (i >= 0 && i < n) r += '<p><code>' + expr + '</code> and <code>' + vname + '.at(' + i + ')</code> are both the char <code>' + esc(chr(s[i])) + '</code>.</p>';
-        else r += '<p><code>' + expr + '</code> is outside the string: C++ does not check this index, so the program reads memory it should not (<b>undefined behavior</b>). <code>' + vname + '.at(' + i + ')</code> checks the index and stops the program with a <code class="e">std::out_of_range</code> exception.</p>';
+        else {
+          r += '<p>' + (i === n
+            ? 'Reading <code>' + expr + '</code> gives the terminating null character <code>\\0</code>.'
+            : 'Reading <code>' + expr + '</code> has undefined behavior in C++20.') +
+            ' <code>' + vname + '.at(' + i + ')</code> throws <code>std::out_of_range</code>. If the exception is uncaught, the program terminates.</p>';
+        }
       }
       res.innerHTML = r;
     }
@@ -1176,12 +1197,82 @@
     box.classList.add('live');
   }
 
+  /* Build the editor or trace on request, keeping the original HTML as fallback. */
+  var exampleNumber = 0;
+  function initExample(primary) {
+    if (primary.closest('.study-example')) return;
+    var raw = primary.querySelector('pre.src').textContent.replace(/\n$/, '');
+    var lang = primary.getAttribute('data-lang');
+    var cell = primary.matches('.cell') ? primary : null;
+    var trace = cell ? cell.nextElementSibling : primary;
+    if (cell && (!trace || !trace.matches('.trace') ||
+        trace.querySelector('pre.src').textContent.replace(/\n$/, '') !== raw ||
+        trace.getAttribute('data-lang') !== lang)) trace = null;
+    var wrap = el('div', 'study-example');
+    primary.parentNode.insertBefore(wrap, primary);
+    var reading = el('pre', 'code hl reading', highlight(raw, lang));
+    reading.setAttribute('tabindex', '0');
+    reading.setAttribute('aria-label', primary.getAttribute('data-title') || langName(lang) + ' example');
+    var tools = el('div', 'study-tools');
+    var actions = [];
+    var current = null;
+    wrap.appendChild(reading);
+    wrap.appendChild(tools);
+    function select(active) {
+      current = active;
+      reading.hidden = !!active;
+      actions.forEach(function (a) {
+        a.target.hidden = a !== active;
+        a.control.setAttribute('aria-expanded', String(a === active));
+        a.control.textContent = a === active ? 'Back to example' : a.label;
+      });
+      if (active && !active.ready) {
+        active.start(active.target);
+        active.ready = true;
+      }
+    }
+    function option(target, label, start) {
+      if (!target) return;
+      var control = btn(label, 'study-link');
+      if (!target.id) target.id = 'interactive-' + (++exampleNumber);
+      control.setAttribute('aria-controls', target.id);
+      var action = { target: target, control: control, label: label, start: start };
+      tools.appendChild(control);
+      wrap.appendChild(target);
+      actions.push(action);
+      control.addEventListener('click', function () {
+        select(current === action ? null : action);
+        var y = control.getBoundingClientRect().top;
+        if (y < 0 || y > window.innerHeight - 36)
+          control.scrollIntoView({block: current ? 'start' : 'center'});
+      });
+    }
+    option(cell, 'Edit and run', initCell);
+    option(trace, 'Step through', initTrace);
+    select(null);
+    wrap.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && current) {
+        var button = current.control;
+        select(null);
+        button.focus();
+      }
+    });
+  }
+
+  function revealAnchor() {
+    var target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    for (var p = target.parentElement; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+    }
+    target.scrollIntoView({block: 'start'});
+  }
+
   /* ---------- start ---------- */
   function all(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
   function init() {
     all('pre.code[data-lang]', initStatic);
-    all('.cell', initCell);
-    all('.trace', initTrace);
+    all('.cell, .trace', initExample);
     all('.qc', initQuiz);
     all('button.tgl[data-target]', initToggle);
     all('.order', initOrder);
@@ -1189,6 +1280,8 @@
     all('.strx', initStrX);
     all('.exprs', initExpr);
     all('.flow', initFlow);
+    revealAnchor();
+    window.addEventListener('hashchange', revealAnchor);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
