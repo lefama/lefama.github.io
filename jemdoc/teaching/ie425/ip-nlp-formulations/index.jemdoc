@@ -11,18 +11,13 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Congratulations! Your optimal solution recommends hiring 3.7 employees. Now what?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>Many decisions are yes-or-no, or come in whole units, and many relationships are not linear. This topic extends linear programming in two directions: <b>integer programs</b>, where some or all variables must be integers (often binary), and <b>nonlinear programs</b>, where the objective or some constraints are nonlinear. It covers the standard binary models, the modeling tricks that use binary variables (fixed charges, either-or constraints, and more), what changes geometrically when linearity is lost, and why these models are harder to solve.</p>
-</div>
-</div>
 ~~~
 
 == Integer Programs
 ~~~
 {}{raw}
-<p>An <b>integer program</b> is a mathematical program in which some or all of the decision variables must take integer values. We focus on <i>integer linear programs</i>: without the integer requirements, the model would be an LP.</p>
+<p>If 3.7 means full-time equivalents, the answer may be perfectly reasonable. If you need a head count, the model must require a whole number.</p>
+<p>In an <b>integer program</b>, some or all decision variables must take integer values. We start with <i>integer linear programs</i>, where removing the integer requirements leaves an LP.</p>
 <dl class="terms">
 <dt>Pure integer program (IP)</dt>
 <dd>All variables must be integers.</dd>
