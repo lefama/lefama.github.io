@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}
 # jemdoc: addcss{../../../jemdoc.css}
-# jemdoc: addcss{../../../research.css}
+# jemdoc: addcss{../../../research.css?v=2}
 = Gradient Descent
 The basic first-order method
 
@@ -9,10 +9,22 @@ The basic first-order method
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
-<nav class="pager" aria-label="Research pages">
-<span><a href="/research/algorithms/index.html">&larr; All algorithms</a></span>
-<span></span>
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research/algorithms/index.html">&larr; All algorithms</a>
+<details>
+<summary id="toc-title">On this page</summary>
+<ol>
+<li><a href="#gdw">Interactive example</a></li>
+<li><a href="#gd-pseudo">Pseudocode</a></li>
+<li><a href="#gd-code">Python code</a></li>
+<li><a href="#gd-theory">Theory and step sizes</a></li>
+<li><a href="#gd-exp">Experiments</a></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</details>
 </nav>
+<script src="/research.js?v=1" defer="defer"></script>
+
 \[ x_{k+1} = x_k - t_k\, \nabla f(x_k), \qquad k = 0, 1, 2, \dots \]
 <p>Gradient descent minimizes a smooth function by repeatedly stepping downhill, against the gradient. Each step costs one gradient, so the method scales to millions of variables. The number of steps depends on the <i>condition number</i> <span class="nw">\(\kappa = L/\mu\),</span> the ratio of the largest to the smallest curvature of <span class="nw">\(f\):</span> the larger <span class="nw">\(\kappa\),</span> the longer and narrower the valleys of <span class="nw">\(f\),</span> and the slower the progress. The step size must stay below <span class="nw">\(2/L\);</span> \(t = 1/L\) is the safe choice, and a backtracking line search finds good steps without knowing <span class="nw">\(L\).</span></p>
 
@@ -156,7 +168,8 @@ The basic first-order method
 </div>
 </details>
 
-<h2 id="refs">References</h2>
+<details class="bibliography" id="refs">
+<summary><h2>References</h2></summary>
 <ol class="refs">
 <li id="ref-armijo1966">L. Armijo, <a href="https://doi.org/10.2140/pjm.1966.16.1">Minimization of Functions Having Lipschitz Continuous First Partial Derivatives</a>, <i>Pacific Journal of Mathematics</i> 16(1), 1&ndash;3, 1966.</li>
 <li id="ref-boyd2004">S. Boyd and L. Vandenberghe, <a href="https://doi.org/10.1017/CBO9780511804441">Convex Optimization</a>, Cambridge University Press, 2004.</li>
@@ -167,6 +180,7 @@ The basic first-order method
 <li id="ref-street1993">W.N. Street, W.H. Wolberg and O.L. Mangasarian, <a href="https://doi.org/10.1117/12.148698">Nuclear Feature Extraction for Breast Tumor Diagnosis</a>, <i>Proceedings of SPIE</i> 1905, Biomedical Image Processing and Biomedical Visualization, 861&ndash;870, 1993.</li>
 <li id="ref-wolberg1993">W.H. Wolberg, O.L. Mangasarian, W.N. Street and W. Street, <a href="https://doi.org/10.24432/C5DW2B">Breast Cancer Wisconsin (Diagnostic)</a>, data set, UCI Machine Learning Repository, 1993.</li>
 </ol>
+</details>
 
 <script>
 (function () {
