@@ -15,12 +15,9 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <span><a href="/teaching/ie521/preliminaries/proofs/index.html" rel="prev">&larr; Previous: Mathematical Language and Proof Techniques</a></span>
 <span><a href="/teaching/ie521/preliminaries/real-analysis/index.html" rel="next">Next: Real Analysis for Linear Programming &rarr;</a></span>
 </nav>
-<div class="infoblock">
-<div class="blocktitle">Why this matters for LP and IP</div>
-<div class="blockcontent">
-<p>Linear programs are written with matrices: constraints \(Ax = b\) or \(Ax \le b\) with <span class="nw">\(A \in \mathbb{R}^{m \times n}\).</span> Whether such equations have a solution, how many they have, and what the solution set looks like are linear algebra questions. The simplex method, in particular, repeatedly chooses linearly independent columns of \(A\) and solves a square system. This page reviews exactly the linear algebra those steps use, with one running example throughout.</p>
-</div>
-</div>
+<p>For a matrix <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> what does the set of solutions to \(Ax = b\) or \(Ax \le b\) look like? We&rsquo;ll use one example to see why the simplex method selects linearly independent columns of \(A\) and solves a square system at each step.</p>
+<details class="lesson-extra lesson-goals">
+<summary>Learning objectives</summary>
 <div class="lo">
 <p><b>After working through this page, you should be able to:</b></p>
 <ol>
@@ -31,8 +28,10 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <li>interpret hyperplanes and halfspaces through normal vectors, and distinguish subspaces from affine sets.</li>
 </ol>
 </div>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#matrices">Vectors, matrices, and dimensions</a></li>
 <li><a href="#norms">Inner products, orthogonality, and norms</a></li>
@@ -49,6 +48,7 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="matrices">1. Vectors, matrices, and dimensions</h2>
 <p>Vectors are columns. A vector \(x \in \mathbb{R}^n\) has components <span class="nw">\(x_1, \dots, x_n\),</span> and \(x^\mathsf{T}\) is the corresponding row. A matrix \(A \in \mathbb{R}^{m \times n}\) has \(m\) rows and \(n\) columns and entries <span class="nw">\(a_{ij}\);</span> we write \(a_i^\mathsf{T}\) for its \(i\)th row and \(A_j \in \mathbb{R}^m\) for its \(j\)th column. In an LP with \(m\) constraints and \(n\) variables, <span class="nw">\(A \in \mathbb{R}^{m \times n}\),</span> <span class="nw">\(b \in \mathbb{R}^m\),</span> <span class="nw">\(c \in \mathbb{R}^n\),</span> and <span class="nw">\(x \in \mathbb{R}^n\).</span></p>
 <div class="blk def" id="def-product">
