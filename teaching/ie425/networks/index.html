@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../course.css" type="text/css" />
 <link rel="stylesheet" href="../topic.css" type="text/css" />
 <title>Network Optimization</title>
-<link rel="stylesheet" href="/teaching/ie-notes.css" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=2" type="text/css" />
 </head>
 <body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
@@ -34,14 +34,9 @@
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Is the shortest route always the fastest one?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>Many optimization problems are about moving things through a network: goods through a supply chain, vehicles along roads, data through a communication system. This topic introduces the vocabulary of networks, the <b>minimum cost flow problem</b> (the general network model, which is a special linear program), and the <b>shortest path algorithm</b>, a fast method that exploits the network structure instead of using the simplex method.</p>
-</div>
-</div>
 <h2>Networks and Their Parts</h2>
-<p>A <b>network</b> (or graph) is a set of <b>nodes</b> connected by <b>arcs</b>. Networks are a visual aid for building models, and network models have a special mathematical structure that allows much faster algorithms than general linear programming.</p>
+<p>A five-mile detour can save you ten minutes in traffic. On the same road map, we can minimize distance by labeling each road with its length or minimize travel time by labeling it with the minutes it takes.</p>
+<p>A <b>network</b> (or graph) consists of <b>nodes</b> connected by <b>arcs</b>. This structure lets us design efficient algorithms for problems such as finding a shortest path or shipping goods at minimum cost.</p>
 <dl class="terms">
 <dt>Node (vertex)</dt>
 <dd>A point where flow starts, ends, or passes through: a plant, an airport, a street intersection, a time period, an event, a decision.</dd>
@@ -459,7 +454,7 @@ p.sp-status { margin: 0.4em 0 0 0; padding: 0.45em 0.7em; min-height: 6.4em; bac
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:48:07 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:51:15 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

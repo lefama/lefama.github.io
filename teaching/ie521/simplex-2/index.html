@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../preliminaries/prelim.css" type="text/css" />
 <link rel="stylesheet" href="../simplex-1/sx.css" type="text/css" />
 <title>The Simplex Method II</title>
-<link rel="stylesheet" href="/teaching/ie-notes.css" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=2" type="text/css" />
 </head>
 <body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
@@ -40,9 +40,14 @@
 <span class="soon">Next topic: Duality Theory (coming soon)</span>
 </nav>
 <p><em>Can the simplex method keep changing its basis without ever changing its solution?</em></p>
-<p><a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a> developed the simplex method from a given basic feasible solution, and proved that it stops when no basic feasible solution is degenerate. This page removes both assumptions. It shows how to find a first basic feasible solution, or to prove that none exists (<b>Phase I</b>); what degeneracy does to the method, and two pivoting rules that guarantee termination in every case; and what is known about the number of pivots the method needs. The notation is that of Simplex I: maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax = b\),</span> <span class="nw">\(x \ge 0\),</span> with row 0 of the tableau holding \(\bar{c}^\mathsf{T}\) and <span class="nw">\(-\zeta\).</span> Definitions, theorems, propositions, examples, figures, and tables are numbered on from Simplex I, so that the theorem numbers match the slides.</p>
+<p>In <a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a>, we started with a basic feasible solution and proved termination in the absence of degeneracy. Now we&rsquo;ll see how to find a starting point or prove infeasibility, how to prevent cycling, and how many pivots a problem can require.</p>
+<details class="lesson-extra lesson-review">
+<summary>Notation from Simplex I</summary>
+<p>We maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax = b\)</span> and <span class="nw">\(x \ge 0\).</span> Row 0 of the tableau contains \(\bar{c}^\mathsf{T}\) and <span class="nw">\(-\zeta\).</span> Numbering continues from Simplex I so that theorem numbers match the lecture slides.</p>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#start">Where does the first corner come from?</a></li>
 <li><a href="#phase1">Phase I with artificial variables</a></li>
@@ -59,6 +64,7 @@
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="start">1. Where does the first corner come from?</h2>
 <p>When an LP is in canonical form, maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax \le b\),</span> <span class="nw">\(x \ge 0\),</span> with <span class="nw">\(b \ge 0\),</span> the slack variables give a first basic feasible solution: <span class="nw">\(x = 0\),</span> with the slacks equal to <span class="nw">\(b\).</span> That was the case in all the examples of Simplex I. It is not always the case.</p>
 <div class="blk ex" id="ex-six">
@@ -863,7 +869,7 @@ def two_phase(c, A, b):
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:48:06 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:51:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
