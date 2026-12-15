@@ -1,7 +1,7 @@
 # Gradient descent: code for the Algorithms page
 
-These files produce every number and figure in the gradient descent section of
-https://lefama.github.io/research/algorithms/index.html (Leandro F. Maia).
+These files produce every number and figure on the gradient descent page,
+https://lefama.github.io/research/algorithms/gradient-descent/index.html (Leandro F. Maia).
 
 | File | What it does |
 |---|---|
