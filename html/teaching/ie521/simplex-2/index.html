@@ -38,6 +38,7 @@
 <span><a href="/teaching/ie521/simplex-1/index.html" rel="prev">&larr; Previous: The Simplex Method I</a></span>
 <span class="soon">Next topic: Duality Theory (coming soon)</span>
 </nav>
+<p><em>Can the simplex method keep changing its basis without ever changing its solution?</em></p>
 <p><a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a> developed the simplex method from a given basic feasible solution, and proved that it stops when no basic feasible solution is degenerate. This page removes both assumptions. It shows how to find a first basic feasible solution, or to prove that none exists (<b>Phase I</b>); what degeneracy does to the method, and two pivoting rules that guarantee termination in every case; and what is known about the number of pivots the method needs. The notation is that of Simplex I: maximize \(c^\mathsf{T} x\) subject to <span class="nw">\(Ax = b\),</span> <span class="nw">\(x \ge 0\),</span> with row 0 of the tableau holding \(\bar{c}^\mathsf{T}\) and <span class="nw">\(-\zeta\).</span> Definitions, theorems, propositions, examples, figures, and tables are numbered on from Simplex I, so that the theorem numbers match the slides.</p>
 <nav class="toc" aria-labelledby="toc-title">
 <p id="toc-title"><b>On this page</b></p>
@@ -861,7 +862,7 @@ def two_phase(c, A, b):
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:10:39 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:26:09 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
