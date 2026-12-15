@@ -47,9 +47,10 @@ all : $(PHDOCS)
 IE_PAGES := $(filter html/teaching/ie425/% html/teaching/ie521/%,$(PHDOCS))
 PAGE_CONFIG = website.conf
 $(IE_PAGES): PAGE_CONFIG = ie-notes.conf
-$(IE_PAGES): ie-notes.conf | html/teaching/ie-notes.css
+IE_ASSETS := html/teaching/ie-notes.css html/teaching/ie-reader.js
+$(IE_PAGES): ie-notes.conf | $(IE_ASSETS)
 
-html/teaching/ie-notes.css: jemdoc/teaching/ie-notes.css
+$(IE_ASSETS): html/teaching/%: jemdoc/teaching/%
 	mkdir -p $(@D)
 	cp $< $@
 
