@@ -4,13 +4,14 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../course.css" type="text/css" />
 <link rel="stylesheet" href="../topic.css" type="text/css" />
 <title>The Simplex Method</title>
+<link rel="stylesheet" href="/teaching/ie-notes.css" type="text/css" />
 </head>
-<body>
+<body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
 <tr valign="top">
 <td id="layout-menu">
@@ -33,14 +34,9 @@
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Our production model has infinitely many feasible solutions. How many do we actually need to visit?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>The simplex method, developed by George Dantzig in 1947, is the standard algorithm for linear programs: efficient in practice, easy to implement, and proven over decades. This topic explains its geometric idea (walk from corner to better corner), the algebra that makes it work (augmented form, basic feasible solutions, pivoting), the tableau used to carry it out by hand, the special cases it detects (ties, multiple optima, unboundedness), and how to handle problems that are not in standard form with the Big M method.</p>
-</div>
-</div>
 <h2>The Idea</h2>
-<p>The <a href="/teaching/ie425/graphical/index.html">graphical method</a> showed that if a linear program has an optimal solution, it has one at a corner point, and that a corner-point feasible (CPF) solution with no better adjacent CPF solution is optimal. The simplex method turns this into an algorithm:</p>
+<p>With the pivot rule we use here, just three, including the starting point. The <a href="/teaching/ie425/graphical/index.html">graphical method</a> gave us five corner-point feasible (CPF) solutions for our production model. At any one of them, if neither neighbor offers a higher profit, we have found an optimum.</p>
+<p>George Dantzig developed the <b>simplex method</b> in 1947. Here is how it works on our example.</p>
 <ol class="steps">
 <li><b>Initialization.</b> Start at a CPF solution, usually the origin.</li>
 <li><b>Optimality test.</b> If no edge leaving the current CPF solution improves <span class="nw">\(Z\),</span> stop: it is optimal.</li>
@@ -619,20 +615,11 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:26:10 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:44:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
 </tr>
 </table>
-<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
-<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'MY_ID');
-</script>
 </body>
 </html>
