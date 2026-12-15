@@ -11,18 +11,13 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>A computer can solve the wrong problem incredibly fast.</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>Real models are solved by software. This topic shows two ways to do it, using the running production-planning example: a spreadsheet with <b>Excel Solver</b>, and a short <b>Python</b> program that calls the <b>Gurobi</b> optimizer. Both build the same three pieces (variables, objective, constraints), both report the optimal plan, the slack in each constraint, and the shadow prices used in sensitivity analysis, and both can handle integer and binary variables.</p>
-</div>
-</div>
 ~~~
 
 == The Same Model, Two Tools
 ~~~
 {}{raw}
-<p>We solve the running example: maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week. Each part of the model has a home in each tool:</p>
+<p>We&rsquo;ll solve the same production problem in <b>Excel Solver</b> and in <b>Python</b> with <b>Gurobi</b>. Before running either solver, check where each variable, profit coefficient, and plant capacity appears in your model.</p>
+<p>Our goal is to maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week.</p>
 <div class="tw ctr"><table class="cp">
 <tr><th class="l">Model part</th><th class="l">Excel Solver</th><th class="l">Python and Gurobi</th></tr>
 <tr><td class="l">Data (coefficients, right-hand sides)</td><td class="l">Data cells</td><td class="l">Numbers or Python lists</td></tr>
