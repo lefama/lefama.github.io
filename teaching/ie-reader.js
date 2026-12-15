@@ -212,12 +212,33 @@
     touch = null;
     if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) move(spread + Math.sign(dx), true);
   }, {passive:true});
-  let wheelAt = 0;
+  // A trackpad swipe can continue sending wheel events long after a page turns.
+  // Accumulate small movements, then wait for a pause before turning again.
+  let wheelAt = -Infinity, wheelDistance = 0, wheelHandled = false;
   page.addEventListener('wheel', e => {
-    if (!open || e.ctrlKey || interactive(e.target) || Math.abs(e.deltaX) < Math.max(14, Math.abs(e.deltaY)*1.6)) return;
+    if (!open || e.defaultPrevented || e.ctrlKey || e.metaKey || menus.some(d => d.open)) return;
+    const now = performance.now();
+    if (now - wheelAt > 260) {
+      wheelDistance = 0;
+      wheelHandled = false;
+    }
+    wheelAt = now;
+    if (interactive(e.target) || e.target.closest('textarea, [contenteditable], .cyw, .mcf, .geo-wrap, .sbi, .tcol, .lp-panel, .pp-fig')) {
+      // Leave the entire gesture to the widget, including at its scroll limits.
+      wheelHandled = true;
+      return;
+    }
     e.preventDefault();
-    if (performance.now() - wheelAt > 450) move(spread + Math.sign(e.deltaX), true);
-    wheelAt = performance.now();
+    if (wheelHandled) return;
+    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    const delta = horizontal ? e.deltaX : e.deltaY;
+    if (delta * wheelDistance < 0) wheelDistance = 0;
+    wheelDistance += delta;
+    // Line- and page-based mouse wheels report steps rather than pixels.
+    const threshold = e.deltaMode ? 1 : (horizontal ? 14 : 36);
+    if (Math.abs(wheelDistance) < threshold) return;
+    wheelHandled = true;
+    move(spread + Math.sign(wheelDistance), true);
   }, {passive:false});
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);

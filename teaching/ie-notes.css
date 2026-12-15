@@ -1,55 +1,9 @@
-/* Shared by IE 425 and IE 521. Keep the site's original menu and serif face. */
-.ie-notes {
-  --measure: 850px;
-  --heading: #315d92;
-  --ink: #20232a;
-  --line: #d0d8e0;
-  color: var(--ink);
-}
-
-/* A fixed grid track prevents a wide tableau from stretching the entire page. */
-#tlayout, #tlayout > tbody { display: block; }
-#tlayout > tbody > tr {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  align-items: stretch;
-  min-height: 100vh;
-}
-#tlayout #layout-menu { width: auto; }
-#tlayout #layout-content {
-  display: block;
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100%;
-  max-width: 1190px;
-  padding: 0 clamp(1rem, 2.3vw, 2.25rem) 2rem;
-  font-size: 17px;
-  line-height: 1.55;
-  overflow-wrap: break-word;
-}
-#layout-content .pnw { width: 100%; min-width: 0; }
-#layout-content :is(p, li, dt, dd) { line-height: 1.55; }
-#layout-content :is(h1,h2,h3) { color: var(--heading); line-height: 1.22; }
-#layout-content div#toptitle { border-bottom: 1px solid #8c9db1; margin-bottom: 1em; padding-bottom: .55em; }
-#layout-content div#toptitle h1 { margin-top: .75em; padding-bottom: .12em; }
-#layout-content #subtitle { font-size: .94em; color: #4e5966; line-height: 1.35; }
-#layout-content h2 { border-color: var(--line); padding: .2em 0 .28em; margin: 1.35em 0 .65em; }
-#layout-content h3 { margin: 1.25em 0 .5em; padding: 0; }
-#layout-content :where(h2,h3,[id]) { scroll-margin-top: 1rem; }
-#layout-content > p, #layout-content .pn > p,
-#layout-content :is(.pf,.rem,.blk,.lesson-extra) > p { margin: 0 0 1em; }
-#layout-content :is(.pf,.rem,.blk,.lesson-extra) > p:last-child { margin-bottom: 0; }
-#layout-content :is(li,dd) > p { margin: 0 0 .35em; }
-#layout-content :is(ul,ol,dl) { box-sizing: border-box; }
-#layout-content :is(p + ul,p + ol) { margin-top: -.35em; }
-#layout-content > :is(ul,ol) { padding-left: 1.6em; }
+/* Course notes and interactive books. Common layout rules live in site.css. */
 #layout-content dl.terms { margin-left: 0; }
 #layout-content dl.terms dt { margin-top: .8em; }
 #layout-content dl.terms dd { margin: .12em 0 .65em 1.2em; }
 #layout-content :is(nav.pager, #toptitle + p) { font-size: .94em; line-height: 1.45; margin: .35em 0 .85em; }
 #layout-content nav.pager.bottom { margin-top: 1.8em; }
-#layout-content :is(a,summary,button):focus-visible { outline: 2px solid #224b8d; outline-offset: 3px; }
-
 /* Keep long lines of prose readable without restricting plots, code or tables. */
 #layout-content > :is(p,ul,ol,dl,h2,h3,details),
 #layout-content .pn > :is(p,ul,ol,dl,h2,h3,.pf,.rem,.lesson-extra),
@@ -116,9 +70,6 @@
 #layout-content :is(.stw,.sxw,.cyw,.iw,.bx) p { line-height: 1.4; }
 #layout-content .fig svg[viewBox] { max-width: 100%; height: auto; }
 #layout-content .fig svg:not([viewBox]) { flex-shrink: 0; }
-#layout-content #footer { margin-top: 3em; color: #616d7a; border-color: var(--line); }
-#layout-content #footer a { color: #315d92; }
-
 /* Keep the math readable on small displays. Scroll individual wide elements. */
 @media (max-width: 1030px) {
   #layout-content .stw-grid { grid-template-columns: minmax(0, 1fr) 222px; grid-template-areas: "tab tab" "txt fig"; }
@@ -126,41 +77,15 @@
   #layout-content .duo { display: block; }
 }
 @media (max-width: 800px) {
-  #tlayout > tbody > tr {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  #tlayout #layout-menu {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: .22em .98em;
-    padding: .55rem 1rem; font-size: .94rem; white-space: normal; border: none; border-bottom: 1px solid var(--line);
-  }
-  #tlayout #layout-menu :is(.menu-item,.menu-category) { margin: 0; padding: 0; text-indent: 0; }
-  #tlayout #layout-menu .menu-category { display: none; }
-  #tlayout #layout-menu a { margin: 0; line-height: 1.65; color: #315d92; }
-  #tlayout #layout-content { padding: 0 1rem 1rem; overflow-wrap: anywhere; }
   #layout-content .pn :is(.cards,.bx,.ow) { grid-template-columns: minmax(0,1fr); }
   #layout-content :is(.blk,.pf,.exr,.rem,.card,.pp-col,.ex-col,.tw,.sxw-view,.sbs > *) { min-width: 0; }
   #layout-content .nw { white-space: normal; }
   #layout-content .pf { padding-left: .6em; }
   #layout-content .blk:is(.def,.prop) { padding: .7em .75em; }
   #layout-content .lesson-extra > summary { padding: .4em 0; }
-  #layout-content #SCHEDULE { display: block; box-sizing: border-box; max-width: 100%; overflow-x: auto; }
   #layout-content :is(pre, .geo-wrap, .iw-scroll, .sbs .tcol) { overflow-x: auto; }
-  #layout-content div#toptitle h1 { font-size: 1.48em; }
-  #layout-content :is(h2,h3) { line-height: 1.3; }
-  #layout-content p + :is(ol,ul) { margin-top: 0; }
   #layout-content .pp-fig > * { flex-shrink: 0; }
-  /* An inline MathJax container ignores max-width. Bound text formulas only,
-     leaving the positioning of graph labels and table entries alone. */
-  #layout-content :is(p,li,dd,dt,summary) mjx-container:not([display="true"]):not([width="full"]) {
-    display: inline-block;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    vertical-align: middle;
-    padding: .22em 0;
-    margin-block: -.22em;
-  }
+
 }
 @media (max-width: 660px) {
   #layout-content .stw-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "tab" "fig" "txt"; }
@@ -170,24 +95,6 @@
   #layout-content table.cp :is(th,td) { padding-inline: .45em; }
   #layout-content .tw .cp { min-width: min-content; }
   #layout-content .sbs > :is(.tcol,.sx) { flex-shrink: 1; }
-}
-@media print {
-  #tlayout > tbody > tr { display: block; }
-  #tlayout #layout-menu, .lesson-extra.lesson-contents { display: none; }
-  #tlayout #layout-content { padding: 0; font-size: 11pt; }
-  #layout-content .blk { break-inside: auto; }
-  #layout-content :is(h2,h3,summary,.bl) { break-after: avoid; }
-}
-
-/* Center the menu and the reading column as one unit. */
-@media screen and (min-width: 801px) {
-  .ie-notes { --measure: clamp(900px,67vw,980px); --gutter: clamp(20px,2.3vw,36px); }
-  #tlayout { max-width: calc(150px + var(--measure) + 2 * var(--gutter)); margin-inline: auto; }
-  #tlayout #layout-menu {
-    align-self: start; margin-top: 1.35rem; background: white;
-    border: 0; border-right: 1px solid var(--line); padding-block: 0 .65rem;
-  }
-  #tlayout #layout-content { padding-inline: var(--gutter); }
 }
 @media screen and (min-width: 1031px) {
   #layout-content .stw-grid { grid-template-columns: 498px 222px; grid-template-areas: "tab fig" "txt fig"; }
