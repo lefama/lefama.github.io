@@ -1,14 +1,14 @@
-# jemdoc: menu{MENU}{research.html}
+# jemdoc: menu{MENU}{research.html}, nofooter
 # jemdoc: addcss{../../jemdoc.css}
-# jemdoc: addcss{../../research.css?v=2}
-= My Work
+# jemdoc: addcss{../../research.css?v=3}
+= Research Contributions
 Decomposition methods and inexact second-order methods
 
 ~~~
 {}{raw}
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
-<div class="rw">
+<div class="rw research-contributions" lang="en">
 <nav class="research-nav" aria-label="Research pages and sections">
 <a href="/research/algorithms/index.html">&larr; Previous: Algorithms</a>
 <a href="/research.html">Research overview &rarr;</a>
@@ -24,10 +24,6 @@ Decomposition methods and inexact second-order methods
 </details>
 </nav>
 <script src="/research.js?v=1" defer="defer"></script>
-
-<div class="lead">
-<p>This page is a short tour of my results, in the order in which they developed: first <b>decomposition methods</b> (block coordinate methods and ADMM), then <b>inexact second-order methods</b> (trust-region and regularized Newton methods). A few formulas appear for readers who want them, and the text around each one says the same thing in words. The papers themselves, with all the details, are on the <a href="/publications.html">Publications page</a>.</p>
-</div>
 
 <h2 id="template">The common problem</h2>
 <p>Most of my work concerns problems of the form</p>
