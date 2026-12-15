@@ -75,7 +75,7 @@
     return Math.max(0, Math.floor((left + 1) / pitch));
   }
   function readingPosition() {
-    if (open && !spread || !open && scrollY < 24) return title;
+    if ((open && !spread) || (!open && scrollY < 24)) return title;
     const edge = open ? page.getBoundingClientRect() : {left: 0, top: 0, width: innerWidth};
     return landmarks.find(el => {
       const r = el.getClientRects()[0];
@@ -93,7 +93,8 @@
     runningTitle.textContent = !spread && subject ? subject : document.title;
     prev.disabled = spread === 0;
     next.disabled = spread === last;
-    range.max = total;
+    range.step = sheets;
+    range.max = last * sheets + 1;
     range.value = first;
     range.setAttribute('aria-valuetext', status);
     const current = sections.reduce((index, h, i) => column(h) <= first - 1 ? i : index, 0);
@@ -191,7 +192,11 @@
     }, 150);
   });
   page.addEventListener('toggle', e => {
-    if (open && e.target.matches('details')) reflow(anchor || readingPosition());
+    if (open && e.target.matches('details')) {
+      const related = e.target.querySelector('summary');
+      const focused = document.activeElement === related;
+      reflow(focused ? related : anchor || readingPosition());
+    }
   }, true);
   let touch;
   function interactive(el) {
