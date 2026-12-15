@@ -60,6 +60,30 @@ details.opt ul { margin-top: 0.3em; padding-left: 1.3em; }
 details.opt li { margin-bottom: 0.45em; }
 @media (prefers-reduced-motion: reduce) { details.opt > summary::before { transition: none; } }
 
+/* algorithms page: pseudocode, code listings, plots, interactive demo */
+nav.toc.single ol { columns: auto; }
+.algo { border: 1px solid #d5deec; border-radius: 4px; background: #fbfcfe; padding: 0.45em 1.1em 0.55em 1.1em; margin: 0.8em 0 1.3em 0; }
+.algo .at { font-weight: bold; color: #1f3f73; margin: 0.2em 0 0.4em 0; }
+.algo p { margin: 0.35em 0; }
+.algo ol { margin: 0.2em 0 0.3em 0; padding-left: 1.6em; }
+pre.code { background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; padding: 0.7em 1em; margin: 0.6em 0 1.3em 0; overflow-x: auto; font-size: 84%; line-height: 1.45; }
+pre.code .kw { color: #1f3f73; font-weight: bold; }
+pre.code .st { color: #2d6b46; }
+pre.code .cm { color: #666; font-style: italic; }
+pre.code .nu { color: #9a4a1a; }
+.rw p code, .rw li code { font-family: monaco, monospace; font-size: 88%; }
+img.plot { max-width: 100%; height: auto; }
+p.dl { text-align: center; font-size: 90%; margin: -0.7em auto 1.4em auto; }
+table.ds.num td + td, table.ds.num th + th { text-align: right; }
+.gdw { margin: 0.9em 0 0.3em 0; }
+.gdw-figs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.4em; }
+.gdw-svg { max-width: 100%; height: auto; }
+.gdw-ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35em 0.8em; margin: 0.6em 0 0.2em 0; font-size: 95%; }
+.gdw-ctl input[type=range] { width: 10em; accent-color: #224b8d; }
+.gdw-ctl input[type=range]:focus-visible { outline: 2px solid #224b8d; outline-offset: 2px; }
+.gdw-ctl output { display: inline-block; min-width: 2.3em; font-weight: bold; color: #1f3f73; }
+.gdw-read { text-align: center; font-size: 92%; color: #333; max-width: 44em; margin: 0.3em auto 0.3em auto; min-height: 2.9em; }
+
 /* two columns: text and figure side by side on wide screens */
 .tc { display: flex; flex-wrap: wrap; gap: 0.4em 2em; align-items: center; }
 .tc > .tx { flex: 1 1 24em; min-width: 0; }

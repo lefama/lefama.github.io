@@ -662,6 +662,8 @@ Algorithms for large-scale optimization
 
 <h2 id="explore">Explore my research</h2>
 <div class="cards big">
+<div class="card"><p class="ct"><a href="/research/algorithms/index.html"><b>Algorithms</b></a></p>
+<p>How the main methods work, in code and in experiments: for each algorithm, the idea, its pseudocode, a short Python implementation and reproducible results on synthetic and real data, starting with gradient descent.</p></div>
 <div class="card"><p class="ct"><a href="/research/my-work/index.html"><b>My work</b></a></p>
 <p>A short tour of my results: first decomposition methods (cyclic, randomized, and parallel block methods, and ADMM), then inexact second-order methods (trust-region methods and a Hessian-free regularized Newton method).</p></div>
 </div>
