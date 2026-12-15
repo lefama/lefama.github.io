@@ -10,24 +10,27 @@
 <style>
 .ch-head { display: flex; flex-wrap: wrap; gap: 1.6em; align-items: flex-start; margin-top: 0.4em; }
 .ch-cover { flex: 0 0 200px; width: 200px; height: auto; }
-.ch-text { flex: 1 1 320px; min-width: 240px; }
-.ch-epi { margin: 0 0 1.1em 0; padding: 0.1em 0 0.1em 1em; border-left: 3px solid #E8A317; }
-.ch-epi p { margin: 0.2em 0; font-style: italic; color: #333; }
-.ch-epi p.ch-who { font-style: normal; font-size: 90%; color: #666; }
+.ch-text { flex: 1 1 320px; min-width: 0; max-width: 42em; }
 .ch-text p { line-height: 1.45; }
-p.ch-cap { font-size: 92%; color: #444; margin-top: 1.1em; }
+.ch-about { margin: 1.1em 0 0.4em; }
+.ch-about > summary { cursor: pointer; width: fit-content; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; }
+.ch-about > summary:hover { background: #e6edf8; }
+.ch-about > summary:focus-visible { outline: 2px solid #224b8d; outline-offset: 3px; }
+.ch-about p { margin-top: 0.8em; font-size: 95%; color: #444; }
 .ch-prob { margin: 0.4em 0 1.2em 0; line-height: 1.4; }
 .ch-prob p { margin: 0.25em 0 0 0; }
 .oly-src { font-size: 90%; color: #555; }
 .ch-nav { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; padding-top: 0.6em; border-top: 0.5px solid #c4c4c4; }
 </style>
 <div class="ch-head">
-<img class="ch-cover" src="/images/olympiad-algebra.svg" alt="Chapter 1: Algebra" />
+<img class="ch-cover" src="/images/olympiad-algebra.svg" alt="Four identical rectangles arranged around a small square inside a larger square." />
 <div class="ch-text">
-<div class="ch-epi"><p>&ldquo;Algebra is but written geometry; geometry is but figured algebra.&rdquo;</p><p class="ch-who">&mdash; Sophie Germain</p></div>
-<p>Algebra problems in olympiads come mostly as inequalities, polynomials and functional equations. They tend to reward patience: deciding what to expand, what to estimate and what to leave alone.</p>
-<p>This chapter opens with an inequality from the International Mathematical Olympiad.</p>
-<p class="ch-cap"><b>About the cover.</b> Four \(a \times b\) rectangles placed around a small square fill an \((a+b) \times (a+b)\) square. The small square has side \(a-b\), so \((a+b)^2 = 4ab + (a-b)^2 \ge 4ab\): the AM&ndash;GM inequality, proved without words.</p>
+<p>My favorite part of the symbol \(\leq\) is the little line underneath. When exactly do we have equality?</p>
+<p>By the way, how would you change the dimensions of the four rectangles on the cover to make the little square in the middle disappear?</p>
+<details class="ch-about">
+<summary>About the cover</summary>
+<p>Four \(a \times b\) rectangles and a small square of side \(\lvert a-b\rvert\) fill a square of side \(a+b\). Comparing areas gives \((a+b)^2 = 4ab + (a-b)^2 \geq 4ab\). The small square disappears exactly when \(a=b\). That&rsquo;s the equality case of the AM&ndash;GM inequality.</p>
+</details>
 </div>
 </div>
 ~~~
