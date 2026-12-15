@@ -1,0 +1,46 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Ratio and Two Orthogonal Circles
+Geometry: Problem 5 · IMO 1993, Problem 2
+
+{{&larr;}} [/matholympiad/geometry/index.html Back to Geometry]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p04/index.html" rel="prev">&larr; Previous problem: Rotations That Return Home</a></span>
+<span><a href="/matholympiad/geometry/p06/index.html" rel="next">Next problem: AU = TB + TC &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 5 &middot; IMO 1993, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(D\) be a point inside the acute triangle \(ABC\) such that \(\angle ADB = \angle ACB + 90^\circ\) and <span class="mp">\(AC\cdot BD = AD\cdot BC\).</span></p>
+<ol type="a">
+<li>Calculate the ratio <span class="mp">\(\dfrac{AB\cdot CD}{AC\cdot BD}\).</span></li>
+<li>Prove that the tangents at \(C\) to the circumcircles of triangles \(ACD\) and \(BCD\) are perpendicular.</li>
+</ol>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> The ratio is <span class="mp">\(\sqrt2\).</span></p>
+<p>Let \(\Gamma\) be the circumcircle of <span class="mp">\(BCD\).</span> The point \(A\) lies outside <span class="mp">\(\Gamma\):</span> it is on the same side of \(BC\) as <span class="mp">\(D\),</span> and \(\angle BAC \lt \angle BDC\) because \(D\) is inside the triangle. Let the lines <span class="mp">\(AC\),</span> <span class="mp">\(AD\),</span> \(AB\) meet \(\Gamma\) again at <span class="mp">\(C'\),</span> <span class="mp">\(D'\),</span> <span class="mp">\(B'\).</span></p>
+<div class="fig"><img src="geo_image3.svg" width="413" height="268" alt="Triangle ABC with the interior point D, the circle through B, C, D, and the second intersections B&#x27;, C&#x27;, D&#x27; of the lines AB, AC, AD with that circle." /></div>
+<p><span class="bl">\(C'D'\) is a diameter of <span class="mp">\(\Gamma\).</span></span> We have \(\angle C'DB = \angle C'CB = \angle ACB\) (same arc of <span class="mp">\(\Gamma\)).</span> Since <span class="mp">\(\angle ADB = \angle ACB + 90^\circ\),</span> it follows that <span class="mp">\(\angle ADC' = 90^\circ\),</span> so <span class="mp">\(\angle C'DD' = 90^\circ\).</span> The chord \(C'D'\) is seen from \(D\) at a right angle, so it is a diameter.</p>
+<p><span class="bl">The inversion.</span> Let \(k^2\) be the power of \(A\) with respect to <span class="mp">\(\Gamma\),</span> and invert with center \(A\) and radius <span class="mp">\(k\).</span> This inversion maps \(\Gamma\) to itself and swaps <span class="mp">\(B \leftrightarrow B'\),</span> <span class="mp">\(C \leftrightarrow C'\),</span> <span class="mp">\(D \leftrightarrow D'\).</span> Recall that if \(X, Y\) go to <span class="mp">\(X^*, Y^*\),</span> then <span class="mp">\(X^*Y^* = \dfrac{k^2\,XY}{AX\cdot AY}\).</span></p>
+<p><span class="bl">(b)</span> The circumcircle of \(ACD\) passes through <span class="mp">\(A\),</span> so it goes to the line <span class="mp">\(C'D'\).</span> This line passes through the center of <span class="mp">\(\Gamma\),</span> so it is perpendicular to <span class="mp">\(\Gamma\).</span> Inversion preserves angles, so the circumcircle of \(ACD\) is orthogonal to <span class="mp">\(\Gamma\),</span> the circumcircle of <span class="mp">\(BCD\).</span> Their tangents at \(C\) are perpendicular.</p>
+<p><span class="bl">(a)</span> Express the lengths through their images: <span class="mp">\(AC = \frac{k^2}{AC'}\),</span> <span class="mp">\(AD = \frac{k^2}{AD'}\),</span> <span class="mp">\(BD = \frac{k^2\,B'D'}{AB'\cdot AD'}\),</span> <span class="mp">\(BC = \frac{k^2\,B'C'}{AB'\cdot AC'}\).</span> Then \(AC\cdot BD = AD\cdot BC\) becomes
+\[ \frac{k^4\,B'D'}{AC'\cdot AB'\cdot AD'} = \frac{k^4\,B'C'}{AD'\cdot AB'\cdot AC'}, \]
+so <span class="mp">\(B'D' = B'C'\).</span>
+Since \(C'D'\) is a diameter, <span class="mp">\(\angle C'B'D' = 90^\circ\),</span> and triangle \(C'B'D'\) is right isosceles: <span class="mp">\(C'D' = \sqrt2\,B'D'\).</span> In the same way,
+\[ \frac{AB\cdot CD}{AC\cdot BD} = \frac{\dfrac{k^2}{AB'}\cdot\dfrac{k^2\,C'D'}{AC'\cdot AD'}}{\dfrac{k^2}{AC'}\cdot\dfrac{k^2\,B'D'}{AB'\cdot AD'}} = \frac{C'D'}{B'D'} = \sqrt2. \]</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p04/index.html" rel="prev">&larr; Previous problem: Rotations That Return Home</a></span>
+<span><a href="/matholympiad/geometry/p06/index.html" rel="next">Next problem: AU = TB + TC &rarr;</a></span>
+</nav>
+</div></div>
+~~~

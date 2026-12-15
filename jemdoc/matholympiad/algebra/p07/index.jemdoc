@@ -1,0 +1,43 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Classic Inequality with abc = 1
+Algebra: Problem 7 · IMO 1995, Problem 2
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p06/index.html" rel="prev">&larr; Previous problem: An Irreducible Trinomial</a></span>
+<span><a href="/matholympiad/algebra/p08/index.html" rel="next">Next problem: Square Roots That Add Up to 1 &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 7 &middot; IMO 1995, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(a, b, c\) be positive real numbers such that <span class="mp">\(abc = 1\).</span> Prove that
+\[ \frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac32. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Set <span class="mp">\(a = \frac1x\),</span> <span class="mp">\(b = \frac1y\),</span> <span class="mp">\(c = \frac1z\),</span> so that <span class="mp">\(xyz = 1\).</span> Then
+\[ \frac{1}{a^3(b+c)} = \frac{x^3}{\frac1y + \frac1z} = \frac{x^3yz}{y+z} = \frac{x^2}{y+z}, \]
+and the inequality becomes
+\[ S = \frac{x^2}{y+z} + \frac{y^2}{z+x} + \frac{z^2}{x+y} \ge \frac32. \]</p>
+<p>By symmetry, assume <span class="mp">\(x \ge y \ge z\).</span> Then \(x^2 \ge y^2 \ge z^2\) and <span class="mp">\(\frac{1}{y+z} \ge \frac{1}{z+x} \ge \frac{1}{x+y}\).</span> The two sequences are ordered the same way, so by the rearrangement inequality \(S\) is at least the sum obtained by pairing them in any other order:
+\[ S \ge \frac{x^2}{x+y} + \frac{y^2}{y+z} + \frac{z^2}{z+x}, \qquad S \ge \frac{y^2}{x+y} + \frac{z^2}{y+z} + \frac{x^2}{z+x}. \]
+Adding,
+\[ 2S \ge \frac{x^2+y^2}{x+y} + \frac{y^2+z^2}{y+z} + \frac{z^2+x^2}{z+x}. \]</p>
+<p>By the inequality between the quadratic and arithmetic means, <span class="mp">\(x^2 + y^2 \ge \frac{(x+y)^2}{2}\),</span> so <span class="mp">\(\frac{x^2+y^2}{x+y} \ge \frac{x+y}{2}\),</span> and similarly for the other two terms. Hence, by AM&ndash;GM,
+\[ 2S \ge x + y + z \ge 3\sqrt[3]{xyz} = 3, \]
+which gives <span class="mp">\(S \ge \frac32\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p06/index.html" rel="prev">&larr; Previous problem: An Irreducible Trinomial</a></span>
+<span><a href="/matholympiad/algebra/p08/index.html" rel="next">Next problem: Square Roots That Add Up to 1 &rarr;</a></span>
+</nav>
+</div></div>
+~~~

@@ -1,0 +1,48 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Divisibility with a Prime Exponent
+Number Theory: Problem 5 · IMO 1999, Problem 4
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p04/index.html" rel="prev">&larr; Previous problem: When 2ⁿ − 1 Divides m² + 9</a></span>
+<span><a href="/matholympiad/numbertheory/p06/index.html" rel="next">Next problem: Exactly 2000 Prime Divisors &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 5 &middot; IMO 1999, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Determine all pairs \((n, p)\) of positive integers such that</p>
+<ul>
+<li>\(p\) is a prime,</li>
+<li><span class="mp">\(n \le 2p\),</span> and</li>
+<li>\((p-1)^n + 1\) is divisible by <span class="mp">\(n^{p-1}\).</span></li>
+</ul>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> \((1, p)\) for every prime <span class="mp">\(p\),</span> together with \((2, 2)\) and <span class="mp">\((3, 3)\).</span></p>
+<p><span class="bl">Small cases.</span> The pair \((1, p)\) works for every <span class="mp">\(p\).</span> For \(p = 2\) the condition is \(n \mid 2\) with <span class="mp">\(n \le 4\),</span> so <span class="mp">\(n \in \{1, 2\}\).</span> For \(p = 3\) the condition is \(n^2 \mid 2^n + 1\) with <span class="mp">\(n \le 6\),</span> and checking gives <span class="mp">\(n \in \{1, 3\}\).</span></p>
+<p><span class="bl">Now let \(p \ge 5\) and <span class="mp">\(n \gt 1\).</span></span> The number \((p-1)^n + 1\) is odd, so \(n\) is odd. Let \(q\) be the smallest prime factor of <span class="mp">\(n\).</span> Then
+\[ (p-1)^n \equiv -1 \pmod q \quad\Longrightarrow\quad (p-1)^{2n} \equiv 1 \pmod q, \]
+so the order of \(p - 1\) modulo \(q\) divides \(2n\) and <span class="mp">\(q - 1\).</span> Since \(q\) is the smallest prime factor of the odd number <span class="mp">\(n\),</span> <span class="mp">\(\gcd(2n, q - 1) = 2\).</span> Hence <span class="mp">\((p-1)^2 \equiv 1 \pmod q\),</span> that is, <span class="mp">\(q \mid p(p-2)\).</span></p>
+<ul>
+<li>If <span class="mp">\(q \mid p - 2\),</span> then <span class="mp">\(p - 1 \equiv 1 \pmod q\),</span> so <span class="mp">\((p-1)^n + 1 \equiv 2 \pmod q\).</span> Then <span class="mp">\(q \mid 2\),</span> which is impossible since \(q\) is odd.</li>
+<li>If <span class="mp">\(q = p\),</span> then \(n = pr\) with <span class="mp">\(r \le 2\),</span> and \(n\) odd gives <span class="mp">\(n = p\).</span> So <span class="mp">\(p^{p-1} \mid (p-1)^p + 1\).</span> By the binomial theorem (with \(p\) odd),
+\[ \begin{aligned} (p-1)^p + 1 &= p\cdot p - \binom p2 p^2 + \binom p3 p^3 - \cdots \\ &= p^2 - \binom p2 p^2 + (\text{multiple of } p^3). \end{aligned} \]
+Since <span class="mp">\(p \mid \binom p2\),</span> this number is \(p^2\) plus a multiple of <span class="mp">\(p^3\),</span> so it is divisible by \(p^2\) but not by <span class="mp">\(p^3\).</span> Hence <span class="mp">\(p - 1 \le 2\),</span> which contradicts <span class="mp">\(p \ge 5\).</span></li>
+</ul>
+<div class="rem"><p><span class="bl">Notebook note.</span> My notebook gets the exact power of \(p\) from &ldquo;Hensel's lemma&rdquo;, meaning the lifting-the-exponent lemma: \(v_p(x^p + 1) = v_p(x+1) + 1\) when \(p\) is odd and <span class="mp">\(p \mid x + 1\).</span> The binomial expansion above checks it directly.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p04/index.html" rel="prev">&larr; Previous problem: When 2ⁿ − 1 Divides m² + 9</a></span>
+<span><a href="/matholympiad/numbertheory/p06/index.html" rel="next">Next problem: Exactly 2000 Prime Divisors &rarr;</a></span>
+</nav>
+</div></div>
+~~~

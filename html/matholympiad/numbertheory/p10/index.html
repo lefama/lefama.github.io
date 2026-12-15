@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>aⁿ + n Divides bⁿ + n</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>aⁿ + n Divides bⁿ + n</h1>
+<div id="subtitle">Number Theory: Problem 10 · IMO Shortlist 2005 (N6)</div>
+</div>
+<p>&larr; <a href="/matholympiad/numbertheory/index.html">Back to Number Theory</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="prev">&larr; Previous problem: A Prime That Avoids nᵖ − p</a></span>
+<span></span>
+</nav>
+<p class="oly-meta">Problem 10 &middot; IMO Shortlist 2005 (N6)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(a\) and \(b\) be positive integers such that \(a^n + n\) divides \(b^n + n\) for every positive integer <span class="mp">\(n\).</span> Prove that <span class="mp">\(a = b\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Suppose <span class="mp">\(a \ne b\).</span> Choose a prime \(p\) with \(p \equiv 2 \pmod 3\) and <span class="mp">\(p \gt \max(a, b, |a - b|)\).</span> There are infinitely many primes of this form, so this is possible.</p>
+<p><span class="bl">A good exponent.</span> Since <span class="mp">\(\gcd(p, p - 1) = 1\),</span> the Chinese remainder theorem gives a positive integer \(L\) with
+\[ L \equiv 3 \pmod{p-1} \qquad\text{and}\qquad L \equiv -a^3 \pmod p. \]
+By Fermat (<span class="mp">\(p \nmid a\)),</span> <span class="mp">\(a^L \equiv a^3 \pmod p\),</span> so
+\[ a^L + L \equiv a^3 - a^3 = 0 \pmod p. \]
+Thus <span class="mp">\(p \mid a^L + L\),</span> which divides <span class="mp">\(b^L + L\).</span> Hence <span class="mp">\(b^L \equiv -L \equiv a^3 \pmod p\).</span> Also \(b^L \equiv b^3\) by Fermat, so
+\[ a^3 \equiv b^3 \pmod p. \]</p>
+<p><span class="bl">Cubes modulo <span class="mp">\(p\).</span></span> Since <span class="mp">\(3 \nmid p - 1\),</span> the map \(x \mapsto x^3\) is injective modulo <span class="mp">\(p\).</span> Indeed, if \(x^3 \equiv y^3\) with <span class="mp">\(p \nmid y\),</span> the order of \(xy^{-1}\) divides both \(3\) and <span class="mp">\(p - 1\),</span> so it is <span class="mp">\(1\).</span> Therefore <span class="mp">\(a \equiv b \pmod p\).</span> But <span class="mp">\(0 \lt |a - b| \lt p\),</span> a contradiction. Hence <span class="mp">\(a = b\).</span></p>
+<div class="rem"><p><span class="bl">Notebook note.</span> My notebook has this problem on a Romania&ndash;France selection list from 2006. It appeared on the IMO Shortlist in 2005.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="prev">&larr; Previous problem: A Prime That Avoids nᵖ − p</a></span>
+<span></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:33 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

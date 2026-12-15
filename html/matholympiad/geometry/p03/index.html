@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>A Circle Tangent Inside the Circumcircle</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>A Circle Tangent Inside the Circumcircle</h1>
+<div id="subtitle">Geometry: Problem 3 · IMO 1978, Problem 4</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p02/index.html" rel="prev">&larr; Previous problem: Three Triangles on the Sides</a></span>
+<span><a href="/matholympiad/geometry/p04/index.html" rel="next">Next problem: Rotations That Return Home &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 3 &middot; IMO 1978, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>In triangle <span class="mp">\(ABC\),</span> <span class="mp">\(AB = AC\).</span> A circle is tangent internally to the circumcircle of triangle \(ABC\) and also to the sides <span class="mp">\(AB\),</span> \(AC\) at <span class="mp">\(P\),</span> <span class="mp">\(Q\),</span> respectively. Prove that the midpoint of segment \(PQ\) is the center of the incircle of triangle <span class="mp">\(ABC\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2004 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Let \(\Gamma_1\) be the circumcircle, \(\Gamma_2\) the given circle, and \(M\) the midpoint of <span class="mp">\(PQ\).</span> Apply the inversion \(\varphi\) with center \(A\) and radius <span class="mp">\(AB = AC\).</span> It fixes \(B\) and \(C\) and maps every line through \(A\) to itself.</p>
+<div class="fig"><img src="f6.svg" width="500" height="276" alt="Left: the isosceles triangle ABC, its circumcircle, the circle tangent to AB, AC and the circumcircle, and the chord PQ with midpoint M. Right: the same figure after inversion at A, where the circle becomes the excircle opposite A." /></div>
+<p class="cap">The figure before and after the inversion.</p>
+<ul>
+<li>\(\varphi(\Gamma_1)\) is a line through \(\varphi(B) = B\) and <span class="mp">\(\varphi(C) = C\),</span> that is, the line <span class="mp">\(BC\).</span></li>
+<li>\(\Gamma_2\) is tangent to the lines <span class="mp">\(AB\),</span> \(AC\) and to <span class="mp">\(\Gamma_1\),</span> so \(\varphi(\Gamma_2)\) is a circle tangent to the lines <span class="mp">\(AB\),</span> \(AC\) and <span class="mp">\(BC\).</span> The inversion maps the inside of \(\Gamma_1\) to the side of \(BC\) away from <span class="mp">\(A\),</span> so \(\varphi(\Gamma_2)\) is the excircle opposite <span class="mp">\(A\).</span> Let \(I_a\) be its center. The points \(P' = \varphi(P)\) and \(Q' = \varphi(Q)\) are its points of tangency with \(AB\) and <span class="mp">\(AC\).</span></li>
+<li>The line \(PQ\) does not pass through <span class="mp">\(A\),</span> so its image is a circle through <span class="mp">\(A\),</span> \(P'\) and <span class="mp">\(Q'\).</span> Since <span class="mp">\(\angle AP'I_a = \angle AQ'I_a = 90^\circ\),</span> this is the circle with diameter <span class="mp">\(AI_a\).</span></li>
+</ul>
+<p>By symmetry, \(M\) lies on the bisector of angle <span class="mp">\(A\),</span> which is the line <span class="mp">\(AI_a\).</span> The image \(\varphi(M)\) lies on the ray \(AM\) and on the circle with diameter <span class="mp">\(AI_a\),</span> so <span class="mp">\(\varphi(M) = I_a\).</span> That is,
+\[ AM\cdot AI_a = AB^2. \]</p>
+<p>On the other hand, let \(I\) be the incenter. In triangles \(ABI\) and \(AI_aC\) we have \(\angle BAI = \angle I_aAC = \frac{\hat A}{2}\) and <span class="mp">\(\angle ABI = \frac{\hat B}{2} = \angle AI_aC\).</span> (The second equality holds because <span class="mp">\(\angle ACI_a = 90^\circ + \frac{\hat C}{2}\).)</span> So the triangles are similar, and <span class="mp">\(AI\cdot AI_a = AB\cdot AC = AB^2\).</span> Hence <span class="mp">\(AM = AI\),</span> and since both points lie on segment <span class="mp">\(AI_a\),</span> <span class="mp">\(M = I\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p02/index.html" rel="prev">&larr; Previous problem: Three Triangles on the Sides</a></span>
+<span><a href="/matholympiad/geometry/p04/index.html" rel="next">Next problem: Rotations That Return Home &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

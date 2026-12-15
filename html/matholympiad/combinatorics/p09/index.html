@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Full Sequences</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Full Sequences</h1>
+<div id="subtitle">Combinatorics: Problem 9 · IMO Shortlist 2002 (C3)</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p08/index.html" rel="prev">&larr; Previous problem: Permutations Modulo n!</a></span>
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="next">Next problem: Disjoint Translates &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 9 &middot; IMO Shortlist 2002 (C3)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>A sequence of \(n\) positive integers is called <em>full</em> if it satisfies the following condition: for each positive integer <span class="mp">\(k \ge 2\),</span> if the number \(k\) appears in the sequence, then so does the number <span class="mp">\(k - 1\),</span> and moreover the first occurrence of \(k - 1\) comes before the last occurrence of <span class="mp">\(k\).</span> For each <span class="mp">\(n\),</span> how many full sequences are there?</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(n!\).</span></p>
+<p>Small cases suggest the answer. For <span class="mp">\(n = 2\):</span> <span class="mp">\((1,1), (1,2)\).</span> For <span class="mp">\(n = 3\):</span> <span class="mp">\((1,1,1), (1,1,2), (1,2,1), (1,2,2), (2,1,2), (1,2,3)\).</span> We build a bijection between full sequences and permutations of <span class="mp">\(\{1, \ldots, n\}\).</span></p>
+<p><span class="bl">From sequences to permutations.</span> Let \((a_1, \ldots, a_n)\) be full with largest value <span class="mp">\(M\).</span> Then all of \(1, \ldots, M\) occur. Let \(A_i = \{j : a_j = i\}\) be the set of positions with value <span class="mp">\(i\).</span> These sets are nonempty and partition <span class="mp">\(\{1, \ldots, n\}\),</span> and the full condition says exactly that
+\[ \min A_i \lt \max A_{i+1} \qquad (1 \le i \lt M). \]
+Write the elements of \(A_1\) in decreasing order, then the elements of \(A_2\) in decreasing order, and so on up to <span class="mp">\(A_M\).</span> The result is a permutation of <span class="mp">\(\{1, \ldots, n\}\).</span> For example,
+\[ (1,2,2,3) \mapsto A_1 = \{1\},\ A_2 = \{2,3\},\ A_3 = \{4\} \mapsto (1,\,3,2,\,4), \]
+\[ (2,1,2,1) \mapsto A_1 = \{2,4\},\ A_2 = \{1,3\} \mapsto (4,2,\,3,1). \]</p>
+<p><span class="bl">From permutations to sequences.</span> In the permutation, each block \(A_i\) is decreasing. Between consecutive blocks there is an ascent, because the last entry of block \(i\) is <span class="mp">\(\min A_i\),</span> the first entry of block \(i+1\) is <span class="mp">\(\max A_{i+1}\),</span> and <span class="mp">\(\min A_i \lt \max A_{i+1}\).</span> So the blocks are exactly the <em>maximal decreasing runs</em> of the permutation. Conversely, given any permutation, cut it at its ascents into maximal decreasing runs <span class="mp">\(R_1, R_2, \ldots, R_M\),</span> and set \(a_j = i\) when <span class="mp">\(j \in R_i\).</span> The ascent between \(R_i\) and \(R_{i+1}\) gives <span class="mp">\(\min R_i \lt \max R_{i+1}\),</span> so the sequence is full, and the first map sends it back to the permutation we started with. For example,
+\[ (6,3,\,4,\,5,2,1) \mapsto R_1 = \{6,3\},\ R_2 = \{4\},\ R_3 = \{5,2,1\} \mapsto (3,3,1,2,3,1). \]</p>
+<p>The two maps are inverse to each other, so the number of full sequences of length \(n\) is <span class="mp">\(n!\).</span></p>
+<div class="rem"><p><span class="bl">Notebook note.</span> At the end of this solution I wrote: &ldquo;Oops, I explained that rather badly&hellip;&rdquo; The description by decreasing runs is my attempt to explain it better.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p08/index.html" rel="prev">&larr; Previous problem: Permutations Modulo n!</a></span>
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="next">Next problem: Disjoint Translates &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

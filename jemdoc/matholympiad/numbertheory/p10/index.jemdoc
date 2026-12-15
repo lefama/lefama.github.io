@@ -1,0 +1,40 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= aⁿ \+ n Divides bⁿ \+ n
+Number Theory: Problem 10 · IMO Shortlist 2005 (N6)
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="prev">&larr; Previous problem: A Prime That Avoids nᵖ − p</a></span>
+<span></span>
+</nav>
+<p class="oly-meta">Problem 10 &middot; IMO Shortlist 2005 (N6)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(a\) and \(b\) be positive integers such that \(a^n + n\) divides \(b^n + n\) for every positive integer <span class="mp">\(n\).</span> Prove that <span class="mp">\(a = b\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Suppose <span class="mp">\(a \ne b\).</span> Choose a prime \(p\) with \(p \equiv 2 \pmod 3\) and <span class="mp">\(p \gt \max(a, b, |a - b|)\).</span> There are infinitely many primes of this form, so this is possible.</p>
+<p><span class="bl">A good exponent.</span> Since <span class="mp">\(\gcd(p, p - 1) = 1\),</span> the Chinese remainder theorem gives a positive integer \(L\) with
+\[ L \equiv 3 \pmod{p-1} \qquad\text{and}\qquad L \equiv -a^3 \pmod p. \]
+By Fermat (<span class="mp">\(p \nmid a\)),</span> <span class="mp">\(a^L \equiv a^3 \pmod p\),</span> so
+\[ a^L + L \equiv a^3 - a^3 = 0 \pmod p. \]
+Thus <span class="mp">\(p \mid a^L + L\),</span> which divides <span class="mp">\(b^L + L\).</span> Hence <span class="mp">\(b^L \equiv -L \equiv a^3 \pmod p\).</span> Also \(b^L \equiv b^3\) by Fermat, so
+\[ a^3 \equiv b^3 \pmod p. \]</p>
+<p><span class="bl">Cubes modulo <span class="mp">\(p\).</span></span> Since <span class="mp">\(3 \nmid p - 1\),</span> the map \(x \mapsto x^3\) is injective modulo <span class="mp">\(p\).</span> Indeed, if \(x^3 \equiv y^3\) with <span class="mp">\(p \nmid y\),</span> the order of \(xy^{-1}\) divides both \(3\) and <span class="mp">\(p - 1\),</span> so it is <span class="mp">\(1\).</span> Therefore <span class="mp">\(a \equiv b \pmod p\).</span> But <span class="mp">\(0 \lt |a - b| \lt p\),</span> a contradiction. Hence <span class="mp">\(a = b\).</span></p>
+<div class="rem"><p><span class="bl">Notebook note.</span> My notebook has this problem on a Romania&ndash;France selection list from 2006. It appeared on the IMO Shortlist in 2005.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="prev">&larr; Previous problem: A Prime That Avoids nᵖ − p</a></span>
+<span></span>
+</nav>
+</div></div>
+~~~

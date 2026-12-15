@@ -1,0 +1,47 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Infinitely Many Good Indices
+Algebra: Problem 9 · IMO Shortlist 2001 (A2)
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p08/index.html" rel="prev">&larr; Previous problem: Square Roots That Add Up to 1</a></span>
+<span><a href="/matholympiad/algebra/p10/index.html" rel="next">Next problem: When One Trinomial Divides Another &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 9 &middot; IMO Shortlist 2001 (A2)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(a_0, a_1, a_2, \ldots\) be an arbitrary infinite sequence of positive numbers. Show that the inequality
+\[ 1 + a_n \gt a_{n-1}\sqrt[n]{2} \]
+holds for infinitely many positive integers <span class="mp">\(n\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">A convergent series.</span> Define \(b_0 = 1\) and \(b_n = b_{n-1}\dfrac{a_{n-1}}{1 + a_n}\) for <span class="mp">\(n \ge 1\).</span> All \(b_n\) are positive and <span class="mp">\(b_n(1 + a_n) = a_{n-1}b_{n-1}\),</span> that is,
+\[ a_nb_n = a_{n-1}b_{n-1} - b_n. \]
+Adding these equalities for <span class="mp">\(n = 1, \ldots, N\),</span> the sum telescopes:
+\[ b_1 + b_2 + \cdots + b_N = a_0b_0 - a_Nb_N \lt a_0. \]
+So the partial sums are bounded and the series \(\sum b_n\) converges.</p>
+<p><span class="bl">If the inequality failed from some point on.</span> Suppose there is \(n_0\) such that \(1 + a_n \le a_{n-1}\sqrt[n]2\) for all <span class="mp">\(n \ge n_0\).</span> Then
+\[ \frac{b_n}{b_{n-1}} = \frac{a_{n-1}}{1+a_n} \ge 2^{-1/n} \qquad (n \ge n_0), \]
+and multiplying these inequalities gives, for <span class="mp">\(n \ge n_0\),</span>
+\[ b_n \ge b_{n_0-1}\,2^{-\left(\frac{1}{n_0} + \cdots + \frac1n\right)} \ge C\,2^{-H_n}, \]
+where \(C = b_{n_0 - 1} \gt 0\) and <span class="mp">\(H_n = 1 + \frac12 + \cdots + \frac1n\).</span></p>
+<p><span class="bl">The harmonic numbers grow slowly.</span> Group the terms of \(H_{2^s}\) in blocks \(\frac{1}{2^{j-1}+1} + \cdots + \frac{1}{2^j}\) for <span class="mp">\(j = 1, \ldots, s\).</span> Each block has \(2^{j-1}\) terms smaller than <span class="mp">\(2^{-(j-1)}\),</span> so it is smaller than <span class="mp">\(1\),</span> and <span class="mp">\(H_{2^s} \lt 1 + s\).</span> Hence \(H_n \lt r + 2\) whenever <span class="mp">\(n \le 2^{r+1}\).</span></p>
+<p>Now take \(r\) with <span class="mp">\(2^r \ge n_0\).</span> The block \(b_{2^r+1} + \cdots + b_{2^{r+1}}\) has \(2^r\) terms, each at least <span class="mp">\(C\,2^{-(r+2)}\),</span> so
+\[ b_{2^r+1} + \cdots + b_{2^{r+1}} \ge 2^r \cdot C\,2^{-(r+2)} = \frac C4. \]
+There are infinitely many such disjoint blocks, so \(\sum b_n\) diverges. This contradicts the first step. Hence the inequality holds for infinitely many <span class="mp">\(n\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p08/index.html" rel="prev">&larr; Previous problem: Square Roots That Add Up to 1</a></span>
+<span><a href="/matholympiad/algebra/p10/index.html" rel="next">Next problem: When One Trinomial Divides Another &rarr;</a></span>
+</nav>
+</div></div>
+~~~

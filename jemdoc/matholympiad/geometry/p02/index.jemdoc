@@ -1,0 +1,53 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Three Triangles on the Sides
+Geometry: Problem 2 · IMO 1975, Problem 3
+
+{{&larr;}} [/matholympiad/geometry/index.html Back to Geometry]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p01/index.html" rel="prev">&larr; Previous problem: Langley's Adventitious Angles</a></span>
+<span><a href="/matholympiad/geometry/p03/index.html" rel="next">Next problem: A Circle Tangent Inside the Circumcircle &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 2 &middot; IMO 1975, Problem 3</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>On the sides of an arbitrary triangle <span class="mp">\(ABC\),</span> triangles <span class="mp">\(ABR\),</span> <span class="mp">\(BCP\),</span> \(CAQ\) are constructed externally with <span class="mp">\(\angle CBP = \angle CAQ = 45^\circ\),</span> \(\angle BCP = \angle ACQ = 30^\circ\) and <span class="mp">\(\angle ABR = \angle BAR = 15^\circ\).</span> Prove that \(\angle QRP = 90^\circ\) and <span class="mp">\(QR = RP\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Let \(O_1\) and \(O_2\) be the circumcenters of triangles \(BPC\) and <span class="mp">\(AQC\).</span> We write \(\hat A, \hat B, \hat C\) for the angles of triangle \(ABC\) and argue in the configuration of the figure.</p>
+<div class="fig"><img src="Geo_prob16.svg" width="283" height="340" alt="Triangle ABC with the external triangles ABR, BCP and CAQ, the circumcenters O1 and O2, and the segments RP and RQ." /></div>
+<p><span class="bl">Three facts about \(O_1\) and <span class="mp">\(O_2\).</span></span></p>
+<ul>
+<li>In triangle \(BPC\) the angle at \(C\) is <span class="mp">\(30^\circ\),</span> so the chord \(BP\) subtends a central angle of <span class="mp">\(60^\circ\),</span> and triangle \(O_1BP\) is equilateral. In the same way, triangle \(O_2AQ\) is equilateral.</li>
+<li><span class="mp">\(\angle BPC = 105^\circ\),</span> so the central angle on \(BC\) is <span class="mp">\(\angle BO_1C = 150^\circ\).</span> Similarly <span class="mp">\(\angle AO_2C = 150^\circ\).</span> So \(BO_1C\) and \(AO_2C\) are isosceles with base angles <span class="mp">\(15^\circ\),</span> just like triangle <span class="mp">\(ARB\).</span></li>
+<li>Consequently \(\triangle BO_1C \sim \triangle ARB\) and <span class="mp">\(\triangle AO_2C \sim \triangle BRA\).</span></li>
+</ul>
+<p><span class="bl">Two similarities with <span class="mp">\(ABC\).</span></span> From \(\triangle BO_1C \sim \triangle ARB\) we get <span class="mp">\(\frac{BO_1}{BC} = \frac{BR}{BA}\).</span> Moreover <span class="mp">\(\angle RBO_1 = 15^\circ + \hat B - 15^\circ = \hat B\).</span> So \(\triangle RBO_1 \sim \triangle ABC\) (SAS), and
+\[ RO_1 = AC\cdot\frac{BR}{AB}, \qquad \angle RO_1B = \hat C. \]
+In the same way <span class="mp">\(\triangle RAO_2 \sim \triangle BAC\),</span> so
+\[ RO_2 = BC\cdot\frac{AR}{AB}, \qquad \angle AO_2R = \hat C. \]
+Since <span class="mp">\(AR = BR\),</span> comparing with \(BO_1 = BC\cdot\frac{BR}{AB}\) and \(AO_2 = AC\cdot\frac{AR}{AB}\) gives
+\[ RO_2 = BO_1 = O_1P, \qquad RO_1 = AO_2 = O_2Q. \]</p>
+<p><span class="bl"><span class="mp">\(QR = RP\).</span></span> In triangles \(RO_1P\) and \(QO_2R\) we have <span class="mp">\(RO_1 = QO_2\),</span> <span class="mp">\(O_1P = O_2R\),</span> and
+\[ \angle RO_1P = \angle RO_1B + \angle BO_1P = \hat C + 60^\circ = \angle AO_2R + \angle QO_2A = \angle QO_2R. \]
+So the triangles are congruent (SAS), and <span class="mp">\(RP = QR\).</span></p>
+<p><span class="bl"><span class="mp">\(\angle QRP = 90^\circ\).</span></span> From the congruence, <span class="mp">\(\angle QRO_2 = \angle RPO_1\),</span> so
+\[ \angle QRO_2 + \angle O_1RP = \angle RPO_1 + \angle O_1RP = 180^\circ - \angle RO_1P = 120^\circ - \hat C. \]
+The quadrilateral \(RO_1CO_2\) has \(RO_1 = AO_2 = CO_2\) and <span class="mp">\(RO_2 = BO_1 = CO_1\),</span> so it is a parallelogram, and
+\[ \angle O_2RO_1 = \angle O_2CO_1 = \hat C - 15^\circ - 15^\circ = \hat C - 30^\circ. \]
+Adding, <span class="mp">\(\angle QRP = (120^\circ - \hat C) + (\hat C - 30^\circ) = 90^\circ\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p01/index.html" rel="prev">&larr; Previous problem: Langley's Adventitious Angles</a></span>
+<span><a href="/matholympiad/geometry/p03/index.html" rel="next">Next problem: A Circle Tangent Inside the Circumcircle &rarr;</a></span>
+</nav>
+</div></div>
+~~~

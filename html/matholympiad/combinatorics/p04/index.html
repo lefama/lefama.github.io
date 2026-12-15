@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Subsets with Sum Divisible by p</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Subsets with Sum Divisible by p</h1>
+<div id="subtitle">Combinatorics: Problem 4 · IMO 1995, Problem 6</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p03/index.html" rel="prev">&larr; Previous problem: Areas from Weights</a></span>
+<span><a href="/matholympiad/combinatorics/p05/index.html" rel="next">Next problem: Handshakes at a Party &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 4 &middot; IMO 1995, Problem 6</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(p\) be an odd prime number. Find the number of subsets \(A\) of the set \(\{1, 2, \ldots, 2p\}\) such that</p>
+<ol type="i">
+<li>\(A\) has exactly \(p\) elements, and</li>
+<li>the sum of all the elements in \(A\) is divisible by <span class="mp">\(p\).</span></li>
+</ol>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Emanuel's class (2005).</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(\displaystyle \frac{\binom{2p}{p} - 2}{p} + 2\).</span></p>
+<p><span class="bl">A generating function.</span> Consider
+\[ P(x, y) = (1 + xy)(1 + x^2y)(1 + x^3y)\cdots(1 + x^{2p}y) = \sum_{i,j} a_{ij}\,x^iy^j. \]
+Expanding the product amounts to choosing a subset, so \(a_{ij}\) is the number of \(j\)-element subsets with sum <span class="mp">\(i\).</span> We want <span class="mp">\(T = \sum_{p \mid i} a_{ip}\).</span></p>
+<p><span class="bl">Roots of unity.</span> Let <span class="mp">\(\omega = e^{2\pi i/p}\).</span> For an integer <span class="mp">\(i\),</span> \(\frac1p\sum_{s=0}^{p-1}\omega^{si}\) equals \(1\) if \(p \mid i\) and \(0\) otherwise. Therefore
+\[ S = \sum_{p \mid i,\ p \mid j} a_{ij} = \frac{1}{p^2}\sum_{s=0}^{p-1}\sum_{t=0}^{p-1} P(\omega^s, \omega^t). \]
+Since <span class="mp">\(0 \le j \le 2p\),</span> the condition \(p \mid j\) means <span class="mp">\(j \in \{0, p, 2p\}\).</span> The empty set and the whole set both have sums divisible by \(p\) (the latter is <span class="mp">\(p(2p+1)\)),</span> so <span class="mp">\(T = S - 2\).</span></p>
+<p><span class="bl">Computing <span class="mp">\(S\).</span></span> For <span class="mp">\(s = 0\),</span> <span class="mp">\(P(1, \omega^t) = (1 + \omega^t)^{2p}\).</span> For <span class="mp">\(s \ne 0\),</span> as \(k\) runs over <span class="mp">\(1, \ldots, 2p\),</span> the number \(\omega^{sk}\) runs over every \(p\)-th root of unity exactly twice. From \(\prod_\zeta (z - \zeta) = z^p - 1\) one gets \(\prod_\zeta (1 + \zeta y) = 1 + y^p\) for odd <span class="mp">\(p\),</span> where \(\zeta\) runs over the \(p\)-th roots of unity. Hence, for <span class="mp">\(s \ne 0\),</span>
+\[ P(\omega^s, \omega^t) = \Bigl(\prod_\zeta (1 + \zeta\omega^t)\Bigr)^2 = (1 + \omega^{tp})^2 = 4. \]
+For the terms with <span class="mp">\(s = 0\),</span> expand with the binomial theorem and apply the same filter:
+\[ \begin{aligned} \sum_{t=0}^{p-1}(1 + \omega^t)^{2p} &= \sum_{r=0}^{2p}\binom{2p}{r}\sum_{t=0}^{p-1}\omega^{tr} \\ &= p\left(\binom{2p}{0} + \binom{2p}{p} + \binom{2p}{2p}\right) = p\left(\binom{2p}{p} + 2\right). \end{aligned} \]
+Putting everything together,
+\[ S = \frac{1}{p^2}\left[p\left(\binom{2p}{p} + 2\right) + 4p(p-1)\right] = \frac{\binom{2p}{p} + 4p - 2}{p}, \]
+and therefore
+\[ T = S - 2 = \frac{\binom{2p}{p} - 2}{p} + 2. \]</p>
+<p>For example, for \(p = 3\) there are \(\frac{20 - 2}{3} + 2 = 8\) such subsets of <span class="mp">\(\{1, \ldots, 6\}\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p03/index.html" rel="prev">&larr; Previous problem: Areas from Weights</a></span>
+<span><a href="/matholympiad/combinatorics/p05/index.html" rel="next">Next problem: Handshakes at a Party &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Polynomial That Almost Knows Fibonacci
+Algebra: Problem 2 · IMO Shortlist 1983
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p01/index.html" rel="prev">&larr; Previous problem: Arithmetic Progressions in a Bijection</a></span>
+<span><a href="/matholympiad/algebra/p03/index.html" rel="next">Next problem: A Functional Equation on the Positive Rationals &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 2 &middot; IMO Shortlist 1983</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(F_1 = F_2 = 1\) and \(F_{k+2} = F_{k+1} + F_k\) be the Fibonacci numbers. A polynomial \(P\) of degree \(990\) satisfies
+\[ P(k) = F_k \qquad \text{for } k = 992, 993, \ldots, 1982. \]
+Prove that <span class="mp">\(P(1983) = F_{1983} - 1\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>We first solve the same problem with a geometric sequence in place of the Fibonacci numbers.</p>
+<div class="blk prop"><p><span class="bl">Lemma.</span> Let \(r \ne 0\) and let \(Q\) be a polynomial of degree at most \(n\) such that \(Q(k) = r^k\) for <span class="mp">\(k = m, m+1, \ldots, m+n\).</span> Then
+\[ Q(m+n+1) = r^{m+n+1} - r^m (r-1)^{n+1}. \]</p></div>
+<div class="pf"><p><span class="bl">Proof.</span> Consider the polynomial
+\[ R(x) = r^m \sum_{j=0}^{n} \binom{x-m}{j} (r-1)^j, \]
+where \(\binom{x-m}{j} = \frac{(x-m)(x-m-1)\cdots(x-m-j+1)}{j!}\) is a polynomial of degree \(j\) in <span class="mp">\(x\).</span> So \(R\) has degree at most <span class="mp">\(n\).</span> For <span class="mp">\(t = 0, 1, \ldots, n\),</span> the binomial theorem gives
+\[ R(m+t) = r^m \sum_{j=0}^{t} \binom{t}{j}(r-1)^j = r^m \bigl(1 + (r-1)\bigr)^t = r^{m+t}, \]
+because \(\binom{t}{j} = 0\) for <span class="mp">\(j \gt t\).</span> Thus \(Q\) and \(R\) have degree at most \(n\) and agree at \(n+1\) points, so <span class="mp">\(Q = R\).</span> Finally,
+\[ Q(m+n+1) = r^m \sum_{j=0}^{n} \binom{n+1}{j}(r-1)^j = r^m\Bigl(r^{n+1} - (r-1)^{n+1}\Bigr), \]
+since the full binomial sum up to \(j = n+1\) equals <span class="mp">\(r^{n+1}\).</span> \(\square\)</p></div>
+<p>Now let \(\alpha = \frac{1+\sqrt5}{2}\) and \(\beta = \frac{1-\sqrt5}{2}\) be the roots of <span class="mp">\(x^2 - x - 1\).</span> By Binet's formula, <span class="mp">\(F_k = \frac{\alpha^k - \beta^k}{\sqrt5}\).</span></p>
+<p>Take \(m = 992\) and <span class="mp">\(n = 990\),</span> so that <span class="mp">\(m + n = 1982\).</span> Let \(R_\alpha\) and \(R_\beta\) be the polynomials of the lemma for \(r = \alpha\) and <span class="mp">\(r = \beta\).</span> Then \(\frac{R_\alpha - R_\beta}{\sqrt5}\) has degree at most \(990\) and equals \(F_k\) for <span class="mp">\(k = 992, \ldots, 1982\).</span> These are \(991\) points, so this polynomial is <span class="mp">\(P\).</span> By the lemma,
+\[ P(1983) = \frac{\alpha^{1983} - \beta^{1983}}{\sqrt5} - \frac{\alpha^{992}(\alpha-1)^{991} - \beta^{992}(\beta-1)^{991}}{\sqrt5}. \]</p>
+<p>Since <span class="mp">\(\alpha^2 = \alpha + 1\),</span> we have <span class="mp">\(\alpha - 1 = \frac1\alpha\),</span> and similarly <span class="mp">\(\beta - 1 = \frac1\beta\).</span> Hence \(\alpha^{992}(\alpha-1)^{991} = \alpha\) and <span class="mp">\(\beta^{992}(\beta - 1)^{991} = \beta\),</span> and
+\[ P(1983) = F_{1983} - \frac{\alpha - \beta}{\sqrt5} = F_{1983} - F_1 = F_{1983} - 1. \]</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p01/index.html" rel="prev">&larr; Previous problem: Arithmetic Progressions in a Bijection</a></span>
+<span><a href="/matholympiad/algebra/p03/index.html" rel="next">Next problem: A Functional Equation on the Positive Rationals &rarr;</a></span>
+</nav>
+</div></div>
+~~~

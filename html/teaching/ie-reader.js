@@ -3,7 +3,7 @@
   'use strict';
   const body = document.body;
   const page = document.getElementById('layout-content');
-  const course = page?.querySelector('#toptitle + p a[href$="/ie425/index.html"], #toptitle + p a[href$="/ie521/index.html"]');
+  const course = page?.querySelector('#toptitle + p a[href$="/ie425/index.html"], #toptitle + p a[href$="/ie521/index.html"], #toptitle + p a[href^="/matholympiad/"][href$="/index.html"]');
   if (!course || !document.getElementById('MathJax-script') ||
       !CSS.supports('column-fill', 'auto') || !CSS.supports('height', '100dvh')) return;
 
@@ -23,7 +23,10 @@
     '<button type="button">'+icon('M5 2h14v20H5zM9 7h6M9 11h6M9 15h6')+'Scroll view</button>';
   const home = toolbar.querySelector('.reader-back');
   home.href = course.href;
-  home.querySelector('span').textContent = course.textContent.match(/IE \d+/)?.[0] || 'Course';
+  // Olympiad problems name their chapter ("Back to Algebra"); lessons name their course.
+  const olympiad = course.getAttribute('href').startsWith('/matholympiad/');
+  home.querySelector('span').textContent = course.textContent.match(/IE \d+/)?.[0] ||
+    (olympiad && course.textContent.replace(/^\s*Back to\s*/, '').trim()) || 'Course';
   const runningTitle = toolbar.querySelector('.reader-name');
   const subject = page.querySelector('#subtitle')?.textContent.split(': ').slice(1).join(': ');
   const [site, toc] = toolbar.querySelectorAll('nav');
@@ -33,7 +36,7 @@
     if (!h.id) h.id = 'section-' + i;
     const link = document.createElement('a');
     link.href = '#' + h.id;
-    link.textContent = i ? h.textContent : 'Beginning of lesson';
+    link.textContent = i ? h.textContent : olympiad ? 'Beginning of problem' : 'Beginning of lesson';
     toc.append(link);
     return link;
   });

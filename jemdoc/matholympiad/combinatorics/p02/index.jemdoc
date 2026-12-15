@@ -1,0 +1,40 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Pigeonholes for a Linear Combination
+Combinatorics: Problem 2 · IMO 1987, Problem 3
+
+{{&larr;}} [/matholympiad/combinatorics/index.html Back to Combinatorics]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p01/index.html" rel="prev">&larr; Previous problem: Monkeys and Bananas</a></span>
+<span><a href="/matholympiad/combinatorics/p03/index.html" rel="next">Next problem: Areas from Weights &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 2 &middot; IMO 1987, Problem 3</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(x_1, x_2, \ldots, x_n\) be real numbers satisfying <span class="mp">\(x_1^2 + x_2^2 + \cdots + x_n^2 = 1\).</span> Prove that for every integer \(k \ge 2\) there are integers <span class="mp">\(e_1, e_2, \ldots, e_n\),</span> not all zero, with \(|e_i| \le k - 1\) for all <span class="mp">\(i\),</span> such that
+\[ |e_1x_1 + e_2x_2 + \cdots + e_nx_n| \le \frac{(k-1)\sqrt n}{k^n - 1}. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>We may assume that every <span class="mp">\(x_i \ge 0\).</span> Otherwise, replace \(x_i\) by \(|x_i|\) and change the sign of the corresponding \(e_i\) at the end.</p>
+<p>Consider the \(k^n\) numbers
+\[ a_1x_1 + a_2x_2 + \cdots + a_nx_n, \qquad a_i \in \{0, 1, \ldots, k-1\}. \]
+Let <span class="mp">\(S = x_1 + \cdots + x_n\).</span> All these numbers lie in the interval <span class="mp">\([0, (k-1)S]\).</span> By the inequality between the quadratic and arithmetic means,
+\[ \frac{x_1 + \cdots + x_n}{n} \le \sqrt{\frac{x_1^2 + \cdots + x_n^2}{n}} = \frac{1}{\sqrt n}, \]
+so <span class="mp">\(S \le \sqrt n\).</span></p>
+<p>Divide \([0, (k-1)S]\) into \(k^n - 1\) subintervals of length <span class="mp">\(\frac{(k-1)S}{k^n - 1}\).</span> We have \(k^n\) numbers and \(k^n - 1\) subintervals, so by the pigeonhole principle two of the numbers, coming from different choices \((a_i)\) and <span class="mp">\((a_i')\),</span> lie in the same subinterval. Let <span class="mp">\(e_i = a_i - a_i'\).</span> Then the \(e_i\) are not all zero, <span class="mp">\(|e_i| \le k - 1\),</span> and
+\[ \Bigl|\sum_{i=1}^n e_ix_i\Bigr| \le \frac{(k-1)S}{k^n - 1} \le \frac{(k-1)\sqrt n}{k^n - 1}. \]</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p01/index.html" rel="prev">&larr; Previous problem: Monkeys and Bananas</a></span>
+<span><a href="/matholympiad/combinatorics/p03/index.html" rel="next">Next problem: Areas from Weights &rarr;</a></span>
+</nav>
+</div></div>
+~~~

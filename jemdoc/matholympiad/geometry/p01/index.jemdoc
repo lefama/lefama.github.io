@@ -1,0 +1,43 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Langley's Adventitious Angles
+Geometry: Problem 1 · Classic (E. M. Langley, 1922)
+
+{{&larr;}} [/matholympiad/geometry/index.html Back to Geometry]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="prev">&larr; Previous problem: Combinatorics 10, Disjoint Translates</a></span>
+<span><a href="/matholympiad/geometry/p02/index.html" rel="next">Next problem: Three Triangles on the Sides &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 1 &middot; Classic (E. M. Langley, 1922)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(ABC\) be an isosceles triangle with \(AB = AC\) and <span class="mp">\(\angle BAC = 20^\circ\).</span> Points \(E\) and \(D\) lie on the sides \(AB\) and <span class="mp">\(AC\),</span> respectively, such that \(\angle BCE = 50^\circ\) and <span class="mp">\(\angle CBD = 60^\circ\).</span> Find <span class="mp">\(\angle BDE\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2003 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(\angle BDE = 30^\circ\).</span></p>
+<div class="fig"><img src="g001.svg" width="350" height="340" alt="Isosceles triangle ABC with apex A at the top. E is on AB, D and F are on AC. Segments BD, BF, CE, EF and DE are drawn." /></div>
+<p>The base angles are <span class="mp">\(\angle ABC = \angle ACB = 80^\circ\).</span> Choose \(F\) on segment \(DC\) with <span class="mp">\(\angle CBF = 20^\circ\).</span></p>
+<ul>
+<li>In triangle <span class="mp">\(BCF\),</span> \(\angle FCB = 80^\circ\) and <span class="mp">\(\angle CBF = 20^\circ\),</span> so \(\angle CFB = 80^\circ\) and <span class="mp">\(BF = BC\).</span></li>
+<li>In triangle <span class="mp">\(BCE\),</span> \(\angle ECB = 50^\circ\) and <span class="mp">\(\angle EBC = 80^\circ\),</span> so \(\angle CEB = 50^\circ\) and <span class="mp">\(BE = BC\).</span></li>
+<li>Hence <span class="mp">\(BE = BF\).</span> Since <span class="mp">\(\angle EBF = 80^\circ - 20^\circ = 60^\circ\),</span> triangle \(BEF\) is equilateral, and <span class="mp">\(EF = BF\).</span></li>
+<li>In triangle <span class="mp">\(BDC\),</span> \(\angle DBC = 60^\circ\) and <span class="mp">\(\angle DCB = 80^\circ\),</span> so <span class="mp">\(\angle BDC = 40^\circ\).</span> Also <span class="mp">\(\angle DBF = 60^\circ - 20^\circ = 40^\circ\).</span> So triangle \(BFD\) is isosceles and <span class="mp">\(FD = FB\).</span></li>
+</ul>
+<p>Therefore <span class="mp">\(FD = FE\).</span> At <span class="mp">\(F\),</span> <span class="mp">\(\angle DFE = 180^\circ - \angle BFC - \angle BFE = 180^\circ - 80^\circ - 60^\circ = 40^\circ\).</span> In the isosceles triangle <span class="mp">\(DFE\),</span> the base angles are <span class="mp">\(\angle FDE = \frac{180^\circ - 40^\circ}{2} = 70^\circ\).</span> Finally,
+\[ \angle BDE = \angle FDE - \angle FDB = 70^\circ - 40^\circ = 30^\circ. \]</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> This is Langley's famous &ldquo;adventitious angles&rdquo; problem (Mathematical Gazette, 1922). My notebook lists it as a problem from the United States.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="prev">&larr; Previous problem: Combinatorics 10, Disjoint Translates</a></span>
+<span><a href="/matholympiad/geometry/p02/index.html" rel="next">Next problem: Three Triangles on the Sides &rarr;</a></span>
+</nav>
+</div></div>
+~~~

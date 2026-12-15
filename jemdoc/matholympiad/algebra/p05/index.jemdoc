@@ -1,0 +1,44 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Functional Equation with Squares
+Algebra: Problem 5 · IMO 1992, Problem 2
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p04/index.html" rel="prev">&larr; Previous problem: A Bounded Sequence That Keeps Its Distance</a></span>
+<span><a href="/matholympiad/algebra/p06/index.html" rel="next">Next problem: An Irreducible Trinomial &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 5 &middot; IMO 1992, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Find all functions \(f\colon \mathbb{R} \to \mathbb{R}\) such that
+\[ f\bigl(x^2 + f(y)\bigr) = y + f(x)^2 \qquad\text{for all } x, y \in \mathbb{R}. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> Only <span class="mp">\(f(x) = x\),</span> which clearly works.</p>
+<p><span class="bl">Step 1: \(f\) is injective.</span> If <span class="mp">\(f(a) = f(b)\),</span> then <span class="mp">\(f(x^2 + f(a)) = f(x^2 + f(b))\),</span> so \(a + f(x)^2 = b + f(x)^2\) and <span class="mp">\(a = b\).</span></p>
+<p><span class="bl">Step 2: \(f(0) = 0\) and <span class="mp">\(f(f(y)) = y\).</span></span> Let <span class="mp">\(c = f(0)\).</span> Setting \(x = 0\) gives
+\[ f\bigl(f(y)\bigr) = y + c^2. \tag{1} \]
+Replacing \(y\) by \(f(y)\) in the equation and using (1), we get <span class="mp">\(f(x^2 + y + c^2) = f(x)^2 + f(y)\).</span> Apply \(f\) to both sides. By (1), the left side becomes <span class="mp">\(x^2 + y + 2c^2\).</span> By the original equation with \(f(x)\) in place of <span class="mp">\(x\),</span> the right side becomes <span class="mp">\(f(f(x))^2 + y = (x + c^2)^2 + y\).</span> Hence
+\[ x^2 + y + 2c^2 = x^2 + 2c^2x + c^4 + y \qquad\text{for all } x, \]
+and comparing the coefficients of \(x\) gives <span class="mp">\(c = 0\).</span> So \(f(0) = 0\) and <span class="mp">\(f(f(y)) = y\).</span></p>
+<p><span class="bl">Step 3: additivity and monotonicity.</span> With <span class="mp">\(y = 0\),</span> <span class="mp">\(f(x^2) = f(x)^2 \ge 0\),</span> so \(f(s) \ge 0\) for <span class="mp">\(s \ge 0\).</span> Replacing \(y\) by \(f(y)\) in the equation gives <span class="mp">\(f(x^2 + y) = f(x)^2 + f(y) = f(x^2) + f(y)\),</span> that is,
+\[ f(s + y) = f(s) + f(y) \qquad\text{for all } s \ge 0,\ y \in \mathbb{R}. \]
+If <span class="mp">\(s \gt 0\),</span> then <span class="mp">\(f(s) \ge 0\),</span> and \(f(s) \ne 0 = f(0)\) by injectivity, so <span class="mp">\(f(s) \gt 0\).</span> Hence <span class="mp">\(f(y + s) \gt f(y)\):</span> the function \(f\) is strictly increasing.</p>
+<p><span class="bl">Step 4: \(f(r) = r\) for rational <span class="mp">\(r\).</span></span> From \(f(1) = f(1)^2\) and \(f(1) \ne 0\) we get <span class="mp">\(f(1) = 1\).</span> For positive integers <span class="mp">\(p, q\),</span> additivity gives \(f(p/q) = p\,f(1/q)\) and <span class="mp">\(1 = f(1) = q\,f(1/q)\),</span> so <span class="mp">\(f(p/q) = p/q\).</span> Also \(0 = f(r + (-r)) = f(r) + f(-r)\) for <span class="mp">\(r \ge 0\),</span> so \(f\) is odd and \(f(r) = r\) for every rational <span class="mp">\(r\).</span></p>
+<p><span class="bl">Step 5: \(f(x) = x\) for all <span class="mp">\(x\).</span></span> Suppose \(f(x_0) \gt x_0\) for some <span class="mp">\(x_0\).</span> Choose a rational \(r\) with <span class="mp">\(x_0 \lt r \lt f(x_0)\).</span> Since \(f\) is increasing, <span class="mp">\(f(x_0) \lt f(r) = r\),</span> a contradiction. If <span class="mp">\(f(x_0) \lt x_0\),</span> choose a rational \(r\) with <span class="mp">\(f(x_0) \lt r \lt x_0\).</span> Then <span class="mp">\(r = f(r) \lt f(x_0)\),</span> again a contradiction. Therefore \(f(x) = x\) for every real <span class="mp">\(x\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p04/index.html" rel="prev">&larr; Previous problem: A Bounded Sequence That Keeps Its Distance</a></span>
+<span><a href="/matholympiad/algebra/p06/index.html" rel="next">Next problem: An Irreducible Trinomial &rarr;</a></span>
+</nav>
+</div></div>
+~~~

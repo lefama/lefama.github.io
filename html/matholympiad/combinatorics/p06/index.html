@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Complete Matrices</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Complete Matrices</h1>
+<div id="subtitle">Combinatorics: Problem 6 · IMO 1997, Problem 4</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p05/index.html" rel="prev">&larr; Previous problem: Handshakes at a Party</a></span>
+<span><a href="/matholympiad/combinatorics/p07/index.html" rel="next">Next problem: Judges Who Rarely Agree &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 6 &middot; IMO 1997, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>An \(n \times n\) matrix whose entries come from the set \(S = \{1, 2, \ldots, 2n - 1\}\) is called <em>complete</em> (the official name is <em>silver</em>) if, for each <span class="mp">\(i = 1, \ldots, n\),</span> the \(i\)-th row and the \(i\)-th column together contain all elements of <span class="mp">\(S\).</span> Show that</p>
+<ol type="a">
+<li>there is no complete matrix for <span class="mp">\(n = 1997\);</span></li>
+<li>complete matrices exist for infinitely many values of <span class="mp">\(n\).</span></li>
+</ol>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">(a)</span> Call the union of row \(i\) and column \(i\) the <em>cross</em> <span class="mp">\(A_i\).</span> It has exactly \(2n - 1\) cells, so in a complete matrix every element of \(S\) appears exactly once in each cross. The diagonal has only \(n \lt 2n - 1\) cells, so some \(x \in S\) does not appear on the diagonal. Every occurrence of \(x\) is in a cell \((i, j)\) with <span class="mp">\(i \ne j\),</span> which belongs to exactly two crosses, \(A_i\) and <span class="mp">\(A_j\).</span> Since each cross contains \(x\) exactly once, the occurrences of \(x\) split the \(n\) crosses into pairs. Therefore \(n\) is even, and there is no complete matrix for <span class="mp">\(n = 1997\).</span></p>
+<div class="fig"><img src="v3_37.svg" width="239" height="235" alt="A grid with two crosses A_i and A_j shaded. They meet in the cell that contains the value a." /></div>
+<p class="cap">An off-diagonal cell lies in exactly two crosses.</p>
+<p><span class="bl">(b)</span> We show that complete matrices exist for every <span class="mp">\(n = 2^r\).</span> For <span class="mp">\(n = 2\),</span> take <span class="mp">\(\begin{bmatrix}1&2\\3&1\end{bmatrix}\).</span> Given a complete matrix \(A\) of order <span class="mp">\(m\),</span> build the matrix of order \(2m\)
+\[ D = \begin{bmatrix} A & B \\ C & A \end{bmatrix}, \]
+where \(B = A + 2m\) (add \(2m\) to every entry) and \(C\) equals \(B\) except that every diagonal entry of \(C\) is <span class="mp">\(2m\).</span></p>
+<p>Take <span class="mp">\(i \le m\).</span> Row \(i\) and column \(i\) of the two copies of \(A\) give <span class="mp">\(\{1, \ldots, 2m-1\}\).</span> Row \(i\) of \(B\) is row \(i\) of \(A\) shifted by <span class="mp">\(2m\).</span> Column \(i\) of \(C\) is column \(i\) of \(A\) shifted by <span class="mp">\(2m\),</span> except that the diagonal entry is replaced by <span class="mp">\(2m\).</span> Since row \(i\) of \(A\) already contains the diagonal entry, together they give <span class="mp">\(\{2m+1, \ldots, 4m-1\} \cup \{2m\}\).</span> So cross \(i\) of \(D\) contains all of <span class="mp">\(1, \ldots, 4m - 1\).</span> The crosses \(m + 1, \ldots, 2m\) are handled the same way, with the roles of \(B\) and \(C\) exchanged. For example, starting from the \(2 \times 2\) matrix we get
+\[ \begin{bmatrix} 1&2&5&6\\ 3&1&7&5\\ 4&6&1&2\\ 7&4&3&1 \end{bmatrix}. \]</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> In the notebook I wrote &ldquo;This works. (I must prove this on an exam!!!)&rdquo;. The worked examples there had slips: the diagonal of \(C\) must be <span class="mp">\(2m\).</span> With the corrected rule, I checked the construction by computer up to order <span class="mp">\(128\).</span></p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p05/index.html" rel="prev">&larr; Previous problem: Handshakes at a Party</a></span>
+<span><a href="/matholympiad/combinatorics/p07/index.html" rel="next">Next problem: Judges Who Rarely Agree &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Fraction with a Square on Top
+Number Theory: Problem 8 · IMO 2003, Problem 2
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p07/index.html" rel="prev">&larr; Previous problem: ab + cd Is Not Prime</a></span>
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="next">Next problem: A Prime That Avoids nᵖ − p &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 8 &middot; IMO 2003, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Determine all pairs of positive integers \((a, b)\) such that
+\[ \frac{a^2}{2ab^2 - b^3 + 1} \]
+is a positive integer.</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\((2l, 1)\),</span> \((l, 2l)\) and <span class="mp">\((8l^4 - l, 2l)\),</span> for every positive integer <span class="mp">\(l\).</span></p>
+<p>Let \(k = \frac{a^2}{2ab^2 - b^3 + 1}\) be a positive integer. The denominator \(b^2(2a - b) + 1\) must be positive, so <span class="mp">\(b \le 2a\).</span></p>
+<p><span class="bl">Case <span class="mp">\(b = 1\).</span></span> Then <span class="mp">\(k = \frac{a^2}{2a} = \frac a2\),</span> so \(a\) is even: <span class="mp">\((a, b) = (2l, 1)\).</span></p>
+<p><span class="bl">Case <span class="mp">\(a \le b \le 2a\),</span> <span class="mp">\(b \ge 2\).</span></span> If <span class="mp">\(b \lt 2a\),</span> then \(2a - b \ge 1\) and the denominator is at least <span class="mp">\(b^2 + 1 \gt a^2\),</span> so <span class="mp">\(k \lt 1\).</span> Hence <span class="mp">\(b = 2a\),</span> and then the denominator is <span class="mp">\(1\):</span> <span class="mp">\((a, b) = (l, 2l)\).</span></p>
+<p><span class="bl">Case <span class="mp">\(a \gt b \ge 2\).</span></span> The number \(a\) is a root of the quadratic equation
+\[ t^2 - 2kb^2\,t + k(b^3 - 1) = 0. \]
+The other root is <span class="mp">\(a' = 2kb^2 - a = \frac{k(b^3-1)}{a}\).</span> It is an integer by the first formula and positive by the second (since <span class="mp">\(b \ge 2\)).</span> It satisfies the same equation, so \((a', b)\) is also a solution with the same value of <span class="mp">\(k\).</span> We claim that <span class="mp">\(a' \lt b\):</span>
+\[ \begin{aligned} a' \lt b &\iff \frac{2a^2b^2}{2ab^2 - b^3 + 1} - a \lt b \\ &\iff 2a^2b^2 \lt (a + b)(2ab^2 - b^3 + 1) \\ &\iff 0 \lt b^3(a - b) + a + b, \end{aligned} \]
+which is true. So \((a', b)\) is a solution with <span class="mp">\(a' \lt b\).</span> By the previous cases, <span class="mp">\(b = 2a'\),</span> so <span class="mp">\(b = 2l\),</span> \(a' = l\) and <span class="mp">\(k = a'^2 = l^2\).</span> Therefore
+\[ a = 2kb^2 - a' = 2l^2(2l)^2 - l = 8l^4 - l. \]</p>
+<p><span class="bl">Check.</span> For \(a = 8l^4 - l\) and <span class="mp">\(b = 2l\),</span> the denominator equals <span class="mp">\(64l^6 - 16l^3 + 1 = (8l^3 - 1)^2\),</span> and <span class="mp">\(a^2 = l^2(8l^3 - 1)^2\).</span> So the quotient is <span class="mp">\(l^2\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p07/index.html" rel="prev">&larr; Previous problem: ab + cd Is Not Prime</a></span>
+<span><a href="/matholympiad/numbertheory/p09/index.html" rel="next">Next problem: A Prime That Avoids nᵖ − p &rarr;</a></span>
+</nav>
+</div></div>
+~~~

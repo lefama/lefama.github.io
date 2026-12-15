@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Rotations That Return Home</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Rotations That Return Home</h1>
+<div id="subtitle">Geometry: Problem 4 · IMO 1986, Problem 2</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p03/index.html" rel="prev">&larr; Previous problem: A Circle Tangent Inside the Circumcircle</a></span>
+<span><a href="/matholympiad/geometry/p05/index.html" rel="next">Next problem: A Ratio and Two Orthogonal Circles &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 4 &middot; IMO 1986, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Given a point \(P_0\) in the plane of the triangle <span class="mp">\(A_1A_2A_3\).</span> Define \(A_s = A_{s-3}\) for all <span class="mp">\(s \ge 4\).</span> Construct a sequence of points \(P_1, P_2, P_3, \ldots\) such that \(P_{k+1}\) is the image of \(P_k\) under the rotation with center \(A_{k+1}\) through angle \(120^\circ\) clockwise (for <span class="mp">\(k = 0, 1, 2, \ldots\)).</span> Prove that if <span class="mp">\(P_{1986} = P_0\),</span> then the triangle \(A_1A_2A_3\) is equilateral.</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<div class="fig"><img src="geo_image36.svg" width="223" height="236" alt="Triangle A1A2A3 and the point P0 rotated by 120 degrees about A1 to give P1." /></div>
+<p>Use complex numbers. Let \(a, b, c\) be the affixes of <span class="mp">\(A_1, A_2, A_3\),</span> and let <span class="mp">\(w = e^{-2\pi i/3}\),</span> so that a clockwise rotation by \(120^\circ\) about \(z_0\) is <span class="mp">\(z \mapsto z_0 + w(z - z_0)\).</span> Recall that \(w^3 = 1\) and <span class="mp">\(1 + w + w^2 = 0\).</span> Then
+\[ \begin{aligned}
+P_1 &= wP_0 + (1 - w)a,\\
+P_2 &= w^2P_0 + (1 - w)(wa + b),\\
+P_3 &= w^3P_0 + (1 - w)(w^2a + wb + c) = P_0 + v,
+\end{aligned} \]
+where <span class="mp">\(v = (1 - w)(w^2a + wb + c)\).</span> So three consecutive rotations amount to the translation by <span class="mp">\(v\),</span> and since <span class="mp">\(1986 = 3\cdot 662\),</span>
+\[ P_{1986} = P_0 + 662\,v. \]
+Hence \(P_{1986} = P_0\) if and only if <span class="mp">\(w^2a + wb + c = 0\).</span> Multiplying by <span class="mp">\(w\),</span> this becomes <span class="mp">\(a + w^2b + wc = 0\).</span> With <span class="mp">\(\omega = e^{2\pi i/3} = w^2\),</span> this reads
+\[ a + \omega b + \omega^2 c = 0. \]</p>
+<p>This condition means that the triangle is equilateral. Subtracting \(c(1 + \omega + \omega^2) = 0\) gives <span class="mp">\((a - c) = -\omega(b - c) = e^{-i\pi/3}(b - c)\).</span> So \(A_1\) is obtained from \(A_2\) by a rotation of \(60^\circ\) about <span class="mp">\(A_3\).</span> Therefore \(A_3A_1 = A_3A_2\) and <span class="mp">\(\angle A_1A_3A_2 = 60^\circ\),</span> and the triangle is equilateral.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p03/index.html" rel="prev">&larr; Previous problem: A Circle Tangent Inside the Circumcircle</a></span>
+<span><a href="/matholympiad/geometry/p05/index.html" rel="next">Next problem: A Ratio and Two Orthogonal Circles &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

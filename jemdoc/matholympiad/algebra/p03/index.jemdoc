@@ -1,0 +1,44 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Functional Equation on the Positive Rationals
+Algebra: Problem 3 · IMO 1990, Problem 4
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p02/index.html" rel="prev">&larr; Previous problem: A Polynomial That Almost Knows Fibonacci</a></span>
+<span><a href="/matholympiad/algebra/p04/index.html" rel="next">Next problem: A Bounded Sequence That Keeps Its Distance &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 3 &middot; IMO 1990, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(\mathbb{Q}^+\) be the set of positive rational numbers. Construct a function \(f\colon \mathbb{Q}^+ \to \mathbb{Q}^+\) such that
+\[ f\bigl(x f(y)\bigr) = \frac{f(x)}{y} \qquad \text{for all } x, y \in \mathbb{Q}^+. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>First we find out what such a function must look like.</p>
+<p><span class="bl">\(f\) is injective.</span> If <span class="mp">\(f(a) = f(b)\),</span> then <span class="mp">\(f(xf(a)) = f(xf(b))\),</span> so \(\frac{f(x)}{a} = \frac{f(x)}{b}\) and <span class="mp">\(a = b\).</span></p>
+<p><span class="bl">Two substitutions.</span> With \(y = 1\) we get <span class="mp">\(f(xf(1)) = f(x)\),</span> so \(xf(1) = x\) by injectivity, and <span class="mp">\(f(1) = 1\).</span> With \(x = 1\) we get
+\[ f\bigl(f(y)\bigr) = \frac1y. \]</p>
+<p><span class="bl">\(f\) is multiplicative.</span> On one hand, <span class="mp">\(f(f(ab)) = \frac{1}{ab}\).</span> On the other hand, the equation with \(x = f(a)\) and \(y = b\) gives
+\[ f\bigl(f(a)f(b)\bigr) = \frac{f(f(a))}{b} = \frac{1}{ab}. \]
+By injectivity, <span class="mp">\(f(ab) = f(a)f(b)\).</span></p>
+<p>Conversely, any multiplicative \(f\) with \(f(f(y)) = 1/y\) works, because then <span class="mp">\(f(xf(y)) = f(x)\,f(f(y)) = f(x)/y\).</span></p>
+<p><span class="bl">The construction.</span> Every positive rational number can be written uniquely as \(\prod p^{e_p}\) with integer exponents, so a multiplicative function is determined by its values at the primes. Let \(p_1 \lt p_2 \lt p_3 \lt \cdots\) be the primes and set
+\[ f(p_n) = \begin{cases} p_{n+1}^{-1}, & n \text{ odd}, \\ p_{n-1}, & n \text{ even}, \end{cases} \qquad f\Bigl(\prod p_n^{e_n}\Bigr) = \prod f(p_n)^{e_n}. \]
+This \(f\) maps \(\mathbb{Q}^+\) to \(\mathbb{Q}^+\) and is multiplicative. For \(n\) odd, <span class="mp">\(f(f(p_n)) = f(p_{n+1})^{-1} = p_n^{-1}\),</span> and for \(n\) even, <span class="mp">\(f(f(p_n)) = f(p_{n-1}) = p_n^{-1}\).</span> The functions \(y \mapsto f(f(y))\) and \(y \mapsto 1/y\) are both multiplicative and agree at every prime, so they are equal. Therefore \(f\) satisfies the equation.</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> Next to this solution I wrote: &ldquo;I got a decisive hint.&rdquo;</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p02/index.html" rel="prev">&larr; Previous problem: A Polynomial That Almost Knows Fibonacci</a></span>
+<span><a href="/matholympiad/algebra/p04/index.html" rel="next">Next problem: A Bounded Sequence That Keeps Its Distance &rarr;</a></span>
+</nav>
+</div></div>
+~~~

@@ -1,0 +1,41 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Permutations Modulo n!
+Combinatorics: Problem 8 · IMO 2001, Problem 4
+
+{{&larr;}} [/matholympiad/combinatorics/index.html Back to Combinatorics]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p07/index.html" rel="prev">&larr; Previous problem: Judges Who Rarely Agree</a></span>
+<span><a href="/matholympiad/combinatorics/p09/index.html" rel="next">Next problem: Full Sequences &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 8 &middot; IMO 2001, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(n\) be an odd integer greater than <span class="mp">\(1\),</span> and let \(k_1, k_2, \ldots, k_n\) be given integers. For each of the \(n!\) permutations \(a = (a_1, a_2, \ldots, a_n)\) of <span class="mp">\(\{1, 2, \ldots, n\}\),</span> let
+\[ S(a) = \sum_{i=1}^n k_ia_i. \]
+Prove that there are two permutations \(b\) and <span class="mp">\(c\),</span> <span class="mp">\(b \ne c\),</span> such that \(n!\) is a divisor of <span class="mp">\(S(b) - S(c)\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Suppose not. Then the \(n!\) numbers \(S(a)\) are pairwise incongruent modulo <span class="mp">\(n!\),</span> so they form a complete system of residues modulo <span class="mp">\(n!\).</span> We compute their sum modulo \(n!\) in two ways.</p>
+<p><span class="bl">First way.</span> The sum is congruent to
+\[ 0 + 1 + \cdots + (n! - 1) = \frac{n!}{2}\,(n! - 1) \equiv -\frac{n!}{2} \pmod{n!}, \]
+and this is not \(0\) modulo <span class="mp">\(n!\).</span></p>
+<p><span class="bl">Second way.</span> For a fixed position <span class="mp">\(i\),</span> each value \(v \in \{1, \ldots, n\}\) occurs as \(a_i\) in exactly \((n-1)!\) permutations. Therefore
+\[ \sum_a S(a) = \sum_{i=1}^n k_i\,(n-1)!\,(1 + 2 + \cdots + n) = \sum_{i=1}^n k_i \cdot n!\cdot\frac{n+1}{2}. \]
+Since \(n\) is odd, \(\frac{n+1}{2}\) is an integer, so this sum is divisible by <span class="mp">\(n!\).</span></p>
+<p>The two computations contradict each other. Hence two permutations \(b \ne c\) with \(n! \mid S(b) - S(c)\) exist.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p07/index.html" rel="prev">&larr; Previous problem: Judges Who Rarely Agree</a></span>
+<span><a href="/matholympiad/combinatorics/p09/index.html" rel="next">Next problem: Full Sequences &rarr;</a></span>
+</nav>
+</div></div>
+~~~

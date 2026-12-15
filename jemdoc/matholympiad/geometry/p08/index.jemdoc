@@ -1,0 +1,47 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= An Angle Inequality at the Circumcenter
+Geometry: Problem 8 · IMO 2001, Problem 1
+
+{{&larr;}} [/matholympiad/geometry/index.html Back to Geometry]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p07/index.html" rel="prev">&larr; Previous problem: A Hexagon with Three Isosceles Corners</a></span>
+<span><a href="/matholympiad/geometry/p09/index.html" rel="next">Next problem: Two Angle Bisectors and a Length Condition &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 8 &middot; IMO 2001, Problem 1</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(ABC\) be an acute-angled triangle with circumcenter <span class="mp">\(O\).</span> Let \(P\) on line \(BC\) be the foot of the altitude from <span class="mp">\(A\).</span> Suppose that <span class="mp">\(\angle BCA \ge \angle ABC + 30^\circ\).</span> Prove that
+\[ \angle CAB + \angle COP \lt 90^\circ. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook, which has two solutions.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Write \(A, B, C\) for the angles of the triangle, \(R\) for the circumradius, and <span class="mp">\(\gamma = \angle COP\).</span> Since <span class="mp">\(\angle BOC = 2A\),</span> we have <span class="mp">\(\angle OCB = 90^\circ - A\).</span> So the goal is <span class="mp">\(\gamma \lt 90^\circ - A = \angle OCP\).</span></p>
+<h3>Synthetic solution</h3>
+<div class="fig"><img src="prob2.svg" width="348" height="340" alt="The circumcircle of ABC with the chord AA&#x27; parallel to BC, the feet P and Q of the perpendiculars from A and A&#x27; to BC, and the circumcenter O." /></div>
+<p>Let \(A'\) be the point of the circumcircle with <span class="mp">\(AA' \parallel BC\).</span> The trapezoid \(AA'BC\) is cyclic, hence isosceles, so \(\angle A'BC = C\) and <span class="mp">\(\angle A'BA = C - B\).</span> Therefore <span class="mp">\(\angle AOA' = 2(C - B) \ge 60^\circ\),</span> and <span class="mp">\(AA' \ge R\).</span></p>
+<p>Let \(Q\) be the foot of the perpendicular from \(A'\) to <span class="mp">\(BC\).</span> Then <span class="mp">\(PQ = AA' \ge R\).</span> The perpendicular bisector of \(AA'\) passes through \(O\) and is also the perpendicular bisector of <span class="mp">\(PQ\),</span> so <span class="mp">\(OP = OQ\).</span> Since <span class="mp">\(AB \gt AC\),</span> \(P\) lies between \(C\) and <span class="mp">\(Q\).</span> By the triangle inequality in \(OCQ\) (strict, since \(O\) is not on <span class="mp">\(BC\)),</span>
+\[ R + OQ = CO + OQ \gt CQ = CP + PQ \ge CP + R, \]
+so <span class="mp">\(OP = OQ \gt CP\).</span> In triangle <span class="mp">\(OCP\),</span> the larger side is opposite the larger angle, so <span class="mp">\(\angle OCP \gt \angle COP\),</span> that is, <span class="mp">\(90^\circ - A \gt \gamma\).</span></p>
+<h3>Trigonometric solution</h3>
+<p>In triangle <span class="mp">\(OCP\),</span> the angle at \(P\) is <span class="mp">\(90^\circ + A - \gamma\).</span> By the law of sines and <span class="mp">\(CP = b\cos C = 2R\sin B\cos C\),</span>
+\[ \frac{\sin(90^\circ - A + \gamma)}{\sin\gamma} = \frac{OC}{CP} = \frac{1}{2\sin B\cos C}. \]
+Expanding the left side gives <span class="mp">\(\cos A\cot\gamma + \sin A\),</span> so
+\[ \cot\gamma = \frac{1 - 2\sin A\sin B\cos C}{2\cos A\sin B\cos C}. \]
+Now \(A + \gamma \lt 90^\circ\) is equivalent to <span class="mp">\(\cot\gamma \gt \tan A\).</span> Since the triangle is acute, we may multiply by <span class="mp">\(2\cos A\sin B\cos C \gt 0\),</span> and the inequality becomes
+\[ \begin{aligned} 1 &\gt 4\sin A\sin B\cos C = 2\sin A\bigl(\sin(B + C) + \sin(B - C)\bigr) \\ &= 2\sin A\bigl(\sin A - \sin(C - B)\bigr). \end{aligned} \]
+Since <span class="mp">\(30^\circ \le C - B \lt 90^\circ\),</span> we have <span class="mp">\(\sin(C - B) \ge \frac12\),</span> so the right side is at most <span class="mp">\(2\sin^2 A - \sin A\).</span> Finally, \(2\sin^2A - \sin A - 1 = (2\sin A + 1)(\sin A - 1) \lt 0\) because <span class="mp">\(0 \lt \sin A \lt 1\).</span> This proves the inequality.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p07/index.html" rel="prev">&larr; Previous problem: A Hexagon with Three Isosceles Corners</a></span>
+<span><a href="/matholympiad/geometry/p09/index.html" rel="next">Next problem: Two Angle Bisectors and a Length Condition &rarr;</a></span>
+</nav>
+</div></div>
+~~~

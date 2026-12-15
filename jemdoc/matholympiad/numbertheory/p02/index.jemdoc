@@ -1,0 +1,38 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Two Perfect Squares
+Number Theory: Problem 2 · IMO 1996, Problem 4
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p01/index.html" rel="prev">&larr; Previous problem: When n² Divides 2ⁿ + 1</a></span>
+<span><a href="/matholympiad/numbertheory/p03/index.html" rel="next">Next problem: Same Prime Divisors &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 2 &middot; IMO 1996, Problem 4</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>The positive integers \(a\) and \(b\) are such that the numbers \(15a + 16b\) and \(16a - 15b\) are both squares of positive integers. What is the least possible value that can be taken on by the smaller of these two squares?</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(481^2 = 231361\).</span></p>
+<div class="blk prop"><p><span class="bl">Lemma.</span> Let \(p\) be an odd prime with <span class="mp">\(p \nmid xy\).</span> If <span class="mp">\(p \mid x^{2^n} + y^{2^n}\),</span> then <span class="mp">\(2^{n+1} \mid p - 1\).</span></p></div>
+<div class="pf"><p><span class="bl">Proof.</span> Let <span class="mp">\(u \equiv xy^{-1} \pmod p\).</span> Then \(u^{2^n} \equiv -1\) and <span class="mp">\(u^{2^{n+1}} \equiv 1 \pmod p\).</span> The order of \(u\) divides \(2^{n+1}\) but not \(2^n\) (because \(-1 \not\equiv 1\) for odd <span class="mp">\(p\)),</span> so it equals <span class="mp">\(2^{n+1}\).</span> By Fermat, the order divides <span class="mp">\(p - 1\).</span> \(\square\)</p></div>
+<p>Write \(15a + 16b = x^2\) and <span class="mp">\(16a - 15b = y^2\).</span> Then
+\[ \begin{aligned} x^4 + y^4 &= (15a + 16b)^2 + (16a - 15b)^2 \\ &= (15^2 + 16^2)(a^2 + b^2) = 13\cdot 37\,(a^2 + b^2). \end{aligned} \]
+If <span class="mp">\(13 \nmid x\),</span> then also \(13 \nmid y\) (otherwise <span class="mp">\(13 \mid x^4\)),</span> and the lemma with \(n = 2\) gives <span class="mp">\(8 \mid 12\),</span> which is false. So \(13\) divides both \(x\) and <span class="mp">\(y\).</span> In the same way, \(37\) divides both \(x\) and <span class="mp">\(y\),</span> since <span class="mp">\(8 \nmid 36\).</span> Hence \(481 = 13\cdot 37\) divides \(x\) and <span class="mp">\(y\),</span> and both squares are at least <span class="mp">\(481^2\).</span></p>
+<p>This value is attained. Taking \(x = y = 481\) requires <span class="mp">\(15a + 16b = 16a - 15b\),</span> that is, <span class="mp">\(a = 31b\).</span> Then <span class="mp">\(15a + 16b = 481b = 481^2\),</span> so \(b = 481\) and <span class="mp">\(a = 31\cdot 481\).</span> For these values both squares equal <span class="mp">\(481^2 = 231361\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p01/index.html" rel="prev">&larr; Previous problem: When n² Divides 2ⁿ + 1</a></span>
+<span><a href="/matholympiad/numbertheory/p03/index.html" rel="next">Next problem: Same Prime Divisors &rarr;</a></span>
+</nav>
+</div></div>
+~~~

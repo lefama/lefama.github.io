@@ -1,0 +1,43 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Hexagon with Three Isosceles Corners
+Geometry: Problem 7 · IMO Shortlist 1997
+
+{{&larr;}} [/matholympiad/geometry/index.html Back to Geometry]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p06/index.html" rel="prev">&larr; Previous problem: AU = TB + TC</a></span>
+<span><a href="/matholympiad/geometry/p08/index.html" rel="next">Next problem: An Angle Inequality at the Circumcenter &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 7 &middot; IMO Shortlist 1997</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(ABCDEF\) be a convex hexagon such that <span class="mp">\(AB = BC\),</span> \(CD = DE\) and <span class="mp">\(EF = FA\).</span> Prove that
+\[ \frac{BC}{BE} + \frac{DE}{DA} + \frac{FA}{FC} \ge \frac32. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<div class="fig"><img src="prob20.svg" width="274" height="258" alt="The convex hexagon ABCDEF with the triangle ACE drawn inside. The sides of ACE are labelled X, Y and Z." /></div>
+<p>Let <span class="mp">\(x = CE\),</span> <span class="mp">\(y = AC\),</span> \(z = AE\) be the sides of triangle <span class="mp">\(ACE\),</span> and let <span class="mp">\(a = AB = BC\),</span> <span class="mp">\(b = CD = DE\),</span> <span class="mp">\(c = EF = FA\).</span> Ptolemy's inequality holds for every quadrilateral: the product of the diagonals is at most the sum of the products of opposite sides.</p>
+<ul>
+<li>In <span class="mp">\(ACDE\):</span> <span class="mp">\(AD\cdot x \le b(y + z)\),</span> so <span class="mp">\(\dfrac{x}{y+z} \le \dfrac{b}{AD} = \dfrac{DE}{DA}\).</span></li>
+<li>In <span class="mp">\(ACEF\):</span> <span class="mp">\(FC\cdot z \le c(x + y)\),</span> so <span class="mp">\(\dfrac{z}{x+y} \le \dfrac{c}{FC} = \dfrac{FA}{FC}\).</span></li>
+<li>In <span class="mp">\(ABCE\):</span> <span class="mp">\(BE\cdot y \le a(x + z)\),</span> so <span class="mp">\(\dfrac{y}{z+x} \le \dfrac{a}{BE} = \dfrac{BC}{BE}\).</span></li>
+</ul>
+<p>Adding,
+\[ \frac{BC}{BE} + \frac{DE}{DA} + \frac{FA}{FC} \ge \frac{x}{y+z} + \frac{y}{z+x} + \frac{z}{x+y} \ge \frac32. \]
+The last step is Nesbitt's inequality. One way to see it: by Cauchy&ndash;Schwarz, <span class="mp">\(\bigl((y+z) + (z+x) + (x+y)\bigr)\Bigl(\frac{1}{y+z} + \frac{1}{z+x} + \frac{1}{x+y}\Bigr) \ge 9\).</span> So
+\[ \frac{x}{y+z} + \frac{y}{z+x} + \frac{z}{x+y} = (x + y + z)\sum\frac{1}{y+z} - 3 \ge \frac92 - 3 = \frac32. \]</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p06/index.html" rel="prev">&larr; Previous problem: AU = TB + TC</a></span>
+<span><a href="/matholympiad/geometry/p08/index.html" rel="next">Next problem: An Angle Inequality at the Circumcenter &rarr;</a></span>
+</nav>
+</div></div>
+~~~

@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Monkeys and Bananas</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Monkeys and Bananas</h1>
+<div id="subtitle">Combinatorics: Problem 1 · Classic (Brazilian IMO training list, 2006)</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p10/index.html" rel="prev">&larr; Previous problem: Algebra 10, When One Trinomial Divides Another</a></span>
+<span><a href="/matholympiad/combinatorics/p02/index.html" rel="next">Next problem: Pigeonholes for a Linear Combination &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 1 &middot; Classic (Brazilian IMO training list, 2006)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>There is a monkey at the foot of each of \(5\) ladders and a banana at the top of each ladder. A number of ropes connect the ladders. Each rope joins two different ladders, and no two ropes are tied to the same rung. The monkeys climb the ladders. Whenever a monkey reaches a rope, it follows the rope to the other ladder and continues climbing that ladder until it reaches the next rope, and so on. Prove that, no matter how many ropes there are, every monkey reaches a banana, and the \(5\) monkeys reach different bananas.</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my solution on a 2006 IMO training list.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<div class="fig"><img src="p06a.svg" width="278" height="213" alt="Five vertical ladders with feet at the bottom and tops at the top. Ropes join rungs of different ladders. A monkey starts at the foot of ladder E_i and ends at the top of ladder E_j." /></div>
+<p class="cap">A monkey starts at the foot of ladder \(E_i\) and ends at the top of ladder <span class="mp">\(E_j\).</span></p>
+<p>The rope ends cut each ladder into pieces, which we call <em>intervals</em>. The bottom of an interval is either the foot of the ladder or a rope end, and its top is either a rope end or the top of the ladder. A monkey climbs an interval up to its top. If the top is a rope end, the monkey crosses the rope and continues on the interval that starts at the other end of that rope. So each interval whose top is a rope end has a well-defined <em>next interval</em>.</p>
+<p><span class="bl">The moves can be reversed.</span> The interval that starts at a rope end \(r'\) can only be reached from the interval that ends at the other end \(r\) of the same rope. So two different intervals never have the same next interval. Moreover, an interval that starts at the foot of a ladder is never the next interval of anything. In other words, a monkey coming down by the same rule (take the first rope you meet) retraces exactly the path of a monkey going up.</p>
+<p><span class="bl">Every monkey reaches the top.</span> Follow one monkey through the intervals <span class="mp">\(I_0, I_1, I_2, \ldots\),</span> where \(I_0\) starts at the foot of its ladder. There are finitely many intervals. If the monkey never reached the top of a ladder, some interval would appear twice. Take the first repetition, \(I_s = I_t\) with <span class="mp">\(s \lt t\).</span> If <span class="mp">\(s = 0\),</span> then \(I_0\) is the next interval of <span class="mp">\(I_{t-1}\),</span> which is impossible. If <span class="mp">\(s \gt 0\),</span> then \(I_{s-1}\) and \(I_{t-1}\) have the same next interval, so <span class="mp">\(I_{s-1} = I_{t-1}\),</span> an earlier repetition. Both cases are impossible, so the monkey eventually climbs an interval whose top is the top of a ladder.</p>
+<p><span class="bl">Different monkeys, different bananas.</span> If two monkeys reached the same banana, their last intervals would be the same: the top interval of that ladder. Going backwards, the previous intervals are uniquely determined, so the two paths would coincide all the way down. Then the two monkeys started at the same foot, which is false. Hence the \(5\) monkeys reach \(5\) different bananas.</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> At the end of my solution I wrote that it was a little rough around the edges, but it worked. The same argument proves that &ldquo;ghost legs&rdquo; (amidakuji) diagrams always give a permutation.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p10/index.html" rel="prev">&larr; Previous problem: Algebra 10, When One Trinomial Divides Another</a></span>
+<span><a href="/matholympiad/combinatorics/p02/index.html" rel="next">Next problem: Pigeonholes for a Linear Combination &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

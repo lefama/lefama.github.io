@@ -1,0 +1,39 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= A Prime That Avoids nᵖ − p
+Number Theory: Problem 9 · IMO 2003, Problem 6
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p08/index.html" rel="prev">&larr; Previous problem: A Fraction with a Square on Top</a></span>
+<span><a href="/matholympiad/numbertheory/p10/index.html" rel="next">Next problem: aⁿ + n Divides bⁿ + n &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 9 &middot; IMO 2003, Problem 6</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(p\) be a prime number. Prove that there exists a prime number \(q\) such that, for every integer <span class="mp">\(n\),</span> the number \(n^p - p\) is not divisible by <span class="mp">\(q\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">The idea.</span> If \(n^p \equiv p \pmod q\) and <span class="mp">\(p \mid q - 1\),</span> then raising to the power \(\frac{q-1}{p}\) gives <span class="mp">\(p^{(q-1)/p} \equiv n^{q-1} \equiv 1 \pmod q\).</span> So it is enough to find a prime \(q\) with \(p \mid q - 1\) and <span class="mp">\(p^{(q-1)/p} \not\equiv 1 \pmod q\).</span></p>
+<p><span class="bl">Choosing <span class="mp">\(q\).</span></span> Let
+\[ S = \frac{p^p - 1}{p - 1} = 1 + p + p^2 + \cdots + p^{p-1}. \]
+Then <span class="mp">\(S \equiv 1 + p \not\equiv 1 \pmod{p^2}\).</span> If every prime factor of \(S\) were <span class="mp">\(\equiv 1 \pmod{p^2}\),</span> then so would be <span class="mp">\(S\).</span> Hence \(S\) has a prime factor \(q\) with <span class="mp">\(q \not\equiv 1 \pmod{p^2}\).</span></p>
+<p><span class="bl">Properties of <span class="mp">\(q\).</span></span> Since <span class="mp">\(q \mid p^p - 1\),</span> the order of \(p\) modulo \(q\) is \(1\) or <span class="mp">\(p\).</span> If it were <span class="mp">\(1\),</span> then \(p \equiv 1 \pmod q\) and <span class="mp">\(S \equiv 1 + 1 + \cdots + 1 = p \pmod q\),</span> so <span class="mp">\(q \mid p\).</span> This is impossible because <span class="mp">\(S \equiv 1 \pmod p\).</span> Hence the order of \(p\) is exactly <span class="mp">\(p\),</span> and <span class="mp">\(p \mid q - 1\).</span> In particular <span class="mp">\(q \ne p\).</span></p>
+<p><span class="bl">Conclusion.</span> Suppose \(q \mid n^p - p\) for some <span class="mp">\(n\).</span> Then \(q \nmid n\) (because <span class="mp">\(q \nmid p\)),</span> so by Fermat
+\[ p^{(q-1)/p} \equiv (n^p)^{(q-1)/p} = n^{q-1} \equiv 1 \pmod q. \]
+So the order \(p\) divides <span class="mp">\(\frac{q-1}{p}\),</span> that is, <span class="mp">\(p^2 \mid q - 1\).</span> This contradicts the choice of <span class="mp">\(q\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p08/index.html" rel="prev">&larr; Previous problem: A Fraction with a Square on Top</a></span>
+<span><a href="/matholympiad/numbertheory/p10/index.html" rel="next">Next problem: aⁿ + n Divides bⁿ + n &rarr;</a></span>
+</nav>
+</div></div>
+~~~

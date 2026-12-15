@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>A Bounded Sequence That Keeps Its Distance</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>A Bounded Sequence That Keeps Its Distance</h1>
+<div id="subtitle">Algebra: Problem 4 · IMO 1991, Problem 6</div>
+</div>
+<p>&larr; <a href="/matholympiad/algebra/index.html">Back to Algebra</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p03/index.html" rel="prev">&larr; Previous problem: A Functional Equation on the Positive Rationals</a></span>
+<span><a href="/matholympiad/algebra/p05/index.html" rel="next">Next problem: A Functional Equation with Squares &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 4 &middot; IMO 1991, Problem 6</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>An infinite sequence \(x_0, x_1, x_2, \ldots\) of real numbers is said to be <em>bounded</em> if there is a constant \(C\) such that \(|x_i| \le C\) for every <span class="mp">\(i \ge 0\).</span> Given any real number <span class="mp">\(a \gt 1\),</span> construct a bounded infinite sequence \(x_0, x_1, x_2, \ldots\) such that
+\[ |x_i - x_j|\,|i - j|^a \ge 1 \]
+for every pair of distinct nonnegative integers <span class="mp">\(i, j\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Yuri's class (2006).</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>The idea comes from the proof of Dirichlet's approximation theorem. The fractional parts \(\{\alpha\}, \{2\alpha\}, \{3\alpha\}, \ldots\) all lie in <span class="mp">\([0, 1)\),</span> so they form a bounded sequence. We will see that for \(\alpha = \sqrt2\) they also stay far apart. Let \(K\) be a constant to be chosen and set
+\[ x_i = K\{i\sqrt2\}, \qquad\text{so that } 0 \le x_i \lt K. \]</p>
+<p>Since \(a \gt 1\) and <span class="mp">\(|i - j| \ge 1\),</span> we have <span class="mp">\(|i-j|^a \ge |i-j|\).</span> So it is enough to prove the stronger inequality <span class="mp">\(|x_i - x_j|\,|i-j| \ge 1\).</span></p>
+<p>Let <span class="mp">\(i \gt j\),</span> \(m = i - j \ge 1\) and <span class="mp">\(n = \lfloor i\sqrt2 \rfloor - \lfloor j\sqrt2\rfloor \ge 0\).</span> Then
+\[ |x_i - x_j| = K\bigl|(i-j)\sqrt2 - (\lfloor i\sqrt2\rfloor - \lfloor j\sqrt2 \rfloor)\bigr| = K\,|m\sqrt2 - n|. \]
+Since \(\sqrt2\) is irrational, \(2m^2 - n^2\) is a nonzero integer, so
+\[ |m\sqrt2 - n| = \frac{|2m^2 - n^2|}{m\sqrt2 + n} \ge \frac{1}{m\sqrt2 + n}. \]</p>
+<p>Next we bound <span class="mp">\(n\).</span> We have <span class="mp">\(n \lt i\sqrt2 - (j\sqrt2 - 1) = m\sqrt2 + 1\).</span> For \(m \ge 2\) this gives <span class="mp">\(n \lt 2m\).</span> For \(m = 1\) it gives <span class="mp">\(n \lt 2.42\),</span> so <span class="mp">\(n \le 2 = 2m\).</span> In all cases <span class="mp">\(n \le 2m\),</span> and therefore
+\[ |x_i - x_j|\,|i-j| = K m\,|m\sqrt2 - n| \ge \frac{Km}{m\sqrt2 + n} \ge \frac{Km}{m\sqrt2 + 2m} = \frac{K}{2+\sqrt2}. \]</p>
+<p>Taking <span class="mp">\(K = 2 + \sqrt2\),</span> the sequence \(x_i = (2+\sqrt2)\{i\sqrt2\}\) is bounded and satisfies \(|x_i - x_j|\,|i-j|^a \ge 1\) for all <span class="mp">\(i \ne j\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p03/index.html" rel="prev">&larr; Previous problem: A Functional Equation on the Positive Rationals</a></span>
+<span><a href="/matholympiad/algebra/p05/index.html" rel="next">Next problem: A Functional Equation with Squares &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

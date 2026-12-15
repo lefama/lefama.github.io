@@ -1,0 +1,46 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Same Prime Divisors
+Number Theory: Problem 3 · IMO Shortlist 1997
+
+{{&larr;}} [/matholympiad/numbertheory/index.html Back to Number Theory]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p02/index.html" rel="prev">&larr; Previous problem: Two Perfect Squares</a></span>
+<span><a href="/matholympiad/numbertheory/p04/index.html" rel="next">Next problem: When 2ⁿ − 1 Divides m² + 9 &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 3 &middot; IMO Shortlist 1997</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(b, m, n\) be positive integers such that \(b \gt 1\) and <span class="mp">\(m \ne n\).</span> Prove that if \(b^m - 1\) and \(b^n - 1\) have the same prime divisors, then \(b + 1\) is a power of <span class="mp">\(2\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Yuri's class (2006).</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Write \(x \sim y\) when \(x\) and \(y\) have the same prime divisors. Since \(\gcd(b^m - 1, b^n - 1) = b^{d} - 1\) with <span class="mp">\(d = \gcd(m, n)\),</span> and both numbers have the same primes, we get
+\[ b^m - 1 \sim b^n - 1 \sim b^d - 1. \]
+Assume <span class="mp">\(m \gt n\),</span> and let \(a = b^d \ge 2\) and <span class="mp">\(k = m/d\).</span> Then \(k \ge 2\) and <span class="mp">\(a^k - 1 \sim a - 1\).</span></p>
+<p><span class="bl">Claim.</span> \(k\) is a power of <span class="mp">\(2\).</span></p>
+<div class="pf"><p><span class="bl">Proof.</span> Suppose an odd prime \(p\) divides <span class="mp">\(k\).</span> Since <span class="mp">\(a^p - 1 \mid a^k - 1\),</span> every prime factor of \(a^p - 1\) divides <span class="mp">\(a - 1\).</span> Let
+\[ S = \frac{a^p - 1}{a - 1} = 1 + a + \cdots + a^{p-1}. \]
+If a prime \(q\) divides <span class="mp">\(S\),</span> then <span class="mp">\(q \mid a - 1\),</span> so \(a \equiv 1\) and <span class="mp">\(S \equiv p \pmod q\).</span> Hence <span class="mp">\(q = p\),</span> and \(S\) is a power of <span class="mp">\(p\).</span> In particular <span class="mp">\(p \mid a - 1\).</span> Write <span class="mp">\(a = 1 + tp\).</span> Then <span class="mp">\(a^i \equiv 1 + itp \pmod{p^2}\),</span> and
+\[ S \equiv p + tp\,(0 + 1 + \cdots + (p-1)) = p + tp\cdot\frac{p(p-1)}{2} \equiv p \pmod{p^2}, \]
+because \(p\) is odd. So \(S\) is a power of \(p\) that is divisible by \(p\) but not by <span class="mp">\(p^2\),</span> that is, <span class="mp">\(S = p\).</span> But \(S = 1 + a + \cdots + a^{p-1} \gt p\) because <span class="mp">\(a \ge 2\).</span> This contradiction proves the claim. \(\square\)</p></div>
+<p>Since \(k \ge 2\) is a power of <span class="mp">\(2\),</span> it is even, so <span class="mp">\(a^2 - 1 \mid a^k - 1\),</span> so every prime divisor of \(a + 1\) divides <span class="mp">\(a - 1\),</span> and hence divides <span class="mp">\((a+1) - (a-1) = 2\).</span> Thus \(a + 1 = b^d + 1\) is a power of <span class="mp">\(2\).</span></p>
+<ul>
+<li>If \(d\) is even, then \(b\) is odd (because \(b^d + 1\) is even), so \(b^d \equiv 1 \pmod 4\) and <span class="mp">\(b^d + 1 \equiv 2 \pmod 4\).</span> The only power of \(2\) of this form is <span class="mp">\(2\),</span> which gives <span class="mp">\(b = 1\),</span> a contradiction.</li>
+<li>If \(d\) is odd, then \(b + 1\) divides <span class="mp">\(b^d + 1\),</span> which is a power of <span class="mp">\(2\).</span> So \(b + 1\) is a power of <span class="mp">\(2\).</span></li>
+</ul>
+<div class="rem"><p><span class="bl">Notebook note.</span> In class, the step \(S = p\) was done with the lifting-the-exponent lemma (my notes call it &ldquo;Hensel's lemma&rdquo;). The computation modulo \(p^2\) above is the same fact in this special case.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p02/index.html" rel="prev">&larr; Previous problem: Two Perfect Squares</a></span>
+<span><a href="/matholympiad/numbertheory/p04/index.html" rel="next">Next problem: When 2ⁿ − 1 Divides m² + 9 &rarr;</a></span>
+</nav>
+</div></div>
+~~~

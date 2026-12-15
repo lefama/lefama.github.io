@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Judges Who Rarely Agree</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Judges Who Rarely Agree</h1>
+<div id="subtitle">Combinatorics: Problem 7 · IMO 1998, Problem 2</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p06/index.html" rel="prev">&larr; Previous problem: Complete Matrices</a></span>
+<span><a href="/matholympiad/combinatorics/p08/index.html" rel="next">Next problem: Permutations Modulo n! &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 7 &middot; IMO 1998, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>In a competition there are \(m\) contestants and \(n\) judges, where \(n \ge 3\) is an odd integer. Each judge rates each contestant as either &ldquo;pass&rdquo; or &ldquo;fail&rdquo;. Suppose \(k\) is a number such that, for any two judges, their ratings coincide for at most \(k\) contestants. Prove that
+\[ \frac km \ge \frac{n-1}{2n}. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Yuri's class (2005). My notebook margin says: &ldquo;From the master!&rdquo;</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>For each judge <span class="mp">\(J_i\),</span> consider the vector \(V_i = (a_{i1}, \ldots, a_{im})\) with \(a_{ij} = 1\) if \(J_i\) passes contestant <span class="mp">\(C_j\),</span> and \(a_{ij} = -1\) otherwise.</p>
+<p><span class="bl">Claim 1.</span> \(\langle V_i, V_j\rangle \le 2k - m\) for <span class="mp">\(i \ne j\).</span> Indeed, \(a_{il}a_{jl} = 1\) exactly when the two judges agree on <span class="mp">\(C_l\).</span> This happens for at most \(k\) contestants, so they disagree on at least <span class="mp">\(m - k\).</span> Hence <span class="mp">\(\langle V_i, V_j\rangle \le k - (m - k) = 2k - m\).</span></p>
+<p><span class="bl">Claim 2.</span> <span class="mp">\(|V_i|^2 = m\),</span> since every coordinate is <span class="mp">\(\pm1\).</span></p>
+<p><span class="bl">Claim 3.</span> <span class="mp">\(|V_1 + \cdots + V_n|^2 \ge m\).</span> The \(l\)-th coordinate of the sum is a sum of \(n\) numbers <span class="mp">\(\pm 1\).</span> Since \(n\) is odd, it is odd and hence nonzero, so its square is at least <span class="mp">\(1\).</span></p>
+<p>Putting the three claims together,
+\[ m \le \Bigl|\sum_i V_i\Bigr|^2 = \sum_i |V_i|^2 + 2\sum_{i \lt j}\langle V_i, V_j\rangle \le nm + n(n-1)(2k - m). \]
+So <span class="mp">\(-m(n-1) \le n(n-1)(2k - m)\).</span> Dividing by \(n - 1\) gives <span class="mp">\(-m \le 2kn - mn\),</span> that is, <span class="mp">\(m(n-1) \le 2kn\),</span> which is the claim.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p06/index.html" rel="prev">&larr; Previous problem: Complete Matrices</a></span>
+<span><a href="/matholympiad/combinatorics/p08/index.html" rel="next">Next problem: Permutations Modulo n! &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

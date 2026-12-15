@@ -1,0 +1,52 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../../jemdoc.css}
+= Square Roots That Add Up to 1
+Algebra: Problem 8 · IMO 2001, Problem 2
+
+{{&larr;}} [/matholympiad/algebra/index.html Back to Algebra]
+
+~~~
+{}{raw}
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p07/index.html" rel="prev">&larr; Previous problem: A Classic Inequality with abc = 1</a></span>
+<span><a href="/matholympiad/algebra/p09/index.html" rel="next">Next problem: Infinitely Many Good Indices &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 8 &middot; IMO 2001, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Prove that
+\[ \frac{a}{\sqrt{a^2 + 8bc}} + \frac{b}{\sqrt{b^2 + 8ca}} + \frac{c}{\sqrt{c^2 + 8ab}} \ge 1 \]
+for all positive real numbers <span class="mp">\(a\),</span> <span class="mp">\(b\),</span> <span class="mp">\(c\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>Let <span class="mp">\(x = a^2 + 8bc\),</span> <span class="mp">\(y = b^2 + 8ca\),</span> <span class="mp">\(z = c^2 + 8ab\).</span> Multiplying by \(\sqrt{xyz}\) and squaring, the inequality is equivalent to
+\[ a^2yz + b^2zx + c^2xy + 2\sqrt{xyz}\,\bigl(ab\sqrt z + ca\sqrt y + bc\sqrt x\bigr) \ge xyz. \]</p>
+<p><span class="bl">Expanding.</span> We have
+\[ \begin{aligned}
+a^2yz &= a^2b^2c^2 + 8a^3b^3 + 8a^3c^3 + 64a^4bc,\\
+b^2zx &= a^2b^2c^2 + 8b^3c^3 + 8a^3b^3 + 64ab^4c,\\
+c^2xy &= a^2b^2c^2 + 8c^3a^3 + 8b^3c^3 + 64abc^4,\\
+xyz &= 513a^2b^2c^2 + 8(a^3b^3 + b^3c^3 + c^3a^3) + 64abc(a^3 + b^3 + c^3).
+\end{aligned} \]
+After cancellation, the inequality becomes
+\[ 8(a^3b^3 + b^3c^3 + c^3a^3) + 2\sqrt{xyz}\,\bigl(ab\sqrt z + ca\sqrt y + bc\sqrt x\bigr) \ge 510\,a^2b^2c^2. \]</p>
+<p><span class="bl">AM&ndash;GM, several times.</span></p>
+<ul>
+<li><span class="mp">\(8(a^3b^3 + b^3c^3 + c^3a^3) \ge 24\,a^2b^2c^2\).</span></li>
+<li><span class="mp">\(x = a^2 + bc + bc + \cdots + bc \ge 9\sqrt[9]{a^2b^8c^8}\),</span> and similarly for \(y\) and <span class="mp">\(z\).</span> Multiplying, <span class="mp">\(xyz \ge 9^3a^2b^2c^2\),</span> so <span class="mp">\(\sqrt{xyz} \ge 27abc\).</span></li>
+<li>Using the previous bullet,
+\[ 2ab\sqrt z + 2ca\sqrt y + 2bc\sqrt x \ge 3\sqrt[3]{8a^2b^2c^2\sqrt{xyz}} \ge 3\sqrt[3]{216\,a^3b^3c^3} = 18abc. \]</li>
+</ul>
+<p>Therefore the left side is at least <span class="mp">\(24a^2b^2c^2 + 27abc \cdot 18abc = 24a^2b^2c^2 + 486a^2b^2c^2 = 510a^2b^2c^2\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/algebra/p07/index.html" rel="prev">&larr; Previous problem: A Classic Inequality with abc = 1</a></span>
+<span><a href="/matholympiad/algebra/p09/index.html" rel="next">Next problem: Infinitely Many Good Indices &rarr;</a></span>
+</nav>
+</div></div>
+~~~

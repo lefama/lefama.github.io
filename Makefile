@@ -16,17 +16,15 @@ RESEARCH_DOCS= \
 
 # Math Olympiad problems
 OLYMPIAD_DOCS= \
-	matholympiad/algebra1/index \
-	matholympiad/geometry1/index \
-	matholympiad/numbertheory1/index \
-	matholympiad/numbertheory2/index \
-	matholympiad/combinatorics1/index \
-	matholympiad/combinatorics2/index \
-	matholympiad/combinatorics3/index \
 	matholympiad/algebra/index \
 	matholympiad/combinatorics/index \
 	matholympiad/geometry/index \
-	matholympiad/numbertheory/index
+	matholympiad/numbertheory/index \
+	$(OLYMPIAD_BOOK_DOCS)
+
+# Math Olympiad problems shown in the book reader (10 per chapter)
+OLYMPIAD_BOOK_DOCS= \
+	$(foreach c,algebra combinatorics geometry numbertheory,$(foreach n,01 02 03 04 05 06 07 08 09 10,matholympiad/$(c)/p$(n)/index))
 
 # All Jemdoc files
 DOCS=index teaching members research service matholympiad publications software news talks contacts $(TEACHING_DOCS) $(MEMBER_DOCS) $(RESEARCH_DOCS) $(SOFTWARE_DOCS) $(OLYMPIAD_DOCS)
@@ -49,6 +47,15 @@ PAGE_CONFIG = website.conf
 $(IE_PAGES): PAGE_CONFIG = ie-notes.conf
 IE_ASSETS := html/teaching/ie-notes.css html/teaching/ie-reader.js
 $(IE_PAGES): ie-notes.conf | $(IE_ASSETS)
+
+# The Olympiad problems use the same reader, with their own version of its script.
+OLYMPIAD_PAGES := $(addprefix html/,$(addsuffix .html,$(OLYMPIAD_BOOK_DOCS)))
+$(OLYMPIAD_PAGES): PAGE_CONFIG = olympiad-book.conf
+$(OLYMPIAD_PAGES): olympiad-book.conf | $(IE_ASSETS) html/matholympiad/book.css
+
+html/matholympiad/book.css: jemdoc/matholympiad/book.css
+	mkdir -p $(@D)
+	cp $< $@
 
 $(IE_ASSETS): html/teaching/%: jemdoc/teaching/%
 	mkdir -p $(@D)
