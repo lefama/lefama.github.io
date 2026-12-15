@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../prelim.css" type="text/css" />
 <title>Real Analysis for Linear Programming</title>
-<link rel="stylesheet" href="/teaching/ie-notes.css" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=2" type="text/css" />
 </head>
 <body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
@@ -38,12 +38,9 @@
 <span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="prev">&larr; Previous: Linear Algebra for Linear Programming</a></span>
 <span><a href="/teaching/ie521/preliminaries/index.html">Back to the overview &rarr;</a></span>
 </nav>
-<div class="infoblock">
-<div class="blocktitle">Why this matters for LP and IP</div>
-<div class="blockcontent">
-<p>Before asking how to find a best point, we must ask whether one exists. An optimization problem can be infeasible, can have an objective that improves without limit, can have a finite optimal value that no feasible point reaches, or can have an optimal solution. Real analysis gives the precise language (infimum, closed set, continuity, compactness) to tell these situations apart and to prove that an optimal solution exists. Everything here is in finite-dimensional space <span class="nw">\(\mathbb{R}^n\),</span> and the examples are linear or integer problems.</p>
-</div>
-</div>
+<p>Can an objective approach a finite bound without ever reaching it? We&rsquo;ll study when a problem in \(\mathbb{R}^n\) has an optimal solution and use linear and integer programs to see which assumptions matter.</p>
+<details class="lesson-extra lesson-goals">
+<summary>Learning objectives</summary>
 <div class="lo">
 <p><b>After working through this page, you should be able to:</b></p>
 <ol>
@@ -54,8 +51,10 @@
 <li>state the extreme value theorem with all its assumptions and apply it to bounded polyhedra and to bounded pure-integer feasible sets.</li>
 </ol>
 </div>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#bounds">Bounds, supremum, infimum, and attainment</a></li>
 <li><a href="#outcomes">The possible outcomes of an optimization problem</a></li>
@@ -71,6 +70,7 @@
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="bounds">1. Bounds, supremum, infimum, and attainment</h2>
 <div class="blk def" id="def-sup">
 <p><span class="bl">Definition 1 (Bounds, supremum, infimum).</span> Let \(T \subseteq \mathbb{R}\) be nonempty.</p>
@@ -334,7 +334,7 @@ and the right side is attained at the best of the finitely many points <span cla
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:48:06 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:51:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
