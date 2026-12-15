@@ -4,10 +4,10 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../topic.css" type="text/css" />
-<title>Strings, Escape Sequences, and the Math Module in Python</title>
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Strings, Escape Sequences, and Math Functions in Python</title>
 </head>
 <body>
 <table summary="Table for page layout." id="tlayout">
@@ -26,66 +26,81 @@
 </td>
 <td id="layout-content">
 <div id="toptitle">
-<h1>Strings, Escape Sequences, and the Math Module in Python</h1>
-<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; Python track</div>
+<h1>Strings, Escape Sequences, and Math Functions in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
 </div>
-<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
-<script src="/teaching/engr103/code.js" defer></script>
+<script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
-<span><a href="/teaching/engr103/python/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/strings/index.html">View in C++</a>
 </nav>
-<p class="track">Python track. The same topic in C++: <a href="/teaching/engr103/cpp/strings/index.html">Strings, Escape Sequences, and the cmath Library in C++</a>.</p>
-<p>This topic follows Lecture 4. It covers how to comment code, how to put special characters such as quotes and line breaks inside strings, shorthand operators like <code>+=</code>, the ready-made functions in Python's <code>math</code> module, and how to work with the characters of a string one at a time.</p>
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
-<ol>
-<li><a href="#comments">Comments</a></li>
-<li><a href="#escapes">Escape sequences</a></li>
-<li><a href="#raw">Raw strings</a></li>
-<li><a href="#compound">Compound operators</a></li>
-<li><a href="#math">The math module</a></li>
-<li><a href="#strings">Working with strings</a></li>
-<li><a href="#tracing">Tracing your own code</a></li>
-<li><a href="#mistakes">Common mistakes</a></li>
-<li><a href="#practice">Practice exercises</a></li>
-<li><a href="#later">Where this leads</a></li>
-</ol>
-</nav>
-
-<h2 id="comments">1. Comments</h2>
-<p>A <b>comment</b> is a note for people reading the code; Python ignores it. Everything from a <code>#</code> to the end of the line is a comment. A comment on a line of its own describes the code below it (a <b>block comment</b>); a comment at the end of a line of code is an <b>inline comment</b>.</p>
-<div class="cell" data-lang="py" data-title="Comments">
-<pre class="src"># Convert a distance from miles to kilometers.
-# One mile is exactly 1.609344 kilometers.
-KM_PER_MILE = 1.609344
-
-miles = 26.2  # Length of a marathon
-km = miles * KM_PER_MILE
-print(miles, "miles is", km, "km")
+<p>Two sensors are labeled A17 and B42. We want each label on its own line. <b>How many characters does the string contain? Which character is at index 4?</b></p>
+<div class="cell" data-lang="py" data-title="Sensor labels">
+<pre class="src">labels = "A17\nB42"
+print(labels)
+print(len(labels))
+print(labels[4])
 </pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">26.2 miles is 42.1648128 km
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">A17
+B42
+7
+B
 </pre></div>
 </div>
-<p>PEP 8, Python's style guide, gives some rules for good comments:</p>
-<ol>
-<li><b>Comments that contradict the code are worse than no comments.</b> When you change the code, update its comments too.</li>
-<li><b>Write comments as complete sentences.</b> Start with a capital letter, unless the first word is a variable name, which keeps its own case.</li>
-<li><b>Block comments</b> are one or more paragraphs of complete sentences, each ending in a period.</li>
-</ol>
-<p>Explain <i>why</i> the code does something, not what every line obviously does. <code>x = x + 1  # Add 1 to x</code> adds nothing; <code>tries = tries + 1  # Count this attempt toward the limit of 3</code> helps.</p>
-
-<h2 id="escapes">2. Escape sequences</h2>
-<p>Some characters cannot be typed directly inside a string: a double quote would end a string that started with a double quote, and pressing Enter would end the line of code. An <b>escape sequence</b> solves this: a backslash <code>\</code> followed by a character stands for a special character or action.</p>
-<div class="tw"><table class="cp">
-<tr><th class="c">Escape</th><th>Meaning</th><th>Example code</th><th>Output</th></tr>
-<tr><td class="c"><code>\\</code></td><td>Backslash</td><td><code>print('\\home\\users\\')</code></td><td><code>\home\users\</code></td></tr>
-<tr><td class="c"><code>\'</code></td><td>Single quote</td><td><code>print('Name: John O\'Donald')</code></td><td><code>Name: John O'Donald</code></td></tr>
-<tr><td class="c"><code>\"</code></td><td>Double quote</td><td><code>print("He said, \"Hello friend!\"")</code></td><td><code>He said, "Hello friend!"</code></td></tr>
-<tr><td class="c"><code>\n</code></td><td>Newline: start a new line</td><td><code>print('My name...\nIs John...')</code></td><td>two lines</td></tr>
-<tr><td class="c"><code>\t</code></td><td>Tab: indent</td><td><code>print('1. Bake cookies\n\t1.1. Preheat oven')</code></td><td>the second line is indented</td></tr>
-</table></div>
+<h2 id="strings">Reading a string by position</h2>
+<p>A <b>string</b> is a sequence of characters. We count positions, or <b>indices</b>, from zero. The first label occupies positions 0, 1, and 2. The newline <code>\n</code> counts as one character at position 3. That puts <code>B</code> at position 4 and gives us seven characters in all.</p>
+<p>For a nonempty string <code>s</code>, the first character is <code>s[0]</code> and the last is <code>s[len(s) - 1]</code>, or simply <code>s[-1]</code>. Try changing the first label to <code>A107</code>. Where does <code>B</code> move?</p>
+<details class="more"><summary>Try other indices with the word Corvallis</summary>
+<div class="strx" data-lang="py" data-var="city" data-start="Corvallis">
+<p class="wtitle">Change the word or select a position.</p>
+</div>
+</details>
+<p>Use <code>+</code> to join strings and <code>*</code> to repeat them. For example, <code>"A" + str(17)</code> gives <code>"A17"</code>, and <code>"-" * 3</code> gives <code>"---"</code>. The conversion <code>str(17)</code> turns a number into text.</p>
+<details class="more"><summary>Join and repeat strings</summary>
+<div class="cell" data-lang="py" data-title="Strings">
+<pre class="src">city = "Corvallis"
+print(len(city))
+print(city[0], city[4], city[len(city) - 1])
+greeting = "Go " + "Beavs" + "!"
+print(greeting)
+print("ha" * 3)
+print("Room " + str(112))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">9
+C a s
+Go Beavs!
+hahaha
+Room 112
+</pre></div>
+</div>
+</details>
+<details class="more"><summary>How do I capitalize the first letter?</summary>
+<p>Python strings are <b>immutable</b>. Assigning to <code>city[0]</code> raises a <code>TypeError</code>. Try the assignment, then compare it with the next program.</p>
+<div class="cell" data-lang="py" data-title="Strings cannot be changed">
+<pre class="src">city = "corvallis"
+city[0] = "C"
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Traceback (most recent call last):
+  File "main.py", line 2, in &lt;module&gt;
+    city[0] = "C"
+TypeError: 'str' object does not support item assignment</span></pre></div>
+</div>
+<p>The slice <code>city[1:]</code> contains everything after the first character. Joining it to <code>"C"</code> creates a new string, which we assign to <code>city</code>.</p>
+<div class="cell" data-lang="py" data-title="Build a new string instead">
+<pre class="src">city = "corvallis"
+city = "C" + city[1:]
+print(city)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Corvallis
+</pre></div>
+</div>
+</details>
+<h2 id="escapes">Newlines, quotes, and backslashes</h2>
+<p>The two symbols <code>\n</code> in the source code form an <b>escape sequence</b>. Replacing <code>\n</code> with <code>\t</code> in the sensor labels puts a tab between the labels. Would that change the length of the string?</p>
+<p>Use <code>\\</code> for a literal backslash, <code>\"</code> for a double quote inside double quotes, and <code>\'</code> for a single quote inside single quotes.</p>
+<details class="more"><summary>Try the five escape sequences</summary>
 <div class="cell" data-lang="py" data-title="Escape sequences">
 <pre class="src">print('\\home\\users\\')
 print('Name: John O\'Donald')
@@ -102,29 +117,9 @@ Is John...
 	1.1. Preheat oven
 </pre></div>
 </div>
-<p>The page colors escape sequences inside strings so you can spot them. The next box has three bugs from the class activity. Run it, then fix each line.</p>
-<div class="cell" data-lang="py" data-title="Find the bugs">
-<pre class="src">print("My name is "Leandro"")
-print("Path: C:\new_folder\test")
-print("First line\nSecond line\Third line")
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">  File "main.py", line 1
-    print("My name is "Leandro"")
-          ^^^^^^^^^^^^^^^^^^^^
-SyntaxError: invalid syntax. Perhaps you forgot a comma?</span></pre></div>
-</div>
-<div class="qc">
-<p class="qq">After you fix the first line, the program runs, but the second line prints something strange. Why?</p>
-<ol class="qo">
-<li>Windows paths cannot be printed in Python.</li>
-<li data-ok><code>\n</code> and <code>\t</code> inside the path are read as a newline and a tab.</li>
-<li>The colon after <code>C</code> must be escaped.</li>
-</ol>
-<div class="qe"><p>Python sees <code>\n</code> in <code>\new_folder</code> and <code>\t</code> in <code>\test</code> as escape sequences. Fix it by doubling each backslash (<code>"C:\\new_folder\\test"</code>) or with a raw string, next section. On the third line, <code>\T</code> is not an escape sequence; Python keeps the backslash as it is (and recent versions warn about it), so write <code>\n</code> as intended.</p></div>
-</div>
-
-<h2 id="raw">3. Raw strings</h2>
-<p>A <b>raw string</b> treats every backslash as an ordinary character, so escape sequences are not interpreted. Put an <code>r</code> (or <code>R</code>) just before the opening quote. Raw strings are handy for Windows file paths:</p>
+</details>
+<p id="raw">In a file path, <code>\n</code> often means a backslash followed by the letter <code>n</code>. Write <code>r"C:\new_folder\test"</code> to keep the backslashes. This is a <b>raw string</b>.</p>
+<details class="more"><summary>Compare an ordinary string with a raw string</summary>
 <div class="cell" data-lang="py" data-title="Raw strings">
 <pre class="src">s = r"C:\new_folder\test"
 print(s)
@@ -137,21 +132,37 @@ C:
 ew_folder	est
 </pre></div>
 </div>
-<p>The first two lines print the path exactly as written. The last line, without the <code>r</code>, turns <code>\n</code> into a line break and <code>\t</code> into a tab.</p>
-
-<h2 id="compound">4. Compound operators</h2>
-<p>Updating a variable from its own value is so common that Python has shorthand for it. A <b>compound operator</b> combines an arithmetic operator with <code>=</code>:</p>
+<p>The first two outputs preserve the path. The last one contains a line break and a tab.</p>
+</details>
+<details class="more"><summary>Find three mistakes in a program</summary>
+<p>Fix the quotes around Leandro, preserve both backslashes in the path, and print the final message on three lines.</p>
+<div class="cell" data-lang="py" data-title="Find the bugs">
+<pre class="src">print("My name is "Leandro"")
+print("Path: C:\new_folder\test")
+print("First line\nSecond line\Third line")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">  File "main.py", line 1
+    print("My name is "Leandro"")
+          ^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?</span></pre></div>
+</div>
+<p>Use <code>\"Leandro\"</code> inside the quoted string. For the path, double both backslashes or use the raw string above. In the last message, write <code>\nThird line</code> to start a new line before the T.</p>
+</details>
+<h2 id="compound">Updating a variable</h2>
+<p>Suppose a sensor has recorded 10 readings. Three more arrive. The <b>compound assignment</b> <code>count += 3</code> uses the current value of <code>count</code> and stores 13. Reversing the symbols to <code>count =+ 3</code> assigns 3.</p>
+<details class="more"><summary>Compare the shorthand with the full calculation</summary>
 <div class="tw"><table class="cp">
-<tr><th>Operator</th><th>With the compound operator</th><th>Same as</th></tr>
-<tr><td>Addition</td><td><code>age += 1</code></td><td><code>age = age + 1</code></td></tr>
-<tr><td>Subtraction</td><td><code>age -= 1</code></td><td><code>age = age - 1</code></td></tr>
-<tr><td>Multiplication</td><td><code>age *= 2</code></td><td><code>age = age * 2</code></td></tr>
-<tr><td>Division</td><td><code>age /= 2</code></td><td><code>age = age / 2</code></td></tr>
-<tr><td>Floor division</td><td><code>age //= 2</code></td><td><code>age = age // 2</code></td></tr>
-<tr><td>Modulo</td><td><code>age %= 2</code></td><td><code>age = age % 2</code></td></tr>
-<tr><td>Exponent</td><td><code>age **= 2</code></td><td><code>age = age ** 2</code></td></tr>
+<tr><th>Operator</th><th>With the compound operator</th><th>Equivalent for these numbers</th></tr>
+<tr><td>Addition</td><td><code>count += 1</code></td><td><code>count = count + 1</code></td></tr>
+<tr><td>Subtraction</td><td><code>count -= 1</code></td><td><code>count = count - 1</code></td></tr>
+<tr><td>Multiplication</td><td><code>count *= 2</code></td><td><code>count = count * 2</code></td></tr>
+<tr><td>Division</td><td><code>count /= 2</code></td><td><code>count = count / 2</code></td></tr>
+<tr><td>Floor division</td><td><code>count //= 2</code></td><td><code>count = count // 2</code></td></tr>
+<tr><td>Modulo</td><td><code>count %= 2</code></td><td><code>count = count % 2</code></td></tr>
+<tr><td>Exponent</td><td><code>count **= 2</code></td><td><code>count = count ** 2</code></td></tr>
 </table></div>
-<p>Work out what this program prints before you step through it (this is the class activity):</p>
+</details>
+<p>Start with <code>x = 10</code>. Add 3, double the result, then subtract 4. Predict the final value of <code>x</code> before opening the trace. Watch how <code>y //= 4</code> rounds the quotient of 25 and 4 down to 6.</p>
 <div class="trace" data-lang="py" data-title="Step through: compound operators">
 <pre class="src">x = 10
 x += 3
@@ -168,9 +179,40 @@ print(y)
 12
 </pre></noscript>
 </div>
+<details class="more" id="tracing"><summary>Trace your own program</summary>
+<p>Write down the value you expect after each line. In the example above, select <b>Step through</b> and then <b>Edit and step through</b>. You can also try <a href="https://pythontutor.com/">Python Tutor</a>. Look for the first line where the value differs from your prediction.</p>
+</details>
+<h2 id="math">Calculating distance and angle</h2>
+<p>Sensor B42 is 3 m east and 4 m north of A17. How far apart are the sensors? What angle does the line from A17 to B42 make with the eastward direction?</p>
+<div class="cell" data-lang="py" data-title="Distance and angle">
+<pre class="src">import math
 
-<h2 id="math">5. The math module</h2>
-<p>Python comes with many <b>modules</b>, collections of ready-made functions. The <code>math</code> module has the usual mathematical functions and constants. To use it, write <code>import math</code> at the top of the program, then reach each function with a dot: <code>math.sqrt(9)</code> is &ldquo;the <code>sqrt</code> function from the <code>math</code> module.&rdquo;</p>
+east, north = 3, 4  # Distances in meters.
+distance = math.hypot(east, north)
+angle = math.degrees(math.atan2(north, east))
+print(distance, round(angle, 1))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5.0 53.1
+</pre></div>
+</div>
+<p>Importing <code>math</code> gives us access to its functions. The distance is &radic;(3&sup2; + 4&sup2;) = 5 m. Notice the order of the arguments in <code>math.atan2(north, east)</code>. It takes the vertical displacement first and returns an angle in <b>radians</b>. We convert to degrees and round the display to 53.1&deg;.</p>
+<p id="comments">The <b>comment</b> after <code>#</code> records the units. Python ignores everything after that symbol on the line when it appears outside a string.</p>
+<details class="more"><summary>Document a unit conversion</summary>
+<div class="cell" data-lang="py" data-title="Comments">
+<pre class="src"># Convert a distance from miles to kilometers.
+# One mile is exactly 1.609344 kilometers.
+KM_PER_MILE = 1.609344
+
+miles = 26.2  # Approximate marathon distance in miles.
+km = miles * KM_PER_MILE
+print(miles, "miles is", km, "km")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">26.2 miles is 42.1648128 km
+</pre></div>
+</div>
+<p>Put a short comment beside the value it explains. Use a block of comments above the calculation for an assumption that affects several lines. Keep comments up to date when you change the code.</p>
+</details>
+<details class="more"><summary>Math functions and constants</summary>
 <div class="tw"><table class="cp">
 <tr><th>Function</th><th>What it does</th><th>Example</th><th>Result</th></tr>
 <tr><td><code>math.sqrt(x)</code></td><td>Square root</td><td><code>math.sqrt(16)</code></td><td><code>4.0</code></td></tr>
@@ -180,7 +222,7 @@ print(y)
 <tr><td><code>math.fabs(x)</code></td><td>Absolute value (as a float)</td><td><code>math.fabs(-3)</code></td><td><code>3.0</code></td></tr>
 <tr><td><code>math.factorial(n)</code></td><td>n! = n &times; (n &minus; 1) &times; &hellip; &times; 1</td><td><code>math.factorial(5)</code></td><td><code>120</code></td></tr>
 <tr><td><code>math.exp(x)</code></td><td>e<sup>x</sup></td><td><code>math.exp(1)</code></td><td><code>2.718281828459045</code></td></tr>
-<tr><td><code>math.log(x)</code>, <code>math.log(x, base)</code></td><td>Natural logarithm; logarithm in another base</td><td><code>math.log(100, 10)</code></td><td><code>2.0</code></td></tr>
+<tr><td><code>math.log(x)</code>, <code>math.log(x, base)</code></td><td>Natural logarithm or logarithm in another base</td><td><code>math.log(100, 10)</code></td><td><code>2.0</code></td></tr>
 <tr><td><code>math.sin(x)</code>, <code>math.cos(x)</code>, <code>math.tan(x)</code></td><td>Trigonometry, with x in <b>radians</b></td><td><code>math.cos(0)</code></td><td><code>1.0</code></td></tr>
 <tr><td><code>math.asin(x)</code>, <code>math.acos(x)</code>, <code>math.atan(x)</code></td><td>Inverse trigonometry (result in radians)</td><td><code>math.acos(-1)</code></td><td><code>3.141592653589793</code></td></tr>
 <tr><td><code>math.atan2(y, x)</code></td><td>Angle of the point (x, y), in radians</td><td><code>math.atan2(1, 1)</code></td><td><code>0.7853981633974483</code></td></tr>
@@ -188,7 +230,10 @@ print(y)
 <tr><td><code>math.degrees(x)</code>, <code>math.radians(x)</code></td><td>Convert radians to degrees and back</td><td><code>math.degrees(math.pi)</code></td><td><code>180.0</code></td></tr>
 <tr><td><code>math.pi</code>, <code>math.e</code></td><td>The constants &pi; = 3.14159&hellip; and e = 2.71828&hellip;</td><td><code>math.pi</code></td><td><code>3.141592653589793</code></td></tr>
 </table></div>
-<p>The <a href="https://docs.python.org/3/library/math.html">Python documentation</a> lists every function in the module. Some engineering calculations:</p>
+<p>See the <a href="https://docs.python.org/3/library/math.html">Python math reference</a> for more examples.</p>
+</details>
+<details class="more"><summary>Try a circle area and a ramp angle</summary>
+<p>Use a radius of 5 m and a ramp angle of 30&deg;. Predict the area rounded up and down, then check the sine of the angle. Convert degrees to radians before calling <code>math.sin</code>.</p>
 <div class="cell" data-lang="py" data-title="Using the math module">
 <pre class="src">import math
 
@@ -212,62 +257,20 @@ Rounded up: 79  Rounded down: 78
 </pre></div>
 <script type="application/json" class="alts">{"5\n30\n": "Radius of the circle (m): <span class=\"echo\">5<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">30<\/span>\nCircle area: 78.53981633974483 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 0.49999999999999994\nRounded up: 79  Rounded down: 78\n", "10\n45\n": "Radius of the circle (m): <span class=\"echo\">10<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">45<\/span>\nCircle area: 314.1592653589793 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 0.7071067811865475\nRounded up: 315  Rounded down: 314\n", "2\n90\n": "Radius of the circle (m): <span class=\"echo\">2<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">90<\/span>\nCircle area: 12.566370614359172 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 1.0\nRounded up: 13  Rounded down: 12\n"}</script>
 </div>
-<p>Look at the sine of 30&deg;: Python prints 0.49999999999999994, not exactly 0.5. Computers store most decimal numbers in binary with a tiny rounding error, so results with floats are often off in the last digits. Never test two floats for exact equality; that comes back when you study conditions.</p>
-<div class="qc">
-<p class="qq">You need the number of 12-egg cartons for <code>eggs</code> eggs (a partly filled carton still counts). Which expression is right?</p>
-<ol class="qo">
-<li><code>math.floor(eggs / 12)</code></li>
-<li data-ok><code>math.ceil(eggs / 12)</code></li>
-<li><code>eggs // 12</code></li>
-</ol>
-<div class="qe"><p>Like the stamps problem, a fraction of a carton still needs a whole carton, so round up. Both <code>math.floor(eggs / 12)</code> and <code>eggs // 12</code> round down: 13 eggs would get only 1 carton.</p></div>
-</div>
-
-<h2 id="strings">6. Working with strings</h2>
-<p>A string is a <b>sequence</b> of characters, and each character has a position called its <b>index</b>. Indexing starts at <b>0</b>, not 1. You can:</p>
-<ul>
-<li>get the number of characters with <code>len(s)</code>,</li>
-<li>get the character at index <code>i</code> with <code>s[i]</code>; the last character is <code>s[len(s) - 1]</code>, which Python also lets you write as <code>s[-1]</code>,</li>
-<li>join (<b>concatenate</b>) strings with <code>+</code>, and repeat a string with <code>*</code>.</li>
+<p>The exact sine of 30&deg; is 0.5. The conversion to radians and the sine calculation use finite precision, so the result can differ slightly. Use <code>math.isclose</code> with an appropriate tolerance when comparing approximate values.</p>
+</details>
+<details class="more" id="mistakes"><summary>Check your code for common mistakes</summary>
+<ul class="mist">
+<li><b>Single backslashes in paths.</b> <code>"C:\new"</code> contains a newline. Use <code>"C:\\new"</code> or <code>r"C:\new"</code>.</li>
+<li><b>Forgetting <code>import math</code>,</b> or calling <code>sqrt(9)</code> instead of <code>math.sqrt(9)</code>, can cause a <code>NameError</code>.</li>
+<li><b>Degrees in trigonometry.</b> <code>math.sin(30)</code> is the sine of 30 <i>radians</i>. Convert with <code>math.radians(30)</code>.</li>
+<li><b>Counting indices from 1.</b> For a nonempty string, the first character is <code>s[0]</code> and the last is <code>s[len(s) - 1]</code>, and <code>s[len(s)]</code> is an <code>IndexError</code>.</li>
+<li><b>Joining a string and a number with <code>+</code>.</b> Convert first with <code>str()</code>, or pass both to <code>print</code> separated by a comma.</li>
+<li><b>Writing <code>=+</code> instead of <code>+=</code>.</b> <code>x =+ 3</code> is legal but means <code>x = +3</code>.</li>
 </ul>
-<div class="strx" data-lang="py" data-var="city" data-start="Corvallis">
-<p class="wtitle">String explorer: type any text, click an index, or type one</p>
-</div>
-<div class="cell" data-lang="py" data-title="Strings">
-<pre class="src">city = "Corvallis"
-print(len(city))
-print(city[0], city[4], city[len(city) - 1])
-greeting = "Go " + "Beavs" + "!"
-print(greeting)
-print("ha" * 3)
-print("Room " + str(112))
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">9
-C a s
-Go Beavs!
-hahaha
-Room 112
-</pre></div>
-</div>
-<p>The last line converts the number to a string first, because <code>+</code> cannot join a string and an int. Strings are <b>immutable</b>: you can read a character with <code>[]</code>, but you cannot change it. Build a new string instead.</p>
-<div class="cell" data-lang="py" data-title="Strings cannot be changed">
-<pre class="src">city = "corvallis"
-city[0] = "C"
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Traceback (most recent call last):
-  File "main.py", line 2, in &lt;module&gt;
-    city[0] = "C"
-TypeError: 'str' object does not support item assignment</span></pre></div>
-</div>
-<div class="cell" data-lang="py" data-title="Build a new string instead">
-<pre class="src">city = "corvallis"
-city = "C" + city[1:]
-print(city)
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">Corvallis
-</pre></div>
-</div>
-<p><code>city[1:]</code> is a <b>slice</b>: the part of the string from index 1 to the end. Slices are covered in more detail with lists.</p>
+</details>
+<h2 id="practice">Practice exercises</h2>
+<details class="more checks"><summary>Quick checks (3)</summary>
 <div class="qc">
 <p class="qq">With <code>city = "Corvallis"</code>, what is <code>city[4]</code>?</p>
 <ol class="qo">
@@ -275,32 +278,36 @@ print(city)
 <li data-ok><code>'a'</code></li>
 <li><code>'l'</code></li>
 </ol>
-<div class="qe"><p>Counting from 0: C is 0, o is 1, r is 2, v is 3, a is 4. Click index 4 in the explorer to see it.</p></div>
+<div class="qe"><p>The first five indices are 0 for C, 1 for o, 2 for r, 3 for v, and 4 for a.</p></div>
 </div>
-
-<h2 id="tracing">7. Tracing your own code</h2>
-<p>Every step-through box on these pages has an <b>Edit and step through</b> button: change the code (or its input), and the box runs your version one line at a time, right in your browser. For a program of your own, such as a homework, <a href="https://pythontutor.com/">Python Tutor</a> does the same: paste the program, press &ldquo;Visualize Execution&rdquo;, and move forward and back one line at a time while it draws every variable. Stepping through code is the fastest way to find a logic error once a program gets longer than a few lines.</p>
-
-<h2 id="mistakes">8. Common mistakes</h2>
-<ul class="mist">
-<li><b>Single backslashes in paths.</b> <code>"C:\new"</code> contains a newline. Use <code>"C:\\new"</code> or <code>r"C:\new"</code>.</li>
-<li><b>Forgetting <code>import math</code>,</b> or calling <code>sqrt(9)</code> instead of <code>math.sqrt(9)</code>: both give <code>NameError</code>.</li>
-<li><b>Degrees in trigonometry.</b> <code>math.sin(30)</code> is the sine of 30 <i>radians</i>. Convert with <code>math.radians(30)</code>.</li>
-<li><b>Counting indices from 1.</b> The first character is <code>s[0]</code>; the last is <code>s[len(s) - 1]</code>, and <code>s[len(s)]</code> is an <code>IndexError</code>.</li>
-<li><b>Joining a string and a number with <code>+</code>.</b> Convert first with <code>str()</code>, or pass both to <code>print</code> separated by a comma.</li>
-<li><b>Writing <code>=+</code> instead of <code>+=</code>.</b> <code>x =+ 3</code> is legal but means <code>x = +3</code>.</li>
-</ul>
-
-<h2 id="practice">9. Practice exercises</h2>
+<div class="qc">
+<p class="qq">What does <code>print("C:\new_folder\test")</code> do?</p>
+<ol class="qo">
+<li>It displays the full path on one line.</li>
+<li data-ok>It displays a newline after <code>C:</code> and a tab before <code>est</code>.</li>
+<li>It produces a syntax error.</li>
+</ol>
+<div class="qe"><p>In an ordinary string, <code>\n</code> and <code>\t</code> represent a newline and a tab. Use <code>r"C:\new_folder\test"</code> to preserve both backslashes.</p></div>
+</div>
+<div class="qc">
+<p class="qq">You need the number of 12-egg cartons for <code>eggs</code> eggs (a partly filled carton still counts). Which expression is right?</p>
+<ol class="qo">
+<li><code>math.floor(eggs / 12)</code></li>
+<li data-ok><code>math.ceil(eggs / 12)</code></li>
+<li><code>eggs // 12</code></li>
+</ol>
+<div class="qe"><p>Thirteen eggs need two cartons. Both <code>math.floor(eggs / 12)</code> and <code>eggs // 12</code> give only one, so round up with <code>math.ceil</code>.</p></div>
+</div>
+</details>
 <p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
 <div id="exlist">
 <div class="exr">
-<p><b>1.</b> Write one <code>print</code> call (using escape sequences) that produces exactly this output:</p>
+<p><b>1.</b> Use escape sequences to produce the following output with one <code>print</code> call.</p>
 <pre class="out">Item	Price
 "Pen"	$1.50
 C:\store\list</pre>
 <details><summary>Hint</summary><p>The gap between the columns is a tab (<code>\t</code>), the lines are separated by <code>\n</code>, and the quotes and backslashes need escapes.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="One print call">
 <pre class="src">print("Item\tPrice\n\"Pen\"\t$1.50\nC:\\store\\list")
 </pre>
@@ -321,12 +328,12 @@ n **= 2
 print(n)</pre>
 <details class="out"><summary>Show the output</summary><pre class="out">4
 </pre></details>
-<details><summary>Solution</summary><p>n goes 7 &rarr; 21 &rarr; 10 &rarr; 2 &rarr; 4, so it prints 4.</p></details>
+<details><summary>Show solution</summary><p>n goes 7 &rarr; 21 &rarr; 10 &rarr; 2 &rarr; 4, so it prints 4.</p></details>
 </div>
 <div class="exr">
 <p><b>3.</b> A ladder 6 m long leans against a wall at 70&deg; from the ground. Write a program that prints how high up the wall it reaches (height = length &times; sin(angle)), rounded <b>down</b> to a whole number of centimeters.</p>
-<details><summary>Hint</summary><p>Convert the angle with <code>math.radians</code>. The height in centimeters is 100 times the height in meters; round down with <code>math.floor</code>.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Hint</summary><p>Convert the angle with <code>math.radians</code>. The height in centimeters is 100 times the height in meters. Round down with <code>math.floor</code>.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Ladder">
 <pre class="src">import math
 
@@ -341,8 +348,8 @@ print("The ladder reaches", math.floor(height_m * 100), "cm up the wall.")
 </details>
 </div>
 <div class="exr">
-<p><b>4.</b> Write a program that reads a word and prints its first letter, its last letter, and its length, like this for <code>Oregon</code>: <code>First: O, last: n, length: 6</code>.</p>
-<details><summary>Solution</summary>
+<p><b>4.</b> Write a program that reads a nonempty word and prints its first letter, last letter, and length. For <code>Oregon</code>, the output should be <code>First: O, last: n, length: 6</code>.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="First and last letters">
 <pre class="src">word = input("Enter a word: ")
 print("First: " + word[0] + ", last: " + word[len(word) - 1] + ", length: " + str(len(word)))
@@ -357,9 +364,9 @@ First: O, last: n, length: 6
 </details>
 </div>
 <div class="exr">
-<p><b>5.</b> <i>(Challenge.)</i> Read a person's first name and last name and print their initials with periods, in capital letters, for example <code>leandro maia</code> &rarr; <code>L.M.</code></p>
-<details><summary>Hint</summary><p>Take the character at index 0 of each name. Strings have a method <code>.upper()</code> that gives an uppercase copy: <code>"m".upper()</code> is <code>"M"</code>.</p></details>
-<details><summary>Solution</summary>
+<p><b>5.</b> <i>(Challenge.)</i> Read a person's first and last names using English letters and print their initials with periods, in capital letters, for example <code>leandro maia</code> &rarr; <code>L.M.</code></p>
+<details><summary>Hint</summary><p>Take the character at index 0 of each name. Strings have a method <code>.upper()</code> that gives an uppercase copy. For example, <code>"m".upper()</code> is <code>"M"</code>.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Initials">
 <pre class="src">first = input("First name: ")
 last = input("Last name: ")
@@ -377,17 +384,15 @@ L.M.
 </details>
 </div>
 </div>
-
-<h2 id="later">10. Where this leads</h2>
-<p>The programs so far run from top to bottom in one block. The next topic, <a href="/teaching/engr103/python/functions/index.html">Functions</a>, shows how to break a program into named pieces that each do one job, the way <code>math.sqrt</code> does one job for you.</p>
+<p id="later">If you had to repeat the distance calculation for 100 pairs of sensors, which inputs would change? In the next lesson, you will write a function to reuse a calculation with new inputs.</p>
 <nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
-<span><a href="/teaching/engr103/python/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+<a rel="prev" href="/teaching/engr103/python/basics/index.html">&larr; Input and output</a>
+<a rel="next" href="/teaching/engr103/python/functions/index.html">Functions &rarr;</a>
 </nav>
 </div></div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:35:38 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 21:43:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
