@@ -1,7 +1,4 @@
 # jemdoc: menu{MENU}{teaching.html}
-# jemdoc: nodefaultcss
-# jemdoc: addjs{viewport}
-# jemdoc: addcss{../../jemdoc.css}
 # jemdoc: addcss{course.css}
 = ENGR 103: Engineering Computation and Algorithmic Thinking
 Oregon State University, College of Engineering
@@ -11,6 +8,23 @@ Oregon State University, College of Engineering
 == Offerings
 - *Spring 2027* --- upcoming
 - [/teaching/engr103/spring2026/index.html *Spring 2026*] --- schedule, teaching team, grading, and exams
+
+~~~
+{}{raw}
+<h2 id="topics">Topics and Study Guides</h2>
+<p>We use Python in class. Select a topic for the Python notes, or follow the C++ link to study the same topic in C++.</p>
+<ol class="study-list">
+<li><a href="/teaching/engr103/python/algorithms/index.html">Algorithms and problem solving</a> <a class="alt" href="/teaching/engr103/cpp/algorithms/index.html" aria-label="Algorithms and problem solving in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/basics/index.html">Input, output, variables, and operators</a> <a class="alt" href="/teaching/engr103/cpp/basics/index.html" aria-label="Input, output, variables, and operators in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/strings/index.html">Strings, escape sequences, and math functions</a> <a class="alt" href="/teaching/engr103/cpp/strings/index.html" aria-label="Strings, escape sequences, and math functions in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/functions/index.html">Functions</a> <a class="alt" href="/teaching/engr103/cpp/functions/index.html" aria-label="Functions in C++">[C++]</a></li>
+<li>Conditionals and logical operators</li>
+<li>Loops</li>
+<li>One- and two-dimensional lists</li>
+<li>Reading and writing files, and plotting data</li>
+</ol>
+<p class="contact-note">If you spot an error or have a suggestion, please email me at leandro dot maia at oregonstate dot edu.</p>
+~~~
 
 == Course Information
 - *Instructor:* Dr. Leandro F. Maia
@@ -31,23 +45,6 @@ Students completing this course should be able to:
 . Describe the separate roles of modeling and analysis in engineering practice.
 . Acquire and apply new knowledge from external sources in engineering computation.
 . Refine goals for academic, personal, and professional achievement by generating a resume, digital portfolio, and\/or code repository.
-
-~~~
-{}{raw}
-<h2 id="topics">Topics</h2>
-<p>We use Python in class. Select a topic for the Python notes, or follow the C++ link to study the same topic in C++.</p>
-<ol class="study-list">
-<li><a href="/teaching/engr103/python/algorithms/index.html">Algorithms and problem solving</a> <a class="alt" href="/teaching/engr103/cpp/algorithms/index.html" aria-label="Algorithms and problem solving in C++">[C++]</a></li>
-<li><a href="/teaching/engr103/python/basics/index.html">Input, output, variables, and operators</a> <a class="alt" href="/teaching/engr103/cpp/basics/index.html" aria-label="Input, output, variables, and operators in C++">[C++]</a></li>
-<li><a href="/teaching/engr103/python/strings/index.html">Strings, escape sequences, and math functions</a> <a class="alt" href="/teaching/engr103/cpp/strings/index.html" aria-label="Strings, escape sequences, and math functions in C++">[C++]</a></li>
-<li><a href="/teaching/engr103/python/functions/index.html">Functions</a> <a class="alt" href="/teaching/engr103/cpp/functions/index.html" aria-label="Functions in C++">[C++]</a></li>
-<li>Conditionals and logical operators</li>
-<li>Loops</li>
-<li>One- and two-dimensional lists</li>
-<li>Reading and writing files, and plotting data</li>
-</ol>
-<p class="contact-note">If you spot an error or have a suggestion, please email me at leandro dot maia at oregonstate dot edu.</p>
-~~~
 
 == Course Format
 - *Lectures* are interactive and include solving problems in class.
