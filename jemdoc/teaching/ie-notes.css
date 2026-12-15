@@ -178,3 +178,225 @@
   #layout-content .blk { break-inside: auto; }
   #layout-content :is(h2,h3,summary,.bl) { break-after: avoid; }
 }
+
+/* Center the menu and the reading column as one unit. */
+@media screen and (min-width: 801px) {
+  .ie-notes { --measure: clamp(900px,67vw,980px); --gutter: clamp(20px,2.3vw,36px); }
+  #tlayout { max-width: calc(150px + var(--measure) + 2 * var(--gutter)); margin-inline: auto; }
+  #tlayout #layout-menu {
+    align-self: start; margin-top: 1.35rem; background: white;
+    border: 0; border-right: 1px solid var(--line); padding-block: 0 .65rem;
+  }
+  #tlayout #layout-content { padding-inline: var(--gutter); }
+}
+@media screen and (min-width: 1031px) {
+  #layout-content .stw-grid { grid-template-columns: 498px 222px; grid-template-areas: "tab fig" "txt fig"; }
+}
+@media screen and (min-width: 1031px) and (max-width: 1050px) {
+  #layout-content .duo { display: block; }
+}
+@media screen and (min-width: 1031px) and (max-width: 1380px) {
+  #layout-content .sxw-grid { grid-template-columns: 372px 270px; grid-template-areas: "view fig" "txt fig"; }
+}
+
+/* Use the same lesson for the book, scrolling and printing. */
+.reader-bar, .reader-last, .reader-switch { display: none; }
+@media screen and (min-width: 740px) and (min-height: 600px) {
+  .ie-notes { --reader-ready: 1; }
+  .reader-switch, .reader-bar :is(button, summary, a) {
+    font: inherit; border: 0; color: #274d76; background: transparent;
+    cursor: pointer; padding: .38em .55em; border-radius: .25em; line-height: 1.4;
+  }
+  .reader-switch, .reader-bar :is(button, summary, .reader-back) {
+    display: inline-flex; align-items: center; gap: .45em; white-space: nowrap;
+    font: 500 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .reader-switch { float: right; margin-top: -.18em; border: 1px solid #bac9d7; background: white; }
+  .reader-switch:hover, .reader-bar :is(button:enabled,summary,a):hover,
+  .reader-bar details[open] summary { background: #e2e8ed; text-decoration: none; border-bottom: 0; }
+  .reader-bar :focus-visible { outline: 2px solid #315d92; outline-offset: 2px; }
+  .reader-bar svg, .reader-switch svg { flex: none; width: 17px; height: 17px; }
+  .book-open {
+    --book-width: min(95vw, 1512px);
+    --inset-x: clamp(32px, 3.15vw, 52px);
+    --inset-y: clamp(22px, 3.3vh, 40px);
+    --tools: 54px;
+    --controls: 56px;
+    --paper-height: calc(100dvh - var(--tools) - var(--controls));
+    --page-height: calc(var(--paper-height) - 2 * var(--inset-y));
+    --measure: 100%;
+    --sheets: 2;
+    margin: 0; padding: 0; background: #eff1f2; overflow: hidden;
+  }
+  .book-open .reader-bar {
+    display: flex; align-items: center; width: var(--book-width); position: relative;
+    margin-inline: auto; box-sizing: border-box; gap: .45rem; height: var(--tools);
+    color: #32445a; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    z-index: 3;
+  }
+  .reader-name {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    margin-right: auto; padding-left: 1rem; border-left: 1px solid #c4cbd2;
+    font: 16px/1.25 Georgia, serif;
+  }
+  .reader-bar summary { list-style: none; }
+  .reader-bar summary::-webkit-details-marker { display: none; }
+  .reader-bar details { position: relative; }
+  .reader-bar details nav {
+    position: absolute; background: #fff; border: 1px solid #d6dce1; padding: .55em;
+    border-radius: 5px; box-shadow: 0 5px 16px #1b304323; top: calc(100% + 4px);
+    left: 0; width: max-content; max-width: min(55vw,430px); max-height: 70dvh; overflow: auto;
+  }
+  .reader-bar details:last-of-type nav { left: auto; right: 0; }
+  .reader-bar details nav a { display: block; padding: .55em .8em; }
+  .reader-bar details nav a[aria-current] { background: #ecf2f9; font-weight: 600; }
+  .book-open .reader-controls { justify-content: center; height: var(--controls); gap: clamp(12px,1.5vw,24px); }
+  .reader-controls button { min-width: 7em; justify-content: center; }
+  .reader-controls button:disabled { opacity: .43; cursor: default; }
+  .reader-controls output { font-variant-numeric: tabular-nums; text-align: center; min-width: 8.4em; }
+  .reader-controls input { width: clamp(100px,15vw,240px); accent-color: #335f8a; cursor: pointer; }
+  .book-open #tlayout {
+    position: relative; box-sizing: border-box; width: var(--book-width); max-width: none;
+    height: var(--paper-height); margin: 0 auto; padding: var(--inset-y) var(--inset-x);
+    background: #fffefa; border-radius: 3px;
+    box-shadow: 0 0 0 1px #233b5014, 0 2px 3px #233b5012, 0 6px 16px #233b5012;
+  }
+  .book-open #tlayout::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg,transparent calc(50% - 24px),#5c50300a calc(50% - 6px),
+      #5c503019 calc(50% - 1px),#74633b40 50%,#5c50301a calc(50% + 1px),
+      #5c503009 calc(50% + 8px),transparent calc(50% + 24px));
+  }
+  .book-open #tlayout > tbody, .book-open #tlayout > tbody > tr {
+    display: block; height: 100%; min-height: 0;
+  }
+  .book-open #tlayout #layout-menu, .book-open .reader-switch,
+  .book-open #layout-content :is(#subtitle,#toptitle + p,.lesson-contents,nav.pager:not(.bottom),#footer) { display: none; }
+  .book-open #tlayout #layout-content {
+    width: 100%; max-width: none; height: 100%; padding: 0; background: transparent;
+    columns: var(--sheets); column-gap: calc(2 * var(--inset-x)); column-fill: auto;
+    overflow: hidden; overflow-anchor: none; overscroll-behavior: contain;
+    font-size: clamp(16px,1.2vw,18px); line-height: 1.5; overflow-wrap: anywhere;
+  }
+  .book-open .reader-last { display: block; height: 1px; }
+  .book-open #layout-content.reader-odd::after { content: ""; display: block; break-before: column; height: 1px; }
+  .book-open #layout-content div#toptitle { margin: 0 0 1em; padding: 0 0 .7em; border-color: #acbbc8; }
+  .book-open #layout-content div#toptitle h1 { margin: 0; padding: 0; font-size: 1.62em; text-wrap: balance; }
+  .book-open #layout-content h2 { margin-top: 1.05em; font-size: 1.23em; }
+  .book-open #layout-content :is(p,li,dt,dd) { line-height: 1.5; orphans: 2; widows: 2; }
+  .book-open #layout-content :is(.pnw,.pn) { display: contents; }
+  .book-open #layout-content :is(h2,h3,summary,#toptitle,.bl,.fig,.geo-wrap) { break-after: avoid; }
+  .book-open #layout-content :is(.cap,.geo-cap,.lp-sub) { break-before: avoid; }
+  .book-open #layout-content :is(.blk.def,.blk.prop,.rem,.cap,.geo-cap,.lp-sub,.key,.exr:not(:has(details[open])),.card) { break-inside: avoid; }
+  .book-open #layout-content :is(.blk.ex,.pf,.exr:has(details[open]),details[open]) { break-inside: auto; }
+  .book-open #layout-content .nw { white-space: normal; }
+  .book-open #layout-content nav.toc ol { columns: 1; }
+  .book-open #layout-content :is(.fig,.geo-wrap,.tw,.iw,.sp,.mcf,.stw,.sxw,.cyw,.bx,.ow,pre,mjx-container[display="true"]) {
+    break-inside: avoid; max-height: calc(var(--page-height) - 4px); overflow: auto; box-sizing: border-box;
+  }
+  .book-open #layout-content :is(p,li,dd) mjx-container:not([display="true"]):not([width="full"]) {
+    display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    vertical-align: middle; padding: .22em 0; margin-block: -.22em;
+  }
+}
+@media screen and (min-width: 740px) and (max-width: 1049px) {
+  .book-open { --sheets: 1; --book-width: min(94vw,825px); }
+  .book-open #tlayout::after { display: none; }
+}
+
+@media screen {
+/* Book pages are narrower than the viewport used by the lessons' media queries.
+   Keep each multi-example sequence in source order, with full-width examples. */
+.book-open #layout-content :is(.duo, .bmx, .pp-row, .ex-row, .oc-row, .cards) {
+  display: block;
+}
+.book-open #layout-content :is(.card, .pp-col, .ex-col, .oc-col) + * {
+  margin-top: 1em;
+}
+.book-open #layout-content :is(.duo, .bmx) .sbs.q {
+  grid-template-columns: minmax(0, 1fr);
+}
+.book-open #layout-content .sbs {
+  gap: .65em 1em;
+  justify-content: safe center;
+}
+.book-open #layout-content :is(.sbi, .sbs > .tcol, .tw, .sxw-vps, .stw-tab,
+                              .lp-panel, .iw-scroll, .mcf-net, .sp-net, pre.code, pre.out, #SCHEDULE) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.book-open #layout-content #SCHEDULE { display: block; }
+.book-open #layout-content :is(.tw, .sbi) > table { margin-inline: auto; }
+.book-open #layout-content table.cp { font-size: .94em; }
+.book-open #layout-content table.cp :is(td, th) { padding-inline: .48em; }
+.book-open #layout-content table.cp.nm td:first-child { min-width: 7em; }
+.book-open #layout-content table.tab:not(.fx) :is(td, th) { padding-inline: .34em; }
+.book-open #layout-content table.xl td { padding-inline: 4px; min-width: 28px; }
+.book-open #layout-content table.mcf-lp td:not(.o) { padding-inline: 2px; }
+.book-open #layout-content table.mcf-lp td.lab { padding-right: 5px; }
+
+/* Scale standalone vector plots. Graphical Method positions its math labels
+   outside the SVG, so its .geo-fig canvas and labels must stay together. */
+.book-open #layout-content :is(.fig, .mcf-net, .sp-net, .bx-fig, .ow-fig,
+                              .stw-fig, .sxw-fig) > svg[viewBox] {
+  max-width: 100%;
+  height: auto;
+}
+.book-open #layout-content :is(.iw, .mcf-top, .sp-row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: .5em;
+}
+.book-open #layout-content .iw-left { position: static; }
+.book-open #layout-content :is(.iw-left, .iw-right, .mcf, .mcf-side, .sp-row > .tw) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.book-open #layout-content .iw-steps li { margin-bottom: .45em; }
+.book-open #layout-content .iw-slide input { min-width: 0; flex: 1 1 8em; }
+.book-open #layout-content :is(.bx, .ow, .cyw-st, .sxw-vps) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.book-open #layout-content :is(.bx-ctl, .ow-ctl, .bx-fig, .ow-fig, .stw-fig, .sxw-fig) {
+  min-width: 0;
+}
+.book-open #layout-content :is(.bx-opt, .sxw-tabs, .stw-bar, .sxw-bar, .cyw-bar, .sp-bar) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em;
+}
+.book-open #layout-content :is(.bx, .ow, .iw, .sp, .stw, .sxw, .cyw) button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* Keep the active tableau above the explanation and its matching plot.
+   The overlay grids inside each view still drive the original step controls. */
+.book-open #layout-content :is(.stw, .sxw, .bmx) { container: lesson-panel / inline-size; }
+.book-open #layout-content .stw-grid {
+  grid-template-columns: minmax(0, 1fr) min(40%, 222px);
+  grid-template-areas: "tab tab" "txt fig";
+  gap: .6em .8em;
+}
+.book-open #layout-content .sxw-grid {
+  grid-template-columns: minmax(0, 1fr) min(43%, 284px);
+  grid-template-areas: "view view" "txt fig";
+  gap: .6em .8em;
+}
+.book-open #layout-content :is(.stw-tab, .sxw-vp, .cyw-s .tw) {
+  justify-content: safe center;
+}
+.book-open #layout-content .cyw-s .tw > table { flex: none; }
+@container lesson-panel (max-width: 510px) {
+  /* These fixed-width tableaux use explicit column coordinates. */
+  .book-open #layout-content :is(.stw-tab, .bmx) table.tab.fx { zoom: .87; }
+  .book-open #layout-content .sxw-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "view" "fig" "txt";
+  }
+}
+}
