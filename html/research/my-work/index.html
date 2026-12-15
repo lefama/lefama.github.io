@@ -4,12 +4,14 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../jemdoc.css" type="text/css" />
-<link rel="stylesheet" href="../../research.css" type="text/css" />
+<link rel="stylesheet" href="../../research.css?v=2" type="text/css" />
 <title>My Work</title>
+<link rel="stylesheet" href="/site.css?v=1" type="text/css" />
 </head>
-<body>
+<body class="site-page">
 <table summary="Table for page layout." id="tlayout">
 <tr valign="top">
 <td id="layout-menu">
@@ -20,7 +22,6 @@
 <div class="menu-item"><a href="/news.html">News</a></div>
 <div class="menu-item"><a href="/talks.html">Talks</a></div>
 <div class="menu-item"><a href="/service.html">Service</a></div>
-<div class="menu-item"><a href="/software.html">Software</a></div>
 <div class="menu-category">Miscellaneous</div>
 <div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
 </td>
@@ -32,16 +33,11 @@
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
-<nav class="pager" aria-label="Research pages">
-<span><a href="/research/algorithms/index.html">&larr; Previous: Algorithms</a></span>
-<span><a href="/research.html">Research overview &rarr;</a></span>
-</nav>
-<div class="lead">
-<p>This page is a short tour of my results, in the order in which they developed: first <b>decomposition methods</b> (block coordinate methods and ADMM), then <b>inexact second-order methods</b> (trust-region and regularized Newton methods). A few formulas appear for readers who want them, and the text around each one says the same thing in words. The papers themselves, with all the details, are on the <a href="/publications.html">Publications page</a>.</p>
-</div>
-
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research/algorithms/index.html">&larr; Previous: Algorithms</a>
+<a href="/research.html">Research overview &rarr;</a>
+<details>
+<summary id="toc-title">On this page</summary>
 <ol>
 <li><a href="#template">The common problem</a></li>
 <li><a href="#part1">Part I. Decomposition methods</a>: <a href="#bcd">block coordinate methods</a> and <a href="#admm">ADMM</a></li>
@@ -49,7 +45,13 @@
 <li><a href="#collab">Collaborators</a></li>
 <li><a href="#refs">References</a></li>
 </ol>
+</details>
 </nav>
+<script src="/research.js?v=1" defer="defer"></script>
+
+<div class="lead">
+<p>This page is a short tour of my results, in the order in which they developed: first <b>decomposition methods</b> (block coordinate methods and ADMM), then <b>inexact second-order methods</b> (trust-region and regularized Newton methods). A few formulas appear for readers who want them, and the text around each one says the same thing in words. The papers themselves, with all the details, are on the <a href="/publications.html">Publications page</a>.</p>
+</div>
 
 <h2 id="template">The common problem</h2>
 <p>Most of my work concerns problems of the form</p>
@@ -390,7 +392,8 @@
 <h2 id="collab">Collaborators</h2>
 <p>I am grateful to work with David H. Gutman (my Ph.D. advisor), Renato D.C. Monteiro (Georgia Tech), Gilson N. Silva, Robert J. Baraldi and Drew P. Kouri (Sandia National Laboratories), Antonio Victor B. Nascimento, P.S.M. Santos, and R.C. Hughes.</p>
 
-<h2 id="refs">References</h2>
+<details class="bibliography" id="refs">
+<summary><h2>References</h2></summary>
 <p>My own papers are linked in the summaries above and listed on the <a href="/publications.html">Publications page</a>. Other works cited on this page:</p>
 <ol class="refs">
 <li id="ref-baraldi2023">R.J. Baraldi and D.P. Kouri, A Proximal Trust-Region Method for Nonsmooth Optimization with Inexact Function and Gradient Evaluations, <i>Mathematical Programming</i> 201(1), 559&ndash;598, 2023.</li>
@@ -401,6 +404,7 @@
 <li id="ref-nesterov2012">Yu. Nesterov, <a href="https://optimization-online.org/2010/01/2527/">Efficiency of Coordinate Descent Methods on Huge-Scale Optimization Problems</a>, <i>SIAM Journal on Optimization</i> 22(2), 341&ndash;362, 2012.</li>
 <li id="ref-wright2015">S.J. Wright, <a href="https://doi.org/10.1007/s10107-015-0892-3">Coordinate Descent Algorithms</a>, <i>Mathematical Programming</i> 151(1), 3&ndash;34, 2015.</li>
 </ol>
+</details>
 <nav class="pager bottom" aria-label="Research pages">
 <span><a href="/research/algorithms/index.html">&larr; Previous: Algorithms</a></span>
 <span><a href="/research.html">Research overview &rarr;</a></span>
@@ -408,7 +412,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 23:13:53 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-15 11:54:53 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
