@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Isogonal Lines in a Quadrilateral</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Isogonal Lines in a Quadrilateral</h1>
+<div id="subtitle">Geometry: Problem 10 · IMO 2004, Problem 5</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p09/index.html" rel="prev">&larr; Previous problem: Two Angle Bisectors and a Length Condition</a></span>
+<span><a href="/matholympiad/numbertheory/p01/index.html" rel="next">Next problem: Number Theory 1, When n² Divides 2ⁿ + 1 &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 10 &middot; IMO 2004, Problem 5</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>In a convex quadrilateral <span class="mp">\(ABCD\),</span> the diagonal \(BD\) bisects neither the angle \(ABC\) nor the angle <span class="mp">\(CDA\).</span> The point \(P\) lies inside \(ABCD\) and satisfies
+\[ \angle PBC = \angle DBA \qquad\text{and}\qquad \angle PDC = \angle BDA. \]
+Prove that \(ABCD\) is a cyclic quadrilateral if and only if <span class="mp">\(AP = CP\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>The conditions say that \(BP\) and \(BD\) are isogonal in the angle <span class="mp">\(ABC\),</span> and \(DP\) and \(DB\) are isogonal in the angle <span class="mp">\(CDA\).</span> We follow the configuration of the figures. Directed angles make the argument independent of the figure.</p>
+<h3>If \(ABCD\) is cyclic, then \(AP = CP\)</h3>
+<div class="fig"><img src="geo_image30.svg" width="462" height="254" alt="Cyclic quadrilateral ABCD with circumcenter O, the point P, and the feet H1 and H2 of the perpendiculars from D and B to the diagonal AC." /></div>
+<p>Let \(O\) be the circumcenter, and let \(DH_1\) and \(BH_2\) be the altitudes of triangles \(ACD\) and \(ACB\) onto <span class="mp">\(AC\).</span> In a triangle, the altitude and the circumradius from the same vertex are isogonal. So \(DH_1\) and \(DO\) are isogonal in the angle <span class="mp">\(ADC\),</span> and \(BH_2\) and \(BO\) are isogonal in the angle <span class="mp">\(ABC\).</span> Combining with the hypothesis,
+\[ \angle H_1DB = \angle PDO \qquad\text{and}\qquad \angle DBH_2 = \angle PBO. \]
+Since \(DH_1 \parallel BH_2\) (both are perpendicular to <span class="mp">\(AC\)),</span> <span class="mp">\(\angle H_1DB = \angle DBH_2\).</span> Hence <span class="mp">\(\angle PDO = \angle PBO\),</span> and \(P, B, D, O\) are concyclic.</p>
+<p>Now \(OB = OD\) gives <span class="mp">\(\angle ODB = \angle OBD\),</span> so
+\[ \angle PDB = \angle PDO + \angle ODB = \angle DBH_2 + \angle OBD = \angle OBH_2. \]
+In the cyclic quadrilateral <span class="mp">\(BPOD\),</span> <span class="mp">\(\angle PDB = \angle POB\).</span> So <span class="mp">\(\angle POB = \angle OBH_2\),</span> and <span class="mp">\(OP \parallel BH_2\),</span> that is, <span class="mp">\(OP \perp AC\).</span> Since \(O\) is on the perpendicular bisector of <span class="mp">\(AC\),</span> so is <span class="mp">\(P\).</span> Hence <span class="mp">\(AP = CP\).</span></p>
+<h3>If <span class="mp">\(AP = CP\),</span> then \(ABCD\) is cyclic</h3>
+<div class="fig"><img src="geo_image31.svg" width="420" height="248" alt="Quadrilateral ABCD with the point P. The circle through B, C, P meets CD again at E and the line DP again at F. The angles alpha at B and beta at D are marked." /></div>
+<p>Let \(\alpha = \angle DBA = \angle PBC\) and <span class="mp">\(\beta = \angle BDA = \angle PDC\).</span> Let the circle through \(B, C, P\) meet the line \(CD\) again at \(E\) and the line \(DP\) again at <span class="mp">\(F\).</span> Let <span class="mp">\(x = \angle PCD\).</span></p>
+<ul>
+<li>\(\angle PED = \angle PBC = \alpha\) (exterior angle of the cyclic quadrilateral <span class="mp">\(PBCE\))</span> and <span class="mp">\(\angle PDE = \beta\).</span> So <span class="mp">\(\triangle DEP \sim \triangle DBA\),</span> and <span class="mp">\(\frac{DP}{DA} = \frac{DE}{DB}\).</span></li>
+<li>Also <span class="mp">\(\angle ADP = \beta + \angle BDP = \angle BDE\).</span> Together with the previous ratio, this gives <span class="mp">\(\triangle DAP \sim \triangle DBE\),</span> so <span class="mp">\(\frac{AP}{BE} = \frac{DP}{DE}\).</span></li>
+<li>By the power of <span class="mp">\(D\),</span> <span class="mp">\(DE\cdot DC = DF\cdot DP\),</span> so <span class="mp">\(\triangle DEF \sim \triangle DPC\),</span> and <span class="mp">\(\frac{PC}{EF} = \frac{DP}{DE}\).</span></li>
+</ul>
+<p>Since <span class="mp">\(AP = PC\),</span> the last two equalities give <span class="mp">\(BE = EF\),</span> so <span class="mp">\(\angle EBF = \angle EFB\).</span> We compute both angles using the circle <span class="mp">\(BCEPF\):</span></p>
+<ul>
+<li><span class="mp">\(\angle EBC = \angle EPC = 180^\circ - (180^\circ - \alpha) - x = \alpha - x\),</span> and <span class="mp">\(\angle CBF = \angle CEF = 180^\circ - \angle DEF = 180^\circ - \angle DPC = \beta + x\).</span> So <span class="mp">\(\angle EBF = \alpha + \beta\).</span></li>
+<li><span class="mp">\(\angle BFE = \angle BFP + \angle PFE = \angle BCP + \angle PCE = \angle BCD\).</span></li>
+</ul>
+<p>Hence <span class="mp">\(\angle BCD = \alpha + \beta = \angle DBA + \angle BDA = 180^\circ - \angle BAD\),</span> and \(ABCD\) is cyclic.</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> The hypothesis that \(BD\) is not an angle bisector only rules out degenerate positions of <span class="mp">\(P\).</span> For example, if \(BD\) bisected angle <span class="mp">\(ABC\),</span> then \(P\) would lie on <span class="mp">\(BD\).</span></p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p09/index.html" rel="prev">&larr; Previous problem: Two Angle Bisectors and a Length Condition</a></span>
+<span><a href="/matholympiad/numbertheory/p01/index.html" rel="next">Next problem: Number Theory 1, When n² Divides 2ⁿ + 1 &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

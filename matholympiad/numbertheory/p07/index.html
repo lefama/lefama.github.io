@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>ab + cd Is Not Prime</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>ab + cd Is Not Prime</h1>
+<div id="subtitle">Number Theory: Problem 7 · IMO 2001, Problem 6</div>
+</div>
+<p>&larr; <a href="/matholympiad/numbertheory/index.html">Back to Number Theory</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p06/index.html" rel="prev">&larr; Previous problem: Exactly 2000 Prime Divisors</a></span>
+<span><a href="/matholympiad/numbertheory/p08/index.html" rel="next">Next problem: A Fraction with a Square on Top &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 7 &middot; IMO 2001, Problem 6</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(a \gt b \gt c \gt d\) be positive integers and suppose that
+\[ ac + bd = (b + d + a - c)(b + d - a + c). \]
+Prove that \(ab + cd\) is not prime.</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Emanuel's class (2003).</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>The right side is <span class="mp">\((b+d)^2 - (a-c)^2\),</span> so the hypothesis is equivalent to
+\[ a^2 - ac + c^2 = b^2 + bd + d^2. \]
+Let <span class="mp">\(\omega = e^{2\pi i/3}\),</span> so \(\omega^2 + \omega + 1 = 0\) and <span class="mp">\(\bar\omega = \omega^2\).</span> Then the hypothesis reads
+\[ (a + c\omega)(a + c\omega^2) = (b - d\omega)(b - d\omega^2). \]
+We work in the ring \(\mathbb{Z}[\omega]\) of Eisenstein integers, which has unique factorization. Its units are <span class="mp">\(\pm1, \pm\omega, \pm\omega^2\),</span> and the norm \(N(z) = z\bar z\) is a positive integer for <span class="mp">\(z \ne 0\).</span> Suppose, for contradiction, that \(ab + cd\) is prime.</p>
+<p><span class="bl">Step 1: \(a + c\omega\) and \(b - d\omega^2\) have a common factor that is not a unit.</span> Otherwise, \(a + c\omega\) divides \((b - d\omega)(b - d\omega^2)\) and is coprime to <span class="mp">\(b - d\omega^2\),</span> so it divides <span class="mp">\(b - d\omega\):</span> <span class="mp">\(b - d\omega = \gamma(a + c\omega)\).</span> The two numbers have the same norm, so \(N(\gamma) = 1\) and \(\gamma\) is a unit. Using <span class="mp">\(\omega^2 = -1 - \omega\),</span> we check the six cases:</p>
+<ul>
+<li><span class="mp">\(\gamma = \pm 1\):</span> \(b - d\omega = \pm(a + c\omega)\) gives <span class="mp">\(b = \pm a\),</span> impossible.</li>
+<li><span class="mp">\(\gamma = \pm\omega\):</span> \(\gamma(a + c\omega) = \pm\bigl(-c + (a - c)\omega\bigr)\) gives <span class="mp">\(b = \mp c\),</span> impossible because <span class="mp">\(b \gt c \gt 0\).</span></li>
+<li><span class="mp">\(\gamma = \pm\omega^2\):</span> \(\gamma(a + c\omega) = \pm\bigl((c - a) - a\omega\bigr)\) gives <span class="mp">\(d = \pm a\),</span> impossible because <span class="mp">\(a \gt d \gt 0\).</span></li>
+</ul>
+<p>So there is a nonunit \(j\) with \(j \mid a + c\omega\) and <span class="mp">\(j \mid b - d\omega^2\).</span> Taking conjugates, <span class="mp">\(\bar j \mid b - d\omega\).</span></p>
+<p><span class="bl">Step 2: \(ab + cd\) divides <span class="mp">\(bc + cd - ad\).</span></span> From \(j \mid a + c\omega\) and \(\bar j \mid b - d\omega\) we get
+\[ N(j) = j\bar j \;\Big|\; (a + c\omega)(b - d\omega) = (ab + cd) + (bc + cd - ad)\,\omega. \]
+Since \(N(j)\) is an integer and \(1, \omega\) is a basis of <span class="mp">\(\mathbb{Z}[\omega]\),</span> \(N(j)\) divides both \(ab + cd\) and <span class="mp">\(bc + cd - ad\).</span> As \(j\) is not a unit, <span class="mp">\(N(j) \gt 1\),</span> so \(N(j) = ab + cd\) because \(ab + cd\) is prime. Hence <span class="mp">\(ab + cd \mid bc + cd - ad\).</span></p>
+<p><span class="bl">Step 3: the final contradiction.</span> We have \(bc + cd - ad \lt bc + cd \lt ab + cd\) and <span class="mp">\(ad - bc - cd \lt ad \lt ab + cd\).</span> So <span class="mp">\(|bc + cd - ad| \lt ab + cd\),</span> which forces <span class="mp">\(bc + cd = ad\),</span> that is, <span class="mp">\(bc = d(a - c)\).</span></p>
+<p>Now write the hypothesis as <span class="mp">\((a-c)^2 + c(a - c) + c^2 = b^2 + bd + d^2\).</span> The expression \(s^2 + st + t^2\) is increasing in <span class="mp">\(s, t \gt 0\).</span> If <span class="mp">\(a - c \ge b\),</span> then together with \(c \gt d\) the left side would be larger than the right side. Hence <span class="mp">\(a - c \lt b\),</span> and therefore
+\[ bc \gt bd \gt d(a - c) = bc, \]
+a contradiction. So \(ab + cd\) is not prime.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p06/index.html" rel="prev">&larr; Previous problem: Exactly 2000 Prime Divisors</a></span>
+<span><a href="/matholympiad/numbertheory/p08/index.html" rel="next">Next problem: A Fraction with a Square on Top &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:33 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

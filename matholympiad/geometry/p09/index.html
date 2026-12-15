@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Two Angle Bisectors and a Length Condition</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Two Angle Bisectors and a Length Condition</h1>
+<div id="subtitle">Geometry: Problem 9 · IMO 2001, Problem 5</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p08/index.html" rel="prev">&larr; Previous problem: An Angle Inequality at the Circumcenter</a></span>
+<span><a href="/matholympiad/geometry/p10/index.html" rel="next">Next problem: Isogonal Lines in a Quadrilateral &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 9 &middot; IMO 2001, Problem 5</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>In a triangle <span class="mp">\(ABC\),</span> let \(AP\) bisect <span class="mp">\(\angle BAC\),</span> with \(P\) on <span class="mp">\(BC\),</span> and let \(BQ\) bisect <span class="mp">\(\angle ABC\),</span> with \(Q\) on <span class="mp">\(CA\).</span> It is known that \(\angle BAC = 60^\circ\) and that <span class="mp">\(AB + BP = AQ + QB\).</span> What are the possible angles of triangle <span class="mp">\(ABC\)?</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2004 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(\hat A = 60^\circ\),</span> <span class="mp">\(\hat B = 80^\circ\),</span> <span class="mp">\(\hat C = 40^\circ\).</span></p>
+<div class="fig"><img src="f9.svg" width="423" height="340" alt="Triangle ABC with the bisector AP of the 60 degree angle at A and the bisector BQ of the angle 2 theta at B." /></div>
+<p>Let <span class="mp">\(a = BC\),</span> <span class="mp">\(b = CA\),</span> \(c = AB\) and <span class="mp">\(\hat B = 2\theta\).</span></p>
+<p><span class="bl">The lengths.</span> Comparing areas, <span class="mp">\([ABC] = [ABQ] + [QBC]\):</span>
+\[ \tfrac12 ac\sin 2\theta = \tfrac12 BQ\,(a + c)\sin\theta, \qquad\text{so}\qquad BQ = \frac{2ac\cos\theta}{a + c}. \]
+By the angle bisector theorem, \(BP = \frac{ac}{b + c}\) and <span class="mp">\(AQ = \frac{bc}{a + c}\).</span></p>
+<p><span class="bl">The condition.</span> Substituting and dividing by <span class="mp">\(c\):</span>
+\[ 1 + \frac{a}{b + c} = \frac{b + 2a\cos\theta}{a + c} \iff (a + b + c)(a + c) = (b + c)(b + 2a\cos\theta). \]
+Expanding and cancelling \(bc\) gives <span class="mp">\(a^2 + c^2 - b^2 + 2ac + ab = 2a(b + c)\cos\theta\).</span> By the law of cosines, <span class="mp">\(a^2 + c^2 - b^2 = 2ac\cos 2\theta\).</span> Dividing by \(a\) and using <span class="mp">\(1 + \cos 2\theta = 2\cos^2\theta\),</span>
+\[ 4c\cos^2\theta - 2(b + c)\cos\theta + b = 0 \iff (2\cos\theta - 1)(2c\cos\theta - b) = 0. \]</p>
+<p><span class="bl">The two cases.</span></p>
+<ul>
+<li>If <span class="mp">\(\cos\theta = \frac12\),</span> then \(\theta = 60^\circ\) and <span class="mp">\(\hat B = 120^\circ\),</span> which is impossible since <span class="mp">\(\hat A + \hat B \lt 180^\circ\).</span></li>
+<li>If <span class="mp">\(b = 2c\cos\theta\),</span> then by the law of sines <span class="mp">\(\frac{\sin 2\theta}{\sin C} = \frac bc = 2\cos\theta\),</span> so <span class="mp">\(\sin C = \sin\theta\).</span> Since <span class="mp">\(C = 120^\circ - 2\theta\),</span> either <span class="mp">\(120^\circ - 2\theta = \theta\),</span> giving <span class="mp">\(\theta = 40^\circ\),</span> or <span class="mp">\(120^\circ - 2\theta = 180^\circ - \theta\),</span> which is impossible. So \(\hat B = 80^\circ\) and <span class="mp">\(\hat C = 40^\circ\).</span></li>
+</ul>
+<p>All the steps can be reversed, so the triangle with angles \(60^\circ, 80^\circ, 40^\circ\) does satisfy the condition.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p08/index.html" rel="prev">&larr; Previous problem: An Angle Inequality at the Circumcenter</a></span>
+<span><a href="/matholympiad/geometry/p10/index.html" rel="next">Next problem: Isogonal Lines in a Quadrilateral &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

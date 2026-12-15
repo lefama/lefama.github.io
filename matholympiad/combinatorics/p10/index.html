@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Disjoint Translates</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Disjoint Translates</h1>
+<div id="subtitle">Combinatorics: Problem 10 · IMO 2003, Problem 1</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p09/index.html" rel="prev">&larr; Previous problem: Full Sequences</a></span>
+<span><a href="/matholympiad/geometry/p01/index.html" rel="next">Next problem: Geometry 1, Langley's Adventitious Angles &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 10 &middot; IMO 2003, Problem 1</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(A\) be a \(101\)-element subset of the set <span class="mp">\(S = \{1, 2, \ldots, 1000000\}\).</span> Prove that there exist numbers \(t_1, t_2, \ldots, t_{100}\) in \(S\) such that the sets
+\[ A_j = \{x + t_j \mid x \in A\}, \qquad j = 1, 2, \ldots, 100, \]
+are pairwise disjoint.</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>The sets \(A_i\) and \(A_j\) intersect exactly when \(x + t_i = y + t_j\) for some <span class="mp">\(x, y \in A\),</span> that is, when \(t_j - t_i\) belongs to the difference set
+\[ D = \{x - y : x, y \in A\}. \]
+There are \(101\cdot 100\) ordered pairs \((x, y)\) with <span class="mp">\(x \ne y\),</span> plus the difference <span class="mp">\(0\),</span> so <span class="mp">\(|D| \le 10101\).</span></p>
+<p>We choose \(t_1, t_2, \ldots\) one at a time. Start with <span class="mp">\(t_1 = 1\).</span> Suppose \(t_1, \ldots, t_k\) have been chosen, with <span class="mp">\(k \le 99\),</span> and no difference \(t_j - t_i\) lies in <span class="mp">\(D\).</span> The new number \(t_{k+1}\) must avoid the numbers \(t_i + d\) with \(i \le k\) and <span class="mp">\(d \in D\).</span> There are at most
+\[ k\cdot 10101 \le 99 \cdot 10101 = 999999 \]
+of them, while \(S\) has \(1000000\) elements. So some \(t_{k+1} \in S\) is allowed. Since <span class="mp">\(0 \in D\),</span> it differs from the previous <span class="mp">\(t_i\).</span> Since <span class="mp">\(D = -D\),</span> the differences \(t_i - t_{k+1}\) are also outside <span class="mp">\(D\).</span> Continuing up to <span class="mp">\(k = 99\),</span> we obtain \(t_1, \ldots, t_{100}\) with pairwise disjoint translates.</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p09/index.html" rel="prev">&larr; Previous problem: Full Sequences</a></span>
+<span><a href="/matholympiad/geometry/p01/index.html" rel="next">Next problem: Geometry 1, Langley's Adventitious Angles &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

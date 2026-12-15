@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Langley's Adventitious Angles</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Langley's Adventitious Angles</h1>
+<div id="subtitle">Geometry: Problem 1 · Classic (E. M. Langley, 1922)</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="prev">&larr; Previous problem: Combinatorics 10, Disjoint Translates</a></span>
+<span><a href="/matholympiad/geometry/p02/index.html" rel="next">Next problem: Three Triangles on the Sides &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 1 &middot; Classic (E. M. Langley, 1922)</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(ABC\) be an isosceles triangle with \(AB = AC\) and <span class="mp">\(\angle BAC = 20^\circ\).</span> Points \(E\) and \(D\) lie on the sides \(AB\) and <span class="mp">\(AC\),</span> respectively, such that \(\angle BCE = 50^\circ\) and <span class="mp">\(\angle CBD = 60^\circ\).</span> Find <span class="mp">\(\angle BDE\).</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2003 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> <span class="mp">\(\angle BDE = 30^\circ\).</span></p>
+<div class="fig"><img src="g001.svg" width="350" height="340" alt="Isosceles triangle ABC with apex A at the top. E is on AB, D and F are on AC. Segments BD, BF, CE, EF and DE are drawn." /></div>
+<p>The base angles are <span class="mp">\(\angle ABC = \angle ACB = 80^\circ\).</span> Choose \(F\) on segment \(DC\) with <span class="mp">\(\angle CBF = 20^\circ\).</span></p>
+<ul>
+<li>In triangle <span class="mp">\(BCF\),</span> \(\angle FCB = 80^\circ\) and <span class="mp">\(\angle CBF = 20^\circ\),</span> so \(\angle CFB = 80^\circ\) and <span class="mp">\(BF = BC\).</span></li>
+<li>In triangle <span class="mp">\(BCE\),</span> \(\angle ECB = 50^\circ\) and <span class="mp">\(\angle EBC = 80^\circ\),</span> so \(\angle CEB = 50^\circ\) and <span class="mp">\(BE = BC\).</span></li>
+<li>Hence <span class="mp">\(BE = BF\).</span> Since <span class="mp">\(\angle EBF = 80^\circ - 20^\circ = 60^\circ\),</span> triangle \(BEF\) is equilateral, and <span class="mp">\(EF = BF\).</span></li>
+<li>In triangle <span class="mp">\(BDC\),</span> \(\angle DBC = 60^\circ\) and <span class="mp">\(\angle DCB = 80^\circ\),</span> so <span class="mp">\(\angle BDC = 40^\circ\).</span> Also <span class="mp">\(\angle DBF = 60^\circ - 20^\circ = 40^\circ\).</span> So triangle \(BFD\) is isosceles and <span class="mp">\(FD = FB\).</span></li>
+</ul>
+<p>Therefore <span class="mp">\(FD = FE\).</span> At <span class="mp">\(F\),</span> <span class="mp">\(\angle DFE = 180^\circ - \angle BFC - \angle BFE = 180^\circ - 80^\circ - 60^\circ = 40^\circ\).</span> In the isosceles triangle <span class="mp">\(DFE\),</span> the base angles are <span class="mp">\(\angle FDE = \frac{180^\circ - 40^\circ}{2} = 70^\circ\).</span> Finally,
+\[ \angle BDE = \angle FDE - \angle FDB = 70^\circ - 40^\circ = 30^\circ. \]</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> This is Langley's famous &ldquo;adventitious angles&rdquo; problem (Mathematical Gazette, 1922). My notebook lists it as a problem from the United States.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p10/index.html" rel="prev">&larr; Previous problem: Combinatorics 10, Disjoint Translates</a></span>
+<span><a href="/matholympiad/geometry/p02/index.html" rel="next">Next problem: Three Triangles on the Sides &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

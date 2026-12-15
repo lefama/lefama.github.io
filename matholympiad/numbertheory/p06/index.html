@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Exactly 2000 Prime Divisors</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Exactly 2000 Prime Divisors</h1>
+<div id="subtitle">Number Theory: Problem 6 · IMO 2000, Problem 5</div>
+</div>
+<p>&larr; <a href="/matholympiad/numbertheory/index.html">Back to Number Theory</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p05/index.html" rel="prev">&larr; Previous problem: Divisibility with a Prime Exponent</a></span>
+<span><a href="/matholympiad/numbertheory/p07/index.html" rel="next">Next problem: ab + cd Is Not Prime &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 6 &middot; IMO 2000, Problem 5</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Does there exist a positive integer \(n\) such that \(n\) has exactly \(2000\) distinct prime divisors and \(n\) divides <span class="mp">\(2^n + 1\)?</span></p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> Yes.</p>
+<p>We prove by induction on \(k \ge 1\) that there are distinct primes <span class="mp">\(p_1, \ldots, p_{k-1}\),</span> all different from <span class="mp">\(3\),</span> such that
+\[ 3^k p_1 p_2 \cdots p_{k-1} \mid 2^{3^k} + 1. \]
+For <span class="mp">\(k = 1\),</span> <span class="mp">\(3 \mid 2^3 + 1 = 9\).</span></p>
+<p>For the inductive step, let <span class="mp">\(x = 2^{3^k}\),</span> so that
+\[ 2^{3^{k+1}} + 1 = x^3 + 1 = (x + 1)(x^2 - x + 1). \]
+By hypothesis, <span class="mp">\(3^kp_1\cdots p_{k-1} \mid x + 1\).</span> In particular \(x \equiv -1 \pmod 9\) (for <span class="mp">\(k = 1\),</span> <span class="mp">\(x = 8\)).</span> Writing <span class="mp">\(x^2 - x + 1 = (x+1)^2 - 3(x+1) + 3\),</span> we see that
+\[ x^2 - x + 1 \equiv 3 \pmod 9. \]
+So \(x^2 - x + 1 = 3v\) with <span class="mp">\(3 \nmid v\),</span> and the extra factor \(3\) gives <span class="mp">\(3^{k+1}p_1\cdots p_{k-1} \mid 2^{3^{k+1}} + 1\).</span> Moreover, <span class="mp">\(x^2 - x + 1 = (x+1)(x-2) + 3\),</span> so <span class="mp">\(\gcd(x + 1, x^2 - x + 1) = \gcd(x+1, 3) = 3\).</span> Therefore \(v\) is coprime to <span class="mp">\(x + 1\),</span> and hence to <span class="mp">\(3, p_1, \ldots, p_{k-1}\).</span> Since <span class="mp">\(x \ge 8\),</span> we have <span class="mp">\(v \gt 1\).</span> Let \(p_k\) be any prime factor of <span class="mp">\(v\).</span> Then
+\[ 3^{k+1}p_1\cdots p_{k-1}p_k \mid (x + 1)(x^2 - x + 1) = 2^{3^{k+1}} + 1, \]
+which completes the induction.</p>
+<p>Now take \(k = 2000\) and <span class="mp">\(n = 3^{2000}p_1\cdots p_{1999}\).</span> This \(n\) has exactly \(2000\) distinct prime divisors. Since \(n/3^{2000}\) is odd,
+\[ 2^n + 1 = \bigl(2^{3^{2000}}\bigr)^{n/3^{2000}} + 1 \]
+is divisible by <span class="mp">\(2^{3^{2000}} + 1\),</span> which in turn is divisible by <span class="mp">\(n\).</span></p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p05/index.html" rel="prev">&larr; Previous problem: Divisibility with a Prime Exponent</a></span>
+<span><a href="/matholympiad/numbertheory/p07/index.html" rel="next">Next problem: ab + cd Is Not Prime &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:33 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

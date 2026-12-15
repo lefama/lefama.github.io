@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Areas from Weights</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Areas from Weights</h1>
+<div id="subtitle">Combinatorics: Problem 3 · IMO 1995, Problem 3</div>
+</div>
+<p>&larr; <a href="/matholympiad/combinatorics/index.html">Back to Combinatorics</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p02/index.html" rel="prev">&larr; Previous problem: Pigeonholes for a Linear Combination</a></span>
+<span><a href="/matholympiad/combinatorics/p04/index.html" rel="next">Next problem: Subsets with Sum Divisible by p &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 3 &middot; IMO 1995, Problem 3</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Determine all integers \(n \gt 3\) for which there exist \(n\) points \(A_1, A_2, \ldots, A_n\) in the plane and real numbers \(r_1, r_2, \ldots, r_n\) satisfying the following two conditions:</p>
+<ol type="a">
+<li>no three of the points \(A_1, \ldots, A_n\) lie on a line;</li>
+<li>for each triple \(i, j, k\) (<span class="mp">\(1 \le i \lt j \lt k \le n\))</span> the triangle \(A_iA_jA_k\) has area equal to <span class="mp">\(r_i + r_j + r_k\).</span></li>
+</ol>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p><span class="bl">Answer.</span> Only <span class="mp">\(n = 4\).</span></p>
+<p><span class="bl">\(n = 4\) works.</span> Take a unit square and <span class="mp">\(r_1 = r_2 = r_3 = r_4 = \frac16\).</span> Every triangle formed by three vertices has area <span class="mp">\(\frac12 = \frac16 + \frac16 + \frac16\).</span></p>
+<div class="fig"><img src="v3_fig2.svg" width="393" height="217" alt="A unit square with vertices A1, A2, A3, A4, each with weight one sixth." /></div>
+<p><span class="bl">\(n \ge 5\) is impossible.</span> If \(n \ge 5\) points worked, any five of them would work too, so it suffices to rule out five points \(A, B, C, D, E\) with weights <span class="mp">\(a, b, c, d, e\).</span> Write \([XYZ]\) for the area of triangle <span class="mp">\(XYZ\).</span> We use two facts.</p>
+<ul>
+<li>If \(PQRS\) is a convex quadrilateral, then <span class="mp">\([PQR] + [PRS] = [PQS] + [QRS]\),</span> because both sides equal the area of <span class="mp">\(PQRS\).</span> This gives <span class="mp">\(p + r = q + s\).</span></li>
+<li>If \(S\) is inside triangle <span class="mp">\(PQR\),</span> then <span class="mp">\([PQR] = [PQS] + [QRS] + [RPS]\).</span> This gives <span class="mp">\(p + q + r = 2(p+q+r) + 3s\),</span> that is, <span class="mp">\(s = -\frac{p+q+r}{3}\).</span></li>
+</ul>
+<p><span class="bl">Case 1: the convex hull is a triangle <span class="mp">\(ABC\),</span></span> with \(D\) and \(E\) inside it. Then <span class="mp">\(d = e = -\frac{a+b+c}{3}\).</span> So <span class="mp">\([ABD] = a + b + d = a + b + e = [ABE]\):</span> the points \(D\) and \(E\) are at the same distance from <span class="mp">\(AB\),</span> on the same side, so <span class="mp">\(DE \parallel AB\).</span> In the same way, \([BCD] = [BCE]\) gives <span class="mp">\(DE \parallel BC\).</span> This is impossible.</p>
+<div class="fig"><img src="v3_fig3.svg" width="318" height="295" alt="Triangle ABC with two points D and E inside." /></div>
+<p><span class="bl">Case 2: the convex hull is a quadrilateral <span class="mp">\(ABCD\),</span></span> with \(E\) inside it. The diagonals cut \(ABCD\) into four triangles, and \(E\) lies inside one of them. Relabeling, we may assume that it is the triangle bounded by \(AB\) and the two diagonals. Then \(E\) is inside triangle \(ABC\) and inside triangle <span class="mp">\(ABD\),</span> so
+\[ 3e = -(a + b + c) = -(a + b + d), \qquad\text{hence } c = d. \]
+The quadrilateral \(ABCD\) is convex, so <span class="mp">\(a + c = b + d\),</span> and therefore \(a = b\) and <span class="mp">\(3e = -(2a + c)\).</span> The four triangles \(EAB, EBC, ECD, EDA\) tile <span class="mp">\(ABCD\),</span> so
+\[ \begin{aligned} (2a + e) + (a + c + e) + (2c + e) + (c + a + e) &= [ABC] + [ACD] \\ &= (2a + c) + (a + 2c). \end{aligned} \]
+This simplifies to <span class="mp">\(a + c + 4e = 0\).</span> Subtracting this from \(2a + c + 3e = 0\) gives <span class="mp">\(a = e\).</span> But then \([ABE] = 2a + e = 3a\) and <span class="mp">\([ABC] = 2a + c = -3e = -3a\).</span> Both areas are positive, which is impossible.</p>
+<div class="fig"><img src="v3_fig4.svg" width="402" height="276" alt="Convex quadrilateral ABCD with a point E inside." /></div>
+<p><span class="bl">Case 3: the five points are in convex position,</span> forming a convex pentagon <span class="mp">\(ABCDE\).</span> Every four of them form a convex quadrilateral, so
+\[ \begin{gathered} a + c = b + d, \quad b + d = c + e, \quad c + e = d + a, \\ d + a = e + b, \quad e + b = a + c. \end{gathered} \]
+The first two equations give <span class="mp">\(a = e\),</span> the second and third give <span class="mp">\(b = a\),</span> and so on. So <span class="mp">\(a = b = c = d = e\).</span> Then <span class="mp">\([ABC] = [ABD] = [ABE]\),</span> so \(C, D, E\) are at the same distance from <span class="mp">\(AB\),</span> on the same side. They lie on a line parallel to <span class="mp">\(AB\),</span> which contradicts condition (a).</p>
+<div class="fig"><img src="v3_fig5.svg" width="300" height="246" alt="A convex pentagon ABCDE." /></div>
+<div class="rem"><p><span class="bl">Notebook note.</span> In the notebook, Case 2 only reached \(DE \parallel BC\) and Case 3 compared two triangulations of the pentagon. I completed Case 2 with the tiling argument and wrote Case 3 with the quadrilateral identity, which is the same idea.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/combinatorics/p02/index.html" rel="prev">&larr; Previous problem: Pigeonholes for a Linear Combination</a></span>
+<span><a href="/matholympiad/combinatorics/p04/index.html" rel="next">Next problem: Subsets with Sum Divisible by p &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

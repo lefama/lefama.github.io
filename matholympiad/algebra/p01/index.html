@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>Arithmetic Progressions in a Bijection</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Arithmetic Progressions in a Bijection</h1>
+<div id="subtitle">Algebra: Problem 1 · France</div>
+</div>
+<p>&larr; <a href="/matholympiad/algebra/index.html">Back to Algebra</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span></span>
+<span><a href="/matholympiad/algebra/p02/index.html" rel="next">Next problem: A Polynomial That Almost Knows Fibonacci &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 1 &middot; France</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>Let \(f\colon \mathbb{N} \to \mathbb{N}\) be a bijection of the positive integers. Prove that there exist positive integers \(a \lt b \lt c\) such that
+\[ f(a) + f(c) = 2 f(b). \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2005 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>The equation says that \(f(b)\) is the midpoint of \(f(a)\) and <span class="mp">\(f(c)\).</span> We will take <span class="mp">\(a = 1\).</span> Let \(k = f(1)\) and, for each <span class="mp">\(i \ge 0\),</span> let \(c_i\) be the unique positive integer with
+\[ f(c_i) = k + 2^i. \]</p>
+<p>Since \(f\) is injective and <span class="mp">\(f(c_i) \ne k = f(1)\),</span> every \(c_i\) is at least <span class="mp">\(2\).</span> For every <span class="mp">\(i \ge 1\),</span> the three values
+\[ f(1) = k, \qquad f(c_{i-1}) = k + 2^{i-1}, \qquad f(c_i) = k + 2^{i} \]
+form an arithmetic progression, because \(k + 2^{i-1}\) is the midpoint of \(k\) and <span class="mp">\(k + 2^i\).</span></p>
+<p>If \(c_{i-1} \lt c_i\) for some <span class="mp">\(i \ge 1\),</span> then <span class="mp">\(a = 1\),</span> <span class="mp">\(b = c_{i-1}\),</span> \(c = c_i\) satisfy \(a \lt b \lt c\) and <span class="mp">\(f(a) + f(c) = 2f(b)\),</span> and we are done.</p>
+<p>Otherwise \(c_0 \gt c_1 \gt c_2 \gt \cdots\) is an infinite strictly decreasing sequence of positive integers, which is impossible. So the first case must happen.</p>
+<div class="rem"><p><span class="bl">Notebook note.</span> In the notebook I first tried \(f(b) = k+1\) and <span class="mp">\(f(c) = k+2\),</span> then <span class="mp">\(k+4\),</span> and so on. Each failure produces a smaller index, and the indices cannot decrease forever.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span></span>
+<span><a href="/matholympiad/algebra/p02/index.html" rel="next">Next problem: A Polynomial That Almost Knows Fibonacci &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

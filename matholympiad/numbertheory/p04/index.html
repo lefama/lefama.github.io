@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>When 2ⁿ − 1 Divides m² + 9</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>When 2ⁿ − 1 Divides m² + 9</h1>
+<div id="subtitle">Number Theory: Problem 4 · IMO Shortlist 1998</div>
+</div>
+<p>&larr; <a href="/matholympiad/numbertheory/index.html">Back to Number Theory</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p03/index.html" rel="prev">&larr; Previous problem: Same Prime Divisors</a></span>
+<span><a href="/matholympiad/numbertheory/p05/index.html" rel="next">Next problem: Divisibility with a Prime Exponent &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 4 &middot; IMO Shortlist 1998</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<ol type="a">
+<li>If \(m\) and \(n\) are positive integers such that \(2^n - 1\) divides <span class="mp">\(m^2 + 9\),</span> prove that \(n\) is a power of <span class="mp">\(2\).</span></li>
+<li>If \(n\) is a power of <span class="mp">\(2\),</span> prove that there exists a positive integer \(m\) such that \(2^n - 1\) divides <span class="mp">\(m^2 + 9\).</span></li>
+</ol>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From my 2006 notebook.</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<p>We use a classical fact: <em>if a prime \(p \equiv 3 \pmod 4\) divides <span class="mp">\(x^2 + y^2\),</span> then \(p\) divides both \(x\) and \(y\)</em>. Indeed, if <span class="mp">\(p \nmid y\),</span> then <span class="mp">\((xy^{-1})^2 \equiv -1 \pmod p\).</span> Raising to the power <span class="mp">\(\frac{p-1}{2}\),</span> which is odd, gives <span class="mp">\(1 \equiv (-1)^{(p-1)/2} = -1 \pmod p\),</span> which is impossible.</p>
+<p><span class="bl">(a)</span> Write \(n = 2^s t\) with \(t\) odd and suppose <span class="mp">\(t \ge 3\).</span> Then \(2^t - 1\) divides <span class="mp">\(2^n - 1\),</span> and hence divides <span class="mp">\(m^2 + 3^2\).</span> Since <span class="mp">\(2^t - 1 \equiv 3 \pmod 4\),</span> it has a prime factor <span class="mp">\(p \equiv 3 \pmod 4\).</span> By the fact above, <span class="mp">\(p \mid 3\),</span> so <span class="mp">\(p = 3\).</span> But \(2^t \equiv 2 \pmod 3\) for odd <span class="mp">\(t\),</span> so <span class="mp">\(3 \nmid 2^t - 1\).</span> This contradiction shows that <span class="mp">\(t = 1\),</span> so \(n\) is a power of <span class="mp">\(2\).</span></p>
+<p><span class="bl">(b)</span> We build \(m_a\) with \(2^{2^a} - 1 \mid m_a^2 + 9\) by induction on <span class="mp">\(a\).</span> (For \(n = 1\) there is nothing to prove.) For <span class="mp">\(a = 1\),</span> take <span class="mp">\(m_1 = 3\):</span> <span class="mp">\(3 \mid 18\).</span></p>
+<p>Suppose \(m_a\) has been found. We have
+\[ 2^{2^{a+1}} - 1 = \bigl(2^{2^a} - 1\bigr)\bigl(2^{2^a} + 1\bigr), \]
+and the two factors are coprime: both are odd and they differ by <span class="mp">\(2\).</span> So it suffices to solve
+\[ m^2 \equiv -9 \pmod{2^{2^a} - 1} \]
+and
+\[ m^2 \equiv -9 \pmod{2^{2^a} + 1} \]
+simultaneously. The first congruence holds for every <span class="mp">\(m \equiv m_a\).</span> For the second, note that <span class="mp">\(2^{2^a} \equiv -1 \pmod{2^{2^a}+1}\),</span> so
+\[ \bigl(3\cdot 2^{2^{a-1}}\bigr)^2 = 9\cdot 2^{2^a} \equiv -9 \pmod{2^{2^a} + 1}. \]
+By the Chinese remainder theorem there is \(m_{a+1}\) with \(m_{a+1} \equiv m_a \pmod{2^{2^a} - 1}\) and <span class="mp">\(m_{a+1} \equiv 3\cdot 2^{2^{a-1}} \pmod{2^{2^a} + 1}\).</span> Then <span class="mp">\(2^{2^{a+1}} - 1 \mid m_{a+1}^2 + 9\).</span></p>
+<div class="rem"><p><span class="bl">Notebook note.</span> My notebook finds a square root of \(-9\) modulo \(2^{2^a}+1\) the long way. Every prime factor \(p\) of \(2^{2^a}+1\) is <span class="mp">\(\equiv 1 \pmod 4\),</span> so <span class="mp">\(\bigl(\frac{-9}{p}\bigr) = \bigl(\frac{-1}{p}\bigr) = 1\).</span> The square root is then lifted to the prime powers with Hensel's lemma and combined with the Chinese remainder theorem. The explicit root \(3\cdot 2^{2^{a-1}}\) skips all of that.</p></div>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/numbertheory/p03/index.html" rel="prev">&larr; Previous problem: Same Prime Divisors</a></span>
+<span><a href="/matholympiad/numbertheory/p05/index.html" rel="next">Next problem: Divisibility with a Prime Exponent &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:33 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

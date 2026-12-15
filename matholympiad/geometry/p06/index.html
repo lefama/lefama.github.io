@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
+<title>AU = TB + TC</title>
+<link rel="stylesheet" href="/site.css?v=2" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/matholympiad/book.css?v=1" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=5"></script>
+</head>
+<body class="ie-notes">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html" class="current">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>AU = TB + TC</h1>
+<div id="subtitle">Geometry: Problem 6 · IMO 1997, Problem 2</div>
+</div>
+<p>&larr; <a href="/matholympiad/geometry/index.html">Back to Geometry</a></p>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p05/index.html" rel="prev">&larr; Previous problem: A Ratio and Two Orthogonal Circles</a></span>
+<span><a href="/matholympiad/geometry/p07/index.html" rel="next">Next problem: A Hexagon with Three Isosceles Corners &rarr;</a></span>
+</nav>
+<p class="oly-meta">Problem 6 &middot; IMO 1997, Problem 2</p>
+<div class="blk def" id="problem">
+<p><span class="bl">Problem.</span></p>
+<p>The angle at \(A\) is the smallest angle of triangle <span class="mp">\(ABC\).</span> The points \(B\) and \(C\) divide the circumcircle of the triangle into two arcs. Let \(U\) be an interior point of the arc between \(B\) and \(C\) which does not contain <span class="mp">\(A\).</span> The perpendicular bisectors of \(AB\) and \(AC\) meet the line \(AU\) at \(V\) and <span class="mp">\(W\),</span> respectively. The lines \(BV\) and \(CW\) meet at <span class="mp">\(T\).</span> Show that
+\[ AU = TB + TC. \]</p>
+</div>
+<h2 id="solution">Solution</h2>
+<p class="oly-credit">From Prof. Rodrigo's class (2003).</p>
+<details class="sol"><summary><span class="sc">Show solution</span><span class="so">Hide solution</span></summary>
+<div class="fig"><img src="vs-p104-d.svg" width="318" height="340" alt="Triangle ABC inscribed in its circle, with U on the arc BC. The line AU meets the perpendicular bisectors at V and W, and the lines BV and CW meet at T." /></div>
+<p>Let \(\alpha = \angle BAU\) and <span class="mp">\(\theta = \angle CAU\),</span> so <span class="mp">\(\alpha + \theta = A\).</span> Since \(V\) is on the perpendicular bisector of <span class="mp">\(AB\),</span> \(VA = VB\) and <span class="mp">\(\angle VBA = \alpha\).</span> Similarly <span class="mp">\(\angle WCA = \theta\).</span> Hence <span class="mp">\(\angle TBC = B - \alpha\),</span> <span class="mp">\(\angle TCB = C - \theta\),</span> and
+\[ \angle BTC = 180^\circ - (B - \alpha) - (C - \theta) = 180^\circ - B - C + A = 2A. \]</p>
+<p><span class="bl">Triangle <span class="mp">\(TBC\).</span></span> By the law of sines,
+\[ \frac{TB}{\sin(C - \theta)} = \frac{TC}{\sin(B - \alpha)} = \frac{BC}{\sin 2A}, \]
+so
+\[ TB + TC = \frac{BC\,\bigl(\sin(C - \theta) + \sin(B - \alpha)\bigr)}{2\sin A\cos A}. \]</p>
+<p><span class="bl">Triangle <span class="mp">\(ABU\).</span></span> Here \(\angle AUB = \angle ACB = C\) and <span class="mp">\(\angle ABU = 180^\circ - \alpha - C\).</span> By the law of sines and <span class="mp">\(\frac{AB}{\sin C} = \frac{BC}{\sin A}\),</span>
+\[ AU = \frac{AB\,\sin(C + \alpha)}{\sin C} = \frac{BC\,\sin(C + \alpha)}{\sin A}. \]</p>
+<p><span class="bl">Comparing.</span> Using <span class="mp">\(\sin x + \sin y = 2\sin\frac{x+y}{2}\cos\frac{x-y}{2}\),</span> and noting that <span class="mp">\(\frac{(C - \theta) + (B - \alpha)}{2} = \frac{B + C - A}{2} = 90^\circ - A\),</span> we get
+\[ \sin(C - \theta) + \sin(B - \alpha) = 2\cos A\,\cos\frac{C + \alpha - B - \theta}{2}. \]
+Since \(A\) is the smallest angle, \(A \lt 60^\circ\) and <span class="mp">\(\cos A \gt 0\).</span> So \(AU = TB + TC\) is equivalent to
+\[ \sin(C + \alpha) = \cos\frac{B + \theta - C - \alpha}{2}. \]
+This holds, because
+\[ (C + \alpha) + \frac{B + \theta - C - \alpha}{2} = \frac{A + B + C}{2} = 90^\circ. \]</p>
+</details>
+<nav class="pager bottom" aria-label="Previous and next problem">
+<span><a href="/matholympiad/geometry/p05/index.html" rel="prev">&larr; Previous problem: A Ratio and Two Orthogonal Circles</a></span>
+<span><a href="/matholympiad/geometry/p07/index.html" rel="next">Next problem: A Hexagon with Three Isosceles Corners &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 13:00:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

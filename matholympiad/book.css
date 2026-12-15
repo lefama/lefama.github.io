@@ -1,0 +1,30 @@
+/* Olympiad problem pages (book reader). Shared by matholympiad/<chapter>/pNN/index.html. */
+#layout-content nav.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3em 1.5em; }
+#layout-content nav.pager.bottom { padding-top: .6em; border-top: 1px solid #ddd; }
+/* The scroll view shows the source in the subtitle; the book shows it on the page. */
+#layout-content .oly-meta { display: none; color: #435366; margin: .1em 0 .9em; }
+.book-open #layout-content .oly-meta { display: block; }
+#layout-content .oly-credit { color: #435366; font-style: italic; margin: .2em 0 .7em; }
+#layout-content .blk.def > p:first-child { margin-top: 0; }
+#layout-content .blk.def > :last-child { margin-bottom: 0; }
+#layout-content .fig { display: flex; justify-content: center; margin: 1.1em 0 .4em; }
+#layout-content .fig img { display: block; max-width: 100%; width: auto; height: auto; }
+#layout-content ol[type="a"] { list-style-type: lower-alpha; }
+#layout-content ol[type="i"] { list-style-type: lower-roman; }
+#layout-content .mp { white-space: nowrap; }
+#layout-content .fig + .cap { text-align: center; font-size: .94em; color: #435366; }
+#layout-content table.oly-grid { border-collapse: collapse; margin: .6em auto; }
+#layout-content table.oly-grid td { border: 1px solid #c4ccd4; width: 2em; height: 2em; text-align: center; padding: 0; }
+details.sol { margin: .5em 0 1em; }
+details.sol > summary { display: inline-block; list-style: none; padding: .3em .9em; border: 1px solid #9fb3d6;
+  border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; user-select: none; }
+details.sol > summary::-webkit-details-marker { display: none; }
+details.sol > summary:hover { background: #e6edf8; }
+details.sol > summary .so, details.sol[open] > summary .sc { display: none; }
+details.sol[open] > summary .so { display: inline; }
+details.sol[open] > summary { margin-bottom: .8em; }
+@media screen and (min-width: 740px) and (min-height: 600px) {
+  /* In the book, the problem has the left page and the solution starts on the right one. */
+  .book-open #layout-content #solution { break-before: column; margin-top: 0; }
+  .book-open #layout-content .fig img { max-height: calc(var(--page-height) - 3.5em); }
+}
