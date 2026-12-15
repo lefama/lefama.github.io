@@ -11,17 +11,12 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>I&rsquo;ll sell you one extra hour of production for $1,000. Interested?<br />If your first question is &ldquo;At which plant?&rdquo; then we&rsquo;re off to a good start.</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>The data of a linear program are estimates: profits change, capacity is added, a better machine is installed. Sensitivity analysis answers the question &ldquo;when does the optimal plan change, and by how much does the profit change?&rdquo; without solving the model again. This topic explains the Sensitivity Report produced by Excel Solver and Gurobi (shadow prices, reduced costs, and allowable ranges), shows where its numbers come from on the graph of the running example, and lists when the report can and cannot be trusted.</p>
-</div>
-</div>
 ~~~
 
 == Why Sensitivity Analysis?
 ~~~
 {}{raw}
+<p>To decide whether to buy that hour, compare its cost with the extra profit it would generate. <b>Sensitivity analysis</b> tells us how much an hour is worth at each plant and how much capacity we can add before that value changes.</p>
 <p>Write the LP as \(\max\, c^T x\) subject to <span class="nw">\(Ax \le b\),</span> <span class="nw">\(x \ge 0\):</span> \(c\) holds the profit per unit of each activity, \(b\) the amount of each resource available, and \(A\) the resource used per unit of each activity. Each &ldquo;what if&rdquo; question changes one of these parts.</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Question</th><th class="l">Changes</th><th class="l">Answered by</th></tr>
