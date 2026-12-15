@@ -55,10 +55,28 @@ body {
   #tlayout { max-width: calc(150px + var(--measure) + 2 * var(--gutter)); margin-inline: auto; }
   #tlayout #layout-menu {
     position: sticky; top: 1.35rem; max-height: calc(100vh - 3.5rem); overflow-y: auto;
-    align-self: start; margin-top: 1.35rem; background: white;
-    border: 0; border-right: 1px solid var(--line); padding-block: 0 .65rem;
+    align-self: start; margin-top: 1.35rem; background: #f6f6f6;
+    border: 1px solid #ddd; padding: 8px 0; box-sizing: border-box;
+  }
+  #tlayout #layout-menu .menu-item {
+    display: block; margin: 0; padding: 0; text-indent: 0;
+  }
+  #tlayout #layout-menu a {
+    display: block; margin: 0; padding: 5px 0 5px 15px;
+    line-height: 1.5; border: 0;
+  }
+  #tlayout #layout-menu a.current {
+    font-weight: bold; box-shadow: inset 3px 0 var(--heading);
+  }
+  #tlayout #layout-menu a:hover { background: #e9edf2; }
+  #tlayout #layout-menu a:focus-visible { outline: 2px solid var(--heading); outline-offset: -2px; }
+  #tlayout #layout-menu .menu-item:has(> a[href$="/matholympiad.html"])::before {
+    content: ""; display: block; margin: 4px 14px 3px; border-top: 1px solid #ddd;
   }
   #tlayout #layout-content { padding-inline: var(--gutter); }
+}
+@media screen and (min-width: 801px) and (pointer: coarse) {
+  #tlayout #layout-menu a { padding-block: 10px; }
 }
 
 @media (max-width: 800px) {
