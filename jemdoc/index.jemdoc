@@ -9,7 +9,7 @@
     <p><strong>Assistant Professor</strong>, Oregon State University<br />
     School of Mechanical, Industrial, and Manufacturing Engineering<br />
     Affiliated Faculty, <a href="https://engineering.oregonstate.edu/academics/programs/artificial-intelligence/ai-degree-program-faculty">Artificial Intelligence Program</a></p>
-    <p>My research focuses on the design and analysis of algorithms for large-scale continuous optimization, with particular interest in decomposition methods, parallel computing, and inexact optimization.</p>
+    <p lang="en" style="text-align: justify; hyphens: auto;">My research focuses on the design and analysis of algorithms for large-scale continuous optimization, with particular interest in decomposition methods, parallel computing, and inexact optimization.</p>
     <p class="profile-links">
       <a href="https://scholar.google.com/citations?user=pPzHK40AAAAJ&amp;hl=en">Google Scholar</a>
       <a href="https://drive.google.com/file/d/13jZgd1ICfBOFAp7CDhhOVHngLrjZnXSg/view?usp=sharing">CV</a>
@@ -20,8 +20,12 @@
 ~~~
 
 == About Me
-I received my Ph.D. in Industrial and Systems Engineering from Texas A&M University in 2025 under the supervision of David H. Gutman.
-Before moving to the United States, I earned a master’s degree in Mathematics from UFPA and a bachelor’s degree in Computer Engineering from IME, both in Brazil.
+
+~~~
+{}{raw}
+<p lang="en" style="text-align: justify; hyphens: auto;">I received my Ph.D. in Industrial and Systems Engineering from Texas A&amp;M University in 2025 under the supervision of David H. Gutman.
+Before moving to the United States, I earned a master’s degree in Mathematics from UFPA and a bachelor’s degree in Computer Engineering from IME, both in Brazil.</p>
+~~~
 
 == Recent News
 - October 2026 --- [https://arxiv.org/abs/2611.00570 New preprint on parallel ADMM].

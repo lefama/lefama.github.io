@@ -166,6 +166,37 @@ body {
 #layout-content .oly-item { margin: .7em 0; line-height: 1.36; }
 #layout-content .oly-src { font-size: .91em; color: #4e5966; }
 #layout-content .oly-item b { color: inherit; }
+
+/* Keep the cover, introduction and chapter navigation full width. */
+#layout-content > .ch-prob {
+  min-width: 0;
+  margin: 0 0 1em;
+  line-height: 1.32;
+  break-inside: avoid;
+}
+#layout-content > .ch-prob .oly-src {
+  display: inline-block;
+  font-size: .85em;
+  color: #536274;
+}
+#layout-content > .ch-prob p {
+  margin: .22em 0 0;
+  font-size: .94em;
+  line-height: 1.36;
+}
+@media screen and (min-width: 700px) {
+  #tlayout #layout-content:has(> .ch-prob) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-content: start;
+  }
+  #layout-content:has(> .ch-prob) > :not(.ch-prob) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  #layout-content:has(> .ch-prob) > .ch-nav { margin-top: .5em; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .oly-cover img { transition: transform .15s ease; }
   .oly-cover a:hover img { transform: translateY(-3px); }
