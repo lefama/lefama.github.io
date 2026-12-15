@@ -12,7 +12,7 @@ SOFTWARE_DOCS= \
 
 # Research
 RESEARCH_DOCS= \
-	research/topic1/index research/topic2/index research/topic3/index research/applications/index research/algorithms/index research/algorithms/gradient-descent/index research/my-work/index
+	research/topic1/index research/topic2/index research/topic3/index research/applications/index research/algorithms/index research/algorithms/gradient-descent/index research/my-work/index research/optimization
 
 # Math Olympiad problems
 OLYMPIAD_DOCS= \
