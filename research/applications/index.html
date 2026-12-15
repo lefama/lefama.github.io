@@ -56,113 +56,170 @@
 <p>A machine-learning model, from a spam filter to a large neural network, has adjustable numbers called <i>weights</i>. Training the model means choosing the weights so that its predictions agree as closely as possible with a collection of examples. That is an optimization problem: minimize the average prediction error over the training data, often plus a penalty that keeps the model simple. The review by Bottou, Curtis, and Nocedal [<a href="#ref-bottou2018">2</a>] explains how this point of view shapes the algorithms used in practice.</p>
 <p>In the picture, each email is described by two numbers, and training finds the line that best separates spam from regular email. Real models use thousands to billions of numbers instead of two, and the training data can fill many computers.</p>
 </div><div class="fg"><div class="fig">
-<svg class="sv" viewBox="0 0 330 268" width="330" height="268" role="img" aria-label="Scatter plot with blue dots for regular email and red triangles for spam, separated by a straight line." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-cls" data-anim="{&quot;s&quot;:[[0.0,210.0,0],[2.27117,37.69,1],[2.81203,-121.22,2],[2.8278,-124.01,3],[2.79331,-114.56,5],[2.72935,-98.95,8],[2.64325,-78.58,13],[2.56238,-59.73,20],[2.49403,-44.03,30],[2.43978,-31.78,45],[2.39691,-22.26,70],[2.36644,-15.62,110],[2.33962,-9.95,200],[2.3154,-5.09,500],[2.2859,0.22,20000]],&quot;box&quot;:[30,15,310,225]}" viewBox="0 0 330 292" width="330" height="292" role="img" aria-label="Scatter plot with blue dots for regular email and red triangles for spam. A straight line, found by training, separates the two groups." xmlns="http://www.w3.org/2000/svg">
 <rect x="30" y="15" width="280" height="210" rx="4" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
-<line x1="30" y1="33" x2="255.9" y2="225" stroke="#224b8d" stroke-width="2.2"/>
-<circle cx="55.6" cy="100.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="94.6" cy="202.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="119.8" cy="144.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="50.2" cy="144.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="112" cy="126.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="131.9" cy="167.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="122.7" cy="131.4" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="84.9" cy="112" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="49.3" cy="158.3" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="42.8" cy="79.1" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="146.4" cy="206" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="138.8" cy="209.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="48.8" cy="118.2" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="103.8" cy="216.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="70.3" cy="125.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<circle cx="47.7" cy="104.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
-<polygon points="257.4,114.7 252.8,122.9 262,122.9" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="102,58.4 97.4,66.6 106.6,66.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="75.4,27.9 70.8,36.1 80,36.1" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="283,127.7 278.4,135.9 287.6,135.9" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="299.5,96.2 294.9,104.4 304.1,104.4" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="275.9,144.9 271.3,153.1 280.5,153.1" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="246.8,162.5 242.2,170.7 251.4,170.7" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="168.5,36 163.9,44.2 173.1,44.2" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="275.5,197.4 270.9,205.6 280.1,205.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="249.1,142.6 244.5,150.8 253.7,150.8" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="253.1,120.4 248.5,128.6 257.7,128.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="210.8,151.1 206.2,159.3 215.4,159.3" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="290.5,32.4 285.9,40.6 295.1,40.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<polygon points="294.4,204.6 289.8,212.8 299,212.8" fill="#c8462b" stroke="none" stroke-width="1"/>
+<line x1="30" y1="26.3" x2="258.7" y2="225" stroke="#224b8d" stroke-width="2.2" class="cl-line"/>
+<circle cx="55.6" cy="100.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="55.6" data-y="100.9" data-c="1"/>
+<circle cx="94.6" cy="202.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="94.6" data-y="202.9" data-c="1"/>
+<circle cx="119.8" cy="144.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="119.8" data-y="144.6" data-c="1"/>
+<circle cx="50.2" cy="144.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="50.2" data-y="144.5" data-c="1"/>
+<circle cx="112" cy="126.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="112" data-y="126.7" data-c="1"/>
+<circle cx="131.9" cy="167.9" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="131.9" data-y="167.9" data-c="1"/>
+<circle cx="122.7" cy="131.4" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="122.7" data-y="131.4" data-c="1"/>
+<circle cx="84.9" cy="112" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="84.9" data-y="112" data-c="1"/>
+<circle cx="49.3" cy="158.3" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="49.3" data-y="158.3" data-c="1"/>
+<circle cx="42.8" cy="79.1" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="42.8" data-y="79.1" data-c="1"/>
+<circle cx="146.4" cy="206" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="146.4" data-y="206" data-c="1"/>
+<circle cx="138.8" cy="209.6" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="138.8" data-y="209.6" data-c="1"/>
+<circle cx="48.8" cy="118.2" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="48.8" data-y="118.2" data-c="1"/>
+<circle cx="103.8" cy="216.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="103.8" data-y="216.5" data-c="1"/>
+<circle cx="70.3" cy="125.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="70.3" data-y="125.7" data-c="1"/>
+<circle cx="47.7" cy="104.7" r="4.2" fill="#527bbd" stroke="none" stroke-width="1" class="cl-p" data-x="47.7" data-y="104.7" data-c="1"/>
+<polygon points="257.4,114.7 252.8,122.9 262,122.9" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="257.4" data-y="119.7" data-c="-1"/>
+<polygon points="102,58.4 97.4,66.6 106.6,66.6" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="102" data-y="63.4" data-c="-1"/>
+<polygon points="75.4,27.9 70.8,36.1 80,36.1" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="75.4" data-y="32.9" data-c="-1"/>
+<polygon points="283,127.7 278.4,135.9 287.6,135.9" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="283" data-y="132.7" data-c="-1"/>
+<polygon points="299.5,96.2 294.9,104.4 304.1,104.4" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="299.5" data-y="101.2" data-c="-1"/>
+<polygon points="275.9,144.9 271.3,153.1 280.5,153.1" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="275.9" data-y="149.9" data-c="-1"/>
+<polygon points="246.8,162.5 242.2,170.7 251.4,170.7" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="246.8" data-y="167.5" data-c="-1"/>
+<polygon points="168.5,36 163.9,44.2 173.1,44.2" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="168.5" data-y="41" data-c="-1"/>
+<polygon points="275.5,197.4 270.9,205.6 280.1,205.6" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="275.5" data-y="202.4" data-c="-1"/>
+<polygon points="249.1,142.6 244.5,150.8 253.7,150.8" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="249.1" data-y="147.6" data-c="-1"/>
+<polygon points="253.1,120.4 248.5,128.6 257.7,128.6" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="253.1" data-y="125.4" data-c="-1"/>
+<polygon points="210.8,151.1 206.2,159.3 215.4,159.3" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="210.8" data-y="156.1" data-c="-1"/>
+<polygon points="290.5,32.4 285.9,40.6 295.1,40.6" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="290.5" data-y="37.4" data-c="-1"/>
+<polygon points="294.4,204.6 289.8,212.8 299,212.8" fill="#c8462b" stroke="none" stroke-width="1" class="cl-p" data-x="294.4" data-y="209.6" data-c="-1"/>
+<circle cx="55.6" cy="100.9" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="94.6" cy="202.9" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="119.8" cy="144.6" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="50.2" cy="144.5" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="112" cy="126.7" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="131.9" cy="167.9" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="122.7" cy="131.4" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="84.9" cy="112" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="49.3" cy="158.3" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="42.8" cy="79.1" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="146.4" cy="206" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="138.8" cy="209.6" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="48.8" cy="118.2" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="103.8" cy="216.5" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="70.3" cy="125.7" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="47.7" cy="104.7" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="257.4" cy="119.7" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="102" cy="63.4" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="75.4" cy="32.9" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="283" cy="132.7" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="299.5" cy="101.2" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="275.9" cy="149.9" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="246.8" cy="167.5" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="168.5" cy="41" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="275.5" cy="202.4" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="249.1" cy="147.6" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="253.1" cy="125.4" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="210.8" cy="156.1" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="290.5" cy="37.4" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
+<circle cx="294.4" cy="209.6" r="8.5" fill="none" stroke="#c9971c" stroke-width="2" class="cl-r" opacity="0"/>
 <text x="170" y="243" class="m s g">word feature 1</text>
 <polygon points="82,256 77.4,264.2 86.6,264.2" fill="#c8462b" stroke="none" stroke-width="1"/>
 <text x="92" y="265" class="s">spam</text>
 <circle cx="152" cy="260.5" r="4.2" fill="#527bbd" stroke="none" stroke-width="1"/>
 <text x="162" y="265" class="s">regular email</text>
 <text x="16" y="120" class="m s g" transform="rotate(-90 16 120)">word feature 2</text>
+<text x="170" y="285" class="m s cl-st" style="fill:#224b8d">after training: every email is on the correct side</text>
 </svg>
-</div></div></div>
+</div>
+<p class="anim-ctl"><button type="button" id="ap-cls-b" class="abtn" hidden>&#8635; Replay</button></p></div></div>
 
 <h3 id="sparse">Sparse models: keeping only what matters</h3>
 <p>In many data sets the number of candidate features is enormous. The news20 text data set has 1,355,191 features (words and word pairs) but only 19,996 documents. With more unknowns than examples, many models fit the data perfectly, and most of them are meaningless. The <i>lasso</i> [<a href="#ref-tibshirani1996">14</a>] adds a penalty on the sum of the absolute values of the weights. This penalty pushes most weights to exactly zero, so the model keeps only a few features and becomes easier to interpret.</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 640 232" width="640" height="232" role="img" aria-label="Two bar charts of 24 feature weights. Left: an ordinary fit where every weight is nonzero. Right: a sparse fit where only four weights are nonzero and the rest are exactly zero." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-sp" data-anim="{&quot;w&quot;:[[-0.273,-0.07,0.865,-0.308,-0.284,0.044,0.319,-0.709,-0.353,-0.369,0.06,0.089,-0.211,0.844,0.283,0.187,0.08,0.063,0.292,-1.0,0.188,-0.313,0.101,0.069],[-0.274,-0.065,0.87,-0.306,-0.284,0.038,0.312,-0.703,-0.347,-0.365,0.062,0.083,-0.201,0.836,0.276,0.177,0.076,0.059,0.281,-0.998,0.186,-0.3,0.093,0.063],[-0.275,-0.057,0.878,-0.301,-0.283,0.026,0.299,-0.694,-0.337,-0.357,0.068,0.071,-0.183,0.823,0.263,0.158,0.069,0.051,0.261,-0.994,0.182,-0.277,0.079,0.051],[-0.276,-0.045,0.889,-0.294,-0.282,0.01,0.281,-0.681,-0.324,-0.347,0.074,0.055,-0.159,0.806,0.247,0.133,0.06,0.04,0.236,-0.989,0.178,-0.246,0.06,0.036],[-0.277,-0.032,0.9,-0.287,-0.281,0,0.263,-0.669,-0.308,-0.332,0.08,0.036,-0.134,0.786,0.228,0.105,0.048,0.027,0.209,-0.985,0.173,-0.215,0.04,0.019],[-0.276,-0.019,0.91,-0.279,-0.28,0,0.247,-0.658,-0.288,-0.311,0.085,0.015,-0.107,0.765,0.208,0.074,0.033,0.011,0.182,-0.981,0.168,-0.184,0.021,0.002],[-0.272,-0.007,0.917,-0.268,-0.279,0,0.232,-0.652,-0.268,-0.29,0.087,0,-0.085,0.746,0.188,0.045,0.013,0,0.149,-0.973,0.161,-0.152,0.002,0],[-0.263,0,0.919,-0.256,-0.278,0,0.215,-0.65,-0.249,-0.271,0.091,0,-0.068,0.726,0.174,0.015,0,0,0.122,-0.965,0.145,-0.118,0,0],[-0.252,0,0.919,-0.242,-0.275,0,0.197,-0.65,-0.229,-0.255,0.092,0,-0.049,0.708,0.16,0,0,0,0.094,-0.958,0.133,-0.085,0,0],[-0.242,0,0.922,-0.228,-0.27,0,0.173,-0.652,-0.207,-0.245,0.093,0,-0.028,0.69,0.146,0,0,0,0.063,-0.95,0.124,-0.053,0,0],[-0.231,0,0.925,-0.214,-0.265,0,0.148,-0.654,-0.184,-0.233,0.095,0,-0.005,0.671,0.131,0,0,0,0.03,-0.941,0.114,-0.02,0,0],[-0.218,0,0.929,-0.198,-0.258,0,0.124,-0.657,-0.159,-0.216,0.091,0,0,0.655,0.122,0,0,0,0.004,-0.937,0.103,0,0,0],[-0.207,0,0.93,-0.184,-0.248,0,0.103,-0.658,-0.138,-0.194,0.083,0,0,0.637,0.118,0,0,0,0,-0.931,0.095,0,0,0],[-0.197,0,0.931,-0.169,-0.237,0,0.083,-0.659,-0.118,-0.172,0.075,0,0,0.618,0.113,0,0,0,0,-0.923,0.089,0,0,0],[-0.186,0,0.933,-0.154,-0.226,0,0.061,-0.66,-0.096,-0.149,0.066,0,0,0.599,0.108,0,0,0,0,-0.916,0.082,0,0,0],[-0.174,0,0.934,-0.138,-0.214,0,0.039,-0.662,-0.074,-0.125,0.057,0,0,0.578,0.102,0,0,0,0,-0.908,0.076,0,0,0],[-0.163,0,0.935,-0.122,-0.203,0,0.017,-0.663,-0.051,-0.1,0.047,0,0,0.558,0.096,0,0,0,0,-0.899,0.069,0,0,0],[-0.15,0,0.937,-0.104,-0.191,0,0,-0.665,-0.027,-0.077,0.037,0,0,0.537,0.092,0,0,0,0,-0.892,0.06,0,0,0],[-0.138,0,0.94,-0.082,-0.182,0,0,-0.67,-0.003,-0.059,0.024,0,0,0.518,0.091,0,0,0,0,-0.889,0.048,0,0,0],[-0.128,0,0.939,-0.066,-0.168,0,0,-0.668,0,-0.049,0.009,0,0,0.508,0.087,0,0,0,0,-0.883,0.035,0,0,0],[-0.12,0,0.937,-0.053,-0.153,0,0,-0.665,0,-0.043,0,0,0,0.499,0.082,0,0,0,0,-0.877,0.02,0,0,0],[-0.113,0,0.933,-0.042,-0.136,0,0,-0.661,0,-0.038,0,0,0,0.492,0.076,0,0,0,0,-0.871,0.004,0,0,0],[-0.105,0,0.924,-0.033,-0.122,0,0,-0.658,0,-0.034,0,0,0,0.483,0.07,0,0,0,0,-0.865,0,0,0,0],[-0.097,0,0.913,-0.025,-0.109,0,0,-0.656,0,-0.032,0,0,0,0.473,0.064,0,0,0,0,-0.86,0,0,0,0],[-0.088,0,0.902,-0.017,-0.095,0,0,-0.653,0,-0.029,0,0,0,0.463,0.058,0,0,0,0,-0.854,0,0,0,0],[-0.079,0,0.89,-0.009,-0.081,0,0,-0.65,0,-0.026,0,0,0,0.452,0.051,0,0,0,0,-0.849,0,0,0,0],[-0.07,0,0.878,-0.0,-0.066,0,0,-0.647,0,-0.023,0,0,0,0.442,0.045,0,0,0,0,-0.843,0,0,0,0],[-0.063,0,0.868,0,-0.051,0,0,-0.643,0,-0.021,0,0,0,0.43,0.037,0,0,0,0,-0.835,0,0,0,0],[-0.056,0,0.857,0,-0.036,0,0,-0.638,0,-0.018,0,0,0,0.417,0.03,0,0,0,0,-0.827,0,0,0,0],[-0.048,0,0.846,0,-0.02,0,0,-0.633,0,-0.016,0,0,0,0.405,0.022,0,0,0,0,-0.819,0,0,0,0],[-0.041,0,0.835,0,-0.004,0,0,-0.628,0,-0.014,0,0,0,0.392,0.014,0,0,0,0,-0.811,0,0,0,0],[-0.034,0,0.823,0,0,0,0,-0.623,0,-0.01,0,0,0,0.384,0.002,0,0,0,0,-0.802,0,0,0,0],[-0.025,0,0.816,0,0,0,0,-0.616,0,-0.008,0,0,0,0.377,0,0,0,0,0,-0.792,0,0,0,0],[-0.016,0,0.809,0,0,0,0,-0.608,0,-0.005,0,0,0,0.37,0,0,0,0,0,-0.782,0,0,0,0],[-0.007,0,0.802,0,0,0,0,-0.601,0,-0.003,0,0,0,0.362,0,0,0,0,0,-0.772,0,0,0,0],[0,0,0.795,0,0,0,0,-0.592,0,0,0,0,0,0.354,0,0,0,0,0,-0.762,0,0,0,0]],&quot;y0&quot;:120,&quot;sc&quot;:72}" viewBox="0 0 640 232" width="640" height="232" role="img" aria-label="Two bar charts of 24 feature weights. Left: an ordinary fit where every weight is nonzero. Right: the lasso, where only four weights are nonzero and the rest are exactly zero." xmlns="http://www.w3.org/2000/svg">
 <text x="160" y="24" class="m s b">ordinary fit: every word gets a weight</text>
 <line x1="20" y1="120" x2="300" y2="120" stroke="#555" stroke-width="1.1"/>
-<rect x="26" y="120" width="8" height="3.2" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="37.4" y="120" width="8" height="47.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="48.8" y="120" width="8" height="48.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="60.2" y="96.9" width="8" height="23.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="71.6" y="114.1" width="8" height="5.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="83" y="120" width="8" height="39.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="94.4" y="101.1" width="8" height="18.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="105.8" y="105.3" width="8" height="14.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="117.2" y="120" width="8" height="15.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="128.6" y="119.1" width="8" height="0.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="140" y="108.9" width="8" height="11.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="151.4" y="120" width="8" height="14" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="162.8" y="120" width="8" height="30.9" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="174.2" y="99.4" width="8" height="20.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="185.6" y="120" width="8" height="4.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="197" y="120" width="8" height="16.3" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="208.4" y="120" width="8" height="27.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="219.8" y="120" width="8" height="40.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="231.2" y="98.9" width="8" height="21.1" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="242.6" y="120" width="8" height="11.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="254" y="120" width="8" height="43" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="265.4" y="95.3" width="8" height="24.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="276.8" y="114" width="8" height="6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
-<rect x="288.2" y="109.4" width="8" height="10.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="26" y="120" width="8" height="19.7" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="37.4" y="120" width="8" height="5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="48.8" y="57.7" width="8" height="62.3" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="60.2" y="120" width="8" height="22.2" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="71.6" y="120" width="8" height="20.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="83" y="116.8" width="8" height="3.2" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="94.4" y="97" width="8" height="23" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="105.8" y="120" width="8" height="51" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="117.2" y="120" width="8" height="25.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="128.6" y="120" width="8" height="26.6" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="140" y="115.7" width="8" height="4.3" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="151.4" y="113.6" width="8" height="6.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="162.8" y="120" width="8" height="15.2" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="174.2" y="59.2" width="8" height="60.8" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="185.6" y="99.6" width="8" height="20.4" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="197" y="106.5" width="8" height="13.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="208.4" y="114.2" width="8" height="5.8" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="219.8" y="115.5" width="8" height="4.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="231.2" y="99" width="8" height="21" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="242.6" y="120" width="8" height="72" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="254" y="106.5" width="8" height="13.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="265.4" y="120" width="8" height="22.5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="276.8" y="112.7" width="8" height="7.3" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
+<rect x="288.2" y="115" width="8" height="5" rx="0" fill="#6f7d91" stroke="none" stroke-width="1"/>
 <text x="160" y="226" class="m s g">24 candidate words (features)</text>
-<text x="480" y="24" class="m s b">sparse fit (lasso): most weights are exactly zero</text>
+<text x="480" y="24" class="m s b sp-t">sparse fit (lasso): most weights are exactly zero</text>
 <line x1="340" y1="120" x2="620" y2="120" stroke="#555" stroke-width="1.1"/>
-<circle cx="350" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="361.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<rect x="368.8" y="51.6" width="8" height="68.4" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="384.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="395.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="407" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="418.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<rect x="425.8" y="120" width="8" height="50.4" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="441.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="452.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="464" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="475.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="486.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<rect x="494.2" y="80.4" width="8" height="39.6" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="509.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="521" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="532.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="543.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="555.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<rect x="562.6" y="120" width="8" height="61.2" rx="0" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="578" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="589.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="600.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
-<circle cx="612.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1"/>
+<rect x="346" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="350" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="357.4" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="361.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="368.8" y="62.8" width="8" height="57.2" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="372.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z" opacity="0"/>
+<rect x="380.2" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="384.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="391.6" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="395.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="403" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="407" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="414.4" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="418.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="425.8" y="120" width="8" height="42.6" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="429.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z" opacity="0"/>
+<rect x="437.2" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="441.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="448.6" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="452.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="460" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="464" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="471.4" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="475.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="482.8" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="486.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="494.2" y="94.5" width="8" height="25.5" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="498.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z" opacity="0"/>
+<rect x="505.6" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="509.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="517" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="521" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="528.4" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="532.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="539.8" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="543.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="551.2" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="555.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="562.6" y="120" width="8" height="54.9" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="566.6" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z" opacity="0"/>
+<rect x="574" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="578" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="585.4" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="589.4" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="596.8" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="600.8" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
+<rect x="608.2" y="120" width="8" height="0" rx="0" fill="#c8462b" stroke="none" stroke-width="1" class="sp-b"/>
+<circle cx="612.2" cy="120" r="1.6" fill="#999" stroke="none" stroke-width="1" class="sp-z"/>
 <text x="480" y="226" class="m s g">24 candidate words (features)</text>
-<text x="372.8" y="43.6" class="m s">“free”</text>
-<text x="429.8" y="186.4" class="m s">“meeting”</text>
-<text x="566.6" y="197.2" class="m s">“invoice”</text>
+<text x="372.8" y="54.8" class="m s sp-w">“free”</text>
+<text x="429.8" y="178.6" class="m s sp-w">“meeting”</text>
+<text x="566.6" y="190.9" class="m s sp-w">“invoice”</text>
 </svg>
 </div>
-<p class="cap">An ordinary fit gives every candidate word some weight (left). The lasso sets most weights exactly to zero and keeps only the words that matter (right). The words and numbers are illustrative.</p>
+<p class="anim-ctl"><button type="button" id="ap-sp-b" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">An ordinary fit gives every candidate word some weight (left). As the lasso penalty grows, the weights shrink and drop to exactly zero one by one, until only the words that matter are left (right). The words and numbers are illustrative.</p>
 
 <p>Mathematically, the lasso objective is the sum of a smooth part (how well the model fits the data) and a nonsmooth part (the penalty, which has a corner at zero). This &ldquo;smooth plus nonsmooth&rdquo; structure, called <i>composite optimization</i>, is the main setting of my work, and coordinate descent methods are a standard tool for it [<a href="#ref-wright2015">15</a>].</p>
 
@@ -171,55 +228,60 @@
 <p>The problem splits naturally into two blocks, the user tastes and the movie traits. With one block fixed, the best values of the other are easy to compute, so alternating between them is a block coordinate method.</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 690 250" width="690" height="250" role="img" aria-label="A ratings table with many missing entries shown as question marks, approximated by the product of a tall user-taste matrix (block 1) and a wide movie-trait matrix (block 2)." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-rt" data-anim="{&quot;u&quot;:[[0.61,0.35,0.52,0.46,0.47,0.48,0.38,0.48,0.44,0.68,0.5,0.47],[0.05,1.0,0.79,0.87,0.34,0.58,0.81,0.87,0.79,0.72,0.79,0.69],[0.05,1.0,0.79,0.87,0.34,0.58,0.81,0.87,0.79,0.72,0.79,0.69],[0.0,1.0,0.56,0.87,0.56,0.5,0.86,0.86,0.75,0.69,0.78,0.6],[0.0,1.0,0.56,0.87,0.56,0.5,0.86,0.86,0.75,0.69,0.78,0.6],[0.0,0.98,0.51,0.85,0.57,0.49,0.89,0.82,0.76,0.63,0.74,0.59],[0.0,0.98,0.51,0.85,0.57,0.49,0.89,0.82,0.76,0.63,0.74,0.59]],&quot;v&quot;:[[0.48,0.43,0.54,0.57,0.5,0.54,0.49,0.64,0.46,0.47,0.49,0.49,0.61,0.47,0.54,0.48],[0.48,0.43,0.54,0.57,0.5,0.54,0.49,0.64,0.46,0.47,0.49,0.49,0.61,0.47,0.54,0.48],[0.26,0.56,0.86,0.66,0.48,0.45,0.0,0.22,0.28,0.58,0.38,0.48,0.52,0.4,0.96,0.25],[0.26,0.56,0.86,0.66,0.48,0.45,0.0,0.22,0.28,0.58,0.38,0.48,0.52,0.4,0.96,0.25],[0.26,0.57,0.85,0.69,0.49,0.47,0.0,0.2,0.26,0.64,0.36,0.52,0.49,0.43,0.98,0.25],[0.26,0.57,0.85,0.69,0.49,0.47,0.0,0.2,0.26,0.64,0.36,0.52,0.49,0.43,0.98,0.25],[0.27,0.55,0.85,0.71,0.51,0.5,0.0,0.2,0.25,0.69,0.37,0.53,0.47,0.41,1.0,0.26]]}" viewBox="0 0 690 274" width="690" height="274" role="img" aria-label="A ratings table with many missing entries shown as question marks, approximated by the product of a tall user-taste matrix (block 1) and a wide movie-trait matrix (block 2)." xmlns="http://www.w3.org/2000/svg">
 <text x="144" y="28" class="m b s">ratings (users × movies)</text>
-<g fill="#fff" stroke="#c9d3e3"><rect x="40" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="52" width="26" height="26"/><rect x="118" y="52" width="26" height="26"/><rect x="144" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="52" width="26" height="26"/><rect x="222" y="52" width="26" height="26"/><rect x="40" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="78" width="26" height="26"/><rect x="92" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="78" width="26" height="26"/><rect x="222" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="104" width="26" height="26"/><rect x="118" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="104" width="26" height="26"/><rect x="222" y="104" width="26" height="26"/><rect x="40" y="130" width="26" height="26"/><rect x="66" y="130" width="26" height="26"/><rect x="92" y="130" width="26" height="26"/><rect x="118" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="130" width="26" height="26"/><rect x="170" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="156" width="26" height="26"/><rect x="118" y="156" width="26" height="26"/><rect x="144" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="182" width="26" height="26"/><rect x="144" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="182" width="26" height="26" fill="#f1f3f7"/></g>
-<text class="m n" x="105" y="70">1</text><text class="m n" x="131" y="70">2</text><text class="m n" x="209" y="70">5</text><text class="m n" x="235" y="70">1</text><text class="m n" x="79" y="96">4</text><text class="m n" x="209" y="96">4</text><text class="m n" x="105" y="122">3</text><text class="m n" x="209" y="122">2</text><text class="m n" x="235" y="122">1</text><text class="m n" x="53" y="148">2</text><text class="m n" x="79" y="148">5</text><text class="m n" x="105" y="148">5</text><text class="m n" x="157" y="148">4</text><text class="m n" x="105" y="174">4</text><text class="m n" x="131" y="174">4</text><text class="m n" x="131" y="200">4</text>
-<text class="m g" x="53" y="70">?</text><text class="m g" x="79" y="70">?</text><text class="m g" x="157" y="70">?</text><text class="m g" x="183" y="70">?</text><text class="m g" x="53" y="96">?</text><text class="m g" x="105" y="96">?</text><text class="m g" x="131" y="96">?</text><text class="m g" x="157" y="96">?</text><text class="m g" x="183" y="96">?</text><text class="m g" x="235" y="96">?</text><text class="m g" x="53" y="122">?</text><text class="m g" x="79" y="122">?</text><text class="m g" x="131" y="122">?</text><text class="m g" x="157" y="122">?</text><text class="m g" x="183" y="122">?</text><text class="m g" x="131" y="148">?</text><text class="m g" x="183" y="148">?</text><text class="m g" x="209" y="148">?</text><text class="m g" x="235" y="148">?</text><text class="m g" x="53" y="174">?</text><text class="m g" x="79" y="174">?</text><text class="m g" x="157" y="174">?</text><text class="m g" x="183" y="174">?</text><text class="m g" x="209" y="174">?</text><text class="m g" x="235" y="174">?</text><text class="m g" x="53" y="200">?</text><text class="m g" x="79" y="200">?</text><text class="m g" x="105" y="200">?</text><text class="m g" x="157" y="200">?</text><text class="m g" x="183" y="200">?</text><text class="m g" x="209" y="200">?</text><text class="m g" x="235" y="200">?</text>
+<g fill="#fff" stroke="#c9d3e3"><rect x="40" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="52" width="26" height="26"/><rect x="118" y="52" width="26" height="26"/><rect x="144" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="52" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="52" width="26" height="26"/><rect x="222" y="52" width="26" height="26"/><rect x="40" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="78" width="26" height="26"/><rect x="92" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="78" width="26" height="26"/><rect x="222" y="78" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="104" width="26" height="26"/><rect x="118" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="104" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="104" width="26" height="26"/><rect x="222" y="104" width="26" height="26"/><rect x="40" y="130" width="26" height="26"/><rect x="66" y="130" width="26" height="26"/><rect x="92" y="130" width="26" height="26"/><rect x="118" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="144" y="130" width="26" height="26"/><rect x="170" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="130" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="156" width="26" height="26"/><rect x="118" y="156" width="26" height="26"/><rect x="144" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="156" width="26" height="26"/><rect x="196" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="156" width="26" height="26" fill="#f1f3f7"/><rect x="40" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="66" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="92" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="118" y="182" width="26" height="26"/><rect x="144" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="170" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="196" y="182" width="26" height="26" fill="#f1f3f7"/><rect x="222" y="182" width="26" height="26" fill="#f1f3f7"/></g>
+<text class="m n" x="105" y="70">1</text><text class="m n" x="131" y="70">2</text><text class="m n" x="209" y="70">5</text><text class="m n" x="235" y="70">1</text><text class="m n" x="79" y="96">4</text><text class="m n" x="209" y="96">4</text><text class="m n" x="105" y="122">3</text><text class="m n" x="209" y="122">2</text><text class="m n" x="235" y="122">1</text><text class="m n" x="53" y="148">2</text><text class="m n" x="79" y="148">5</text><text class="m n" x="105" y="148">5</text><text class="m n" x="157" y="148">4</text><text class="m n" x="105" y="174">4</text><text class="m n" x="131" y="174">4</text><text class="m n" x="183" y="174">3</text><text class="m n" x="131" y="200">4</text>
+<text class="m g rt-q" x="53" y="70" data-p="1">?</text><text class="m g rt-q" x="79" y="70" data-p="3">?</text><text class="m g rt-q" x="157" y="70" data-p="2">?</text><text class="m g rt-q" x="183" y="70" data-p="2">?</text><text class="m g rt-q" x="53" y="96" data-p="1">?</text><text class="m g rt-q" x="105" y="96" data-p="3">?</text><text class="m g rt-q" x="131" y="96" data-p="4">?</text><text class="m g rt-q" x="157" y="96" data-p="3">?</text><text class="m g rt-q" x="183" y="96" data-p="3">?</text><text class="m g rt-q" x="235" y="96" data-p="1">?</text><text class="m g rt-q" x="53" y="122" data-p="1">?</text><text class="m g rt-q" x="79" y="122" data-p="3">?</text><text class="m g rt-q" x="131" y="122" data-p="3">?</text><text class="m g rt-q" x="157" y="122" data-p="2">?</text><text class="m g rt-q" x="183" y="122" data-p="2">?</text><text class="m g rt-q" x="131" y="148" data-p="5">?</text><text class="m g rt-q" x="183" y="148" data-p="4">?</text><text class="m g rt-q" x="209" y="148" data-p="4">?</text><text class="m g rt-q" x="235" y="148" data-p="2">?</text><text class="m g rt-q" x="53" y="174" data-p="2">?</text><text class="m g rt-q" x="79" y="174" data-p="4">?</text><text class="m g rt-q" x="157" y="174" data-p="3">?</text><text class="m g rt-q" x="209" y="174" data-p="3">?</text><text class="m g rt-q" x="235" y="174" data-p="1">?</text><text class="m g rt-q" x="53" y="200" data-p="1">?</text><text class="m g rt-q" x="79" y="200" data-p="4">?</text><text class="m g rt-q" x="105" y="200" data-p="4">?</text><text class="m g rt-q" x="157" y="200" data-p="3">?</text><text class="m g rt-q" x="183" y="200" data-p="3">?</text><text class="m g rt-q" x="209" y="200" data-p="2">?</text><text class="m g rt-q" x="235" y="200" data-p="1">?</text>
 <text x="272" y="136" class="m" style="font-size:26px">≈</text>
 <text x="324" y="28" class="m b s">user tastes</text>
-<rect x="298" y="52" width="26" height="26" rx="0" fill="#bccce5" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="52" width="26" height="26" rx="0" fill="#a7bcde" stroke="#fff" stroke-width="1.5"/>
-<rect x="298" y="78" width="26" height="26" rx="0" fill="#90abd5" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="78" width="26" height="26" rx="0" fill="#99b1d8" stroke="#fff" stroke-width="1.5"/>
-<rect x="298" y="104" width="26" height="26" rx="0" fill="#bacae5" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="104" width="26" height="26" rx="0" fill="#8ca7d3" stroke="#fff" stroke-width="1.5"/>
-<rect x="298" y="130" width="26" height="26" rx="0" fill="#ccd8eb" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="130" width="26" height="26" rx="0" fill="#94aed6" stroke="#fff" stroke-width="1.5"/>
-<rect x="298" y="156" width="26" height="26" rx="0" fill="#ccd8ec" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="156" width="26" height="26" rx="0" fill="#98b0d8" stroke="#fff" stroke-width="1.5"/>
-<rect x="298" y="182" width="26" height="26" rx="0" fill="#d0dbed" stroke="#fff" stroke-width="1.5"/>
-<rect x="324" y="182" width="26" height="26" rx="0" fill="#bacbe5" stroke="#fff" stroke-width="1.5"/>
+<rect x="294" y="48" width="60" height="164" rx="5" fill="none" stroke="#527bbd" stroke-width="2.4" class="rt-o1" opacity="0"/>
+<rect x="298" y="52" width="26" height="26" rx="0" fill="#e0e7f3" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="52" width="26" height="26" rx="0" fill="#7797cb" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="298" y="78" width="26" height="26" rx="0" fill="#a9bede" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="78" width="26" height="26" rx="0" fill="#85a2d0" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="298" y="104" width="26" height="26" rx="0" fill="#a3b9dc" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="104" width="26" height="26" rx="0" fill="#abbfdf" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="298" y="130" width="26" height="26" rx="0" fill="#809ecf" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="130" width="26" height="26" rx="0" fill="#88a4d2" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="298" y="156" width="26" height="26" rx="0" fill="#8ea9d4" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="156" width="26" height="26" rx="0" fill="#9cb4d9" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="298" y="182" width="26" height="26" rx="0" fill="#90abd5" stroke="#fff" stroke-width="1.5" class="rt-u"/>
+<rect x="324" y="182" width="26" height="26" rx="0" fill="#a1b7db" stroke="#fff" stroke-width="1.5" class="rt-u"/>
 <text x="372" y="136" class="m" style="font-size:22px">×</text>
 <text x="498" y="28" class="m b s">movie traits</text>
-<rect x="394" y="104" width="26" height="26" rx="0" fill="#e4a395" stroke="#fff" stroke-width="1.5"/>
-<rect x="420" y="104" width="26" height="26" rx="0" fill="#e4a497" stroke="#fff" stroke-width="1.5"/>
-<rect x="446" y="104" width="26" height="26" rx="0" fill="#e8b1a5" stroke="#fff" stroke-width="1.5"/>
-<rect x="472" y="104" width="26" height="26" rx="0" fill="#e6ab9e" stroke="#fff" stroke-width="1.5"/>
-<rect x="498" y="104" width="26" height="26" rx="0" fill="#de9181" stroke="#fff" stroke-width="1.5"/>
-<rect x="524" y="104" width="26" height="26" rx="0" fill="#db8776" stroke="#fff" stroke-width="1.5"/>
-<rect x="550" y="104" width="26" height="26" rx="0" fill="#e4a496" stroke="#fff" stroke-width="1.5"/>
-<rect x="576" y="104" width="26" height="26" rx="0" fill="#efcbc3" stroke="#fff" stroke-width="1.5"/>
-<rect x="394" y="130" width="26" height="26" rx="0" fill="#e7aea2" stroke="#fff" stroke-width="1.5"/>
-<rect x="420" y="130" width="26" height="26" rx="0" fill="#d87b68" stroke="#fff" stroke-width="1.5"/>
-<rect x="446" y="130" width="26" height="26" rx="0" fill="#ecc0b7" stroke="#fff" stroke-width="1.5"/>
-<rect x="472" y="130" width="26" height="26" rx="0" fill="#eab7ad" stroke="#fff" stroke-width="1.5"/>
-<rect x="498" y="130" width="26" height="26" rx="0" fill="#efc8c0" stroke="#fff" stroke-width="1.5"/>
-<rect x="524" y="130" width="26" height="26" rx="0" fill="#db8674" stroke="#fff" stroke-width="1.5"/>
-<rect x="550" y="130" width="26" height="26" rx="0" fill="#eab9af" stroke="#fff" stroke-width="1.5"/>
-<rect x="576" y="130" width="26" height="26" rx="0" fill="#d77a66" stroke="#fff" stroke-width="1.5"/>
+<rect x="390" y="100" width="216" height="60" rx="5" fill="none" stroke="#c8462b" stroke-width="2.4" class="rt-o2" opacity="0"/>
+<rect x="394" y="104" width="26" height="26" rx="0" fill="#ecbfb5" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="420" y="104" width="26" height="26" rx="0" fill="#e29f91" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="446" y="104" width="26" height="26" rx="0" fill="#d87c69" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="472" y="104" width="26" height="26" rx="0" fill="#dd8c7c" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="498" y="104" width="26" height="26" rx="0" fill="#e4a396" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="524" y="104" width="26" height="26" rx="0" fill="#e4a497" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="550" y="104" width="26" height="26" rx="0" fill="#f5ded9" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="576" y="104" width="26" height="26" rx="0" fill="#eec7bf" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="394" y="130" width="26" height="26" rx="0" fill="#edc1b8" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="420" y="130" width="26" height="26" rx="0" fill="#de8f7e" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="446" y="130" width="26" height="26" rx="0" fill="#e8b3a8" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="472" y="130" width="26" height="26" rx="0" fill="#e3a193" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="498" y="130" width="26" height="26" rx="0" fill="#e5a89b" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="524" y="130" width="26" height="26" rx="0" fill="#e7afa3" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="550" y="130" width="26" height="26" rx="0" fill="#d36b55" stroke="#fff" stroke-width="1.5" class="rt-v"/>
+<rect x="576" y="130" width="26" height="26" rx="0" fill="#ecc0b7" stroke="#fff" stroke-width="1.5" class="rt-v"/>
 <text x="324" y="230" class="m s" style="fill:#527bbd">block 1</text>
 <text x="498" y="178" class="m s" style="fill:#c8462b">block 2</text>
 <text x="144" y="230" class="m s g">most entries are missing</text>
+<text x="345" y="266" class="m s rt-st" style="fill:#224b8d">the fit alternates between block 1 and block 2</text>
 </svg>
 </div>
-<p class="cap">Matrix factorization: the ratings table, with most entries missing, is approximated by the product of a user-taste block and a movie-trait block. The ratings shown are made up.</p>
+<p class="anim-ctl"><button type="button" id="ap-rt-b" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">Matrix factorization: the ratings table, with most entries missing, is approximated by the product of a user-taste block and a movie-trait block. The fit alternates between the two blocks, and the product then predicts the missing ratings. The ratings shown are made up.</p>
 
 <h3 id="video">Separating background from motion</h3>
 <p><i>Robust principal component analysis</i> [<a href="#ref-candes2011">4</a>] splits a data matrix into a low-rank part and a sparse part. Store each frame of a surveillance video as one column of a matrix: the static background is nearly the same in every frame (low rank), while people and cars cover only a few pixels (sparse). The two parts are two blocks of unknowns linked by a single constraint, that they add up to the video, which is exactly the structure that ADMM handles well [<a href="#ref-boyd2011">3</a>].</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="A video frame of a street is split into a static background of buildings and a sparse foreground with two people and a car." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-rp" data-anim="{&quot;d&quot;:[-42.5,47.6,-183.6]}" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="A video frame of a street is split into a static background of buildings and a sparse foreground with two people and a car, which move from frame to frame." xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="rpclip0"><rect x="10" y="30" width="170" height="120"/></clipPath></defs>
 <rect x="10" y="30" width="170" height="120" rx="0" fill="#eaf0f8" stroke="none" stroke-width="1"/>
 <rect x="10" y="116.4" width="170" height="33.6" rx="0" fill="#c9d1dc" stroke="none" stroke-width="1"/>
 <rect x="18.5" y="50.4" width="37.4" height="66" rx="0" fill="#8aa2c4" stroke="none" stroke-width="1"/>
@@ -230,15 +292,10 @@
 <rect x="101.8" y="66" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
 <rect x="135.8" y="62.4" width="34" height="54" rx="0" fill="#7d93b8" stroke="none" stroke-width="1"/>
 <rect x="142.6" y="74.4" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
-<circle cx="61" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<rect x="56.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="115.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/>
-<rect x="110.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/>
-<rect x="142.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/>
-<circle cx="147.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
-<circle cx="164.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<g clip-path="url(#rpclip0)"><g class="rp-o1"><circle cx="61" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/><rect x="56.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/></g><g class="rp-o2"><circle cx="115.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/><rect x="110.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/></g><g class="rp-o3"><rect x="142.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/><circle cx="147.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/><circle cx="164.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/></g></g>
 <rect x="10" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
-<text x="95" y="20" class="m s b">video frame</text>
+<text x="95" y="20" class="m s b rp-t">video frame</text>
+<defs><clipPath id="rpclip1"><rect x="235" y="30" width="170" height="120"/></clipPath></defs>
 <rect x="235" y="30" width="170" height="120" rx="0" fill="#eaf0f8" stroke="none" stroke-width="1"/>
 <rect x="235" y="116.4" width="170" height="33.6" rx="0" fill="#c9d1dc" stroke="none" stroke-width="1"/>
 <rect x="243.5" y="50.4" width="37.4" height="66" rx="0" fill="#8aa2c4" stroke="none" stroke-width="1"/>
@@ -251,20 +308,16 @@
 <rect x="367.6" y="74.4" width="8.5" height="4.2" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
 <rect x="235" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
 <text x="320" y="20" class="m s b">background (low rank)</text>
+<defs><clipPath id="rpclip2"><rect x="460" y="30" width="170" height="120"/></clipPath></defs>
 <rect x="460" y="30" width="170" height="120" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
-<circle cx="511" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<rect x="506.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/>
-<circle cx="565.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/>
-<rect x="560.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/>
-<rect x="592.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/>
-<circle cx="597.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
-<circle cx="614.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/>
+<g clip-path="url(#rpclip2)"><g class="rp-o1"><circle cx="511" cy="102" r="6" fill="#c8462b" stroke="none" stroke-width="1"/><rect x="506.2" y="108" width="9.6" height="24" rx="2" fill="#c8462b" stroke="none" stroke-width="1"/></g><g class="rp-o2"><circle cx="565.4" cy="102" r="6" fill="#3f8f5f" stroke="none" stroke-width="1"/><rect x="560.6" y="108" width="9.6" height="24" rx="2" fill="#3f8f5f" stroke="none" stroke-width="1"/></g><g class="rp-o3"><rect x="592.6" y="121.2" width="27.2" height="12" rx="3" fill="#c9971c" stroke="none" stroke-width="1"/><circle cx="597.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/><circle cx="614.7" cy="134.4" r="3.6" fill="#333" stroke="none" stroke-width="1"/></g></g>
 <rect x="460" y="30" width="170" height="120" rx="0" fill="none" stroke="#888" stroke-width="1"/>
 <text x="545" y="20" class="m s b">moving objects (sparse)</text>
 <text x="207" y="98" class="m" style="font-size:26px">=</text>
 <text x="432" y="98" class="m" style="font-size:26px">+</text>
 </svg>
 </div>
+<p class="anim-ctl"><button type="button" id="ap-rp-b" class="abtn" hidden>&#8635; Replay</button></p>
 <p class="cap">A video frame equals a static background plus a few moving objects; robust principal component analysis recovers both parts from the whole video.</p>
 
 <h2 id="consensus">2. Consensus and distributed optimization</h2>
@@ -272,67 +325,73 @@
 <p>Mathematically, every agent keeps its own copy of the model, and a constraint requires all copies to be equal. This is the <i>consensus problem</i>. ADMM solves it naturally: each agent minimizes its own error plus a penalty for disagreeing with the current consensus, then the copies are averaged and the prices on disagreement are updated [<a href="#ref-boyd2011">3</a>]. When there is no central server, agents can instead average with their neighbors over a communication network [<a href="#ref-nedic2009">13</a>].</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="Two network diagrams. Left: a server connected to five phones, each training on its own data and sending updates. Right: eight agents, each holding a copy of the model, connected to their neighbors without a central server." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-cs" data-anim="{&quot;l&quot;:[[40,178,130.0,74],[100,203,145.0,74],[160,210,160.0,74],[220,203,175.0,74],[280,178,190.0,74]],&quot;v&quot;:[[0.05,0.95,0.3,0.85,0.15,0.7,0.98,0.0],[0.492,0.429,0.562,0.682,0.472,0.333,0.564,0.445],[0.52,0.485,0.472,0.605,0.456,0.442,0.549,0.451],[0.522,0.486,0.468,0.57,0.484,0.454,0.523,0.474],[0.519,0.49,0.469,0.546,0.49,0.467,0.516,0.483],[0.514,0.492,0.474,0.532,0.494,0.475,0.511,0.489],[0.509,0.493,0.479,0.522,0.496,0.481,0.508,0.492],[0.506,0.494,0.483,0.515,0.497,0.486,0.505,0.494],[0.497,0.497,0.497,0.497,0.497,0.497,0.497,0.497]]}" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="Two network diagrams. Left: a server connected to five phones, each training on its own data and sending updates. Right: eight agents, each holding a copy of the model, connected to their neighbors without a central server; the shading of each agent shows its copy, and the copies become equal." xmlns="http://www.w3.org/2000/svg">
 <text x="160" y="18" class="m s b">with a coordinator (federated learning)</text>
-<rect x="108" y="32" width="104" height="40" rx="6" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.5"/>
-<text x="160" y="51" class="m b" style="fill:#224b8d">server</text>
-<text x="160" y="65" class="m s">averages models</text>
-<line x1="40" y1="178" x2="130" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
+<line x1="40" y1="178" x2="130" y2="74" stroke="#9fb3d6" stroke-width="1.4" class="cs-l"/>
+<line x1="100" y1="203" x2="145" y2="74" stroke="#9fb3d6" stroke-width="1.4" class="cs-l"/>
+<line x1="160" y1="210" x2="160" y2="74" stroke="#9fb3d6" stroke-width="1.4" class="cs-l"/>
+<line x1="220" y1="203" x2="175" y2="74" stroke="#9fb3d6" stroke-width="1.4" class="cs-l"/>
+<line x1="280" y1="178" x2="190" y2="74" stroke="#9fb3d6" stroke-width="1.4" class="cs-l"/>
+<rect x="108" y="32" width="104" height="40" rx="6" fill="#dbe5f2" stroke="#224b8d" stroke-width="1.5" class="cs-srv"/>
+<text x="160" y="51" class="m b cs-s1" style="fill:#224b8d">server</text>
+<text x="160" y="65" class="m s cs-s2">averages models</text>
 <rect x="29" y="180" width="22" height="36" rx="4" fill="#fff" stroke="#527bbd" stroke-width="2"/>
-<rect x="33" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1"/>
+<rect x="33" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1" class="cs-scr" data-c="#527bbd"/>
 <circle cx="40" cy="212" r="1.8" fill="#527bbd" stroke="none" stroke-width="1"/>
-<line x1="100" y1="203" x2="145" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
 <rect x="89" y="205" width="22" height="36" rx="4" fill="#fff" stroke="#c8462b" stroke-width="2"/>
-<rect x="93" y="211" width="14" height="22" rx="0" fill="#eec8bf" stroke="none" stroke-width="1"/>
+<rect x="93" y="211" width="14" height="22" rx="0" fill="#eec8bf" stroke="none" stroke-width="1" class="cs-scr" data-c="#c8462b"/>
 <circle cx="100" cy="237" r="1.8" fill="#c8462b" stroke="none" stroke-width="1"/>
-<line x1="160" y1="210" x2="160" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
 <rect x="149" y="212" width="22" height="36" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="2"/>
-<rect x="153" y="218" width="14" height="22" rx="0" fill="#c5ddcf" stroke="none" stroke-width="1"/>
+<rect x="153" y="218" width="14" height="22" rx="0" fill="#c5ddcf" stroke="none" stroke-width="1" class="cs-scr" data-c="#3f8f5f"/>
 <circle cx="160" cy="244" r="1.8" fill="#3f8f5f" stroke="none" stroke-width="1"/>
-<line x1="220" y1="203" x2="175" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
 <rect x="209" y="205" width="22" height="36" rx="4" fill="#fff" stroke="#c9971c" stroke-width="2"/>
-<rect x="213" y="211" width="14" height="22" rx="0" fill="#efe0bb" stroke="none" stroke-width="1"/>
+<rect x="213" y="211" width="14" height="22" rx="0" fill="#efe0bb" stroke="none" stroke-width="1" class="cs-scr" data-c="#c9971c"/>
 <circle cx="220" cy="237" r="1.8" fill="#c9971c" stroke="none" stroke-width="1"/>
-<line x1="280" y1="178" x2="190" y2="74" stroke="#9fb3d6" stroke-width="1.4"/>
 <rect x="269" y="180" width="22" height="36" rx="4" fill="#fff" stroke="#527bbd" stroke-width="2"/>
-<rect x="273" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1"/>
+<rect x="273" y="186" width="14" height="22" rx="0" fill="#cbd7eb" stroke="none" stroke-width="1" class="cs-scr" data-c="#527bbd"/>
 <circle cx="280" cy="212" r="1.8" fill="#527bbd" stroke="none" stroke-width="1"/>
-<text x="160" y="280" class="m s g">each phone trains on its own data</text>
+<circle cx="0" cy="0" r="4.2" fill="#224b8d" stroke="#fff" stroke-width="1.2" class="cs-d" opacity="0"/>
+<circle cx="0" cy="0" r="4.2" fill="#224b8d" stroke="#fff" stroke-width="1.2" class="cs-d" opacity="0"/>
+<circle cx="0" cy="0" r="4.2" fill="#224b8d" stroke="#fff" stroke-width="1.2" class="cs-d" opacity="0"/>
+<circle cx="0" cy="0" r="4.2" fill="#224b8d" stroke="#fff" stroke-width="1.2" class="cs-d" opacity="0"/>
+<circle cx="0" cy="0" r="4.2" fill="#224b8d" stroke="#fff" stroke-width="1.2" class="cs-d" opacity="0"/>
+<text x="160" y="280" class="m s g cs-lt">each phone trains on its own data</text>
 <text x="14" y="100" class="s g">updates ↑</text>
 <text x="318" y="100" class="e s g">↓ shared model</text>
 <text x="520" y="18" class="m s b">without a coordinator (peer to peer)</text>
-<line x1="420" y1="70" x2="520" y2="50" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="520" y1="50" x2="625" y2="80" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="420" y1="70" x2="400" y2="170" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="420" y1="70" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="520" y1="50" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="625" y1="80" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="510" y1="140" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="400" y1="170" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="510" y1="140" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="480" y1="228" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="620" y1="180" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
-<line x1="510" y1="140" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6"/>
-<circle cx="420" cy="70" r="15" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<line x1="420" y1="70" x2="520" y2="50" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="520" y1="50" x2="625" y2="80" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="420" y1="70" x2="400" y2="170" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="420" y1="70" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="520" y1="50" x2="510" y2="140" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="625" y1="80" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="510" y1="140" x2="620" y2="180" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="400" y1="170" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="510" y1="140" x2="480" y2="228" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="480" y1="228" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="620" y1="180" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<line x1="510" y1="140" x2="580" y2="240" stroke="#9fb3d6" stroke-width="1.6" class="cs-e"/>
+<circle cx="420" cy="70" r="15" fill="#b7c8e3" stroke="#527bbd" stroke-width="2.2" class="cs-n"/>
 <text x="420" y="75" class="m">x<tspan dy='4' font-size='10'>1</tspan></text>
-<circle cx="520" cy="50" r="15" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<circle cx="520" cy="50" r="15" fill="#b7c8e3" stroke="#c8462b" stroke-width="2.2" class="cs-n"/>
 <text x="520" y="55" class="m">x<tspan dy='4' font-size='10'>2</tspan></text>
-<circle cx="625" cy="80" r="15" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<circle cx="625" cy="80" r="15" fill="#b7c8e3" stroke="#3f8f5f" stroke-width="2.2" class="cs-n"/>
 <text x="625" y="85" class="m">x<tspan dy='4' font-size='10'>3</tspan></text>
-<circle cx="400" cy="170" r="15" fill="#fff" stroke="#c9971c" stroke-width="2.2"/>
+<circle cx="400" cy="170" r="15" fill="#b7c8e3" stroke="#c9971c" stroke-width="2.2" class="cs-n"/>
 <text x="400" y="175" class="m">x<tspan dy='4' font-size='10'>4</tspan></text>
-<circle cx="510" cy="140" r="15" fill="#fff" stroke="#527bbd" stroke-width="2.2"/>
+<circle cx="510" cy="140" r="15" fill="#b7c8e3" stroke="#527bbd" stroke-width="2.2" class="cs-n"/>
 <text x="510" y="145" class="m">x<tspan dy='4' font-size='10'>5</tspan></text>
-<circle cx="620" cy="180" r="15" fill="#fff" stroke="#c8462b" stroke-width="2.2"/>
+<circle cx="620" cy="180" r="15" fill="#b7c8e3" stroke="#c8462b" stroke-width="2.2" class="cs-n"/>
 <text x="620" y="185" class="m">x<tspan dy='4' font-size='10'>6</tspan></text>
-<circle cx="480" cy="228" r="15" fill="#fff" stroke="#3f8f5f" stroke-width="2.2"/>
+<circle cx="480" cy="228" r="15" fill="#b7c8e3" stroke="#3f8f5f" stroke-width="2.2" class="cs-n"/>
 <text x="480" y="233" class="m">x<tspan dy='4' font-size='10'>7</tspan></text>
-<circle cx="580" cy="240" r="15" fill="#fff" stroke="#c9971c" stroke-width="2.2"/>
+<circle cx="580" cy="240" r="15" fill="#b7c8e3" stroke="#c9971c" stroke-width="2.2" class="cs-n"/>
 <text x="580" y="245" class="m">x<tspan dy='4' font-size='10'>8</tspan></text>
-<text x="520" y="280" class="m s g">neighbors exchange copies until all copies agree</text>
+<text x="520" y="280" class="m s g cs-rt">neighbors exchange copies until all copies agree</text>
 </svg>
 </div>
-<p class="cap">Two ways to reach consensus. Left: a server averages the updates sent by devices that train on their own data. Right: agents exchange their copies with neighbors only, until every copy agrees.</p>
+<p class="anim-ctl"><button type="button" id="ap-cs-b" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">Two ways to reach consensus. Left: a server averages the updates sent by devices that train on their own data. Right: agents exchange their copies with neighbors only, until every copy agrees; the shade of each agent shows its copy.</p>
 
 <p>The same template covers sensor networks that estimate a quantity from local measurements and models trained on many processors in a data center. My work on <a href="/research/my-work/index.html#admm">parallel ADMM</a> targets this setting: all agents update at the same time, and the method decides automatically when to update the prices.</p>
 
@@ -343,12 +402,12 @@
 <p>As rooftop solar panels, batteries, and electric vehicles spread, the number of devices to coordinate grows quickly, and computing everything centrally becomes harder [<a href="#ref-molzahn2017">12</a>]. Decomposition splits the network into regions. Each region solves its own OPF, and neighboring regions agree on the power that flows across the lines they share. Erseghe [<a href="#ref-erseghe2014">5</a>] developed a fully distributed OPF algorithm of this kind based on ADMM, and Kraning and coauthors [<a href="#ref-kraning2014">10</a>] used a related method, proximal message passing, to coordinate very large numbers of devices over time.</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="A power network of fifteen buses split into three regions. Generators are drawn as circles with a wave symbol and loads as dots with downward arrows; the lines that cross region borders are drawn in red." xmlns="http://www.w3.org/2000/svg">
-<rect x="15" y="25" width="195" height="290" rx="10" fill="#eaeff7" stroke="#527bbd" stroke-width="1.4" stroke-dasharray="6 4"/>
+<svg class="sv" id="ap-gr" data-anim="{&quot;v&quot;:[[48.0,24.0,12.0,33.0,38.0,14.0,3.0,23.0],[39.9,29.8,17.2,26.0,31.6,21.5,10.0,18.4],[36.5,32.2,19.4,23.1,28.9,24.7,12.9,16.4],[35.0,33.3,20.3,21.9,27.8,26.0,14.1,15.6],[34.0,34.0,21.0,21.0,27.0,27.0,15.0,15.0]]}" viewBox="0 0 640 350" width="640" height="350" role="img" aria-label="A power network of fifteen buses split into three regions. Generators are drawn as circles with a wave symbol and loads as dots with downward arrows; the lines that cross region borders are drawn in red, and the two regions at the ends of each such line agree on the power flowing through it." xmlns="http://www.w3.org/2000/svg">
+<rect x="15" y="25" width="195" height="290" rx="10" fill="#eaeff7" stroke="#527bbd" stroke-width="1.4" stroke-dasharray="6 4" class="gr-reg" data-c="#527bbd"/>
 <text x="25" y="43" class="s b" style="fill:#3e5c8e">region 1</text>
-<rect x="225" y="25" width="195" height="290" rx="10" fill="#e8f2ec" stroke="#3f8f5f" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="225" y="25" width="195" height="290" rx="10" fill="#e8f2ec" stroke="#3f8f5f" stroke-width="1.4" stroke-dasharray="6 4" class="gr-reg" data-c="#3f8f5f"/>
 <text x="235" y="43" class="s b" style="fill:#2f6b47">region 2</text>
-<rect x="435" y="25" width="190" height="290" rx="10" fill="#f9f3e4" stroke="#c9971c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="435" y="25" width="190" height="290" rx="10" fill="#f9f3e4" stroke="#c9971c" stroke-width="1.4" stroke-dasharray="6 4" class="gr-reg" data-c="#c9971c"/>
 <text x="445" y="43" class="s b" style="fill:#977115">region 3</text>
 <line x1="70" y1="70" x2="150" y2="50" stroke="#555" stroke-width="1.6"/>
 <line x1="70" y1="70" x2="110" y2="150" stroke="#555" stroke-width="1.6"/>
@@ -368,10 +427,10 @@
 <line x1="520" y1="190" x2="590" y2="270" stroke="#555" stroke-width="1.6"/>
 <line x1="520" y1="190" x2="470" y2="280" stroke="#555" stroke-width="1.6"/>
 <line x1="590" y1="270" x2="470" y2="280" stroke="#555" stroke-width="1.6"/>
-<line x1="150" y1="50" x2="300" y2="60" stroke="#c8462b" stroke-width="3"/>
-<line x1="150" y1="250" x2="250" y2="280" stroke="#c8462b" stroke-width="3"/>
-<line x1="380" y1="120" x2="480" y2="70" stroke="#c8462b" stroke-width="3"/>
-<line x1="360" y1="250" x2="470" y2="280" stroke="#c8462b" stroke-width="3"/>
+<line x1="150" y1="50" x2="300" y2="60" stroke="#c8462b" stroke-width="3" class="gr-tie"/>
+<line x1="150" y1="250" x2="250" y2="280" stroke="#c8462b" stroke-width="3" class="gr-tie"/>
+<line x1="380" y1="120" x2="480" y2="70" stroke="#c8462b" stroke-width="3" class="gr-tie"/>
+<line x1="360" y1="250" x2="470" y2="280" stroke="#c8462b" stroke-width="3" class="gr-tie"/>
 <circle cx="70" cy="70" r="12" fill="#fff" stroke="#224b8d" stroke-width="2"/>
 <path d="M63 70 q 3.5 -7 7 0 t 7 0" fill="none" stroke="#224b8d" stroke-width="1.8"/>
 <circle cx="150" cy="50" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
@@ -402,15 +461,25 @@
 <line x1="590" y1="277" x2="590" y2="288.4" stroke="#555" stroke-width="1.4"/><polygon points="590,294 593.1,287 586.9,287" fill="#555" stroke="none" stroke-width="1"/>
 <circle cx="470" cy="280" r="6.5" fill="#555" stroke="none" stroke-width="1"/>
 <line x1="470" y1="287" x2="470" y2="298.4" stroke="#555" stroke-width="1.4"/><polygon points="470,304 473.1,297 466.9,297" fill="#555" stroke="none" stroke-width="1"/>
+<g class="gr-tag"><rect x="175.5" y="43.7" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="190.5" y="57.2" class="m s b" style="fill:#3f8f5f">34</text></g>
+<g class="gr-tag"><rect x="244.5" y="48.3" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="259.5" y="61.8" class="m s b" style="fill:#3f8f5f">34</text></g>
+<g class="gr-tag"><rect x="162" y="249.1" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="177" y="262.6" class="m s b" style="fill:#3f8f5f">21</text></g>
+<g class="gr-tag"><rect x="208" y="262.9" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="223" y="276.4" class="m s b" style="fill:#3f8f5f">21</text></g>
+<g class="gr-tag"><rect x="392" y="97.5" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="407" y="111" class="m s b" style="fill:#3f8f5f">27</text></g>
+<g class="gr-tag"><rect x="438" y="74.5" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="453" y="88" class="m s b" style="fill:#3f8f5f">27</text></g>
+<g class="gr-tag"><rect x="374.7" y="249.1" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="389.7" y="262.6" class="m s b" style="fill:#3f8f5f">15</text></g>
+<g class="gr-tag"><rect x="425.3" y="262.9" width="30" height="18" rx="4" fill="#fff" stroke="#3f8f5f" stroke-width="1.6"/><text x="440.3" y="276.4" class="m s b" style="fill:#3f8f5f">15</text></g>
+<text x="320" y="340" class="m s gr-st" style="fill:#224b8d">the regions agree on the power (MW) in every shared line</text>
 </svg>
 </div>
-<p class="cap">A power network split into three regions. Each region optimizes its own generators (circles with a wave) and loads (arrows); the red tie lines cross region borders, and neighboring regions must agree on the power flowing through them.</p>
+<p class="anim-ctl"><button type="button" id="ap-gr-b" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">A power network split into three regions. Each region optimizes its own generators (circles with a wave) and loads (arrows); the red tie lines cross region borders, and neighboring regions must agree on the power flowing through them. Over a few rounds, the two estimates on each tie line meet. The numbers are illustrative.</p>
 
 <h3 id="ev">Charging electric vehicles</h3>
 <div class="tc"><div class="tx">
 <p>Electricity demand has a valley at night. If many electric vehicles start charging at the same time after work, they create a new evening peak instead of filling that valley. Gan, Topcu, and Low [<a href="#ref-gan2013">6</a>] proposed a decentralized protocol: the utility broadcasts a signal, each vehicle plans its own charging schedule in response, and the exchange repeats until the total demand is as flat as possible. Each car is a block, and the broadcast signal plays the role of the coordinator.</p>
 </div><div class="fg"><div class="fig">
-<svg class="sv" viewBox="0 0 600 280" width="600" height="280" role="img" aria-label="Electricity demand over a day with a valley at night. Coordinated electric-vehicle charging, shown in green, fills the overnight valley so that the total demand is flat at night." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-ev" data-anim="{&quot;b&quot;:[0.62,0.603,0.585,0.568,0.55,0.538,0.525,0.512,0.5,0.492,0.485,0.477,0.47,0.467,0.465,0.463,0.46,0.465,0.47,0.475,0.48,0.5,0.52,0.54,0.56,0.59,0.62,0.65,0.68,0.7,0.72,0.74,0.76,0.768,0.775,0.782,0.79,0.792,0.795,0.798,0.8,0.802,0.805,0.808,0.81,0.812,0.815,0.818,0.82,0.82,0.82,0.82,0.82,0.823,0.825,0.827,0.83,0.835,0.84,0.845,0.85,0.86,0.87,0.88,0.89,0.905,0.92,0.935,0.95,0.955,0.96,0.965,0.97,0.96,0.95,0.94,0.93,0.913,0.895,0.877,0.86,0.843,0.825,0.807,0.79,0.772,0.755,0.738,0.72,0.705,0.69,0.675,0.66,0.65,0.64,0.63,0.62],&quot;x&quot;:[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.079,0.117,0.152,0.184,0.212,0.236,0.256,0.27,0.278,0.281,0.278,0.27,0.256,0.236,0.212,0.184,0.152,0.117,0.079,0.04,0.0,0.0,0.0,0.0,0.0],[0.048,0.057,0.066,0.074,0.083,0.089,0.096,0.102,0.108,0.112,0.116,0.119,0.123,0.124,0.126,0.127,0.128,0.126,0.123,0.121,0.118,0.108,0.098,0.088,0.078,0.063,0.048,0.033,0.018,0.008,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.038,0.054,0.067,0.077,0.085,0.089,0.091,0.09,0.087,0.081,0.074,0.064,0.053,0.041,0.028,0.033,0.038,0.043,0.048],[0.056,0.069,0.082,0.095,0.109,0.118,0.127,0.137,0.146,0.152,0.157,0.163,0.169,0.17,0.172,0.174,0.176,0.172,0.169,0.165,0.161,0.146,0.131,0.116,0.101,0.079,0.056,0.034,0.011,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.008,0.014,0.019,0.022,0.023,0.025,0.026,0.034,0.041,0.049,0.056],[0.05,0.065,0.08,0.096,0.111,0.122,0.133,0.144,0.155,0.161,0.168,0.174,0.181,0.183,0.185,0.187,0.19,0.185,0.181,0.177,0.172,0.155,0.137,0.12,0.102,0.076,0.05,0.023,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.007,0.015,0.023,0.032,0.041,0.05],[0.045,0.061,0.078,0.094,0.111,0.122,0.134,0.146,0.157,0.164,0.172,0.179,0.186,0.188,0.19,0.193,0.195,0.19,0.186,0.181,0.176,0.157,0.139,0.12,0.101,0.073,0.045,0.017,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.007,0.017,0.026,0.036,0.045],[0.042,0.059,0.076,0.093,0.11,0.122,0.135,0.147,0.159,0.166,0.173,0.181,0.188,0.19,0.193,0.195,0.197,0.193,0.188,0.183,0.178,0.159,0.139,0.12,0.101,0.072,0.042,0.013,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.004,0.013,0.023,0.033,0.042],[0.041,0.058,0.076,0.093,0.11,0.122,0.135,0.147,0.159,0.167,0.174,0.182,0.189,0.191,0.194,0.196,0.199,0.194,0.189,0.184,0.179,0.159,0.14,0.12,0.1,0.071,0.041,0.012,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.012,0.022,0.031,0.041],[0.041,0.058,0.075,0.093,0.11,0.122,0.135,0.147,0.16,0.167,0.175,0.182,0.189,0.192,0.194,0.197,0.199,0.194,0.189,0.184,0.18,0.16,0.14,0.12,0.1,0.07,0.041,0.011,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.011,0.021,0.031,0.041],[0.04,0.057,0.075,0.093,0.11,0.122,0.135,0.148,0.16,0.168,0.175,0.183,0.19,0.193,0.195,0.198,0.2,0.195,0.19,0.185,0.18,0.16,0.14,0.12,0.1,0.07,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.03,0.04]],&quot;g&quot;:[58,20,500,200,0.3,0.9]}" viewBox="0 0 600 280" width="600" height="280" role="img" aria-label="Electricity demand over a day with a valley at night. Electric-vehicle charging, shown in green, first creates an evening peak; with coordination it moves into the overnight valley, so that the total demand is flat at night." xmlns="http://www.w3.org/2000/svg">
 <line x1="58" y1="20" x2="58" y2="220" stroke="#555" stroke-width="1.2"/>
 <line x1="58" y1="220" x2="558" y2="220" stroke="#555" stroke-width="1.2"/>
 <line x1="58" y1="220" x2="58" y2="224" stroke="#555" stroke-width="1.2"/>
@@ -424,37 +493,40 @@
 <line x1="558" y1="220" x2="558" y2="224" stroke="#555" stroke-width="1.2"/>
 <text x="558" y="238" class="m s">midnight</text>
 <text x="16" y="120" class="m s" transform="rotate(-90 16 120)">demand</text>
-<polygon points="58,124 198.6,124 224.7,97.3 245.5,89.3 308,81.3 328.8,81.3 349.7,78.7 365.3,74.7 370.5,73.3 391.3,62.7 412.2,46.7 433,41.3 453.8,52 516.3,108 537.2,124 558,124 558,134.7 537.2,124 516.3,108 453.8,52 433,41.3 412.2,46.7 391.3,62.7 370.5,73.3 349.7,78.7 344.5,79.3 328.8,81.3 308,81.3 245.5,89.3 224.7,97.3 203.8,118.7 183,150.7 162.2,172 141.3,177.3 120.5,174.7 99.7,166.7 78.8,153.3 58,134.7" fill="#3f8f5f" stroke="none" stroke-width="1" fill-opacity="0.35"/>
-<polyline points="58,134.7 78.8,153.3 99.7,166.7 120.5,174.7 141.3,177.3 162.2,172 183,150.7 203.8,118.7 224.7,97.3 245.5,89.3 308,81.3 328.8,81.3 344.5,79.3 349.7,78.7 370.5,73.3 391.3,62.7 412.2,46.7 433,41.3 453.8,52 516.3,108 537.2,124 558,134.7" fill="none" stroke="#224b8d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="58,124 198.6,124" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
-<polyline points="542.4,124 547.6,124 552.8,124 558,124" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
-<text x="128.8" y="100" class="m s b" style="fill:#2d6b46">EV charging</text>
-<text x="128.8" y="115" class="m s" style="fill:#2d6b46">fills the valley</text>
-<text x="349.7" y="60" class="m s" style="fill:#224b8d">everyday demand</text>
+<polygon points="58,140 198.6,140 224.7,117.8 245.5,111.1 308,104.4 328.8,104.4 349.7,102.2 354.9,101.1 370.5,97.8 391.3,88.9 412.2,75.6 433,71.1 453.8,80 516.3,126.7 537.2,140 558,140 558,148.9 537.2,140 516.3,126.7 453.8,80 433,71.1 412.2,75.6 391.3,88.9 370.5,97.8 349.7,102.2 344.5,102.8 328.8,104.4 308,104.4 245.5,111.1 224.7,117.8 203.8,135.6 183,162.2 162.2,180 141.3,184.4 120.5,182.2 99.7,175.6 78.8,164.4 58,148.9" fill="#3f8f5f" stroke="none" stroke-width="1" fill-opacity="0.35" class="ev-f"/>
+<polyline points="58,148.9 78.8,164.4 99.7,175.6 120.5,182.2 141.3,184.4 162.2,180 183,162.2 203.8,135.6 224.7,117.8 245.5,111.1 308,104.4 328.8,104.4 344.5,102.8 349.7,102.2 370.5,97.8 391.3,88.9 412.2,75.6 433,71.1 453.8,80 516.3,126.7 537.2,140 558,148.9" fill="none" stroke="#224b8d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="ev-d" d="M58 140 L63.2 140 L68.4 140 L73.6 140 L78.8 140 L84 140 L89.2 140 L94.5 140 L99.7 140 L104.9 140 L110.1 140 L115.3 140 L120.5 140 L125.7 140 L130.9 140 L136.1 140 L141.3 140 L146.5 140 L151.8 140 L157 140 L162.2 140 L167.4 140 L172.6 140 L177.8 140 L183 140 L188.2 140 L193.4 140 L198.6 140 M542.4 140 L547.6 140 L552.8 140 L558 140" fill="none" stroke="#3f8f5f" stroke-width="2.4" stroke-dasharray="7 4"/>
+<text x="128.8" y="116" class="m s b ev-l" style="fill:#2d6b46">EV charging</text>
+<text x="128.8" y="131" class="m s ev-l" style="fill:#2d6b46">fills the valley</text>
+<text x="349.7" y="82.7" class="m s" style="fill:#224b8d">everyday demand</text>
+<text x="66" y="26" class="s ev-st" style="fill:#2d6b46"></text>
 </svg>
-</div></div></div>
-<p class="cap">Coordinated charging (green) fills the overnight valley in demand. The curve is illustrative.</p>
+</div>
+<p class="anim-ctl"><button type="button" id="ap-ev-b" class="abtn" hidden>&#8635; Replay</button></p></div></div>
+<p class="cap">Without coordination, cars charge right after work and create an evening peak. Round by round, the protocol moves the charging (green) into the overnight valley. The curve is illustrative.</p>
 
 <h2 id="pde">4. Engineering design with simulations</h2>
 <p>Many engineering questions are optimization problems constrained by physics: where to place heaters in a room, how to shape a wing, how to steer a flow. The physics is described by partial differential equations (PDEs), so every evaluation of the objective requires running a simulation [<a href="#ref-hinze2009">8</a>]. Simulations are computed on a mesh, so their values and derivatives are only approximate: a finer mesh is more accurate but slower. Methods that accept inexact values, and that tell the simulation how accurate it needs to be at each step, can save a large amount of computing time.</p>
 <p>My work with Sandia National Laboratories on <a href="/research/my-work/index.html#tr">inexact trust-region methods</a> was tested on problems of this kind, including the control of a flow governed by Burgers&rsquo; equation, a classical model in which smooth waves steepen into shocks.</p>
 
 <div class="fig">
-<svg class="sv" viewBox="0 0 600 260" width="600" height="260" role="img" aria-label="Illustration of flow control: without control the velocity profile develops a steep front; with an optimized control applied in a shaded region, the profile stays close to a smooth desired state." xmlns="http://www.w3.org/2000/svg">
+<svg class="sv" id="ap-bu" data-anim="{&quot;p&quot;:{&quot;a&quot;:0.8,&quot;u0&quot;:0.12,&quot;c&quot;:0.33,&quot;w&quot;:0.17},&quot;tf&quot;:0.23907,&quot;c&quot;:[0.001,0.001,0.001,0.001,0.002,0.002,0.003,0.003,0.003,0.004,0.004,0.005,0.006,0.006,0.007,0.008,0.009,0.01,0.011,0.012,0.013,0.015,0.016,0.018,0.019,0.021,0.023,0.025,0.027,0.029,0.032,0.034,0.037,0.04,0.043,0.047,0.05,0.054,0.058,0.062,0.067,0.071,0.076,0.082,0.087,0.093,0.099,0.105,0.112,0.119,0.126,0.133,0.141,0.149,0.158,0.166,0.175,0.184,0.194,0.203,0.213,0.223,0.234,0.244,0.255,0.266,0.277,0.288,0.299,0.31,0.321,0.333,0.344,0.355,0.366,0.377,0.387,0.397,0.408,0.417,0.427,0.436,0.445,0.453,0.461,0.468,0.475,0.481,0.487,0.492,0.496,0.5,0.503,0.506,0.508,0.509,0.509,0.509,0.508,0.506,0.504,0.501,0.498,0.493,0.489,0.483,0.477,0.471,0.464,0.456,0.448,0.44,0.431,0.422,0.413,0.403,0.393,0.383,0.373,0.362,0.352,0.341,0.331,0.32,0.309,0.299,0.288,0.277,0.267,0.257,0.247,0.237,0.227,0.217,0.208,0.199,0.19,0.181,0.173,0.165,0.157,0.15,0.142,0.135,0.128,0.122,0.115,0.109,0.104,0.098,0.093,0.088,0.083,0.078,0.074,0.07,0.066,0.062,0.058,0.055,0.052,0.048,0.046,0.043,0.04,0.038,0.035,0.033,0.031,0.029,0.027,0.025,0.023,0.022,0.02,0.019,0.018,0.016,0.015,0.014,0.013,0.012,0.011,0.01,0.009,0.009,0.008,0.007,0.007,0.006,0.005,0.005,0.004,0.004,0.004,0.003,0.003,0.003,0.002,0.002,0.002],&quot;g&quot;:[40,20,520,190]}" viewBox="0 0 600 260" width="600" height="260" role="img" aria-label="Illustration of flow control: two flows start from the same smooth bump. Without control the velocity profile steepens into a front; with an optimized control applied in a shaded region, the profile settles close to a smooth desired state." xmlns="http://www.w3.org/2000/svg">
 <line x1="40" y1="188.9" x2="560" y2="188.9" stroke="#aaa" stroke-width="1"/>
 <rect x="170" y="20" width="156" height="190" rx="0" fill="#c9971c" stroke="none" stroke-width="1" fill-opacity="0.14"/>
 <text x="248" y="36" class="m s b" style="fill:#8a6a12">control acts here</text>
-<polyline points="40,167.8 42.6,159.1 47.8,151 53,144.9 58.2,139.8 71.2,129.2 86.8,118.8 102.4,109.8 123.2,99.3 144,90.3 164.8,82.3 188.2,74.5 211.6,67.8 235,62.1 258.4,57.4 284.4,53.3 310.4,50.5 328.6,49.7 336.4,50.9 341.6,53.4 344.2,55.6 346.8,59 349.4,63.9 352,70.6 354.6,79.5 357.2,90.8 367.6,146.3 372.8,166.5 375.4,173.3 378,178.2 380.6,181.7 383.2,184 385.8,185.7 388.4,186.7 393.6,187.9 406.6,188.8 560,188.9" fill="none" stroke="#6f7d91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="41.7,170.7 64.8,168.5 86,164.9 107.3,159.2 128.7,151.7 149.7,142.8 175.5,130.2 257.4,85.6 283.9,72.2 297.1,66.5 308.9,62.4 319.2,60 326.3,59.4 332.2,60.1 337.1,62 341,65 344.5,70.2 346.4,75.4 348,82.9 348.9,93 350.4,122.7 351.8,132.2 353.7,139.3 356.9,146.8 361.2,153 366.6,158.1 374.1,162.6 382.6,165.8 392.1,168.1 403.6,169.8 418.9,171 457.4,171.9 558.6,172" fill="none" stroke="#6f7d91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" class="bu-g"/>
 <polyline points="40,188.7 81.6,187.9 110.2,186.1 133.6,182.9 154.4,178 172.6,171.6 183,167.1 193.4,161.8 209,152.9 245.4,130.1 263.6,120.4 274,116.2 281.8,113.8 292.2,111.9 300,111.5 307.8,111.9 318.2,113.8 326,116.2 336.4,120.4 354.6,130.1 391,152.9 406.6,161.8 417,167.1 427.4,171.6 445.6,178 466.4,182.9 489.8,186.1 518.4,187.9 560,188.7" fill="none" stroke="#224b8d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
-<polyline points="40,188.8 76.4,187.9 105,185.9 131,182.3 151.8,177.4 170,171.2 188.2,163 203.8,154.5 240.2,133 255.8,125.1 266.2,121.2 274,119 281.8,117.7 289.6,117.2 297.4,117.6 305.2,118.8 313,120.9 323.4,124.7 339,132.1 375.4,152.8 393.6,162.1 411.8,169.9 432.6,176.5 456,181.6 484.6,185.3 518.4,187.6 560,188.7" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="372.8" y="55.2" class="s" style="fill:#555">without control: a steep front (shock) forms</text>
+<polyline points="40,188.8 76.4,187.9 105,185.9 131,182.3 151.8,177.4 170,171.2 188.2,163 203.8,154.5 240.2,133 255.8,125.1 266.2,121.2 274,119 281.8,117.7 289.6,117.2 297.4,117.6 305.2,118.8 313,120.9 323.4,124.7 339,132.1 375.4,152.8 393.6,162.1 411.8,169.9 432.6,176.5 456,181.6 484.6,185.3 518.4,187.6 560,188.7" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="bu-r"/>
+<text x="372.8" y="55.2" class="s bu-l" style="fill:#555">without control: a steep front (shock) forms</text>
 <text x="424.8" y="138.2" class="s" style="fill:#224b8d">desired state</text>
-<text x="424.8" y="157.9" class="s r">with optimized control</text>
+<text x="424.8" y="157.9" class="s r bu-l">with optimized control</text>
+<text x="556" y="36" class="e s g bu-t"></text>
 <text x="300" y="234" class="m s g">position x</text>
 <text x="14" y="115" class="m s g" transform="rotate(-90 14 115)">velocity</text>
 </svg>
 </div>
-<p class="cap">Flow control, illustrated. Without control, the velocity profile develops a steep front. An optimized control, applied in the shaded zone, keeps the flow close to a desired smooth state. Each evaluation of a candidate control requires a simulation.</p>
+<p class="anim-ctl"><button type="button" id="ap-bu-b" class="abtn" hidden>&#8635; Replay</button></p>
+<p class="cap">Flow control, illustrated. Both flows start from the same smooth bump. Without control, the velocity profile develops a steep front. An optimized control, applied in the shaded zone, keeps the flow close to a desired smooth state. Each evaluation of a candidate control requires a simulation.</p>
 
 <h2 id="data">5. Data sets and benchmarks</h2>
 <p>New methods are tested on public data, so that results can be reproduced and compared. The following collections are widely used for the problems on this page. The LIBSVM entries are maintained by Chih-Jen Lin&rsquo;s group at National Taiwan University; the sizes are those listed on each source page.</p>
@@ -489,6 +561,230 @@
 <li id="ref-wright2015">S.J. Wright, <a href="https://doi.org/10.1007/s10107-015-0892-3">Coordinate Descent Algorithms</a>, <i>Mathematical Programming</i> 151(1), 3&ndash;34, 2015.</li>
 <li id="ref-zimmerman2011">R.D. Zimmerman, C.E. Murillo-S&aacute;nchez and R.J. Thomas, <a href="https://doi.org/10.1109/TPWRS.2010.2051168">MATPOWER: Steady-State Operations, Planning, and Analysis Tools for Power Systems Research and Education</a>, <i>IEEE Transactions on Power Systems</i> 26(1), 12&ndash;19, 2011.</li>
 </ol>
+
+<script>
+(function () {
+  if (!window.requestAnimationFrame || !document.querySelector || !window.JSON) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function qa(r, s) { return Array.prototype.slice.call(r.querySelectorAll(s)); }
+  function clamp(u) { return Math.min(1, Math.max(0, u)); }
+  function ease(u) { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function set(el, at) { for (var k in at) el.setAttribute(k, typeof at[k] === "number" ? +at[k].toFixed(2) : at[k]); }
+  function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mix(c1, c2, u) {
+    var a = rgb(c1), b = rgb(c2);
+    return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * u); }).join(",") + ")";
+  }
+  function pts(P) { return P.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+  function reg(id, make) {
+    var svg = document.getElementById(id), btn = document.getElementById(id + "-b");
+    if (!svg || !btn) return;
+    var a = make(svg, JSON.parse(svg.getAttribute("data-anim"))), raf = null, t0 = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = ts - t0;
+      if (t >= a.dur) { a.draw(a.dur); raf = null; return; }
+      a.draw(t); raf = requestAnimationFrame(frame);
+    }
+    function play() { if (raf) cancelAnimationFrame(raf); t0 = null; a.draw(0); raf = requestAnimationFrame(frame); }
+    btn.hidden = false;
+    btn.addEventListener("click", play);
+    if (reduce) { a.draw(a.dur); return; }
+    a.draw(0);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(play, 350); } });
+      }, { threshold: 0.6 });
+      io.observe(svg);
+    } else { play(); }
+  }
+  var BLUE = "#527bbd", RED = "#c8462b", GREEN = "#3f8f5f", NAVY = "#224b8d", LBLUE = "#dbe5f2", WHITE = "#ffffff";
+
+  // 1. training moves the line until every email is on the correct side
+  reg("ap-cls", function (svg, d) {
+    var ln = svg.querySelector(".cl-line"), st = svg.querySelector(".cl-st"), fin = st.textContent;
+    var P = qa(svg, ".cl-p").map(function (e) { return [+e.getAttribute("data-x"), +e.getAttribute("data-y"), +e.getAttribute("data-c")]; });
+    var rings = qa(svg, ".cl-r"), S = d.s, B = d.box, STEP = 560, N = S.length - 1;
+    function clip(th, rho) {
+      var c = Math.cos(th), s = Math.sin(th), out = [];
+      [B[0], B[2]].forEach(function (x) { var y = (rho - c * x) / s; if (y >= B[1] - 1e-6 && y <= B[3] + 1e-6) out.push([x, y]); });
+      [B[1], B[3]].forEach(function (y) { var x = (rho - s * y) / c; if (x >= B[0] - 1e-6 && x <= B[2] + 1e-6) out.push([x, y]); });
+      return out;
+    }
+    return { dur: N * STEP + 400, draw: function (t) {
+      var k = Math.min(N - 1, Math.floor(t / STEP)), u = ease((t - k * STEP) / 320);
+      var th = lerp(S[k][0], S[k + 1][0], u), rho = lerp(S[k][1], S[k + 1][1], u), e = clip(th, rho);
+      if (e.length >= 2) set(ln, { x1: e[0][0], y1: e[0][1], x2: e[1][0], y2: e[1][1] });
+      var c = Math.cos(th), s = Math.sin(th), m = 0;
+      P.forEach(function (p, i) { var bad = (c * p[0] + s * p[1] - rho) * p[2] < 0; if (bad) m++; rings[i].setAttribute("opacity", bad ? 1 : 0); });
+      var it = u >= 1 ? S[k + 1][2] : S[k][2];
+      st.textContent = t >= N * STEP ? fin : (it === 0 ? "first guess: " : "after " + it + (it === 1 ? " training step: " : " training steps: "))
+        + m + (m === 1 ? " email" : " emails") + " on the wrong side";
+    } };
+  });
+
+  // 2. as the lasso penalty grows, weights shrink and drop to exactly zero
+  reg("ap-sp", function (svg, d) {
+    var bars = qa(svg, ".sp-b"), dots = qa(svg, ".sp-z"), words = qa(svg, ".sp-w"), ttl = svg.querySelector(".sp-t"), fin = ttl.textContent;
+    var P = d.w, n = P.length - 1, HOLD = 900, RUN = 5600;
+    return { dur: HOLD + RUN + 600, draw: function (t) {
+      var s = clamp((t - HOLD) / RUN) * n, k = Math.min(n - 1, Math.floor(s)), u = s - k, nz = 0;
+      P[k].forEach(function (v0, i) {
+        var v = lerp(v0, P[k + 1][i], u), z = Math.abs(v) < 1e-4, h = v * d.sc;
+        if (!z) nz++;
+        set(bars[i], { y: d.y0 - Math.max(h, 0), height: z ? 0 : Math.abs(h) });
+        dots[i].setAttribute("opacity", z ? 1 : 0);
+      });
+      ttl.textContent = t >= HOLD + RUN ? fin : t < HOLD ? "lasso with no penalty: the same as the ordinary fit"
+        : "lasso, penalty growing: " + nz + " of 24 weights are nonzero";
+      words.forEach(function (w) { w.setAttribute("opacity", clamp((t - HOLD - RUN) / 500)); });
+    } };
+  });
+
+  // 3. alternate between the two blocks, then predict the missing ratings
+  reg("ap-rt", function (svg, d) {
+    var uc = qa(svg, ".rt-u"), vc = qa(svg, ".rt-v"), qs = qa(svg, ".rt-q"), o1 = svg.querySelector(".rt-o1"), o2 = svg.querySelector(".rt-o2");
+    var st = svg.querySelector(".rt-st"), HOLD = 800, HALF = 1150, FILL = 1700, NH = d.u.length - 1;
+    function paint(cells, A, B, u, col) { cells.forEach(function (c, i) { c.setAttribute("fill", mix(col, WHITE, 0.82 - 0.62 * lerp(A[i], B[i], u))); }); }
+    return { dur: HOLD + NH * HALF + FILL, draw: function (t) {
+      var h = Math.floor((t - HOLD) / HALF), q = t - HOLD - h * HALF;
+      if (t < HOLD) { h = -1; }
+      var hi = Math.min(NH - 1, Math.max(0, h)), u = t < HOLD ? 0 : h >= NH ? 1 : ease(q / 800);
+      paint(uc, d.u[hi], d.u[hi + 1], u, BLUE); paint(vc, d.v[hi], d.v[hi + 1], u, RED);
+      var act = h >= 0 && h < NH ? (h % 2 === 0 ? 1 : 2) : 0, round = Math.floor(h / 2) + 1;
+      o1.setAttribute("opacity", act === 1 ? 1 : 0); o2.setAttribute("opacity", act === 2 ? 1 : 0);
+      var f = t - HOLD - NH * HALF;
+      st.textContent = t < HOLD ? "start from a rough guess for both blocks"
+        : act === 1 ? "round " + round + ": update the user tastes (movie traits fixed)"
+        : act === 2 ? "round " + round + ": update the movie traits (user tastes fixed)"
+        : "the product of the two blocks predicts the missing ratings";
+      qs.forEach(function (e, i) {
+        var at = f - 1100 * i / qs.length;
+        if (at > 0) { e.textContent = e.getAttribute("data-p"); e.setAttribute("style", "fill:#5f7eb0;font-style:italic;opacity:" + clamp(at / 250)); }
+        else { e.textContent = "?"; e.removeAttribute("style"); }
+      });
+    } };
+  });
+
+  // 4. the people walk and the car drives in; the background never changes
+  reg("ap-rp", function (svg, d) {
+    var o = [1, 2, 3].map(function (k) { return qa(svg, ".rp-o" + k); }), ttl = svg.querySelector(".rp-t"), fin = ttl.textContent, D = 6000;
+    return { dur: D, draw: function (t) {
+      var u = clamp(t / D), walk = 1 - Math.pow(1 - u, 1.6), drive = 1 - Math.pow(1 - u, 2.6), bob = t < D ? -1.4 * Math.abs(Math.sin(t / 140)) : 0;
+      [[d.d[0] * (1 - walk), bob], [d.d[1] * (1 - walk), t < D ? -1.4 * Math.abs(Math.sin(t / 140 + 1)) : 0], [d.d[2] * (1 - drive), 0]].forEach(function (p, k) {
+        o[k].forEach(function (g) { g.setAttribute("transform", "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")"); });
+      });
+      ttl.textContent = t < D ? "video frame " + (1 + Math.floor(t / 40)) : fin;
+    } };
+  });
+
+  // 5. left: rounds of federated learning; right: neighbors average their copies
+  reg("ap-cs", function (svg, d) {
+    var scr = qa(svg, ".cs-scr"), lns = qa(svg, ".cs-l"), dots = qa(svg, ".cs-d"), srv = svg.querySelector(".cs-srv");
+    var s1 = svg.querySelector(".cs-s1"), s2 = svg.querySelector(".cs-s2"), lt = svg.querySelector(".cs-lt"), ltf = lt.textContent;
+    var es = qa(svg, ".cs-e"), ns = qa(svg, ".cs-n"), rt = svg.querySelector(".cs-rt"), rtf = rt.textContent;
+    var RL = 4200, NR = 2, RR = 1050, V = d.v, NV = V.length - 1, D = Math.max(NR * RL, NV * RR);
+    return { dur: D + 200, draw: function (t) {
+      var r = Math.floor(t / RL), q = t - r * RL, on = r < NR;
+      var ph = !on ? -1 : q < 1200 ? 0 : q < 2200 ? 1 : q < 3200 ? 2 : 3;
+      scr.forEach(function (e) {
+        var c = e.getAttribute("data-c"), p = ph === 0 ? 0.5 - 0.5 * Math.cos(2 * Math.PI * q / 600) : 0;
+        e.setAttribute("fill", mix(c, WHITE, 0.7 - 0.5 * p));
+      });
+      lns.forEach(function (e) { e.setAttribute("stroke", ph === 1 || ph === 3 ? "#6f87ad" : "#9fb3d6"); e.setAttribute("stroke-width", ph === 1 || ph === 3 ? 2 : 1.4); });
+      dots.forEach(function (e, i) {
+        var L = d.l[i], w = ph === 1 ? ease((q - 1200) / 1000) : ph === 3 ? 1 - ease((q - 3200) / 1000) : 0;
+        e.setAttribute("opacity", ph === 1 || ph === 3 ? 1 : 0);
+        e.setAttribute("fill", ph === 1 ? scr[i].getAttribute("data-c") : NAVY);
+        set(e, { cx: lerp(L[0], L[2], w), cy: lerp(L[1], L[3], w) });
+      });
+      srv.setAttribute("fill", ph === 2 ? NAVY : LBLUE);
+      s1.setAttribute("style", "fill:" + (ph === 2 ? WHITE : NAVY)); s2.setAttribute("style", ph === 2 ? "fill:#fff" : "");
+      lt.textContent = !on ? ltf : ["round " + (r + 1) + ": each phone trains on its own data", "round " + (r + 1) + ": the phones send their updates",
+        "round " + (r + 1) + ": the server averages the models", "round " + (r + 1) + ": the shared model goes back to every phone"][ph];
+      var k = Math.min(NV - 1, Math.floor(t / RR)), p = t - k * RR, u = t >= NV * RR ? 1 : ease((p - 250) / 600);
+      ns.forEach(function (e, i) { e.setAttribute("fill", mix(BLUE, WHITE, 0.88 - 0.6 * lerp(V[k][i], V[k + 1][i], u))); });
+      var fl = t < NV * RR && p < 450;
+      es.forEach(function (e) { e.setAttribute("stroke", fl ? BLUE : "#9fb3d6"); e.setAttribute("stroke-width", fl ? 2.4 : 1.6); });
+      rt.textContent = t >= NV * RR ? rtf : "round " + (k + 1) + ": each agent averages its copy with its neighbors";
+    } };
+  });
+
+  // 6. each region solves its own problem; the two sides of each tie line move toward the same flow
+  reg("ap-gr", function (svg, d) {
+    var regs = qa(svg, ".gr-reg"), tags = qa(svg, ".gr-tag"), ties = qa(svg, ".gr-tie"), st = svg.querySelector(".gr-st"), fin = st.textContent;
+    var V = d.v, NRD = V.length, RD = 1500;
+    return { dur: NRD * RD + 200, draw: function (t) {
+      var r = Math.min(NRD - 1, Math.floor(t / RD)), q = t - r * RD, done = t >= NRD * RD, solve = !done && q < 750;
+      regs.forEach(function (e) {
+        var p = solve ? 0.5 - 0.5 * Math.cos(2 * Math.PI * q / 750) : 0;
+        e.setAttribute("fill", mix(e.getAttribute("data-c"), WHITE, 0.88 - 0.14 * p));
+      });
+      var u = done ? 1 : ease((q - 750) / 600), A = r === 0 ? V[0] : V[r - 1], B = V[r];
+      tags.forEach(function (g, i) {
+        var tie = Math.floor(i / 2), a = lerp(A[2 * tie], B[2 * tie], u), b = lerp(A[2 * tie + 1], B[2 * tie + 1], u);
+        var v = i % 2 ? b : a, agree = Math.round(a) === Math.round(b), col = agree ? GREEN : RED;
+        g.setAttribute("opacity", r === 0 && !done ? clamp((q - 750) / 300) : 1);
+        g.querySelector("rect").setAttribute("stroke", col);
+        var tx = g.querySelector("text"); tx.textContent = Math.round(v); tx.setAttribute("style", "fill:" + col);
+      });
+      ties.forEach(function (e) { e.setAttribute("stroke-width", !done && !solve ? 4.2 : 3); });
+      st.textContent = done ? fin : solve ? "round " + (r + 1) + ": each region solves its own problem"
+        : "round " + (r + 1) + ": neighbors compare the power (MW) on each shared line";
+    } };
+  });
+
+  // 7. round by round, charging moves from the evening peak into the night valley
+  reg("ap-ev", function (svg, d) {
+    var fill = svg.querySelector(".ev-f"), dash = svg.querySelector(".ev-d"), labs = qa(svg, ".ev-l"), st = svg.querySelector(".ev-st");
+    var g = d.g, X = d.x, NX = X.length - 1, HOLD = 1700, RD = 800;
+    function tx(i) { return g[0] + i / 4 / 24 * g[2]; }
+    function ty(v) { return g[1] + g[3] - (v - g[4]) / g[5] * g[3]; }
+    return { dur: HOLD + NX * RD + 600, draw: function (t) {
+      var s = clamp((t - HOLD) / (NX * RD)) * NX, k = Math.min(NX - 1, Math.floor(s)), u = ease((s - k) / 0.8), top = [], bot = [], dd = "", pen = false;
+      d.b.forEach(function (b, i) {
+        var x = lerp(X[k][i], X[k + 1][i], u), px = tx(i), py = ty(b + x);
+        top.push([px, py]); bot.unshift([px, ty(b)]);
+        if (x > 0.002) { dd += (pen ? " L" : " M") + px.toFixed(1) + " " + py.toFixed(1); pen = true; } else pen = false;
+      });
+      fill.setAttribute("points", pts(top.concat(bot)));
+      dash.setAttribute("d", dd.trim());
+      var end = t >= HOLD + NX * RD;
+      labs.forEach(function (e) { e.setAttribute("opacity", clamp((t - HOLD - NX * RD) / 500)); });
+      st.textContent = end ? "" : t < HOLD ? "no coordination: every car charges right after work"
+        : "round " + (k + 1) + ": the utility broadcasts the demand; cars reschedule";
+    } };
+  });
+
+  // 8. Burgers' equation: the uncontrolled flow steepens into a shock, the controlled one settles
+  reg("ap-bu", function (svg, d) {
+    var grey = svg.querySelector(".bu-g"), red = svg.querySelector(".bu-r"), labs = qa(svg, ".bu-l"), tt = svg.querySelector(".bu-t");
+    var p = d.p, g = d.g, D = 6500;
+    function u0(x) { return p.u0 + p.a * Math.exp(-Math.pow((x - p.c) / p.w, 2)); }
+    function X(x) { return g[0] + x * g[2]; }
+    function Y(u) { return g[1] + g[3] - (u + 0.15) / 1.35 * g[3]; }
+    return { dur: D + 600, draw: function (t) {
+      var s = clamp(t / D), tm = d.tf * (1 - Math.pow(1 - s, 1.7)), xs = [], us = [], P = [];
+      for (var k = 0; k <= 700; k++) {
+        var z = -1.2 + 2.2 * k / 700, x = z + u0(z) * tm;
+        if (x >= 0 && x <= 1) { xs.push(x); us.push(u0(z)); P.push([X(x), Y(u0(z))]); }
+      }
+      grey.setAttribute("points", pts(P));
+      var w = ease(s / 0.85), R = [], j = 0;
+      for (var i = 0; i <= 200; i++) {
+        var xx = i / 200;
+        while (j < xs.length - 2 && xs[j + 1] < xx) j++;
+        var a = xs[j + 1] > xs[j] ? clamp((xx - xs[j]) / (xs[j + 1] - xs[j])) : 0, uu = lerp(us[j], us[j + 1], a);
+        R.push([X(xx), Y(lerp(uu, d.c[i], w))]);
+      }
+      red.setAttribute("points", pts(R));
+      labs.forEach(function (e) { e.setAttribute("opacity", clamp((t - D) / 500)); });
+      tt.textContent = t < D ? "time " + s.toFixed(2) : "";
+    } };
+  });
+})();
+</script>
 <nav class="pager bottom" aria-label="Research pages">
 <span><a href="/research.html">&larr; Research overview</a></span>
 <span><a href="/research/my-work/index.html">Next: My work &rarr;</a></span>
@@ -496,7 +792,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 15:51:19 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 16:40:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
