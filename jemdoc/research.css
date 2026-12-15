@@ -62,6 +62,13 @@ details.opt li { margin-bottom: 0.45em; }
 
 /* algorithms page: pseudocode, code listings, plots, interactive demo */
 nav.toc.single ol { columns: auto; }
+.cards.algs { grid-template-columns: repeat(auto-fill, minmax(18em, 1fr)); }
+.card.alg .ct { font-size: 106%; margin-bottom: 0.15em; }
+.card.alg .upd { margin: 0.35em 0 0.45em 0; overflow-x: auto; overflow-y: hidden; }
+.card.alg p { font-size: 95%; }
+.card.soon { background: #fff; border-style: dashed; }
+.card.soon .ct b { color: #555; }
+.card .tag { font-size: 85%; font-style: italic; color: #666; }
 .algo { border: 1px solid #d5deec; border-radius: 4px; background: #fbfcfe; padding: 0.45em 1.1em 0.55em 1.1em; margin: 0.8em 0 1.3em 0; }
 .algo .at { font-weight: bold; color: #1f3f73; margin: 0.2em 0 0.4em 0; }
 .algo p { margin: 0.35em 0; }
