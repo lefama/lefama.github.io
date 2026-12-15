@@ -11,18 +11,13 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Our production model has infinitely many feasible solutions. How many do we actually need to visit?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>The simplex method, developed by George Dantzig in 1947, is the standard algorithm for linear programs: efficient in practice, easy to implement, and proven over decades. This topic explains its geometric idea (walk from corner to better corner), the algebra that makes it work (augmented form, basic feasible solutions, pivoting), the tableau used to carry it out by hand, the special cases it detects (ties, multiple optima, unboundedness), and how to handle problems that are not in standard form with the Big M method.</p>
-</div>
-</div>
 ~~~
 
 == The Idea
 ~~~
 {}{raw}
-<p>The <a href="/teaching/ie425/graphical/index.html">graphical method</a> showed that if a linear program has an optimal solution, it has one at a corner point, and that a corner-point feasible (CPF) solution with no better adjacent CPF solution is optimal. The simplex method turns this into an algorithm:</p>
+<p>With the pivot rule we use here, just three, including the starting point. The <a href="/teaching/ie425/graphical/index.html">graphical method</a> gave us five corner-point feasible (CPF) solutions for our production model. At any one of them, if neither neighbor offers a higher profit, we have found an optimum.</p>
+<p>George Dantzig developed the <b>simplex method</b> in 1947. Here is how it works on our example.</p>
 <ol class="steps">
 <li><b>Initialization.</b> Start at a CPF solution, usually the origin.</li>
 <li><b>Optimality test.</b> If no edge leaving the current CPF solution improves <span class="nw">\(Z\),</span> stop: it is optimal.</li>
