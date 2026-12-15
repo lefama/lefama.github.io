@@ -17,6 +17,7 @@
 }
 #tlayout #layout-menu { width: auto; }
 #tlayout #layout-content {
+  display: block;
   box-sizing: border-box;
   min-width: 0;
   width: 100%;
@@ -123,7 +124,10 @@
   #layout-content .duo { display: block; }
 }
 @media (max-width: 800px) {
-  #tlayout > tbody > tr { display: block; }
+  #tlayout > tbody > tr {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
   #tlayout #layout-menu {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: .22em .98em;
     padding: .55rem 1rem; font-size: .94rem; white-space: normal; border: none; border-bottom: 1px solid var(--line);
@@ -138,7 +142,7 @@
   #layout-content .pf { padding-left: .6em; }
   #layout-content .blk:is(.def,.prop) { padding: .7em .75em; }
   #layout-content .lesson-extra > summary { padding: .4em 0; }
-  #layout-content #SCHEDULE { display: block; max-width: 100%; overflow-x: auto; }
+  #layout-content #SCHEDULE { display: block; box-sizing: border-box; max-width: 100%; overflow-x: auto; }
   #layout-content :is(pre, .geo-wrap, .iw-scroll, .sbs .tcol) { overflow-x: auto; }
   #layout-content div#toptitle h1 { font-size: 1.48em; }
   #layout-content :is(h2,h3) { line-height: 1.3; }
