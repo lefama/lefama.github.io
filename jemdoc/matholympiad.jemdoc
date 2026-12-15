@@ -15,10 +15,17 @@ table.oly th { text-align: left; color: #527bbd; font-size: 110%; padding: 0.2em
 table.oly td { border: none; text-align: left; vertical-align: top; padding: 0.4em 0.8em 0 0; }
 .oly-item { margin: 0.35em 0 0.9em 0; line-height: 1.35; }
 .oly-src { font-size: 90%; color: #555; }
+table.oly th.oly-cover { padding: 0 0.8em 0.6em 0; vertical-align: bottom; }
+.oly-cover img { display: block; width: 100%; max-width: 220px; height: auto; }
 </style>
 <div class="oly-wrap">
 <table class="oly">
-<tr><th>Algebra</th><th>Combinatorics</th><th>Geometry</th><th>Number Theory</th></tr>
+<tr>
+<th class="oly-cover"><img src="images/olympiad-algebra.svg" alt="Chapter 1: Algebra" title="Algebra" /></th>
+<th class="oly-cover"><img src="images/olympiad-combinatorics.svg" alt="Chapter 2: Combinatorics" title="Combinatorics" /></th>
+<th class="oly-cover"><img src="images/olympiad-geometry.svg" alt="Chapter 3: Geometry" title="Geometry" /></th>
+<th class="oly-cover"><img src="images/olympiad-number-theory.svg" alt="Chapter 4: Number Theory" title="Number Theory" /></th>
+</tr>
 <tr>
 <td>
 <div class="oly-item"><a href="/matholympiad/algebra1/index.html"><b>Problem 1</b></a><br /><span class="oly-src">IMO / Inequality</span></div>
