@@ -6,6 +6,12 @@ Oregon State University, School of Mechanical, Industrial, and Manufacturing Eng
 
 {{&larr;}} [/teaching.html Back to Teaching]
 
+Have you ever wondered why airlines sell more tickets than there are seats on a plane? Or how a delivery company decides which customers to visit first? Or, perhaps more importantly, how much time you should spend studying for this course to maximize your final grade?
+
+*Welcome to Operations Research!*
+
+In this course, we'll turn real decisions into mathematical problems, solve them, and figure out what the answers mean. Along the way, you may start seeing optimization problems everywhere. Consider yourself warned.
+
 == Offerings
 - *Fall 2027* --- upcoming
 - [/teaching/ie425/fall2026/index.html *Fall 2026*] --- schedule, grading, project, and exams
@@ -57,3 +63,5 @@ Some homework assignments include optional challenge problems for students who w
 - Each challenge problem must be submitted in LaTeX, and one or two of them, selected by the instructor, are presented orally during office hours or another scheduled time.
 - During the presentation, the student explains the full solution and answers questions about the main steps. This verifies both correctness and understanding.
 - A student who cannot demonstrate a selected challenge problem receives no credit for the challenge problems.
+
+/A little warning. One of the most challenging problems on the Fall 2026 final exam came to me while I was at the gym. I'll let you decide whether I should keep going. =)/
