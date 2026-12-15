@@ -1,4 +1,4 @@
-# jemdoc: menu{MENU}{index.html}
+# jemdoc: menu{MENU}{index.html}, nofooter
 = Leandro F. Maia
 
 ~~~
@@ -9,7 +9,7 @@
     <p><strong>Assistant Professor</strong>, Oregon State University<br />
     School of Mechanical, Industrial, and Manufacturing Engineering<br />
     Affiliated Faculty, <a href="https://engineering.oregonstate.edu/academics/programs/artificial-intelligence/ai-degree-program-faculty">Artificial Intelligence Program</a></p>
-    <p>I design and analyze algorithms for large-scale continuous optimization. I&rsquo;m especially interested in how much work we can save by splitting a problem into smaller pieces, solving them approximately, or working on several at once.</p>
+    <p>My research focuses on the design and analysis of algorithms for large-scale continuous optimization, with particular interest in decomposition methods, parallel computing, and inexact optimization.</p>
     <p class="profile-links">
       <a href="https://scholar.google.com/citations?user=pPzHK40AAAAJ&amp;hl=en">Google Scholar</a>
       <a href="https://drive.google.com/file/d/13jZgd1ICfBOFAp7CDhhOVHngLrjZnXSg/view?usp=sharing">CV</a>
@@ -19,25 +19,13 @@
 </div>
 ~~~
 
-== Research Interests
-- *Constrained optimization:* Augmented Lagrangian methods for composite nonconvex problems, including nonlinear constraints and inexact subproblem solutions.
-- *Parallel and distributed optimization:* ADMM and related decomposition methods, with an emphasis on adaptive algorithms, parallel updates, and computational and communication costs.
-- *Optimization with inexact information:* Proximal and trust-region methods that allow approximate function values, gradients, and proximal computations.
-- *Block coordinate methods:* Convergence and complexity analysis of cyclic, randomized, and parallel algorithms for structured optimization problems.
-- *Computational performance:* Understanding how block size, memory access, and hardware affect the time required to reach a prescribed accuracy.
-
-More about these directions, written for a general audience, is on my [research.html Research page], together with [research/applications/index.html applications] and a short tour of [research/my-work/index.html my work].
-
-== Short Bio
+== About Me
 I received my Ph.D. in Industrial and Systems Engineering from Texas A&M University in 2025 under the supervision of David H. Gutman.
-My research includes collaborations with Renato D. C. Monteiro at Georgia Tech and with Drew P. Kouri and Robert J. Baraldi at Sandia National Laboratories.
-Before my doctoral studies, I earned a master’s degree in Mathematics from the Federal University of Pará (UFPA) and a bachelor’s degree in Computer Engineering from the Military Institute of Engineering (IME) in Brazil.
-
-I teach courses in optimization and computing, and I am developing a new graduate course, [teaching/ie599/index.html Large-Scale Optimization for Machine Learning]. See my [teaching.html Teaching page] for course descriptions and offerings.
+Before moving to the United States, I earned a master’s degree in Mathematics from UFPA and a bachelor’s degree in Computer Engineering from IME, both in Brazil.
 
 == Recent News
-- *\[October 2026\]* New preprint: [https://arxiv.org/abs/2611.00570 A Parallel Adaptive Proximal ADMM for Linearly Constrained Separable Composite Optimization Problems], joint work with Renato D. C. Monteiro and Gilson N. Silva, is available on arXiv.
-- *\[September 2026\]* New preprint: [https://arxiv.org/abs/2609.26747 Convergence Analysis of an Inexact Proximal Trust-Region Method], joint work with Robert J. Baraldi and Drew P. Kouri, is available on arXiv.
-- *\[June 2026\]* Our paper [https://doi.org/10.1007/s10107-026-02366-w An Adaptive Proximal ADMM for Nonconvex Linearly Constrained Composite Programs], joint work with David H. Gutman, Renato D. C. Monteiro, and Gilson N. Silva, was published in /Mathematical Programming/.
+- October 2026 --- [https://arxiv.org/abs/2611.00570 New preprint on parallel ADMM].
+- September 2026 --- [https://arxiv.org/abs/2609.26747 New preprint on inexact proximal trust-region methods].
+- June 2026 --- Paper published in [https://doi.org/10.1007/s10107-026-02366-w /Mathematical Programming/].
 
-Earlier announcements are in the [news.html news archive].
+[news.html All news {{&rarr;}}]
