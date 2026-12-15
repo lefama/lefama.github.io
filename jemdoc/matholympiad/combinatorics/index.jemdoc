@@ -1,0 +1,42 @@
+# jemdoc: menu{MENU}{matholympiad.html}
+# jemdoc: addcss{../../jemdoc.css}
+= Chapter 2: Combinatorics
+
+{{&larr;}} [/matholympiad.html Back to Math Olympiad]
+
+~~~
+{}{raw}
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+.ch-head { display: flex; flex-wrap: wrap; gap: 1.6em; align-items: flex-start; margin-top: 0.4em; }
+.ch-cover { flex: 0 0 200px; width: 200px; height: auto; }
+.ch-text { flex: 1 1 320px; min-width: 240px; }
+.ch-epi { margin: 0 0 1.1em 0; padding: 0.1em 0 0.1em 1em; border-left: 3px solid #E8A317; }
+.ch-epi p { margin: 0.2em 0; font-style: italic; color: #333; }
+.ch-epi p.ch-who { font-style: normal; font-size: 90%; color: #666; }
+.ch-text p { line-height: 1.45; }
+p.ch-cap { font-size: 92%; color: #444; margin-top: 1.1em; }
+.ch-prob { margin: 0.4em 0 1.2em 0; line-height: 1.4; }
+.ch-prob p { margin: 0.25em 0 0 0; }
+.oly-src { font-size: 90%; color: #555; }
+.ch-nav { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; padding-top: 0.6em; border-top: 0.5px solid #c4c4c4; }
+</style>
+<div class="ch-head">
+<img class="ch-cover" src="/images/olympiad-combinatorics.svg" alt="Chapter 2: Combinatorics" />
+<div class="ch-text">
+<div class="ch-epi"><p>&ldquo;Read Euler, read Euler, he is the master of us all.&rdquo;</p><p class="ch-who">&mdash; Pierre-Simon Laplace</p></div>
+<p>Combinatorics is the part of olympiad mathematics with the fewest formulas to memorize and the most ideas to invent: counting in two ways, colorings, invariants and constructions.</p>
+<p>The problems here go from a classic lemma about colorings to a question about how quickly a number can be built by adding.</p>
+<p class="ch-cap"><b>About the cover.</b> A Sperner coloring. The three corners get three different colors, and each side uses only the colors of its two ends. The shaded small triangles are the ones that show all three colors, and there is always an odd number of them. This is Problem 1 below.</p>
+</div>
+</div>
+~~~
+
+== Problems
+~~~
+{}{raw}
+<div class="ch-prob"><a href="/matholympiad/combinatorics1/index.html"><b>Problem 1</b></a> &nbsp;<span class="oly-src">Classic / Sperner's Lemma</span><p>Color the vertices of a triangulated triangle with three colors following Sperner's rules. Some small triangle must use all three colors.</p></div>
+<div class="ch-prob"><a href="/matholympiad/combinatorics2/index.html"><b>Problem 2</b></a> &nbsp;<span class="oly-src">Classic / Inclusion&ndash;Exclusion</span><p>An alternating sum of products of binomial coefficients that equals \(\binom{m}{k}\), proved by counting the same subsets in two ways.</p></div>
+<div class="ch-prob"><a href="/matholympiad/combinatorics3/index.html"><b>Problem 3</b></a> &nbsp;<span class="oly-src">Romania / Addition Chains</span><p>How small can a set containing \(1\) and \(n\) be, if every other element is the sum of two of its elements?</p></div>
+<div class="ch-nav"><a href="/matholympiad/algebra/index.html">&larr; Chapter 1: Algebra</a><a href="/matholympiad/geometry/index.html">Chapter 3: Geometry &rarr;</a></div>
+~~~
