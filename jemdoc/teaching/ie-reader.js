@@ -200,7 +200,10 @@
   }, true);
   let touch;
   function interactive(el) {
-    return el.closest('a, button, input, select, summary, pre, .tw, .iw, .sxw, .stw, .bx, .ow, .sp, .fig, mjx-container');
+    if (el.closest('a, button, input, select, summary, pre, .tw, .iw, .sxw, .stw, .bx, .ow, .sp, .fig')) return true;
+    // Ordinary expressions are part of the page. Wide equations need their own pan.
+    const math = el.closest('mjx-container');
+    return math && math.scrollWidth > math.clientWidth + 1;
   }
   page.addEventListener('touchstart', e => {
     touch = open && e.touches.length === 1 && !interactive(e.target) ? e.touches[0] : null;
