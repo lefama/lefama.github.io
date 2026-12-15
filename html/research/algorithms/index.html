@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../research.css" type="text/css" />
+<title>Algorithms</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html" class="current">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Algorithms</h1>
+<div id="subtitle">How the main methods work, in code and in experiments</div>
+</div>
+<script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<div class="rw">
+<nav class="pager" aria-label="Research pages">
+<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
+<span><a href="/research/my-work/index.html">Next: My work &rarr;</a></span>
+</nav>
+<div class="lead">
+<p>This page goes through the main algorithms for large-scale optimization, one at a time. Each section gives the idea behind the method, its pseudocode, a short Python implementation and experiments on synthetic and real data. The figures are made by the scripts linked under them, which also print every number quoted in the text, so anyone can run them and get the same results. The first algorithm is gradient descent, the starting point of almost every method that follows.</p>
+</div>
+
+<nav class="toc single" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#gd">Gradient descent</a>
+<ol>
+<li><a href="#idea">The idea</a></li>
+<li><a href="#step">Choosing the step</a></li>
+<li><a href="#pseudo">Pseudocode</a></li>
+<li><a href="#python">Python implementation</a></li>
+<li><a href="#exp-kappa">Experiment 1: the condition number</a></li>
+<li><a href="#exp-step">Experiment 2: the step size</a></li>
+<li><a href="#exp-real">Experiment 3: real data</a></li>
+<li><a href="#takeaways">What the experiments show</a></li>
+</ol>
+</li>
+<li><a href="#refs">References</a></li>
+</ol>
+</nav>
+
+<h2 id="gd">1. Gradient descent</h2>
+
+<h3 id="idea">The idea</h3>
+
+<p>To minimize a differentiable function \(f\) of many variables, start at a point \(x_0\) and repeatedly take a small step downhill. The gradient \(\nabla f(x)\) points in the direction in which \(f\) increases fastest, so the method moves the opposite way:</p>
+\[ x_{k+1} = x_k - t_k \nabla f(x_k), \qquad k = 0, 1, 2, \dots \]
+<p>where \(t_k &gt; 0\) is the <i>step size</i>. Cauchy proposed the method in 1847, to solve systems of equations by minimizing a nonnegative function, such as a sum of squares, whose zeros are the solutions [<a href="#ref-cauchy1847">3</a>]. Each step needs only one gradient, which makes it cheap even with millions of variables; the question is how many steps it takes.</p>
+
+<p>The answer depends on two numbers. The gradient is <i>\(L\)-Lipschitz</i> if \(\|\nabla f(x) - \nabla f(y)\| \le L \|x - y\|\) for all <span class="nw">\(x, y\):</span> the function curves upward at most as fast as <span class="nw">\(L\).</span> The function is <i>\(\mu\)-strongly convex</i> if it curves upward at least as fast as \(\mu &gt; 0\) everywhere. For a quadratic, \(L\) and \(\mu\) are the largest and smallest eigenvalues of its Hessian, and their ratio</p>
+\[ \kappa = \frac{L}{\mu} \ge 1 \]
+<p>is the <i>condition number</i>. With the step <span class="nw">\(t_k = 1/L\),</span> every step decreases the function by at least \(\|\nabla f(x_k)\|^2/(2L)\) [<a href="#ref-nesterov2018">4</a>]. From this:</p>
+<ul>
+<li>if \(f\) is convex, the error falls at least as fast as <span class="nw">\(1/k\):</span> \(f(x_k) - f^\star \le 2L\|x_0 - x^\star\|^2/(k+4)\) [<a href="#ref-nesterov2018">4</a>];</li>
+<li>if \(f\) is \(\mu\)-strongly convex, it falls geometrically: <span class="nw">\(f(x_k) - f^\star \le (1 - 1/\kappa)^k \,(f(x_0) - f^\star)\),</span> so reaching a relative accuracy \(\varepsilon\) takes about \(\kappa \ln(1/\varepsilon)\) iterations [<a href="#ref-nesterov2018">4</a>, <a href="#ref-boyd2004">2</a>].</li>
+</ul>
+<p>So the condition number decides the speed. When \(\kappa\) is large, the level sets of \(f\) are long, narrow valleys: the gradient points mostly across the valley instead of along it, and the iterates make slow progress toward the minimizer. The demo below shows this on a two-variable quadratic.</p>
+
+<div class="gdw" id="gdw">
+<div class="gdw-figs">
+<svg class="sv gdw-svg" id="gdw-path" viewBox="0 0 340 300" width="340" height="300" role="img" aria-labelledby="gdw-path-t" xmlns="http://www.w3.org/2000/svg">
+<title id="gdw-path-t">Level curves of a quadratic function with the path of gradient descent from the start point toward the minimizer.</title>
+<defs><clipPath id="gdw-clip"><rect x="0" y="0" width="340" height="300"/></clipPath></defs>
+<rect x="0.5" y="0.5" width="339" height="299" rx="4" fill="#fbfcfe" stroke="#d5deec"/>
+<g id="gdw-cont" fill="none" stroke="#c3cfe3" stroke-width="1"></g>
+<g clip-path="url(#gdw-clip)">
+<polyline id="gdw-line" fill="none" stroke="#c8462b" stroke-width="1.6" stroke-linejoin="round" points=""/>
+<g id="gdw-dots" fill="#c8462b"></g>
+</g>
+<path id="gdw-star" d="" fill="#224b8d"/>
+<text id="gdw-x0" class="s" x="0" y="0">start</text>
+<text id="gdw-xs" class="s" x="0" y="0" style="fill:#224b8d">minimizer</text>
+</svg>
+<svg class="sv gdw-svg" id="gdw-conv" viewBox="0 0 300 300" width="300" height="300" role="img" aria-labelledby="gdw-conv-t" xmlns="http://www.w3.org/2000/svg">
+<title id="gdw-conv-t">Relative optimality gap of the same run against the iteration number, on a logarithmic scale.</title>
+<g id="gdw-axes"></g>
+<polyline id="gdw-curve" fill="none" stroke="#c8462b" stroke-width="1.8" stroke-linejoin="round" points=""/>
+<text id="gdw-up" class="s" x="0" y="0" style="fill:#c8462b"></text>
+</svg>
+</div>
+<div class="gdw-ctl">
+<label for="gdw-t">step size <i>t</i> = <output id="gdw-tv" for="gdw-t">1.00</output>&thinsp;/&thinsp;<i>L</i></label>
+<input type="range" id="gdw-t" min="0.1" max="2.2" step="0.05" value="1">
+<label for="gdw-k">condition number &kappa; = <output id="gdw-kv" for="gdw-k">10</output></label>
+<input type="range" id="gdw-k" min="0" max="4" step="1" value="2">
+<button type="button" id="gdw-b" class="abtn" hidden>&#8635; Replay</button>
+</div>
+<p class="gdw-read" id="gdw-read" aria-live="polite"></p>
+</div>
+
+<p class="cap">Gradient descent on <span class="nw">\(f(x) = \tfrac12 \left(u_1^2 + u_2^2/\kappa\right)\),</span> where \(u_1, u_2\) are coordinates along the steep and the flat direction, so that \(L = 1\) and <span class="nw">\(\mu = 1/\kappa\).</span> Move the sliders to change the step size and the condition number; the right panel shows the relative optimality gap \((f(x_k) - f^\star)/(f(x_0) - f^\star)\) of the same run.</p>
+
+<h3 id="step">Choosing the step</h3>
+
+<p>On a quadratic, each step multiplies the error along an eigenvector of the Hessian with eigenvalue \(\lambda\) by <span class="nw">\(1 - t\lambda\).</span> All these factors are smaller than one in absolute value exactly when <span class="nw">\(t &lt; 2/L\);</span> with a larger step, the error along the steepest direction grows at every step and the method diverges. The best fixed step, <span class="nw">\(t = 2/(L + \mu)\),</span> makes the factors at both ends equal and gives the rate \((\kappa - 1)/(\kappa + 1)\) for the distance to the minimizer [<a href="#ref-nesterov2018">4</a>], but it needs both \(L\) and <span class="nw">\(\mu\).</span></p>
+<p>In practice \(L\) is often unknown, or a poor guide, because it measures the worst curvature anywhere. A <i>backtracking line search</i> [<a href="#ref-armijo1966">1</a>] tries a large step \(\bar t\) and halves it until the decrease is large enough:</p>
+\[ f\big(x_k - t\,\nabla f(x_k)\big) \le f(x_k) - c\, t\, \|\nabla f(x_k)\|^2, \]
+<p>with a small constant such as <span class="nw">\(c = 10^{-4}\).</span> Any step \(t \le 1/L\) passes this test when <span class="nw">\(c \le 1/2\),</span> so the search always ends with a step of at least <span class="nw">\(\min(\bar t, 1/(2L))\);</span> and where the function is flatter than \(L\) suggests, it takes longer steps [<a href="#ref-nocedal2006">5</a>, <a href="#ref-boyd2004">2</a>]. The price is one or more extra function evaluations per iteration.</p>
+
+<h3 id="pseudo">Pseudocode</h3>
+
+<div class="algo">
+<p class="at">Algorithm 1: gradient descent</p>
+<p><b>Input:</b> a starting point <span class="nw">\(x_0\),</span> a tolerance <span class="nw">\(\varepsilon &gt; 0\),</span> and a step rule: a fixed step <span class="nw">\(t\),</span> or backtracking with an initial step <span class="nw">\(\bar t\),</span> a factor \(\beta \in (0,1)\) and a constant <span class="nw">\(c \in (0, 1/2]\).</span></p>
+<p><b>For</b> <span class="nw">\(k = 0, 1, 2, \dots\):</span></p>
+<ol>
+<li>Compute the gradient <span class="nw">\(g_k = \nabla f(x_k)\).</span></li>
+<li>If <span class="nw">\(\|g_k\| \le \varepsilon\),</span> stop and return <span class="nw">\(x_k\).</span></li>
+<li>Choose the step <span class="nw">\(t_k\).</span> Fixed: <span class="nw">\(t_k = t\).</span> Backtracking: set <span class="nw">\(t_k = \bar t\);</span> while <span class="nw">\(f(x_k - t_k g_k) &gt; f(x_k) - c\, t_k \|g_k\|^2\),</span> replace \(t_k\) by <span class="nw">\(\beta\, t_k\).</span></li>
+<li>Update <span class="nw">\(x_{k+1} = x_k - t_k\, g_k\).</span></li>
+</ol>
+</div>
+
+<h3 id="python">Python implementation</h3>
+
+<p>The two versions in Python with NumPy. This is the file <a href="code/gd.py">gd.py</a> that produced every result below; each function takes the objective <code>f</code> and its gradient <code>grad</code> as Python functions, and returns the values \(f(x_0), f(x_1), \dots\) so that convergence can be plotted.</p>
+
+<pre class="code"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+
+<span class="kw">def</span> gradient_descent(f, grad, x0, step, max_iter=<span class="nu">1000</span>, tol=<span class="nu">1e-8</span>):
+    <span class="st">"""Fixed step: x_{k+1} = x_k - step * grad(x_k).
+
+    Stops when ||grad(x_k)|| &lt;= tol, after max_iter steps, or when the
+    values stop being finite (the step was too large).
+    Returns the last iterate and the list of values f(x_0), f(x_1), ...
+    """</span>
+    x = np.array(x0, dtype=float)
+    values = [f(x)]
+    <span class="kw">for</span> _ <span class="kw">in</span> range(max_iter):
+        g = grad(x)
+        <span class="kw">if</span> np.linalg.norm(g) &lt;= tol:
+            <span class="kw">break</span>
+        x = x - step * g
+        values.append(f(x))
+        <span class="kw">if</span> <span class="kw">not</span> np.isfinite(values[-<span class="nu">1</span>]):
+            <span class="kw">break</span>
+    <span class="kw">return</span> x, values
+
+
+<span class="kw">def</span> gradient_descent_backtracking(f, grad, x0, t0=<span class="nu">1.0</span>, beta=<span class="nu">0.5</span>, c=<span class="nu">1e-4</span>,
+                                  max_iter=<span class="nu">1000</span>, tol=<span class="nu">1e-8</span>):
+    <span class="st">"""Backtracking (Armijo) line search: start each step at t0 and
+    multiply it by beta until f(x - t g) &lt;= f(x) - c * t * ||g||^2.
+
+    Returns the last iterate, the values f(x_0), f(x_1), ... and the
+    total number of function evaluations.
+    """</span>
+    x = np.array(x0, dtype=float)
+    fx = f(x)
+    values, evals = [fx], <span class="nu">1</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> range(max_iter):
+        g = grad(x)
+        gg = g @ g
+        <span class="kw">if</span> np.sqrt(gg) &lt;= tol:
+            <span class="kw">break</span>
+        t = t0
+        <span class="kw">while</span> <span class="kw">True</span>:
+            x_new = x - t * g
+            f_new = f(x_new)
+            evals += <span class="nu">1</span>
+            <span class="kw">if</span> f_new &lt;= fx - c * t * gg:
+                <span class="kw">break</span>
+            t *= beta
+        x, fx = x_new, f_new
+        values.append(fx)
+    <span class="kw">return</span> x, values, evals</code></pre>
+
+<h3 id="exp-kappa">Experiment 1: the condition number</h3>
+
+<p>The first test problem is least squares, <span class="nw">\(f(x) = \|Ax - b\|^2/(2m)\),</span> with \(m = 200\) equations and \(n = 50\) unknowns. The matrix \(A\) is built from random orthogonal factors so that the eigenvalues of the Hessian \(A^\top A/m\) are spread evenly, on a logarithmic scale, from \(1/\kappa\) to <span class="nw">\(1\).</span> Then <span class="nw">\(L = 1\),</span> <span class="nw">\(\mu = 1/\kappa\),</span> and the condition number is exactly <span class="nw">\(\kappa\).</span> Gradient descent starts at \(x_0 = 0\) with step <span class="nw">\(1/L\);</span> \(f^\star\) comes from a direct least-squares solve.</p>
+
+<div class="fig"><img class="plot" src="figs/gd_condition_number.svg" width="534" height="283" alt="Relative optimality gap against iteration on log-log axes for condition numbers 10, 100 and 1000, with the guaranteed bound for each as a dashed line. Each curve drops steeply; the drop moves to the right by about a factor of 8 for every tenfold increase of the condition number."></div>
+
+<p class="cap">Gradient descent with step \(1/L\) on least-squares problems with condition number 10, 100 and 1000 (200 equations, 50 unknowns, random seed 1). Solid: relative optimality gap <span class="nw">\((f(x_k) - f^\star)/(f(x_0) - f^\star)\);</span> dashed: the bound <span class="nw">\((1 - 1/\kappa)^{2k}\),</span> which holds for any quadratic with this step.</p>
+
+<p class="dl">Code: <a href="code/fig_condition_number.py">fig_condition_number.py</a>, <a href="code/problems.py">problems.py</a> &middot; <a href="https://github.com/lefama/lefama.github.io/tree/master/html/research/algorithms/code">all files</a></p>
+
+<p>The iterations needed to reduce the gap by a factor of a million:</p>
+<div class="tw"><table class="ds num">
+<tr><th>condition number \(\kappa\)</th><th>iterations, measured</th><th>iterations, guaranteed bound</th></tr>
+<tr><td>10</td><td>48</td><td>66</td></tr><tr><td>100</td><td>397</td><td>688</td></tr><tr><td>1,000</td><td>2,948</td><td>6,905</td></tr>
+</table></div>
+<p>Each tenfold increase of \(\kappa\) multiplies the number of iterations by 7 to 8, close to the factor 10 predicted by the bound, and the measured gap stays below the bound at every iteration. On a quadratic, each step shrinks the gap by at least the factor <span class="nw">\((1 - 1/\kappa)^2\),</span> which is where the bound comes from.</p>
+
+<h3 id="exp-step">Experiment 2: the step size</h3>
+
+<p>The second experiment uses the problem with \(\kappa = 100\) and compares five step rules: the fixed steps <span class="nw">\(0.5/L\),</span> <span class="nw">\(1/L\),</span> the best fixed step \(2/(L+\mu)\) and <span class="nw">\(2.05/L\),</span> and backtracking with <span class="nw">\(\bar t = 10\),</span> \(\beta = 1/2\) and <span class="nw">\(c = 10^{-4}\).</span></p>
+
+<div class="fig"><img class="plot" src="figs/gd_step_size.svg" width="535" height="283" alt="Relative optimality gap against iteration for five step rules on a least-squares problem with condition number 100. Backtracking falls fastest, then the step 2/(L+mu), then 1/L, then 0.5/L; the step 2.05/L makes the gap grow and leave the plot."></div>
+
+<p class="cap">Gradient descent with five step rules on the least-squares problem with \(\kappa = 100\) (<span class="nw">\(L = 1\),</span> \(\mu = 0.01\)), from <span class="nw">\(x_0 = 0\).</span> Backtracking starts each step at \(\bar t = 10\) and halves it until the decrease condition holds.</p>
+
+<p class="dl">Code: <a href="code/fig_step_size.py">fig_step_size.py</a> &middot; <a href="https://github.com/lefama/lefama.github.io/tree/master/html/research/algorithms/code">all files</a></p>
+
+<p>To reduce the gap below <span class="nw">\(10^{-8}\),</span> the step \(1/L\) needs 600 iterations and the best fixed step \(2/(L+\mu)\) needs 387; the step \(0.5/L\) does not get there in 1,000 iterations, and <span class="nw">\(2.05/L\),</span> just above the limit <span class="nw">\(2/L\),</span> diverges. Backtracking needs only 214 iterations, with 3.1 function evaluations per iteration on average. It wins because it adapts each step to the curvature along the current gradient, which is well below the worst case <span class="nw">\(L\):</span> after the first ten iterations its accepted steps average about <span class="nw">\(2.8/L\),</span> longer than any fixed step could safely be, while the decrease test still guarantees that \(f\) falls at every step.</p>
+
+<h3 id="exp-real">Experiment 3: real data</h3>
+
+<p>The third experiment trains a classifier on the Wisconsin breast cancer data [<a href="#ref-street1993">7</a>, <a href="#ref-wolberg1993">8</a>], which comes with the scikit-learn library [<a href="#ref-pedregosa2011">6</a>]. Each of the 569 tumours (357 benign, 212 malignant) is described by 30 features computed from a digitized image of a fine-needle aspirate of the breast mass; they describe the cell nuclei in the image, such as their radius, texture and area. The features have very different scales: they range from 0 to 4,254. The model is \(\ell_2\)-regularized logistic regression,</p>
+\[ \min_{w}\; \frac{1}{m} \sum_{i=1}^{m} \log\bigl(1 + e^{-b_i\, a_i^\top w}\bigr) + \frac{\lambda}{2}\, \|w\|^2, \qquad \lambda = \frac{1}{m}, \]
+<p>where \(a_i\) holds the features of tumour \(i\) plus a constant 1 for the intercept, and \(b_i = +1\) for benign and \(-1\) for malignant. It is solved twice: with the raw features, and with <i>standardized</i> features, each shifted to mean zero and scaled to standard deviation one. Both runs use the global constant \(L = \lambda_{\max}(A^\top A)/(4m) + \lambda\) and start at <span class="nw">\(w = 0\);</span> \(f^\star\) comes from Newton&rsquo;s method.</p>
+
+<div class="fig"><img class="plot" src="figs/gd_breast_cancer.svg" width="534" height="283" alt="Relative optimality gap against iteration on log-log axes for logistic regression on the breast cancer data. With standardized features, backtracking reaches 10 to the minus 6 at about 170 iterations and the step 1/L at about 5,700; with raw features, both are still above 0.1 after 20,000 iterations."></div>
+
+<p class="cap">Gradient descent for \(\ell_2\)-regularized logistic regression on the Wisconsin breast cancer data (569 tumours, 30 features and an intercept), with raw and with standardized features. The two versions are different optimization problems, so each curve is measured against its own optimal value. Solid: step <span class="nw">\(1/L\);</span> dashed: backtracking with <span class="nw">\(\bar t = 10\).</span></p>
+
+<p class="dl">Code: <a href="code/fig_breast_cancer.py">fig_breast_cancer.py</a> &middot; <a href="https://github.com/lefama/lefama.github.io/tree/master/html/research/algorithms/code">all files</a></p>
+
+<p>Standardizing the features changes the problem completely:</p>
+<div class="tw"><table class="ds num">
+<tr><th></th><th>raw features</th><th>standardized features</th></tr>
+<tr><td>Lipschitz constant \(L\)</td><td>\(4.16 \times 10^{5}\)</td><td>\(3.32\)</td></tr>
+<tr><td>condition number of the Hessian at the solution</td><td>\(1.88 \times 10^{7}\)</td><td>\(85.4\)</td></tr>
+<tr><td>step <span class="nw">\(1/L\):</span> iterations to reach \(10^{-6}\)</td><td>not reached; gap 0.179 after 20,000</td><td>5,684</td></tr>
+<tr><td>backtracking: iterations to reach \(10^{-6}\)</td><td>not reached; gap 0.115 after 20,000</td><td>169</td></tr>
+<tr><td>backtracking: function evaluations per iteration</td><td>18.9</td><td>1.01</td></tr>
+</table></div>
+<p>With raw features, the two area features (mean and worst nuclear area, which average about 655 and 881) make up more than 98% of the direction of largest curvature, the step \(1/L\) is tiny, and after 20,000 iterations the gap has only fallen to 0.179. After standardizing, the condition number at the solution drops from \(1.88 \times 10^{7}\) to 85, and the step \(1/L\) reaches \(10^{-6}\) in 5,684 iterations. Backtracking does even better, 169 iterations, because \(L\) is a worst case: it uses the largest possible curvature of the logistic loss, at <span class="nw">\(w = 0\).</span> Near the solution most tumours are classified with confidence, the loss is much flatter, and the trial step <span class="nw">\(\bar t = 10\),</span> about 33 times <span class="nw">\(1/L\),</span> is accepted almost every time.</p>
+<p>The two problems are not the same model, since the penalty \(\|w\|^2\) acts on differently scaled weights. At their exact solutions, the raw-feature model classifies 96.0% of the training tumours correctly and the standardized one 98.8%.</p>
+
+<h3 id="takeaways">What the experiments show</h3>
+
+<ul>
+<li><b>The condition number sets the pace.</b> The iterations grow roughly in proportion to <span class="nw">\(\kappa\),</span> as the theory predicts.</li>
+<li><b>The step size matters.</b> \(1/L\) is safe, anything above \(2/L\) diverges, and a backtracking line search needs no knowledge of \(L\) and is often much faster, at the cost of extra function evaluations.</li>
+<li><b>Scaling the data is the cheapest acceleration.</b> On the breast cancer data, standardizing the features turned a run that stalled into one that converges in a few hundred iterations with backtracking.</li>
+<li><b>When \(\kappa\) stays large</b> even after scaling, methods that use more information about the curvature pay off: accelerated gradient methods, Newton and quasi-Newton methods, and the coordinate and splitting methods of the <a href="/research/applications/index.html">Applications</a> page.</li>
+</ul>
+
+<p class="small">Reproducing the results: download <a href="https://github.com/lefama/lefama.github.io/tree/master/html/research/algorithms/code">the code</a> (six short Python files and a README) and run, for example, <code>python fig_step_size.py</code>. The experiments were run with Python 3.10.12, NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.7.2 and Matplotlib 3.10.9, on an Apple-silicon MacBook, and again with Python 3.13 and the same packages on a Linux server; every number above came out the same on both.</p>
+
+<h2 id="refs">References</h2>
+<ol class="refs">
+<li id="ref-armijo1966">L. Armijo, <a href="https://doi.org/10.2140/pjm.1966.16.1">Minimization of Functions Having Lipschitz Continuous First Partial Derivatives</a>, <i>Pacific Journal of Mathematics</i> 16(1), 1&ndash;3, 1966.</li>
+<li id="ref-boyd2004">S. Boyd and L. Vandenberghe, <a href="https://doi.org/10.1017/CBO9780511804441">Convex Optimization</a>, Cambridge University Press, 2004.</li>
+<li id="ref-cauchy1847">A. Cauchy, M&eacute;thode g&eacute;n&eacute;rale pour la r&eacute;solution des syst&egrave;mes d&rsquo;&eacute;quations simultan&eacute;es, <i>Comptes Rendus Hebdomadaires des S&eacute;ances de l&rsquo;Acad&eacute;mie des Sciences</i> 25, 536&ndash;538, 1847.</li>
+<li id="ref-nesterov2018">Y. Nesterov, <a href="https://doi.org/10.1007/978-3-319-91578-4">Lectures on Convex Optimization</a>, 2nd edition, Springer, 2018.</li>
+<li id="ref-nocedal2006">J. Nocedal and S.J. Wright, <a href="https://doi.org/10.1007/978-0-387-40065-5">Numerical Optimization</a>, 2nd edition, Springer, 2006.</li>
+<li id="ref-pedregosa2011">F. Pedregosa et al., <a href="https://jmlr.org/papers/v12/pedregosa11a.html">Scikit-learn: Machine Learning in Python</a>, <i>Journal of Machine Learning Research</i> 12, 2825&ndash;2830, 2011.</li>
+<li id="ref-street1993">W.N. Street, W.H. Wolberg and O.L. Mangasarian, <a href="https://doi.org/10.1117/12.148698">Nuclear Feature Extraction for Breast Tumor Diagnosis</a>, <i>Proceedings of SPIE</i> 1905, Biomedical Image Processing and Biomedical Visualization, 861&ndash;870, 1993.</li>
+<li id="ref-wolberg1993">W.H. Wolberg, O.L. Mangasarian, W.N. Street and W. Street, <a href="https://doi.org/10.24432/C5DW2B">Breast Cancer Wisconsin (Diagnostic)</a>, data set, UCI Machine Learning Repository, 1993.</li>
+</ol>
+
+<script>
+(function () {
+  var root = document.getElementById("gdw");
+  if (!root || !window.requestAnimationFrame || !document.querySelector) return;
+  var NS = "http://www.w3.org/2000/svg", KAPPAS = [2, 5, 10, 20, 50], N = 200, NDOT = 40;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tIn = document.getElementById("gdw-t"), kIn = document.getElementById("gdw-k");
+  var tOut = document.getElementById("gdw-tv"), kOut = document.getElementById("gdw-kv");
+  var cont = document.getElementById("gdw-cont"), line = document.getElementById("gdw-line"), dots = document.getElementById("gdw-dots");
+  var star = document.getElementById("gdw-star"), x0t = document.getElementById("gdw-x0"), xst = document.getElementById("gdw-xs");
+  var axes = document.getElementById("gdw-axes"), curve = document.getElementById("gdw-curve"), up = document.getElementById("gdw-up");
+  var read = document.getElementById("gdw-read"), btn = document.getElementById("gdw-b");
+  var W = 340, H = 300, M = 22, A = 20 * Math.PI / 180;
+  var d2 = [Math.cos(A), Math.sin(A)], d1 = [-Math.sin(A), Math.cos(A)];   // flat and steep directions
+  var CL = 46, CR = 288, CT = 16, CB = 254, YMIN = -12;                     // convergence plot box
+  function el(tag, at, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+  // axes of the convergence plot, drawn once
+  el("line", { x1: CL, y1: CB, x2: CR, y2: CB, stroke: "#555", "stroke-width": 1.1 }, axes);
+  el("line", { x1: CL, y1: CT, x2: CL, y2: CB, stroke: "#555", "stroke-width": 1.1 }, axes);
+  [0, -3, -6, -9, -12].forEach(function (e) {
+    var y = CT + (0 - e) / (0 - YMIN) * (CB - CT);
+    el("line", { x1: CL - 4, y1: y, x2: CL, y2: y, stroke: "#555" }, axes);
+    var t = el("text", { x: CL - 7, y: y + 4, "class": "s e" }, axes);
+    if (e === 0) t.textContent = "1";
+    else { t.textContent = "10"; var s = el("tspan", { dy: -5, "font-size": "8.5px" }, t); s.textContent = String(e); }
+  });
+  [0, 50, 100, 150, 200].forEach(function (k) {
+    var x = CL + k / N * (CR - CL);
+    el("line", { x1: x, y1: CB, x2: x, y2: CB + 4, stroke: "#555" }, axes);
+    el("text", { x: x, y: CB + 17, "class": "s m" }, axes).textContent = String(k);
+  });
+  el("text", { x: (CL + CR) / 2, y: CB + 36, "class": "s m g" }, axes).textContent = "iteration k";
+  el("text", { x: 12, y: (CT + CB) / 2, "class": "s m g", transform: "rotate(-90 12 " + (CT + CB) / 2 + ")" }, axes).textContent = "relative optimality gap";
+
+  var state = null;
+  function compute() {
+    var t = parseFloat(tIn.value), kappa = KAPPAS[parseInt(kIn.value, 10)];
+    var e1 = 0.8, e2 = -0.9 * Math.sqrt(kappa), q1 = 1 - t, q2 = 1 - t / kappa;
+    var f0 = 0.5 * (e1 * e1 + e2 * e2 / kappa), r1 = Math.sqrt(2 * f0), r2 = r1 * Math.sqrt(kappa);
+    var ex = Math.sqrt(Math.pow(r2 * d2[0], 2) + Math.pow(r1 * d1[0], 2)), ey = Math.sqrt(Math.pow(r2 * d2[1], 2) + Math.pow(r1 * d1[1], 2));
+    var sc = Math.min((W / 2 - M) / ex, (H / 2 - M) / ey);
+    function pt(a, b) { return [W / 2 + sc * (a * d1[0] + b * d2[0]), H / 2 - sc * (a * d1[1] + b * d2[1])]; }
+    var P = [], R = [], a = e1, b = e2;
+    for (var k = 0; k <= N; k++) {
+      var f = 0.5 * (a * a + b * b / kappa);
+      R.push(f / f0);
+      var q = pt(a, b);
+      if (P.length === 0 || (P[P.length - 1][0] > -W && P[P.length - 1][0] < 2 * W && P[P.length - 1][1] > -H && P[P.length - 1][1] < 2 * H)) P.push(q);
+      a *= q1; b *= q2;
+    }
+    var rho = Math.max(Math.abs(q1), Math.abs(q2)), it = null;
+    if (rho < 1) {                                  // first k with relative gap <= 1e-6
+      for (var j = 0; j < 1e6; j++) {
+        var g = (e1 * e1 * Math.pow(q1, 2 * j) + e2 * e2 / kappa * Math.pow(q2, 2 * j)) / (2 * f0);
+        if (g <= 1e-6) { it = j; break; }
+      }
+    }
+    return { t: t, kappa: kappa, sc: sc, r1: r1, r2: r2, P: P, R: R, rho: rho, it: it, pt: pt };
+  }
+  function drawStatic(s) {
+    tOut.textContent = fmt(s.t); kOut.textContent = String(s.kappa);
+    while (cont.firstChild) cont.removeChild(cont.firstChild);
+    [1, 0.45, 0.18, 0.06, 0.015].forEach(function (lv) {
+      el("ellipse", { cx: W / 2, cy: H / 2, rx: s.sc * s.r2 * Math.sqrt(lv), ry: s.sc * s.r1 * Math.sqrt(lv),
+                      transform: "rotate(" + (-20) + " " + W / 2 + " " + H / 2 + ")" }, cont);
+    });
+    var c = [W / 2, H / 2], r = 5;
+    star.setAttribute("d", "M" + (c[0] - r) + " " + c[1] + "L" + c[0] + " " + (c[1] - r) + "L" + (c[0] + r) + " " + c[1] + "L" + c[0] + " " + (c[1] + r) + "Z");
+    xst.setAttribute("x", c[0] + 8); xst.setAttribute("y", c[1] + 16);
+    var p0 = s.P[0];
+    x0t.setAttribute("x", p0[0] - 4); x0t.setAttribute("y", p0[1] + 18);
+    var msg;
+    if (s.rho < 1) {
+      msg = "Each step multiplies the distance to the minimizer by at most ρ = max(|1 − tL|, |1 − tμ|) = " +
+            s.rho.toFixed(3) + ". Reaching a relative gap of 10⁻⁶ takes " + s.it + (s.it === 1 ? " iteration." : " iterations.");
+    } else if (s.rho === 1) {
+      msg = "With t = 2/L the iterates bounce across the valley forever (ρ = 1): they never converge.";
+    } else {
+      msg = "With t > 2/L every step overshoots the steep direction by more than it corrects: ρ = " + s.rho.toFixed(3) + " > 1, and the iterates diverge.";
+    }
+    read.textContent = msg;
+  }
+  function drawProgress(s, frac) {
+    var n = Math.max(1, Math.round(frac * s.P.length));
+    line.setAttribute("points", s.P.slice(0, n).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
+    while (dots.firstChild) dots.removeChild(dots.firstChild);
+    for (var i = 0; i < Math.min(n, NDOT); i++) el("circle", { cx: s.P[i][0].toFixed(1), cy: s.P[i][1].toFixed(1), r: i === 0 ? 4.5 : 2.6 }, dots);
+    var m = Math.max(1, Math.round(frac * (N + 1))), pts = [], off = false;
+    for (var k = 0; k < m; k++) {
+      var lg = Math.log(Math.max(s.R[k], 1e-300)) / Math.LN10, x = CL + k / N * (CR - CL);
+      if (lg > 0.3) { off = true; pts.push(x.toFixed(1) + "," + (CT - 6)); break; }
+      pts.push(x.toFixed(1) + "," + (CT + (0 - Math.max(lg, YMIN)) / (0 - YMIN) * (CB - CT)).toFixed(1));
+      if (lg <= YMIN) break;
+    }
+    curve.setAttribute("points", pts.join(" "));
+    up.textContent = off ? "↑ diverges" : "";
+    if (off) { var last = pts[pts.length - 1].split(","); up.setAttribute("x", +last[0] + 6); up.setAttribute("y", CT + 8); }
+  }
+  var raf = null;
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    state = compute(); drawStatic(state);
+    if (reduce) { drawProgress(state, 1); return; }
+    var t0 = null, D = 2600;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / D);
+      drawProgress(state, u);
+      raf = u < 1 ? requestAnimationFrame(frame) : null;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function now() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    state = compute(); drawStatic(state); drawProgress(state, 1);
+  }
+  tIn.addEventListener("input", now); kIn.addEventListener("input", now);
+  btn.hidden = false; btn.addEventListener("click", play);
+  now();
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(play, 300); } });
+    }, { threshold: 0.5 });
+    io.observe(root);
+  }
+})();
+</script>
+<nav class="pager bottom" aria-label="Research pages">
+<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
+<span><a href="/research/my-work/index.html">Next: My work &rarr;</a></span>
+</nav>
+</div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-14 21:07:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
