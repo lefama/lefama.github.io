@@ -1,184 +1,48 @@
-# jemdoc: menu{MENU}{research.html}
-# jemdoc: addcss{research.css?v=2}
+# jemdoc: menu{MENU}{research.html}, nofooter
+# jemdoc: addcss{research.css?v=3}
 = Research
-Algorithms for large-scale optimization
 
 ~~~
 {}{raw}
-<div class="rw">
-<div class="lead">
-<p><span class="lt">My research in one paragraph.</span> I design and analyze algorithms for very large optimization problems: problems with millions of unknowns, data spread over many computers, or quantities that can only be computed approximately. My methods follow two ideas. First, split a big problem into smaller pieces that can be solved one at a time or in parallel, and coordinate the pieces so that together they solve the original problem. Second, compute each piece only as accurately as the current stage of the solution requires. For each method, I prove that it converges and, whenever possible, how fast, so that users know in advance how much work a given accuracy will cost.</p>
+<div class="rw research-overview" lang="en">
+<script>
+(function () {
+  // Keep links to sections that now have their own pages working.
+  function followOldLink() {
+    var hash = location.hash;
+    if (["#what", "#big", "#guarantees"].indexOf(hash) !== -1) {
+      location.replace("/research/optimization.html" + hash);
+    } else if (hash === "#uses") {
+      location.replace("/research/applications/index.html");
+    }
+  }
+  followOldLink();
+  window.addEventListener("hashchange", followOldLink);
+})();
+</script>
+<p>I design and analyze algorithms for large-scale continuous optimization. Two questions guide much of my research.</p>
+<div class="research-questions">
+<p><em>How can we use the structure of a large problem to solve it more efficiently?</em></p>
+<p><em>How accurately do we need to solve each subproblem to guarantee convergence?</em></p>
 </div>
 
 <nav class="research-nav" aria-label="Research pages and sections">
-<a href="/research/applications/index.html">Applications</a>
-<a href="/research/algorithms/index.html">Algorithms</a>
-<a href="/research/my-work/index.html">My Work</a>
+<a href="/research/optimization.html">Introduction to Optimization</a>
+<a href="/research/my-work/index.html">Research Contributions</a>
 <details>
 <summary id="toc-title">On this page</summary>
 <ol>
-<li><a href="#what">What is optimization?</a></li>
-<li><a href="#big">When problems get big</a></li>
-<li><a href="#divide">Divide and conquer</a></li>
-<li><a href="#inexact">Compute only what you need</a></li>
-<li><a href="#guarantees">What I look for in a method</a></li>
-<li><a href="#uses">Where these ideas are used</a></li>
-<li><a href="#explore">Explore my research</a></li>
-<li><a href="#directions">Current directions</a></li>
+<li><a href="#divide">Decomposition Methods</a></li>
+<li><a href="#inexact">Inexact Optimization</a></li>
+<li><a href="#directions">Current Research Directions</a></li>
+<li><a href="#explore">Explore My Research</a></li>
 </ol>
 </details>
 </nav>
 <script src="/research.js?v=1" defer="defer"></script>
 
-<h2 id="what">What is optimization?</h2>
-<p>Optimization is the mathematics of making the best possible choice. A model describes what we can decide (the <i>variables</i>), what we want (the <i>objective</i>, such as a cost to minimize or an accuracy to maximize), and what we must respect (the <i>constraints</i>, such as budgets, physical laws, or capacities). A computer then searches for the best decision with an <i>algorithm</i>: a recipe that starts from a guess and improves it step by step.</p>
-<p>A useful picture is a hiker trying to reach the bottom of a valley in thick fog. The hiker cannot see the whole map, only the slope of the ground underfoot. Each step goes downhill, and the hiker stops when the ground is flat. Most optimization algorithms work the same way: at every step they use local information, such as the slope (the <i>gradient</i>) and sometimes the curvature, to decide where to go next. The landscape can have several valleys, and a method that only feels the ground underfoot may stop in one that is not the deepest. Much of modern optimization, including much of my work, deals with such <i>nonconvex</i> landscapes.</p>
-
-<div class="fig">
-<svg class="sv" id="ls-svg" data-steps="[[327.2,23.4,-5.5,67.2],[326.1,37.1,-8.1,66.2],[324.5,49.7,-10.8,65.1],[322.6,61.4,-13.6,63.8],[320.3,72.3,-16.6,62.4],[317.6,82.4,-19.5,60.7],[314.5,91.9,-22.4,59.0],[311.2,100.7,-25.1,57.2],[307.5,109.0,-27.8,55.2],[303.6,116.8,-30.3,53.0],[299.5,124.1,-32.7,50.6],[295.2,130.8,-35.1,47.8],[290.7,136.9,-37.5,44.5],[286.1,142.3,-39.9,40.5],[281.4,147.1,-42.4,35.8],[276.6,151.1,-44.8,30.3],[271.7,154.4,-47.2,24.0],[266.8,156.9,-49.4,16.7],[261.7,158.7,-51.5,8.6],[256.4,159.5,-53.2,-0.4],[250.7,159.5,-54.6,-9.9],[244.5,158.4,-55.7,-19.3],[237.5,155.9,-56.5,-27.6],[229.0,151.8,-57.1,-33.8],[218.3,145.5,-57.8,-36.4],[204.9,137.0,-59.8,-33.7],[190.5,128.9,-60.8,-20.6],[180.7,125.6,-40.1,-1.7],[177.0,125.3,0.0,0.0]]" viewBox="0 0 600 360" width="600" height="360" role="img" aria-label="A landscape seen from above, with darker colors for lower ground. A point starts near the top and takes steps downhill, leaving a red path, until it reaches the floor of the valley on the left; a deeper valley lies to the right." xmlns="http://www.w3.org/2000/svg">
-<defs><clipPath id="lsclip"><rect x="10" y="10" width="580" height="340" rx="6"/></clipPath></defs>
-<g clip-path="url(#lsclip)">
-<rect x="10" y="10" width="580" height="340" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1"/>
-<path d="M402 248L418 251L429 249L443 241L448 234L450 228L450 221L446 211L440 205L433 201L418 198L403 201L392 208L385 218L384 228L386 234L391 241L401 247Z" fill="#37588b" fill-rule="evenodd" stroke="none"/>
-<path d="M402 261L423 262L440 257L451 251L458 244L464 234L466 224L464 211L458 201L445 191L438 188L423 185L407 185L396 188L388 191L378 198L366 214L365 231L372 244L383 254L396 260L399 260ZM401 247L391 241L385 232L384 221L389 211L403 201L418 198L433 201L440 205L448 214L450 221L450 228L448 234L443 241L434 247L418 251L402 248ZM171 146L177 147L189 146L200 139L202 136L204 132L204 123L200 116L193 109L177 105L170 106L162 109L153 119L152 126L156 136L160 140L171 146Z" fill="#446498" fill-rule="evenodd" stroke="none"/>
-<path d="M396 271L412 273L429 271L443 267L450 264L468 251L476 237L479 228L479 214L473 199L462 186L449 178L434 173L407 172L381 178L360 191L353 198L347 208L344 218L344 228L347 237L352 246L359 254L369 261L381 267L392 270ZM399 260L396 260L383 254L372 244L365 231L366 214L378 198L388 191L396 188L407 185L423 185L438 188L445 191L458 201L464 211L466 221L464 234L458 244L451 251L440 257L423 262L402 261ZM177 163L193 164L210 159L219 152L226 139L227 132L226 126L224 119L218 109L211 103L193 94L177 92L159 96L149 102L142 109L138 118L137 129L139 136L145 146L149 150L163 159L173 162ZM171 146L166 144L156 136L152 126L153 119L162 109L170 106L177 105L193 109L200 116L204 123L204 132L202 136L200 139L189 146L182 147L171 146Z" fill="#5071a4" fill-rule="evenodd" stroke="none"/>
-<path d="M385 280L412 283L434 280L453 274L465 267L480 254L487 244L493 228L493 211L488 195L484 188L475 178L451 163L423 157L402 157L374 162L352 170L335 178L314 191L305 198L299 211L305 228L315 241L325 251L341 263L362 274L384 280ZM392 270L374 264L359 254L352 246L347 237L344 228L344 218L347 208L353 198L360 191L381 178L407 172L434 173L449 178L456 182L462 186L473 199L479 214L479 228L476 237L468 251L450 264L443 267L429 271L412 273L396 271ZM226 195L242 198L253 197L259 194L261 191L263 185L262 162L255 132L242 109L228 96L210 86L188 81L177 81L160 84L154 86L139 96L130 106L125 119L125 132L127 140L131 149L139 159L151 169L178 182L225 195ZM173 162L163 159L149 150L145 146L138 133L137 129L138 118L142 109L149 102L159 96L177 92L193 94L206 100L218 109L224 119L226 126L227 132L226 139L219 152L210 159L193 164L177 163Z" fill="#5c7db0" fill-rule="evenodd" stroke="none"/>
-<path d="M396 293L423 292L446 287L456 283L469 277L478 271L498 251L508 228L509 208L504 188L495 173L488 165L472 152L450 142L434 138L418 136L347 137L330 134L305 123L269 100L265 96L237 80L215 72L188 68L160 72L149 76L133 86L123 96L117 106L112 123L112 132L115 146L126 165L138 179L166 205L198 244L215 258L231 268L246 274L264 278L314 281L374 292L395 293ZM384 280L362 274L341 263L325 251L315 241L305 228L299 211L305 198L318 188L335 178L352 170L374 162L402 157L423 157L445 161L455 165L473 176L484 188L488 195L493 211L493 228L487 244L480 254L465 267L453 274L434 280L412 283L385 280ZM225 195L178 182L151 169L139 159L131 149L127 140L125 132L125 119L130 106L135 100L144 92L154 86L177 81L188 81L204 84L215 88L228 96L242 109L255 132L262 162L263 185L261 191L259 194L253 197L242 198L226 195Z" fill="#688abc" fill-rule="evenodd" stroke="none"/>
-<path d="M259 313L270 315L292 315L347 308L418 304L450 297L474 287L500 269L516 251L524 234L527 224L528 218L527 188L519 165L506 144L495 132L484 123L459 109L445 105L418 100L380 97L341 90L259 64L259 63L231 56L209 53L182 53L171 55L149 62L130 73L116 86L105 102L102 109L99 123L100 146L108 169L129 205L149 237L159 251L171 264L198 287L214 297L231 305L248 311L258 313ZM395 293L374 292L314 281L264 278L246 274L231 268L215 258L198 244L166 205L138 179L126 165L115 146L112 132L112 123L117 106L123 96L133 86L149 76L160 72L188 68L215 72L237 80L265 96L269 100L305 123L330 134L347 137L418 136L434 138L450 142L462 147L477 155L488 165L495 173L504 188L509 208L508 228L498 251L478 271L469 277L456 283L446 287L429 291L412 293L396 293Z" fill="#7496c8" fill-rule="evenodd" stroke="none"/>
-<path d="M270 343L292 344L314 341L369 326L440 312L476 300L501 287L517 275L528 264L539 250L544 241L552 218L554 205L554 185L552 172L548 155L543 142L531 119L524 109L513 96L498 83L483 73L462 64L462 63L429 56L363 54L341 52L262 37L215 31L182 33L157 40L137 50L119 63L108 73L92 96L84 119L82 129L83 157L86 172L93 195L102 218L116 243L141 274L167 297L201 320L231 334L267 343ZM258 313L242 309L214 297L198 287L171 264L159 251L149 237L129 205L108 169L100 146L99 139L100 116L105 102L116 86L130 73L147 63L160 58L182 53L209 53L231 56L259 63L259 64L341 90L380 97L418 100L445 105L459 109L484 123L495 132L506 144L519 165L527 188L528 195L527 224L524 234L516 251L500 269L474 287L450 297L418 304L347 308L292 315L270 315L259 313Z" fill="#83a3d3" fill-rule="evenodd" stroke="none"/>
-<path d="M231 358L236 359L342 359L396 339L451 324L491 310L518 297L534 287L546 277L558 264L567 251L575 234L581 208L582 198L581 175L579 162L572 137L559 109L550 95L532 73L522 63L505 50L483 37L456 27L429 22L330 21L237 9L198 8L171 12L155 17L135 27L109 47L94 63L83 77L72 96L64 116L60 132L57 155L57 178L59 195L65 218L72 233L85 254L102 274L127 297L149 314L182 335L209 349L226 356ZM267 343L231 334L201 320L167 297L141 274L124 254L107 228L94 198L86 172L82 149L83 123L92 96L108 73L119 63L137 50L157 40L182 33L204 31L237 33L341 52L363 54L429 56L462 63L462 64L483 73L498 83L513 96L524 109L539 133L548 155L552 172L554 185L554 205L552 218L544 241L539 250L528 264L517 275L501 287L476 300L440 312L369 326L314 341L292 344L270 343Z" fill="#96b1da" fill-rule="evenodd" stroke="none"/>
-<path d="M182 358L184 359L236 359L209 349L182 335L149 314L119 290L102 274L85 254L71 231L65 218L61 205L57 178L57 155L63 119L72 96L83 77L94 63L109 47L135 27L155 17L171 12L198 8L237 9L330 21L347 22L412 21L441 24L456 27L483 37L505 50L522 63L532 73L550 95L559 109L572 137L579 162L582 185L581 208L575 234L567 251L553 270L534 287L518 297L500 306L473 317L396 339L342 359L402 359L445 343L480 333L518 320L540 310L561 297L583 275L594 257L599 244L599 141L594 126L583 103L561 70L532 40L515 27L499 17L478 7L460 1L137 1L116 13L99 27L86 40L72 57L52 86L51 90L39 111L30 132L21 162L18 185L19 205L22 218L28 234L38 251L48 264L64 280L101 310L136 333L177 356Z" fill="#a8bfe0" fill-rule="evenodd" stroke="none"/>
-<path d="M138 358L140 359L184 359L155 343L153 343L116 320L94 305L64 280L48 264L38 251L28 234L22 218L18 195L18 185L21 162L28 138L39 111L51 90L52 86L72 57L86 40L99 27L116 13L137 1L98 1L93 4L69 27L49 50L22 86L1 119L1 267L6 274L20 287L50 310L89 333L133 356ZM407 359L462 359L537 336L550 331L572 319L583 311L599 294L599 244L594 257L583 275L561 297L540 310L518 320L480 333L445 343L402 359ZM599 141L599 89L587 70L573 54L572 51L536 17L512 1L460 1L478 7L499 17L515 27L532 40L555 63L572 85L591 119L598 139Z" fill="#bbcde7" fill-rule="evenodd" stroke="none"/>
-<path d="M83 357L89 359L140 359L89 333L50 310L20 287L6 274L1 267L1 313L33 333L81 356ZM462 359L536 359L570 346L581 339L583 339L599 326L599 294L583 311L572 319L550 331L517 343L461 359ZM3 116L22 86L49 50L69 27L93 4L98 1L67 1L50 17L2 70L1 72L1 119ZM599 89L599 55L596 50L575 27L561 14L544 1L512 1L528 11L550 29L572 51L573 54L582 63L598 86Z" fill="#cedbee" fill-rule="evenodd" stroke="none"/>
-<path d="M23 356L28 359L89 359L50 342L17 324L1 313L1 345L21 356ZM539 359L589 359L599 353L599 326L594 331L576 343L561 350L536 359ZM2 70L50 17L67 1L39 1L1 38L1 72ZM599 55L599 27L594 21L572 1L544 1L572 24L596 50L598 54Z" fill="#e1e9f4" fill-rule="evenodd" stroke="none"/>
-<path d="M6 359L28 359L1 345L1 359ZM594 359L599 359L599 353L589 359ZM2 37L39 1L1 1L1 38ZM599 27L599 1L571 1L596 24Z" fill="#f4f7fb" fill-rule="evenodd" stroke="none"/>
-<path d="M402 248L391 241L385 232L384 221L387 214L392 208L403 201L418 198L429 200L440 205L448 214L450 221L450 228L448 234L443 241L429 249L418 251L407 249Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M402 261L396 260L383 254L372 244L365 231L366 214L374 202L388 191L407 185L429 186L445 191L458 201L465 214L466 221L465 231L458 244L446 254L429 261L407 262ZM171 146L166 144L156 136L152 126L153 119L162 109L177 105L184 106L193 109L200 116L204 123L204 132L200 139L193 144L189 146L177 147Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M396 271L374 264L356 251L349 241L344 228L345 214L353 198L368 185L381 178L407 172L429 172L449 178L462 186L467 191L473 199L479 214L479 228L473 244L468 251L450 264L429 271L412 273L402 272ZM177 163L163 159L149 150L142 142L139 136L137 129L137 123L142 109L155 98L166 94L177 92L188 93L199 96L215 106L224 119L227 132L226 139L223 146L219 152L210 159L193 164L182 164Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M385 280L362 274L341 263L325 251L315 241L305 228L299 211L305 198L314 191L335 178L352 170L374 162L402 157L423 157L451 163L475 178L484 188L488 195L493 211L493 228L487 244L480 254L465 267L453 274L434 280L423 282L407 283L391 281ZM226 195L204 190L178 182L151 169L139 159L131 149L125 132L125 119L130 106L144 92L154 86L164 83L177 81L188 81L200 83L210 86L220 91L228 96L242 109L255 132L258 142L263 172L263 185L261 191L259 194L253 197L242 198L231 196Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M396 293L374 292L314 281L286 280L253 276L231 268L215 258L198 244L166 205L138 179L126 165L118 152L113 139L112 123L117 106L123 96L137 83L149 76L160 72L188 68L205 70L219 73L249 86L305 123L330 134L347 137L418 136L434 138L450 142L477 155L495 173L504 188L508 201L509 208L508 228L498 251L478 271L469 277L456 283L446 287L429 291L412 293L396 293" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M259 313L242 309L214 297L198 287L174 267L159 251L149 237L108 169L100 146L99 139L99 123L102 109L105 102L116 86L130 73L138 68L154 60L182 53L220 54L259 63L259 64L341 90L380 97L418 100L445 105L459 109L484 123L495 132L506 144L517 161L524 178L528 195L528 218L524 234L516 251L506 263L494 274L474 287L450 297L418 304L347 308L292 315L270 315L259 313" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M270 343L237 336L201 320L167 297L141 274L124 254L107 228L94 198L86 172L82 149L83 123L92 96L108 73L119 63L137 50L157 40L182 33L204 31L237 33L341 52L363 54L429 56L462 63L462 64L483 73L502 86L513 96L524 109L539 133L550 163L554 185L554 205L552 218L547 234L539 250L528 264L517 275L501 287L476 300L440 312L369 326L314 341L292 344L275 343Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M236 359L209 349L182 335L158 320L127 297L105 277L85 254L72 233L65 218L61 205L58 188L57 155L63 119L72 96L86 73L109 47L135 27L155 17L171 12L198 8L237 9L330 21L347 22L412 21L429 22L456 27L489 40L505 50L522 63L532 73L550 95L559 109L570 132L579 162L581 175L582 185L581 208L577 228L567 251L558 264L546 277L534 287L518 297L484 313L451 324L396 339L342 359" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M184 359L155 343L153 343L116 320L94 305L64 280L48 264L38 251L28 234L22 218L19 205L18 185L21 162L30 132L39 111L51 90L52 86L72 57L86 40L99 27L116 13L137 1M599 244L594 257L583 275L561 297L540 310L518 320L480 333L445 343L402 359M460 1L489 12L515 27L532 40L555 63L572 85L583 103L594 126L599 141" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M140 359L89 333L50 310L20 287L6 274L1 267M599 294L583 311L572 319L550 331L517 343L461 359M1 119L22 86L49 50L69 27L93 4L98 1M512 1L536 17L572 51L573 54L587 70L599 89" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M89 359L50 342L17 324L1 313M599 326L594 331L576 343L561 350L536 359M1 72L6 65L50 17L67 1M544 1L572 24L596 50L599 55" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-<path d="M28 359L1 345M599 353L594 356L589 359M1 38L39 1M571 1L594 21L599 27" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.8"/>
-</g>
-<rect x="10" y="10" width="580" height="340" rx="6" fill="none" stroke="#8aa2c4" stroke-width="1"/>
-<polyline id="ls-path" points="327.2,23.4 326.1,37.1 324.5,49.7 322.6,61.4 320.3,72.3 317.6,82.4 314.5,91.9 311.2,100.7 307.5,109 303.6,116.8 299.5,124.1 295.2,130.8 290.7,136.9 286.1,142.3 281.4,147.1 276.6,151.1 271.7,154.4 266.8,156.9 261.7,158.7 256.4,159.5 250.7,159.5 244.5,158.4 237.5,155.9 229,151.8 218.3,145.5 204.9,137 190.5,128.9 180.7,125.6 177,125.3" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<g id="ls-dots"><circle cx="326.1" cy="37.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="1"/><circle cx="324.5" cy="49.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="2"/><circle cx="322.6" cy="61.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="3"/><circle cx="320.3" cy="72.3" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="4"/><circle cx="317.6" cy="82.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="5"/><circle cx="314.5" cy="91.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="6"/><circle cx="311.2" cy="100.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="7"/><circle cx="307.5" cy="109" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="8"/><circle cx="303.6" cy="116.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="9"/><circle cx="299.5" cy="124.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="10"/><circle cx="295.2" cy="130.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="11"/><circle cx="290.7" cy="136.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="12"/><circle cx="286.1" cy="142.3" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="13"/><circle cx="281.4" cy="147.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="14"/><circle cx="276.6" cy="151.1" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="15"/><circle cx="271.7" cy="154.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="16"/><circle cx="266.8" cy="156.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="17"/><circle cx="261.7" cy="158.7" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="18"/><circle cx="256.4" cy="159.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="19"/><circle cx="250.7" cy="159.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="20"/><circle cx="244.5" cy="158.4" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="21"/><circle cx="237.5" cy="155.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="22"/><circle cx="229" cy="151.8" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="23"/><circle cx="218.3" cy="145.5" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="24"/><circle cx="204.9" cy="137" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="25"/><circle cx="190.5" cy="128.9" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="26"/><circle cx="180.7" cy="125.6" r="3.1" fill="#c8462b" stroke="none" stroke-width="1" data-k="27"/></g>
-<circle cx="327.2" cy="23.4" r="7" fill="#fff" stroke="#224b8d" stroke-width="2"/>
-<text x="339.2" y="28.4" class="b">start</text>
-<g id="ls-arr" opacity="0"><line stroke="#224b8d" stroke-width="5" stroke-linecap="round"/><line stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><polygon fill="#fff" stroke="#224b8d" stroke-width="1.2" stroke-linejoin="round"/></g>
-<circle cx="177" cy="125.3" r="7" fill="none" stroke="#fff" stroke-width="2" id="ls-ring" opacity="0"/>
-<g class="ls-end"><circle cx="177" cy="125.3" r="6.5" fill="#c8462b" stroke="#fff" stroke-width="2"/></g>
-<circle cx="327.2" cy="23.4" r="6.5" fill="#c8462b" stroke="#fff" stroke-width="2" id="ls-pt" opacity="0"/>
-<g class="ls-end"><text x="139" y="155.3" class="w b m">a valley floor:</text><text x="139" y="171.3" class="w s m">the method stops here</text></g>
-<text x="419.6" y="230.5" class="w m b">a deeper valley</text>
-</svg>
-</div>
-<p class="anim-ctl"><button type="button" id="ls-replay" class="abtn" hidden>&#8635; Replay</button></p>
-<p class="cap">An optimization problem seen as a landscape from above: darker colors mean lower values. Starting at the white dot, the method feels only the local slope (white arrow) and takes a step downhill, again and again (red path), until the ground is flat. It stops in the valley on the left, although a deeper valley exists on the right.</p>
-<script>
-(function () {
-  var svg = document.getElementById("ls-svg"); if (!svg || !window.requestAnimationFrame) return;
-  var S = JSON.parse(svg.getAttribute("data-steps"));
-  var path = document.getElementById("ls-path"), pt = document.getElementById("ls-pt");
-  var arr = document.getElementById("ls-arr"), al = arr.querySelectorAll("line"), ah = arr.querySelector("polygon");
-  var dots = svg.querySelectorAll("#ls-dots circle"), endg = svg.querySelectorAll(".ls-end");
-  var ring = document.getElementById("ls-ring"), btn = document.getElementById("ls-replay");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HOP = 200, REST = 85, raf = null, t0 = null;
-  function pts(k, x, y) {
-    var a = [];
-    for (var i = 0; i <= k; i++) a.push(S[i][0] + "," + S[i][1]);
-    if (x !== undefined) a.push(x.toFixed(1) + "," + y.toFixed(1));
-    return a.join(" ");
-  }
-  function arrow(i, op) {
-    var s = S[i], len = Math.hypot(s[2], s[3]);
-    if (len < 4 || op <= 0) { arr.setAttribute("opacity", 0); return; }
-    var ux = s[2] / len, uy = s[3] / len, x2 = s[0] + s[2], y2 = s[1] + s[3];
-    var bx = x2 - 9 * ux, by = y2 - 9 * uy, ax = s[0] + 9 * ux, ay = s[1] + 9 * uy;
-    for (var j = 0; j < al.length; j++) {
-      al[j].setAttribute("x1", ax.toFixed(1)); al[j].setAttribute("y1", ay.toFixed(1));
-      al[j].setAttribute("x2", bx.toFixed(1)); al[j].setAttribute("y2", by.toFixed(1));
-    }
-    ah.setAttribute("points", [[x2, y2], [bx - 4.5 * uy, by + 4.5 * ux], [bx + 4.5 * uy, by - 4.5 * ux]].map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
-    arr.setAttribute("opacity", op);
-  }
-  function show(k) {
-    for (var i = 0; i < dots.length; i++) dots[i].setAttribute("opacity", +dots[i].getAttribute("data-k") <= k ? 1 : 0);
-  }
-  function final() {
-    path.setAttribute("points", pts(S.length - 1)); show(S.length);
-    pt.setAttribute("opacity", 0); arr.setAttribute("opacity", 0); ring.setAttribute("opacity", 0);
-    for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 1);
-  }
-  function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
-  var N = S.length - 1, T = N * (HOP + REST);
-  function frame(ts) {
-    if (t0 === null) t0 = ts;
-    var t = ts - t0;
-    if (t >= T) {
-      final(); pt.setAttribute("cx", S[N][0]); pt.setAttribute("cy", S[N][1]);
-      var u = Math.min(1, (t - T) / 900);
-      ring.setAttribute("r", (7 + 16 * u).toFixed(1)); ring.setAttribute("opacity", (1 - u).toFixed(2));
-      if (u < 1) { raf = requestAnimationFrame(frame); } else { raf = null; }
-      return;
-    }
-    var k = Math.floor(t / (HOP + REST)), r = t - k * (HOP + REST);
-    if (r < HOP) {
-      var e = ease(r / HOP), x = S[k][0] + (S[k + 1][0] - S[k][0]) * e, y = S[k][1] + (S[k + 1][1] - S[k][1]) * e;
-      pt.setAttribute("cx", x.toFixed(1)); pt.setAttribute("cy", y.toFixed(1));
-      path.setAttribute("points", pts(k, x, y)); show(k); arrow(k, Math.max(0, 1 - 2.2 * r / HOP));
-    } else {
-      pt.setAttribute("cx", S[k + 1][0]); pt.setAttribute("cy", S[k + 1][1]);
-      path.setAttribute("points", pts(k + 1)); show(k + 1); arrow(k + 1, Math.min(1, (r - HOP) / REST));
-    }
-    raf = requestAnimationFrame(frame);
-  }
-  function play() {
-    if (raf) cancelAnimationFrame(raf);
-    t0 = null;
-    for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 0);
-    pt.setAttribute("opacity", 1); show(0); path.setAttribute("points", pts(0));
-    raf = requestAnimationFrame(frame);
-  }
-  btn.hidden = false;
-  btn.addEventListener("click", play);
-  if (reduce) { final(); return; }
-  var started = false;
-  function start() { if (!started) { started = true; play(); } }
-  for (var i = 0; i < endg.length; i++) endg[i].setAttribute("opacity", 0);
-  pt.setAttribute("opacity", 1); show(0); path.setAttribute("points", pts(0)); arrow(0, 1);
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(start, 500); } });
-    }, { threshold: 0.6 });
-    io.observe(svg);
-  } else { start(); }
-})();
-</script>
-
-<h2 id="big">When problems get big</h2>
-<p>Optimization runs inside many technologies we use every day. When a streaming service suggests a movie, a spam filter sorts an email, or a grid operator decides which power plants to run tomorrow, an optimization problem has been solved. What makes these problems hard today is their size. A few public data sets give a sense of the scale:</p>
-<div class="stats">
-<div class="stat"><span class="num">32 million</span><span class="unit">movie ratings</span><p>MovieLens 32M: ratings from about 200,000 users on about 87,600 movies. A recommender system has to learn every user&rsquo;s taste from them.</p><p class="src">Source: <a href="https://grouplens.org/datasets/movielens/32m/">GroupLens</a></p></div>
-<div class="stat"><span class="num">20 million</span><span class="unit">unknown weights</span><p>KDD Cup 2010 (algebra): predicting student performance from 8.4 million training examples with 20.2 million possible features, so a linear model has 20.2 million weights to learn.</p><p class="src">Source: <a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
-<div class="stat"><span class="num">68 to 1</span><span class="unit">unknowns per example</span><p>news20: 1.36 million word features but only 19,996 documents. With far more unknowns than examples, a good model must keep only the features that matter.</p><p class="src">Source: <a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
-<div class="stat"><span class="num">45.8 million</span><span class="unit">training examples</span><p>Criteo: records from an online-advertising challenge, used to predict which ads people click.</p><p class="src">Source: <a href="https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html">LIBSVM data sets</a></p></div>
-</div>
-<p>At this scale, even simple operations become expensive. The data may not fit in the memory of one computer; sending numbers between computers can take longer than computing with them; and some quantities, such as the output of a physics simulation, can only be computed approximately. Classical algorithms that update every variable at every step, and that assume every number is exact, can become too slow. My research develops algorithms for this regime, built on the two ideas below.</p>
-
-<h2 id="divide">Idea 1: divide and conquer</h2>
-<p>Large problems usually have structure: the unknowns come in natural groups, or <i>blocks</i>. In a recommender system, one block describes the users and another the movies. In a power grid, each region has its own generators. In a learning problem spread over hospitals or phones, each site owns its own data. <i>Decomposition methods</i> exploit this structure: instead of changing all variables at once, they improve one block (or several blocks at the same time) while the others stay fixed, and then repeat.</p>
-<p>Two families of decomposition methods are at the center of my work:</p>
-<ul>
-<li><b>Block coordinate methods</b> update one block at a time, either in a fixed order (<i>cyclic</i>), in a random order (<i>randomized</i>), or many blocks at once on different processors (<i>parallel</i>).</li>
-<li><b>The alternating direction method of multipliers (ADMM)</b> handles blocks that are tied together by constraints, such as &ldquo;neighboring regions of a grid must agree on the power that flows between them.&rdquo; Each block solves its own small problem, and a coordination step adjusts a <i>price</i> on disagreement until the blocks agree.</li>
-</ul>
+<h2 id="divide">Decomposition Methods</h2>
+<p>Consider a <a href="/research/applications/index.html#regions">power grid</a>. Each region can plan how much electricity to generate, but neighboring regions must agree on how much power they exchange. I study how to split problems like this into smaller ones, solve them in sequence or in parallel, and coordinate their solutions. My work includes <a href="/research/my-work/index.html#bcd">block coordinate methods</a> and the <a href="/research/my-work/index.html#admm">alternating direction method of multipliers (ADMM)</a>.</p>
 
 <div class="bpw" id="bpw">
 <div class="bpf">
@@ -256,7 +120,7 @@ Algorithms for large-scale optimization
 </div>
 <p class="anim-ctl"><button type="button" id="bp-play" class="abtn" aria-pressed="true" hidden>Pause the animation</button></p>
 </div>
-<p class="cap">Three ways to update the unknowns <i>x</i>, split into <i>n</i> blocks <i>x</i><sub>1</sub>, &hellip;, <i>x</i><sub><i>n</i></sub>. <b>Cyclic:</b> one block at a time, in the order <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, &hellip;, <i>x</i><sub><i>n</i></sub>, and then again. <b>Randomized:</b> one block at a time, chosen at random at every step. In both, the other blocks stay fixed while one block changes. <b>Parallel:</b> each processor updates its own block, all at the same time; a coordinator then collects the results, checks that the blocks agree, and sends new prices back before the next round.</p>
+<p class="cap">The highlighted blocks show which variables change at each step.</p>
 <script>
 (function () {
   var root = document.getElementById("bpw"); if (!root || !window.requestAnimationFrame) return;
@@ -475,9 +339,8 @@ Algorithms for large-scale optimization
 })();
 </script>
 
-<h2 id="inexact">Idea 2: compute only what you need</h2>
-<p>Algorithms are often described as if every quantity were computed exactly. In practice, a single step of an algorithm can itself be a hard problem: a small optimization subproblem, a physics simulation, or curvature information for millions of variables. Solving each of these exactly is wasteful, especially early on, when the current guess is still far from the answer. It is like a navigation app that recomputes the perfect route, to the meter, at every intersection, even while you are still hundreds of miles from your destination.</p>
-<p><i>Inexact methods</i> solve each step only approximately, within an error tolerance that the method itself controls. Early steps can be rough and cheap; as the method approaches the solution, the tolerance tightens. The mathematical challenge is to choose these tolerances so that the method still provably reaches the right answer, ideally as fast as if every step were exact.</p>
+<h2 id="inexact">Inexact Optimization</h2>
+<p>In <a href="/research/my-work/index.html#tr">trust-region methods</a> and augmented Lagrangian methods, a single step can require solving another optimization problem. Early on, a rough solution may be enough. I develop stopping rules that tell us when to accept an approximate solution and move to the next step while preserving convergence guarantees.</p>
 
 <div class="fig">
 <svg class="sv" id="in-svg" data-steps="{&quot;p&quot;:[[39.9,98.6],[179.9,143.0],[199.3,178.6],[254.6,174.3],[277.3,186.0],[283.4,178.0],[294.8,178.2],[298.0,171.1],[299.9,170.4]],&quot;t&quot;:[[128.6,161.2],[222.0,168.7],[238.9,188.1],[272.9,177.4],[288.6,181.4],[291.4,175.6],[298.5,174.0],[299.6,169.1]],&quot;r&quot;:[72.3,32.9,27.4,12.5,8.2,5.6,3.7,1.7]}" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Contour lines of a bowl-shaped function with the solution marked by a star. A red path of inexact steps approaches the solution. Around each exact-step target there is a shaded circle of allowed error, and the circles shrink as the path gets closer to the solution." xmlns="http://www.w3.org/2000/svg">
@@ -532,7 +395,7 @@ Algorithms for large-scale optimization
 </svg>
 </div>
 <p class="anim-ctl"><button type="button" id="in-replay" class="abtn" hidden>&#8635; Replay</button></p>
-<p class="cap">Inexact steps on a bowl-shaped function. At each step, the white circle marks where an exact step would go, and the new point (red) may land anywhere in the shaded circle around it. The allowed error shrinks as the method approaches the solution (star), so the final answer is accurate while the early steps are cheap.</p>
+<p class="cap">Each red point is an approximate step. The shaded circles show how the allowed error shrinks as the iterates approach the solution marked by a star.</p>
 <script>
 (function () {
   var svg = document.getElementById("in-svg"); if (!svg || !window.requestAnimationFrame) return;
@@ -613,86 +476,23 @@ Algorithms for large-scale optimization
 })();
 </script>
 
-<h2 id="guarantees">What I look for in a method</h2>
-<div class="tc"><div class="tx">
-<p>A method is only useful if we can trust it. For the algorithms I develop, I prove two kinds of results. A <i>convergence</i> result says that the method eventually reaches a solution or, for hard nonconvex problems, a <i>stationary point</i>, where no small move improves the objective. A <i>complexity</i> result, whenever one can be proved, says how fast: the largest number of steps the method can need to reach a given accuracy.</p>
-<p>The difference between rates is large. Suppose we measure progress by the <i>distance to the optimum</i>, how far the current guess is from the best answer. If this distance after k steps is about 1/k, making it 100 times smaller takes 100 times more steps. If it is about 1/k&sup2;, it takes only 10 times more steps. And if each step shrinks it by a fixed factor, every additional correct digit costs the same small number of steps. These results also tell us, before running a single experiment, how inexact each step may be and how the work can be divided among processors.</p>
-</div><div class="fg"><div class="fig">
-<svg class="sv" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Plot of the distance to the optimum versus the number of steps on a logarithmic scale for three rates: one over k, one over k squared, and a geometric rate that shrinks the distance by a fixed factor each step." xmlns="http://www.w3.org/2000/svg">
-<line x1="62" y1="18" x2="62" y2="248" stroke="#555" stroke-width="1.2"/>
-<line x1="62" y1="248" x2="392" y2="248" stroke="#555" stroke-width="1.2"/>
-<line x1="58" y1="18" x2="392" y2="18" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="22" class="e s">1</text>
-<line x1="58" y1="56.3" x2="392" y2="56.3" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="60.3" class="e s">10<tspan dy='-6' font-size='9'>&#8722;1</tspan></text>
-<line x1="58" y1="94.7" x2="392" y2="94.7" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="98.7" class="e s">10<tspan dy='-6' font-size='9'>&#8722;2</tspan></text>
-<line x1="58" y1="133" x2="392" y2="133" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="137" class="e s">10<tspan dy='-6' font-size='9'>&#8722;3</tspan></text>
-<line x1="58" y1="171.3" x2="392" y2="171.3" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="175.3" class="e s">10<tspan dy='-6' font-size='9'>&#8722;4</tspan></text>
-<line x1="58" y1="209.7" x2="392" y2="209.7" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="213.7" class="e s">10<tspan dy='-6' font-size='9'>&#8722;5</tspan></text>
-<line x1="58" y1="248" x2="392" y2="248" stroke="#e3e3e3" stroke-width="1"/>
-<text x="54" y="252" class="e s">10<tspan dy='-6' font-size='9'>&#8722;6</tspan></text>
-<line x1="62" y1="248" x2="62" y2="252" stroke="#555" stroke-width="1.2"/>
-<text x="62" y="265" class="m s">1</text>
-<line x1="142" y1="248" x2="142" y2="252" stroke="#555" stroke-width="1.2"/>
-<text x="142" y="265" class="m s">25</text>
-<line x1="225.3" y1="248" x2="225.3" y2="252" stroke="#555" stroke-width="1.2"/>
-<text x="225.3" y="265" class="m s">50</text>
-<line x1="308.7" y1="248" x2="308.7" y2="252" stroke="#555" stroke-width="1.2"/>
-<text x="308.7" y="265" class="m s">75</text>
-<line x1="392" y1="248" x2="392" y2="252" stroke="#555" stroke-width="1.2"/>
-<text x="392" y="265" class="m s">100</text>
-<text x="227" y="286" class="m">number of steps k</text>
-<text x="16" y="133" class="m" transform="rotate(-90 16 133)">distance to optimum</text>
-<polyline points="62,18 65.3,29.5 68.7,36.3 72,41.1 75.3,44.8 82,50.4 92,56.3 102,60.7 115.3,65.2 132,69.5 152,73.5 175.3,77.2 202,80.6 232,83.8 302,89.4 392,94.7" fill="none" stroke="#6f7d91" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="62,18 65.3,41.1 68.7,54.6 72,64.2 75.3,71.6 82,82.8 85.3,87.2 92,94.7 102,103.4 115.3,112.3 132,120.9 152,128.9 175.3,136.4 202,143.2 232,149.6 265.3,155.4 302,160.9 345.3,166.3 392,171.3" fill="none" stroke="#527bbd" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="62,18 392,247.5" fill="none" stroke="#c8462b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="400" y="98.7" style="fill:#555">distance ≈ 1/k</text>
-<text x="400" y="175.3" style="fill:#527bbd">distance ≈ 1/k²</text>
-<text x="390" y="218" style="fill:#c8462b">distance shrinks by a</text>
-<text x="390" y="234" style="fill:#c8462b">fixed factor per step</text>
-</svg>
-</div>
-</div></div>
-<p class="cap">How fast the distance to the optimum can shrink. The vertical axis is logarithmic: each grid line is ten times smaller than the one above it.</p>
-
-<h2 id="uses">Where these ideas are used</h2>
-<p>The same two ideas apply across very different fields. The <a href="/research/applications/index.html">Applications page</a> explains each one with pictures, data sets, and references.</p>
-<div class="cards">
-<div class="card"><span class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="11.7" cy="42.3" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="14.9" cy="44.1" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="6.3" cy="51.1" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="12.2" cy="33" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="29.9" cy="40.1" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="26.1" cy="40.3" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="21.3" cy="30.5" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><circle cx="21.2" cy="52" r="2.8" fill="#527bbd" stroke="none" stroke-width="1"/><polygon points="44.6,23.4 41.6,29 47.6,29" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="48.8,4.4 45.8,10 51.8,10" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="51.2,19.2 48.2,24.8 54.2,24.8" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="38.4,3.5 35.4,9.1 41.4,9.1" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="54.2,15.8 51.2,21.4 57.2,21.4" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="50.1,27.2 47.1,32.8 53.1,32.8" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="50,28.4 47,34 53,34" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="41.1,25 38.1,30.6 44.1,30.6" fill="#c8462b" stroke="none" stroke-width="1"/><polygon points="42.4,28.8 39.4,34.4 45.4,34.4" fill="#c8462b" stroke="none" stroke-width="1"/><line x1="4" y1="6" x2="58" y2="60" stroke="#224b8d" stroke-width="2"/></svg></span>
-<p><a href="/research/applications/index.html#ml"><b>Machine learning and data science</b></a></p>
-<p>Training models from data, choosing the few features that matter, recommending movies, and separating a video&rsquo;s background from moving objects.</p>
-</div>
-<div class="card"><span class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><line x1="32" y1="9" x2="10" y2="26" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="9" x2="54" y2="26" stroke="#8aa2c4" stroke-width="1.6"/><line x1="10" y1="26" x2="18" y2="52" stroke="#8aa2c4" stroke-width="1.6"/><line x1="54" y1="26" x2="46" y2="52" stroke="#8aa2c4" stroke-width="1.6"/><line x1="18" y1="52" x2="46" y2="52" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="33" x2="32" y2="9" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="33" x2="10" y2="26" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="33" x2="54" y2="26" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="33" x2="18" y2="52" stroke="#8aa2c4" stroke-width="1.6"/><line x1="32" y1="33" x2="46" y2="52" stroke="#8aa2c4" stroke-width="1.6"/><circle cx="32" cy="9" r="5" fill="#527bbd" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="26" r="5" fill="#c8462b" stroke="#fff" stroke-width="1.5"/><circle cx="54" cy="26" r="5" fill="#3f8f5f" stroke="#fff" stroke-width="1.5"/><circle cx="18" cy="52" r="5" fill="#c9971c" stroke="#fff" stroke-width="1.5"/><circle cx="46" cy="52" r="5" fill="#527bbd" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="33" r="6" fill="#224b8d" stroke="#fff" stroke-width="1.5"/></svg></span>
-<p><a href="/research/applications/index.html#consensus"><b>Consensus and distributed learning</b></a></p>
-<p>Many devices or computers, each with private data, agreeing on one shared model while communicating as little as possible.</p>
-</div>
-<div class="card"><span class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><polyline points="20,60 32,6 44,60" fill="none" stroke="#555" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><line x1="25" y1="38" x2="39" y2="38" stroke="#555" stroke-width="2"/><line x1="27" y1="28" x2="37" y2="28" stroke="#555" stroke-width="2"/><line x1="14" y1="18" x2="50" y2="18" stroke="#555" stroke-width="2.4"/><line x1="23" y1="48" x2="41" y2="48" stroke="#555" stroke-width="1.6"/><polygon points="50,22 42,38 49,38 44,54 58,34 51,34 56,22" fill="#c9971c" stroke="none" stroke-width="1"/></svg></span>
-<p><a href="/research/applications/index.html#energy"><b>Energy systems</b></a></p>
-<p>Running the power grid at minimum cost, splitting it into regions that coordinate, and scheduling the charging of electric vehicles.</p>
-</div>
-<div class="card"><span class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false"><path d="M2 12 C 18 7, 30 18, 62 10" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><path d="M2 24 C 18 19, 30 30, 62 22" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><path d="M2 36 C 18 31, 30 42, 62 34" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><path d="M2 48 C 18 43, 30 54, 62 46" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><path d="M12 36 C 24 26, 44 27, 56 33 C 44 38, 24 40, 12 36 Z" fill="#224b8d"/><circle cx="52" cy="12" r="5" fill="#c8462b" stroke="none" stroke-width="1"/></svg></span>
-<p><a href="/research/applications/index.html#pde"><b>Engineering design with simulations</b></a></p>
-<p>Controlling flows and designing systems whose behavior is computed by expensive, approximate physics simulations.</p>
-</div>
-</div>
-
-<h2 id="explore">Explore my research</h2>
-<div class="cards big">
-<div class="card"><p class="ct"><a href="/research/algorithms/index.html"><b>Algorithms</b></a></p>
-<p>How the main methods work, in code and in experiments: for each algorithm, the idea, its pseudocode, a short Python implementation and reproducible results on synthetic and real data, starting with gradient descent.</p></div>
-<div class="card"><p class="ct"><a href="/research/my-work/index.html"><b>My work</b></a></p>
-<p>A short tour of my results: first decomposition methods (cyclic, randomized, and parallel block methods, and ADMM), then inexact second-order methods (trust-region methods and a Hessian-free regularized Newton method).</p></div>
-</div>
-<h3 id="directions">Current directions</h3>
+<h2 id="directions">Current Research Directions</h2>
 <ul>
-<li><b>Constrained optimization:</b> augmented Lagrangian methods for nonconvex problems with nonlinear constraints, in which the subproblems are solved inexactly.</li>
-<li><b>Computational performance:</b> how block size, memory access, and hardware affect the actual time needed to reach a given accuracy, so that the theory predicts what users observe.</li>
-<li><b>Teaching:</b> these topics are the core of my new graduate course, <a href="/teaching/ie599/index.html">Large-Scale Optimization for Machine Learning</a>.</li>
+<li>Augmented Lagrangian methods for nonconvex problems with nonlinear constraints.</li>
+<li>Parallel and stochastic decomposition methods for large-scale optimization.</li>
+<li>How block size and memory access affect the time needed to reach a given accuracy.</li>
 </ul>
-<p>My papers are listed on the <a href="/publications.html">Publications page</a>.</p>
+
+<h2 id="explore">Explore My Research</h2>
+<dl class="research-links">
+<dt><a href="/research/my-work/index.html">Research Contributions</a></dt>
+<dd>My results on decomposition and inexact second-order methods</dd>
+<dt><a href="/research/applications/index.html">Applications</a></dt>
+<dd>Machine learning, distributed optimization, energy systems, and simulation</dd>
+<dt><a href="/research/algorithms/index.html">Algorithms</a></dt>
+<dd>Interactive demonstrations, Python code, and numerical experiments</dd>
+<dt><a href="/publications.html">Publications</a></dt>
+<dd>Research papers and preprints</dd>
+</dl>
 </div>
 ~~~
