@@ -1,5 +1,5 @@
 # jemdoc: menu{MENU}{research.html}
-# jemdoc: addcss{research.css}
+# jemdoc: addcss{research.css?v=2}
 = Research
 Algorithms for large-scale optimization
 
@@ -9,6 +9,26 @@ Algorithms for large-scale optimization
 <div class="lead">
 <p><span class="lt">My research in one paragraph.</span> I design and analyze algorithms for very large optimization problems: problems with millions of unknowns, data spread over many computers, or quantities that can only be computed approximately. My methods follow two ideas. First, split a big problem into smaller pieces that can be solved one at a time or in parallel, and coordinate the pieces so that together they solve the original problem. Second, compute each piece only as accurately as the current stage of the solution requires. For each method, I prove that it converges and, whenever possible, how fast, so that users know in advance how much work a given accuracy will cost.</p>
 </div>
+
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research/applications/index.html">Applications</a>
+<a href="/research/algorithms/index.html">Algorithms</a>
+<a href="/research/my-work/index.html">My Work</a>
+<details>
+<summary id="toc-title">On this page</summary>
+<ol>
+<li><a href="#what">What is optimization?</a></li>
+<li><a href="#big">When problems get big</a></li>
+<li><a href="#divide">Divide and conquer</a></li>
+<li><a href="#inexact">Compute only what you need</a></li>
+<li><a href="#guarantees">What I look for in a method</a></li>
+<li><a href="#uses">Where these ideas are used</a></li>
+<li><a href="#explore">Explore my research</a></li>
+<li><a href="#directions">Current directions</a></li>
+</ol>
+</details>
+</nav>
+<script src="/research.js?v=1" defer="defer"></script>
 
 <h2 id="what">What is optimization?</h2>
 <p>Optimization is the mathematics of making the best possible choice. A model describes what we can decide (the <i>variables</i>), what we want (the <i>objective</i>, such as a cost to minimize or an accuracy to maximize), and what we must respect (the <i>constraints</i>, such as budgets, physical laws, or capacities). A computer then searches for the best decision with an <i>algorithm</i>: a recipe that starts from a guess and improves it step by step.</p>
