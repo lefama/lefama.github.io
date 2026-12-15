@@ -18,6 +18,21 @@ In this course, we'll explore the mathematical foundations of linear programming
 - *Winter 2027* --- upcoming
 - [/teaching/ie521/spring2026/index.html *Spring 2026*] --- schedule, grading, project, and exams
 
+== Topics and Study Guides
+- [/teaching/ie521/preliminaries/index.html Mathematical preliminaries (real analysis, linear algebra and types of proofs)]
+- [/teaching/ie521/intro-lp/index.html Introduction to linear programming]
+- [/teaching/ie521/geometry/index.html The geometry of linear programming]
+- The simplex method: [/teaching/ie521/simplex-1/index.html part I] (development and implementation) and [/teaching/ie521/simplex-2/index.html part II] (initialization, degeneracy, and efficiency)
+- Duality theory{{<br />}} /Can you prove that a solution is optimal without telling me how you found it?/
+- Sensitivity analysis{{<br />}} /You know the optimal solution. How much can the data change before your answer becomes wrong?/
+- Integer programming modeling{{<br />}} /How much harder can a problem become if we simply require the variables to be integers?/
+- Implementation in Python with Gurobi; extensions and applications{{<br />}} /Your code runs. How do you know it solved the problem you meant to write?/
+
+~~~
+{}{raw}
+<p id="extra-hour"><em>Remember the <a href="/teaching/ie425/sensitivity/index.html#production-plan">extra hour of production in IE 425</a>? This time, you&rsquo;re selling it to me. You claim that one more hour at Plant 3 is worth exactly $1,000. Show me how to earn the extra $1,000. Now convince me that I can&rsquo;t earn a single cent more.</em></p>
+~~~
+
 == Course Information
 - *Instructor:* Dr. Leandro F. Maia
 - *Level:* graduate
@@ -39,22 +54,7 @@ Operations research (OR) techniques are widely used to model complex decision pr
 . Differentiate between linear programs and integer programs and apply integer programming modeling tricks.
 . Implement mathematical programming models in optimization software.
 
-== Topics
-- [/teaching/ie521/preliminaries/index.html Mathematical preliminaries (real analysis, linear algebra and types of proofs)]
-- [/teaching/ie521/intro-lp/index.html Introduction to linear programming]
-- [/teaching/ie521/geometry/index.html The geometry of linear programming]
-- The simplex method: [/teaching/ie521/simplex-1/index.html part I] (development and implementation) and [/teaching/ie521/simplex-2/index.html part II] (initialization, degeneracy, and efficiency)
-- Duality theory{{<br />}} /Can you prove that a solution is optimal without telling me how you found it?/
-- Sensitivity analysis{{<br />}} /You know the optimal solution. How much can the data change before your answer becomes wrong?/
-- Integer programming modeling{{<br />}} /How much harder can a problem become if we simply require the variables to be integers?/
-- Implementation in Python with Gurobi; extensions and applications{{<br />}} /Your code runs. How do you know it solved the problem you meant to write?/
-
-~~~
-{}{raw}
-<p id="extra-hour"><em>Remember the <a href="/teaching/ie425/sensitivity/index.html#production-plan">extra hour of production in IE 425</a>? This time, you&rsquo;re selling it to me. You claim that one more hour at Plant 3 is worth exactly $1,000. Show me how to earn the extra $1,000. Now convince me that I can&rsquo;t earn a single cent more.</em></p>
-~~~
-
-== Textbook and References
+== Textbooks and References
 - *Main text:* R.J. Vanderbei, /Linear Programming: Foundations and Extensions/, 4th edition, Springer, 2014.
 - M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, /Linear Programming and Network Flows/, 4th edition, Wiley, 2010.
 - D. Bertsimas and J.N. Tsitsiklis, /Introduction to Linear Optimization/, Athena Scientific, 1997.
