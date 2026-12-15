@@ -4,9 +4,9 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../topic.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
 <title>Functions in Python</title>
 </head>
 <body>
@@ -27,44 +27,180 @@
 <td id="layout-content">
 <div id="toptitle">
 <h1>Functions in Python</h1>
-<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; Python track</div>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
 </div>
-<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
-<script src="/teaching/engr103/code.js" defer></script>
+<script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/strings/index.html" rel="prev">&larr; Previous topic: Strings, Escape Sequences, and the Math Module</a></span>
-<span><a href="/teaching/engr103/index.html#topics">All ENGR 103 topics &rarr;</a></span>
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/functions/index.html">View in C++</a>
 </nav>
-<p class="track">Python track. The same topic in C++: <a href="/teaching/engr103/cpp/functions/index.html">Functions in C++</a>.</p>
-<p>As programs grow, writing them as one long block of code stops working: it gets hard to read, hard to test, and the same lines end up copied in several places. <b>Functions</b> fix this by giving a name to a piece of code that does one job. This topic follows Lectures 5 and 6: how to define and call functions, pass them values, get results back, and where variables live (their <b>scope</b>).</p>
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
-<ol>
-<li><a href="#why">Why use functions?</a></li>
-<li><a href="#define">Defining and calling a function</a></li>
-<li><a href="#params">Parameters and arguments</a></li>
-<li><a href="#return">Returning a value, or not</a></li>
-<li><a href="#scope">Variable scope</a></li>
-<li><a href="#nested">Functions that call functions</a></li>
-<li><a href="#stubs">Function stubs: build a program in small steps</a></li>
-<li><a href="#good">Writing good functions</a></li>
-<li><a href="#mistakes">Common mistakes</a></li>
-<li><a href="#practice">Practice exercises</a></li>
-<li><a href="#later">Where this leads</a></li>
-</ol>
-</nav>
+<p id="why">An item costs $50 and the sales tax is 20%. Before you run this program, predict two values. <b>What does <code>calc_tax</code> return? What does the program print?</b></p>
+<div class="cell" data-lang="py" data-title="Tax and total price">
+<pre class="src">def calc_tax(price):
+    return 0.20 * price
 
-<h2 id="why">1. Why use functions?</h2>
-<ul>
-<li><b>Modularity.</b> A big task becomes several small ones, each easier to understand, write, and organize.</li>
-<li><b>Code reuse.</b> Write the code once and call it as many times as you need, in this program or in others. Less code means fewer places for bugs.</li>
-<li><b>Easier debugging and testing.</b> A function can be tested on its own (<b>unit testing</b>), so when something breaks you search one small function instead of a long block of code.</li>
-</ul>
-<p>You have already used functions that someone else wrote: <code>print()</code>, <code>input()</code>, <code>int()</code>, <code>len()</code>, <code>math.sqrt()</code>. Now you will write your own.</p>
+cost = 50
+total = cost + calc_tax(cost)
+print(total)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">60.0
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-title="Step through: tax and total price">
+<pre class="src">def calc_tax(price):
+    return 0.20 * price
 
-<h2 id="define">2. Defining and calling a function</h2>
-<p>This program from the lecture computes a 20% sales tax with a function:</p>
+cost = 50
+total = cost + calc_tax(cost)
+print(total)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":4,"f":[["Global frame",[["calc_tax","function calc_tax(price)"]]]],"o":0},{"l":5,"f":[["Global frame",[["calc_tax","function calc_tax(price)"],["cost","50"]]]],"o":0},{"l":2,"f":[["Global frame",[["calc_tax","function calc_tax(price)"],["cost","50"]]],["calc_tax",[["price","50"]]]],"o":0},{"l":2,"f":[["Global frame",[["calc_tax","function calc_tax(price)"],["cost","50"]]],["calc_tax",[["price","50"]],"10.0"]],"o":0,"r":1},{"l":6,"f":[["Global frame",[["calc_tax","function calc_tax(price)"],["cost","50"],["total","60.0"]]]],"o":0},{"l":0,"f":[["Global frame",[["calc_tax","function calc_tax(price)"],["cost","50"],["total","60.0"]]]],"o":5}],"out":"60.0\n"}</script>
+<noscript><pre class="out">60.0
+</pre></noscript>
+</div>
+
+<h2 id="define">How a function call works</h2>
+<p>Python reads <code>def calc_tax(price):</code> and saves the function for later. The indented line is its <b>body</b>. Python runs that line when it reaches the call <code>calc_tax(cost)</code>.</p>
+<p id="params">The <b>parameter</b> is the name <code>price</code> in the definition. The <b>argument</b> is the expression <code>cost</code> in the call. Here its value is <code>50</code>, so the function returns <code>0.20 * 50</code>, or <code>10.0</code>.</p>
+<p>Now read the assignment as <code>total = 50 + 10.0</code>. The last line prints <code>60.0</code>. We can reuse the same function for a different price. What would change if <code>cost</code> were <code>75</code>?</p>
+<details class="more"><summary>What happens with two arguments?</summary>
+<p>In <code>add_two_numbers(5, 8)</code>, the first argument supplies <code>num1</code> and the second supplies <code>num2</code>. A positional argument can also be an expression. For <code>a = 10</code>, what values does <code>add_two_numbers(a, a * 2)</code> receive?</p>
+<div class="cell" data-lang="py" data-title="Two parameters">
+<pre class="src">def add_two_numbers(num1, num2):
+    total_sum = num1 + num2
+    return total_sum
+
+
+print(add_two_numbers(5, 8))
+a = 10
+print(add_two_numbers(a, a * 2))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">13
+30
+</pre></div>
+</div>
+<p>Now consider <code>mystery(a, b)</code>, which returns <code>a + b</code>. Predict the value of <code>mystery(mystery(1, 2), 3)</code> before tracing the calls.</p>
+<div class="trace" data-lang="py" data-title="Step through: arguments">
+<pre class="src">def mystery(a, b):
+    result = a + b
+    return result
+
+
+x = 2
+y = 5
+print(mystery(x, y))
+print(mystery(y, x + 1))
+print(mystery(mystery(1, 2), 3))
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":6,"f":[["Global frame",[["mystery","function mystery(a, b)"]]]],"o":0},{"l":7,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"]]]],"o":0},{"l":8,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":0},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"]]]],"o":0},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"],["result","7"]]]],"o":0},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"],["result","7"]],"7"]],"o":0,"r":1},{"l":9,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":2},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"]]]],"o":2},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"],["result","8"]]]],"o":2},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"],["result","8"]],"8"]],"o":2,"r":1},{"l":10,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":4},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"],["result","3"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"],["result","3"]],"3"]],"o":4,"r":1},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"],["result","6"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"],["result","6"]],"6"]],"o":4,"r":1},{"l":0,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":6}],"out":"7\n8\n6\n"}</script>
+<noscript><pre class="out">7
+8
+6
+</pre></noscript>
+</div>
+<p>The inner call returns <code>3</code>. The outer call then becomes <code>mystery(3, 3)</code> and returns <code>6</code>.</p>
+</details>
+
+<h2 id="return">What if we replace <code>return</code> with <code>print</code>?</h2>
+<p>Change the second line to <code>print(0.20 * price)</code>. Will the program still calculate the final price?</p>
+<details class="more"><summary>Show explanation</summary>
+<p>The function displays <code>10.0</code> and reaches the end of its body. Python then returns <code>None</code>. Adding <code>50 + None</code> raises a <code>TypeError</code>, so the program stops before it can print the total.</p>
+</details>
+<details class="more"><summary>Using a returned value to calculate a circumference</summary>
+<p>Compare <code>print_pi()</code> and <code>get_pi()</code>. Which call can you multiply by a radius?</p>
+<div class="cell" data-lang="py" data-title="Printing versus returning">
+<pre class="src">import math
+
+
+def print_pi():
+    print(math.pi)
+
+
+def get_pi():
+    return math.pi
+
+
+print_pi()
+value = get_pi()
+print("Twice pi is", 2 * value)
+print("print_pi returns", print_pi())
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">3.141592653589793
+Twice pi is 6.283185307179586
+3.141592653589793
+print_pi returns None
+</pre></div>
+</div>
+<p>The last line calls <code>print_pi()</code>, which prints &pi;. The outer <code>print</code> then displays the returned value, <code>None</code>. To calculate a circumference, use <code>get_pi()</code> in the expression for 2&pi;<i>r</i>.</p>
+<div class="cell" data-lang="py" data-title="Circumference">
+<pre class="src">import math
+
+
+def get_pi():
+    return math.pi
+
+
+def main():
+    radius = float(input("Radius of the circle: "))
+    circumference = 2 * get_pi() * radius
+    print("Circumference:", circumference)
+
+
+main()
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">2</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Radius of the circle: <span class="echo">2</span>
+Circumference: 12.566370614359172
+</pre></div>
+<script type="application/json" class="alts">{"2\n": "Radius of the circle: <span class=\"echo\">2<\/span>\nCircumference: 12.566370614359172\n", "0.5\n": "Radius of the circle: <span class=\"echo\">0.5<\/span>\nCircumference: 3.141592653589793\n", "10\n": "Radius of the circle: <span class=\"echo\">10<\/span>\nCircumference: 62.83185307179586\n"}</script>
+</div>
+</details>
+<h2 id="scope">Where can we use a variable?</h2>
+<p>A name’s <b>scope</b> determines where we can use it. In our example, <code>price</code> is local to <code>calc_tax</code>. Adding <code>print(price)</code> at the end of the program raises a <code>NameError</code>. Which name could you use there to display the original price?</p>
+<p>Here <code>x = 10</code> creates a global name. Inside <code>update_value</code>, <code>x = 25</code> creates a separate local name. Predict the two lines of output.</p>
+<div class="trace" data-lang="py" data-title="Step through: local and global">
+<pre class="src">x = 10
+
+
+def update_value():
+    x = 25
+    print("Inside function:", x)
+
+
+update_value()
+print("Outside function:", x)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":4,"f":[["Global frame",[["x","10"]]]],"o":0},{"l":9,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":0},{"l":5,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[]]],"o":0},{"l":6,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[["x","25"]]]],"o":0},{"l":6,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[["x","25"]],"None"]],"o":20,"r":1},{"l":10,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":20},{"l":0,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":41}],"out":"Inside function: 25\nOutside function: 10\n"}</script>
+<noscript><pre class="out">Inside function: 25
+Outside function: 10
+</pre></noscript>
+</div>
+<details class="more"><summary>How does Python find a name in a nested function?</summary>
+<p>For a name such as <code>x</code> in a nested function, remember <b>LEGB</b>. Python looks in the local scope, then in enclosing function scopes, then in the global scope and finally among built-ins. In the next example, <code>inner</code> uses the <code>x</code> defined in <code>outer</code>.</p>
+<div class="trace" data-lang="py" data-title="Step through: an enclosing scope">
+<pre class="src">def outer(a):
+    x = 4
+
+    def inner(b):
+        return b + x
+
+    return inner(a)
+
+
+print(outer(6))
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":10,"f":[["Global frame",[["outer","function outer(a)"]]]],"o":0},{"l":2,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"]]]],"o":0},{"l":4,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["x","4"]]]],"o":0},{"l":7,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]]],"o":0},{"l":5,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]],["inner",[["b","6"]]]],"o":0},{"l":5,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]],["inner",[["b","6"]],"10"]],"o":0,"r":1},{"l":7,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]],"10"]],"o":0,"r":1},{"l":0,"f":[["Global frame",[["outer","function outer(a)"]]]],"o":3}],"out":"10\n"}</script>
+<noscript><pre class="out">10
+</pre></noscript>
+</div>
+
+</details>
+<h2 id="nested">Building a program with functions</h2>
+<p id="good">Give each function one job that you can test separately. For example, check that <code>calc_tax(50)</code> gives the correct tax before adding input and output. In this course, aim for at most 30 lines per function. Keep the main steps in <code>main</code> and pass data to the other functions as arguments.</p>
+<details class="more"><summary>Sales tax with user input and a call from <code>main</code></summary>
+<p>The lecture version reads a price with <code>input()</code> and converts it to a number with <code>float()</code>. The <code>f</code> in <code>f"...{price}..."</code> tells Python to insert the value of <code>price</code> in the string. The final call to <code>main()</code> starts the calculation.</p>
 <div class="cell" data-lang="py" data-title="Sales tax">
 <pre class="src">def calc_tax(price_wo_tax):
     # Return the 20% tax on a price without tax.
@@ -89,14 +225,7 @@ The item's price plus 20% tax is $60.0
 </pre></div>
 <script type="application/json" class="alts">{"50\n": "Enter the price of the item: <span class=\"echo\">50<\/span>\nThe item's original price is $50.0\nThe item's price plus 20% tax is $60.0\n", "19.99\n": "Enter the price of the item: <span class=\"echo\">19.99<\/span>\nThe item's original price is $19.99\nThe item's price plus 20% tax is $23.988\n", "100\n": "Enter the price of the item: <span class=\"echo\">100<\/span>\nThe item's original price is $100.0\nThe item's price plus 20% tax is $120.0\n"}</script>
 </div>
-<ul>
-<li>A <b>function definition</b> starts with the keyword <code>def</code>, then the function's name, parentheses, and a colon <code>:</code>.</li>
-<li>The code that belongs to the function (its <b>body</b>) is <b>indented</b> under the definition. The body ends where the indentation ends.</li>
-<li>The keyword <code>return</code> sends a value back to the code that called the function.</li>
-<li>Defining a function does not run it. A function runs only when it is <b>called</b> by name, with parentheses: <code>calc_tax(price)</code>.</li>
-<li>The course puts the main steps of every program in a function called <code>main</code>, and the last line, <code>main()</code>, is where the program actually starts.</li>
-</ul>
-<p>The <code>f</code> before the quotes in <code>print(f"...")</code> makes an <b>f-string</b>: the values of the expressions inside braces, like <code>{price}</code>, are placed into the text. Step through the program to see the order in which the lines run. Watch how Python first only <i>defines</i> the two functions, then jumps into <code>main</code>, then into <code>calc_tax</code>, and back.</p>
+<p>Trace this shorter version. Each active call has a <b>frame</b> that holds its local variables. When <code>calc_tax</code> returns, its frame disappears and the calculation resumes in <code>main</code>.</p>
 <div class="trace" data-lang="py" data-title="Step through: calls and returns" data-stdin="50&#10;">
 <pre class="src">def calc_tax(price_wo_tax):
     tax = price_wo_tax * 0.20
@@ -116,162 +245,9 @@ main()
 Price plus tax: 60.0
 </pre></noscript>
 </div>
-<p>Each call gets its own <b>frame</b>, a box that holds that call's variables. When <code>calc_tax</code> returns, its frame disappears, and the returned value (10.0) takes the place of the call in the expression <code>price + calc_tax(price)</code>.</p>
-
-<h2 id="params">3. Parameters and arguments</h2>
-<div class="blk def">
-<p><span class="bl">Parameter.</span> A name listed in the parentheses of a function <i>definition</i>. It works like a variable that the function can use.</p>
-<p><span class="bl">Argument.</span> The value given for a parameter when the function is <i>called</i>. Arguments can be values, variables, or any expression.</p>
-</div>
-<div class="cell" data-lang="py" data-title="Two parameters">
-<pre class="src">def add_two_numbers(num1, num2):
-    total_sum = num1 + num2
-    return total_sum
-
-
-print(add_two_numbers(5, 8))
-a = 10
-print(add_two_numbers(a, a * 2))
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">13
-30
-</pre></div>
-</div>
-<p>In <code>add_two_numbers(5, 8)</code>, the arguments 5 and 8 are matched to the parameters <b>in order</b>: <code>num1</code> gets 5 and <code>num2</code> gets 8. The names of the arguments do not matter; only their positions do. Predict what this program prints (the class activity), then step through it:</p>
-<div class="trace" data-lang="py" data-title="Step through: arguments">
-<pre class="src">def mystery(a, b):
-    result = a + b
-    return result
-
-
-x = 2
-y = 5
-print(mystery(x, y))
-print(mystery(y, x + 1))
-print(mystery(mystery(1, 2), 3))
-</pre>
-<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":6,"f":[["Global frame",[["mystery","function mystery(a, b)"]]]],"o":0},{"l":7,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"]]]],"o":0},{"l":8,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":0},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"]]]],"o":0},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"],["result","7"]]]],"o":0},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","2"],["b","5"],["result","7"]],"7"]],"o":0,"r":1},{"l":9,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":2},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"]]]],"o":2},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"],["result","8"]]]],"o":2},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","5"],["b","3"],["result","8"]],"8"]],"o":2,"r":1},{"l":10,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":4},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"],["result","3"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","1"],["b","2"],["result","3"]],"3"]],"o":4,"r":1},{"l":2,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"],["result","6"]]]],"o":4},{"l":3,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]],["mystery",[["a","3"],["b","3"],["result","6"]],"6"]],"o":4,"r":1},{"l":0,"f":[["Global frame",[["mystery","function mystery(a, b)"],["x","2"],["y","5"]]]],"o":6}],"out":"7\n8\n6\n"}</script>
-<noscript><pre class="out">7
-8
-6
-</pre></noscript>
-</div>
-<p>The last call has a call inside it. Python first evaluates the argument <code>mystery(1, 2)</code>, which is 3, and only then calls <code>mystery(3, 3)</code>.</p>
-
-<h2 id="return">4. Returning a value, or not</h2>
-<p>A function that ends with <code>return value</code> hands a result back to the caller, which can store it, print it, or use it in a calculation. A function that does not return a value is called a <b>void function</b>; it is used for what it <i>does</i>, such as printing. In Python, a void function actually returns the special value <code>None</code>.</p>
-<p>The first two class activities make the difference clear: one function <i>prints</i> &pi;, the other <i>returns</i> it.</p>
-<div class="cell" data-lang="py" data-title="Printing versus returning">
-<pre class="src">import math
-
-
-def print_pi():
-    print(math.pi)
-
-
-def get_pi():
-    return math.pi
-
-
-print_pi()
-value = get_pi()
-print("Twice pi is", 2 * value)
-print("print_pi returns", print_pi())
-</pre>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">3.141592653589793
-Twice pi is 6.283185307179586
-3.141592653589793
-print_pi returns None
-</pre></div>
-</div>
-<p>The last line calls <code>print_pi()</code>, which prints &pi;, and then prints what the call returned: <code>None</code>. A value that is only printed cannot be used in a calculation; a returned value can. Activity 3 uses the returning version to compute the circumference of a circle, C = 2&pi;r:</p>
-<div class="cell" data-lang="py" data-title="Circumference">
-<pre class="src">import math
-
-
-def get_pi():
-    return math.pi
-
-
-def main():
-    radius = float(input("Radius of the circle: "))
-    circumference = 2 * get_pi() * radius
-    print("Circumference:", circumference)
-
-
-main()
-</pre>
-<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">2</textarea></div>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">Radius of the circle: <span class="echo">2</span>
-Circumference: 12.566370614359172
-</pre></div>
-<script type="application/json" class="alts">{"2\n": "Radius of the circle: <span class=\"echo\">2<\/span>\nCircumference: 12.566370614359172\n", "0.5\n": "Radius of the circle: <span class=\"echo\">0.5<\/span>\nCircumference: 3.141592653589793\n", "10\n": "Radius of the circle: <span class=\"echo\">10<\/span>\nCircumference: 62.83185307179586\n"}</script>
-</div>
-<div class="qc">
-<p class="qq">What does <code>result = print("Hi")</code> store in <code>result</code>?</p>
-<ol class="qo">
-<li><code>"Hi"</code></li>
-<li data-ok><code>None</code></li>
-<li>Nothing: the line is an error.</li>
-</ol>
-<div class="qe"><p><code>print</code> displays its argument but returns nothing, so <code>result</code> is <code>None</code>. That is why a function that should give a result back must use <code>return</code>, not <code>print</code>.</p></div>
-</div>
-
-<h2 id="scope">5. Variable scope</h2>
-<p>A variable exists only inside the region of the program where it was created. That region is its <b>scope</b>.</p>
-<ul>
-<li>A variable created inside a function is <b>local</b>: it belongs to that function and can only be used there. It disappears when the function returns.</li>
-<li>A variable created at the top level of the file, outside any function, is <b>global</b>: it can be read from anywhere in the file.</li>
-<li>If a function assigns to a name that also exists outside it, Python treats them as <b>two separate variables</b>: the one inside is local to the function and does not change the one outside.</li>
-</ul>
-<p>Predict the two lines this program prints (Activity 1 from the lecture), then step through it and watch the two different <code>x</code> variables:</p>
-<div class="trace" data-lang="py" data-title="Step through: local and global">
-<pre class="src">x = 10
-
-
-def update_value():
-    x = 25
-    print("Inside function:", x)
-
-
-update_value()
-print("Outside function:", x)
-</pre>
-<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":4,"f":[["Global frame",[["x","10"]]]],"o":0},{"l":9,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":0},{"l":5,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[]]],"o":0},{"l":6,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[["x","25"]]]],"o":0},{"l":6,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]],["update_value",[["x","25"]],"None"]],"o":20,"r":1},{"l":10,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":20},{"l":0,"f":[["Global frame",[["x","10"],["update_value","function update_value()"]]]],"o":41}],"out":"Inside function: 25\nOutside function: 10\n"}</script>
-<noscript><pre class="out">Inside function: 25
-Outside function: 10
-</pre></noscript>
-</div>
-<p>When Python looks up a name, it searches four scopes in order, the <b>LEGB rule</b>:</p>
-<ol>
-<li><b>L</b>ocal: variables of the current function;</li>
-<li><b>E</b>nclosing: variables of any function that the current function is defined inside, from the inner one outward;</li>
-<li><b>G</b>lobal: variables at the top level of the file;</li>
-<li><b>B</b>uilt-in: names Python provides, such as <code>print</code> and <code>len</code>.</li>
-</ol>
-<p>Activity 2 defines a function inside another. The inner function uses <code>x</code> without creating it, so Python finds it in the enclosing function. Step through it; the frame of <code>inner</code> shows only <code>b</code>, because <code>x</code> lives in the frame of <code>outer</code>.</p>
-<div class="trace" data-lang="py" data-title="Step through: an enclosing scope">
-<pre class="src">def outer(a):
-    x = 4
-
-    def inner(b):
-        return b + x
-
-    return inner(a)
-
-
-print(outer(6))
-</pre>
-<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":10,"f":[["Global frame",[["outer","function outer(a)"]]]],"o":0},{"l":2,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"]]]],"o":0},{"l":4,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["x","4"]]]],"o":0},{"l":7,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]]],"o":0},{"l":5,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]],["inner",[["b","6"]]]],"o":0},{"l":5,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]]],["inner",[["b","6"]],"10"]],"o":0,"r":1},{"l":7,"f":[["Global frame",[["outer","function outer(a)"]]],["outer",[["a","6"],["inner","function inner(b)"],["x","4"]],"10"]],"o":0,"r":1},{"l":0,"f":[["Global frame",[["outer","function outer(a)"]]]],"o":3}],"out":"10\n"}</script>
-<noscript><pre class="out">10
-</pre></noscript>
-</div>
-<div class="blk key">
-<p><b>Avoid global variables.</b> When any function can change a variable, a bug can come from anywhere in the program, so programs with global variables are harder to debug, test, and maintain. That is why the course keeps the main steps in <code>main()</code>: variables created inside <code>main</code> are local to it, not global. A function that needs one of them must receive it as an argument.</p>
-</div>
-
-<h2 id="nested">6. Functions that call functions</h2>
-<p>Any function can call other functions. A chain of calls like <code>main</code> &rarr; <code>stamps_needed</code> &rarr; <code>math.ceil</code> is called <b>nested</b> or <b>hierarchical</b> function calls. Here is the stamps problem from the first topic, split into functions. <code>show_result</code> is a void function: it only prints, which keeps <code>main</code> short.</p>
+</details>
+<details class="more"><summary>How many stamps do 11 sheets need?</summary>
+<p>One stamp covers up to five sheets. The function <code>stamps_needed</code> calls <code>math.ceil</code> to round 11/5 up to three stamps. The separate function <code>show_result</code> displays the answer. Try 10 sheets, then 11. What changes?</p>
 <div class="cell" data-lang="py" data-title="Stamps with functions">
 <pre class="src">import math
 
@@ -302,10 +278,11 @@ Stamps needed:  3
 </pre></div>
 <script type="application/json" class="alts">{"1\n": "Enter the number of sheets: <span class=\"echo\">1<\/span>\nSheets to mail: 1\nStamps needed:  1\n", "5\n": "Enter the number of sheets: <span class=\"echo\">5<\/span>\nSheets to mail: 5\nStamps needed:  1\n", "6\n": "Enter the number of sheets: <span class=\"echo\">6<\/span>\nSheets to mail: 6\nStamps needed:  2\n", "11\n": "Enter the number of sheets: <span class=\"echo\">11<\/span>\nSheets to mail: 11\nStamps needed:  3\n"}</script>
 </div>
-<p><code>SHEETS_PER_STAMP</code> is a global <i>constant</i>: it is read but never changed, so it does not cause the problems of a global variable. Read <code>main</code> alone and you know what the program does; read the other functions to see how.</p>
-
-<h2 id="stubs">7. Function stubs: build a program in small steps</h2>
-<p>Write a little code, test it, then write a little more. A <b>function stub</b> helps: it is a function definition whose body is not written yet. Stubs let you write and test the overall structure of a program (<code>main</code> and the calls) before you work out the details of each function. If the function must return a value, return a temporary &ldquo;dummy&rdquo; value until the real code is done.</p>
+<p>The functions share a constant, <code>SHEETS_PER_STAMP</code>. Passing other values as arguments makes it easier to see where they come from and avoids relying on global variables that may change.</p>
+</details>
+<p id="stubs">If the calculation is still unfinished, write a <b>stub</b>. This temporary function accepts the planned arguments and returns a placeholder so you can test the calls in <code>main</code>.</p>
+<details class="more"><summary>From a stub to a working calculation</summary>
+<p>First, check that <code>main</code> receives the placeholder <code>-1</code>. The <code>FIXME</code> message marks the unfinished work.</p>
 <div class="cell" data-lang="py" data-title="A stub">
 <pre class="src">def steps_to_calories(steps):
     print("FIXME: finish steps_to_calories")
@@ -326,7 +303,7 @@ FIXME: finish steps_to_calories
 Calories burned: -1
 </pre></div>
 </div>
-<p>The program already runs, and the <code>FIXME</code> line reminds you what is left. Once the structure works, fill in the stub. Assuming about 0.04 calories per step:</p>
+<p>For this exercise, assume 0.04 calories per step. Replace the stub and check the result for 8,000 steps by hand.</p>
 <div class="cell" data-lang="py" data-title="The finished function">
 <pre class="src">CALORIES_PER_STEP = 0.04
 
@@ -349,31 +326,33 @@ Calories burned: 320.0
 </pre></div>
 <script type="application/json" class="alts">{"8000\n": "Steps walked today: <span class=\"echo\">8000<\/span>\nCalories burned: 320.0\n", "10000\n": "Steps walked today: <span class=\"echo\">10000<\/span>\nCalories burned: 400.0\n", "0\n": "Steps walked today: <span class=\"echo\">0<\/span>\nCalories burned: 0.0\n"}</script>
 </div>
-
-<h2 id="good">8. Writing good functions</h2>
+</details>
+<details class="more" id="mistakes"><summary>What to check when a function fails</summary>
 <ul>
-<li><b>One job per function.</b> Each function should have a behavior that is easy to recognize from its name: <code>stamps_needed</code>, <code>show_result</code>.</li>
-<li><b>Keep functions short.</b> The course guideline is no more than 30 lines per function. A longer function usually does several jobs and should be split.</li>
-<li><b>Make <code>main</code> read like a summary.</b> Someone reading <code>main</code>, and any function that calls other functions, should understand the program from the sequence of calls alone. Breaking a program's behavior into a good set of functions is one of the skills that marks a good programmer.</li>
-<li><b>Pass values in, return values out.</b> Prefer parameters and <code>return</code> to global variables.</li>
+<li>Check the colon after <code>def</code>, then check that the entire body is indented.</li>
+<li>Make sure Python has reached the definition before the call. End the program with <code>main()</code>. By itself, <code>main</code> only refers to the function.</li>
+<li>If an unexpected <code>None</code> appears, check that the function returns the value the caller needs.</li>
+<li>Check the order of the arguments. For a calculation such as 2 raised to the third power, reversing the arguments changes the result from 8 to 9.</li>
+<li>Use a local name only where it is in scope. If the caller needs the value, return it.</li>
 </ul>
+</details>
 
-<h2 id="mistakes">9. Common mistakes</h2>
-<ul class="mist">
-<li><b>Forgetting the colon</b> after <code>def name(...)</code>, or forgetting to indent the body: <code>SyntaxError</code> or <code>IndentationError</code>.</li>
-<li><b>Defining a function but never calling it.</b> Nothing happens. Check that the program ends with <code>main()</code>.</li>
-<li><b>Calling without parentheses.</b> <code>main</code> on its own line does nothing, and <code>print(get_pi)</code> prints something like <code>&lt;function get_pi at 0x...&gt;</code> instead of &pi;.</li>
-<li><b>Printing instead of returning.</b> If the caller needs the result, the function must <code>return</code> it. Using the result of a void function gives <code>None</code>.</li>
-<li><b>Arguments in the wrong order.</b> <code>rectangle_area(width, length)</code> is fine for an area but wrong for, say, <code>power(base, exponent)</code>.</li>
-<li><b>Using a local variable outside its function:</b> <code>NameError: name 'tax' is not defined</code>. Return the value instead.</li>
-<li><b>Calling a function before its <code>def</code> line has run.</b> Python reads top to bottom, so put the definitions first and the call to <code>main()</code> last.</li>
-</ul>
-
-<h2 id="practice">10. Practice exercises</h2>
+<h2 id="practice">Practice exercises</h2>
+<details class="more checks"><summary>Quick check</summary>
+<div class="qc">
+<p class="qq">After <code>result = print("Hi")</code>, what value does <code>result</code> hold?</p>
+<ol class="qo">
+<li><code>"Hi"</code></li>
+<li data-ok><code>None</code></li>
+<li>The line raises an error.</li>
+</ol>
+<div class="qe"><p>The call displays <code>Hi</code> and returns <code>None</code>. The assignment stores the return value in <code>result</code>.</p></div>
+</div>
+</details>
 <p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
 <div id="exlist">
 <div class="exr">
-<p><b>1.</b> Find the errors in this function from the lecture activity, fix them, and run it. It should print 15.</p>
+<p><b>1.</b> Fix the two errors so that the program prints <code>15</code>.</p>
 <div class="cell" data-lang="py" data-title="Find the errors">
 <pre class="src">def rectangle_area(length, width)
     area = length * Width
@@ -386,7 +365,7 @@ print(rectangle_area(5, 3))
                                      ^
 SyntaxError: expected ':'</span></pre></div>
 </div>
-<details><summary>Solution</summary><p>The definition is missing its colon, and <code>Width</code> should be <code>width</code> (names are case sensitive). After fixing the colon, running it shows the second error as a <code>NameError</code>.</p>
+<details><summary>Show solution</summary><p>The definition is missing its colon, and <code>Width</code> should be <code>width</code> (names are case sensitive). After fixing the colon, running it shows the second error as a <code>NameError</code>.</p>
 <div class="cell" data-lang="py" data-title="Fixed">
 <pre class="src">def rectangle_area(length, width):
     area = length * width
@@ -401,7 +380,7 @@ print(rectangle_area(5, 3))
 </div>
 <div class="exr">
 <p><b>2.</b> Write a function <code>add_three(a, b, c)</code> that returns the sum of three integers, and a <code>main</code> that reads three integers from the user and prints their sum using the function.</p>
-<details><summary>Solution</summary>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Add three">
 <pre class="src">def add_three(a, b, c):
     return a + b + c
@@ -429,7 +408,7 @@ Sum: 15
 </details>
 </div>
 <div class="exr">
-<p><b>3.</b> Predict what this program prints, then reveal the output (or step through it in Python Tutor).</p>
+<p><b>3.</b> Predict what this program prints. Which <code>n</code> changes when <code>double</code> runs?</p>
 <pre class="code" data-lang="py" data-ln>def double(n):
     n = n * 2
     return n
@@ -444,11 +423,11 @@ def main():
 main()</pre>
 <details class="out"><summary>Show the output</summary><pre class="out">5 10
 </pre></details>
-<details><summary>Solution</summary><p>It prints <code>5 10</code>. The <code>n</code> in <code>double</code> is a separate, local variable that starts with a copy of the argument; changing it does not change the <code>n</code> in <code>main</code>.</p></details>
+<details><summary>Show solution</summary><p>It prints <code>5 10</code>. Initially, both names refer to the integer <code>5</code>. The assignment inside <code>double</code> binds its local <code>n</code> to <code>10</code>. The <code>n</code> in <code>main</code> still refers to <code>5</code>.</p></details>
 </div>
 <div class="exr">
 <p><b>4.</b> Rewrite the Fahrenheit-to-Celsius program from the first topic with a function <code>to_celsius(fahrenheit)</code> that returns the temperature in Celsius, and a <code>main</code> function.</p>
-<details><summary>Solution</summary>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Temperature">
 <pre class="src">def to_celsius(fahrenheit):
     return (fahrenheit - 32) * 5 / 9
@@ -470,8 +449,8 @@ Temperature in Celsius: 100.0
 </details>
 </div>
 <div class="exr">
-<p><b>5.</b> A road trip costs fuel plus tolls. Plan a program with these functions: <code>fuel_cost(miles, mpg, price_per_gallon)</code>, <code>toll_cost(number_of_tolls)</code> at $3.50 each, and <code>main</code>. Write it first with stubs that return dummy values, check that it runs, then fill in the stubs.</p>
-<details><summary>Solution</summary>
+<p><b>5.</b> A road trip costs fuel plus tolls. Use <code>fuel_cost(miles, mpg, price_per_gallon)</code>, <code>toll_cost(number_of_tolls)</code> at $3.50 per toll, and <code>main</code>. Write it first with stubs that return dummy values, check that it runs, then fill in the stubs.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Road trip">
 <pre class="src">TOLL_PRICE = 3.50
 
@@ -511,8 +490,8 @@ Total trip cost: $ 49.5
 </details>
 </div>
 <div class="exr">
-<p><b>6.</b> <i>(Challenge.)</i> Write a program for a weighted final grade: homework counts 20%, studios 30%, participation 20%, and exams 30%. Use a function <code>weighted_grade(hw, studio, part, exams)</code> that returns the grade, a void function <code>show_grade(grade)</code> that prints it, and <code>main</code>. Keep the four weights as constants.</p>
-<details><summary>Solution</summary>
+<p><b>6.</b> <i>(Challenge.)</i> Use the following weights for a sample grade calculation. Homework counts 20%, studios 30%, participation 20%, and exams 30%. Use a function <code>weighted_grade(hw, studio, part, exams)</code> that returns the grade, a function <code>show_grade(grade)</code> that prints it, and <code>main</code>. Keep the four weights as constants.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="py" data-title="Weighted grade">
 <pre class="src">HW_WEIGHT = 0.20
 STUDIO_WEIGHT = 0.30
@@ -550,21 +529,20 @@ Final grade: 91.6
 </pre></div>
 <script type="application/json" class="alts">{"95\n100\n90\n82\n": "Homework average: <span class=\"echo\">95<\/span>\nStudio average: <span class=\"echo\">100<\/span>\nParticipation: <span class=\"echo\">90<\/span>\nExam average: <span class=\"echo\">82<\/span>\nFinal grade: 91.6\n", "91\n87\n100\n73\n": "Homework average: <span class=\"echo\">91<\/span>\nStudio average: <span class=\"echo\">87<\/span>\nParticipation: <span class=\"echo\">100<\/span>\nExam average: <span class=\"echo\">73<\/span>\nFinal grade: 86.19999999999999\n", "100\n100\n100\n100\n": "Homework average: <span class=\"echo\">100<\/span>\nStudio average: <span class=\"echo\">100<\/span>\nParticipation: <span class=\"echo\">100<\/span>\nExam average: <span class=\"echo\">100<\/span>\nFinal grade: 100.0\n"}</script>
 </div>
-<p>Try the second input: the program prints 86.19999999999999 instead of 86.2, because of the float rounding seen with the math module. Later you will learn to format numbers for display, for example with <code>round(grade, 1)</code>.</p>
+<p>With the second set of inputs, floating-point arithmetic gives <code>86.19999999999999</code>. Try <code>print(f"Final grade: {grade:.1f}")</code> to display one decimal place.</p>
 </details>
 </div>
 </div>
 
-<h2 id="later">11. Where this leads</h2>
-<p>From now on, every program in the course is built from functions, with <code>main</code> at the top of the call chain. The next topics add <b>conditionals</b> (<code>if</code>, <code>elif</code>, <code>else</code>), which let a function make decisions, and then <b>loops</b>, which let it repeat work. More topic pages will appear here as the course reaches them.</p>
+<p id="later">Next, we will use conditionals to choose which statements run and loops to repeat them.</p>
 <nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/python/strings/index.html" rel="prev">&larr; Previous topic: Strings, Escape Sequences, and the Math Module</a></span>
-<span><a href="/teaching/engr103/index.html#topics">All ENGR 103 topics &rarr;</a></span>
+<a rel="prev" href="/teaching/engr103/python/strings/index.html">&larr; Strings and math functions</a>
+<a href="/teaching/engr103/index.html#topics">All topics &rarr;</a>
 </nav>
 </div></div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:35:38 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 21:43:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
