@@ -289,6 +289,7 @@
   .book-open #layout-content :is(.cap,.geo-cap,.lp-sub) { break-before: avoid; }
   .book-open #layout-content :is(.blk.def,.blk.prop,.rem,.cap,.geo-cap,.lp-sub,.key,.exr:not(:has(details[open])),.card) { break-inside: avoid; }
   .book-open #layout-content :is(.blk.ex,.pf,.exr:has(details[open]),details[open]) { break-inside: auto; }
+  .book-open #layout-content :is(h2,h3) + p:has(+ style + .stw, + style + .sxw) { break-inside: avoid; }
   .book-open #layout-content .nw { white-space: normal; }
   .book-open #layout-content nav.toc ol { columns: 1; }
   .book-open #layout-content :is(.fig,.geo-wrap,.tw,.iw,.sp,.mcf,.stw,.sxw,.cyw,.bx,.ow,pre,mjx-container[display="true"]) {

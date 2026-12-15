@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="../preliminaries/prelim.css" type="text/css" />
 <link rel="stylesheet" href="sx.css" type="text/css" />
 <title>The Simplex Method I</title>
-<link rel="stylesheet" href="/teaching/ie-notes.css?v=4" type="text/css" />
-<script defer="defer" src="/teaching/ie-reader.js?v=1"></script>
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=5" type="text/css" />
+<script defer="defer" src="/teaching/ie-reader.js?v=2"></script>
 </head>
 <body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
@@ -265,7 +265,7 @@ x_B = B^{-1} b - B^{-1} N x_N, \qquad
 </div>
 <p>Step 2 may have several candidates. A <b>pivoting rule</b> decides which one enters. Common choices are the <i>largest coefficient</i> rule (Dantzig&rsquo;s original rule: the largest \(\bar{c}_j\)), used in the examples on this page; the <i>largest increase</i> rule (the largest <span class="nw">\(t^* \bar{c}_j\),</span> which needs a ratio test for every candidate); the <i>smallest subscript</i> rule (Bland&rsquo;s rule, which prevents cycling, in <a href="/teaching/ie521/simplex-2/index.html#bland">Simplex II</a>); and the <i>steepest edge</i> rule (the largest <span class="nw">\(\bar{c}_j / \|d\|\),</span> the best rate per unit of distance), which solvers favor in practice. Ties in step 4 can be broken arbitrarily for now.</p>
 <h2 id="example">6. The example, step by step</h2>
-<p>The interactive figure below runs the method of Section 5 on the tables and chairs problem with the largest coefficient rule. The buttons above the left panel switch between three views of the same computation: the <b>dictionary</b> (2), the <b>tableau</b>, and the <b>matrices</b> <span class="nw">\(B\),</span> <span class="nw">\(B^{-1}\),</span> <span class="nw">\(x_B\),</span> and <span class="nw">\(\bar{c}\),</span> computed as on the slides. Step through an iteration with the blue button, or click a step name to jump to it. In the picture, each arrow at the current corner is a basic direction, labeled with the rate \(\bar{c}_j\) at which \(\zeta\) changes along it; green arrows improve the objective. During the ratio test, the dashed ray marks the move <span class="nw">\(x + t d\),</span> and the dots mark where basic variables reach zero.</p>
+<p>The interactive figure below runs the method of Section 5 on the tables and chairs problem with the largest coefficient rule. Use the tabs to switch between three views of the same computation: the <b>dictionary</b> (2), the <b>tableau</b>, and the <b>matrices</b> <span class="nw">\(B\),</span> <span class="nw">\(B^{-1}\),</span> <span class="nw">\(x_B\),</span> and <span class="nw">\(\bar{c}\),</span> computed as on the slides. Step through an iteration with the blue button, or click a step name to jump to it. In the picture, each arrow at the current corner is a basic direction, labeled with the rate \(\bar{c}_j\) at which \(\zeta\) changes along it; green arrows improve the objective. During the ratio test, the dashed ray marks the move <span class="nw">\(x + t d\),</span> and the dots mark where basic variables reach zero.</p>
 <style>
 .sxw { margin: 0.9em 0 0.3em 0; }
 .sxw-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.7em 0; }
@@ -962,7 +962,7 @@ print(simplex([10, 12, 12, 0, 0, 0],
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 23:07:18 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 23:13:52 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
