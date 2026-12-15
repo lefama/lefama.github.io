@@ -212,7 +212,7 @@
       compiler: CFG.godboltCompiler,
       lang: 'c++',
       options: {
-        userArguments: '-std=c++20 -O0 -Wall',
+        userArguments: '-std=c++20 -O0 -Wall -fno-diagnostics-color',
         executeParameters: { args: [], stdin: stdin || '' },
         compilerOptions: { executorRequest: true, skipAsm: true },
         filters: { execute: true },
@@ -228,7 +228,10 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      function txt(a) { return (a || []).map(function (x) { return x.text; }).join('\n'); }
+      function txt(a) {
+        // Compiler Explorer may add terminal color codes; remove them.
+        return (a || []).map(function (x) { return String(x.text).replace(/\u001b\[[0-9;]*[A-Za-z]/g, ''); }).join('\n');
+      }
       var b = j.buildResult || {};
       var buildMsg = txt(b.stderr).replace(/<source>/g, 'main.cpp');
       if ((b.code && b.code !== 0) || j.didExecute === false) {
@@ -385,7 +388,8 @@
         cppRemote(code, stdin).then(function (r) {
           show(r.out, r.err, r.compile);
           if (r.warn) outEl.innerHTML += '\n<span class="warn">Compiler warnings:\n' + esc(r.warn) + '</span>';
-          status.textContent = 'Compiled with g++ (C++20) and run on Compiler Explorer (godbolt.org).';
+          status.textContent = r.compile ? 'Compiled with g++ (C++20) on Compiler Explorer (godbolt.org): the compiler found errors, so the program did not run.'
+            : 'Compiled with g++ (C++20) and run on Compiler Explorer (godbolt.org).';
         }, function (e) {
           status.textContent = 'Could not reach Compiler Explorer (' + e.message + '). Try again in a moment, or copy the code into your own C++ compiler.';
         }).then(function () { run.disabled = false; outEl.classList.remove('stale'); });
