@@ -32,6 +32,7 @@
 </div>
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+<p><em>I&rsquo;ll sell you one extra hour of production for $1,000. Interested?<br />If your first question is &ldquo;At which plant?&rdquo; then we&rsquo;re off to a good start.</em></p>
 <div class="infoblock">
 <div class="blocktitle">In this topic</div>
 <div class="blockcontent">
@@ -46,7 +47,7 @@
 <tr><td class="l">What is one more unit of a resource worth?</td><td class="l">\(b_i\)</td><td class="l">Shadow price of the constraint and its allowable range</td></tr>
 <tr><td class="l">What if a product uses less of a resource, or a product or constraint is added?</td><td class="l"><span class="nw">\(A\),</span> or the size of the model</td><td class="l">Not covered by the report: solve again</td></tr>
 </table></div>
-<p>We use the running example: maximize \(Z = 3x_1 + 5x_2\) ($1,000s per week) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), <span class="nw">\(x \ge 0\).</span> The optimal plan is \(x^* = (2, 6)\) with <span class="nw">\(Z^* = 36\),</span> and Plants 2 and 3 use all their hours.</p>
+<p id="production-plan">We use the running example: maximize \(Z = 3x_1 + 5x_2\) ($1,000s per week) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), <span class="nw">\(x \ge 0\).</span> The optimal plan is \(x^* = (2, 6)\) with <span class="nw">\(Z^* = 36\),</span> and Plants 2 and 3 use all their hours.</p>
 <h2>Reading the Sensitivity Report</h2>
 <p>In Excel Solver, select the <i>Sensitivity</i> report when Solver finishes (method Simplex LP). It has two tables.</p>
 <div class="tw"><table class="cp">
@@ -84,6 +85,7 @@ Z^* = 3 \cdot \frac{18 - b_2}{3} + 5 \cdot \frac{b_2}{2} = 18 + 1.5\, b_2 .
 <p><b>Example 1: a profit falls.</b> The profit of product 1 drops from $3,000 to $2,000 per batch. Since 2 is inside the range <span class="nw">\([0, 7.5]\),</span> the plan \((2, 6)\) stays optimal; the profit falls by <span class="nw">\(2 \times \$1{,}000\),</span> from $36,000 to $34,000 per week.</p>
 <p><b>Example 2: buying capacity.</b> Overtime in Plant 2 costs $1,000 per hour. Each hour is worth the shadow price, $1,500, so each one gains $500, and the shadow price is valid up to <span class="nw">\(b_2 = 18\):</span> buy up to 6 hours, for a gain of \(6 \times \$500 = \$3{,}000\) per week. Beyond 18 hours the shadow price changes (it drops to 0, since the optimal corner reaches the \(x_2\) axis), so the model must be solved again.</p>
 <p><b>Example 3: outside the range.</b> If the profit of product 1 rose to $8,000, above 7.5, the current plan would no longer be optimal (the optimum moves to \((4, 3)\)), and the report cannot say by how much the profit changes: solve again.</p>
+<p><em>Going further (IE 521).</em> Ready to switch sides? <a href="/teaching/ie521/index.html#extra-hour">Try selling me that extra hour.</a></p>
 <h2>Sensitivity in Python and Gurobi</h2>
 <p>After <code>m.optimize()</code> on the model from <a href="/teaching/ie425/computer/index.html">Computer Solution of Mathematical Programs</a>, Gurobi gives the same information through attributes: <code>RC</code> (reduced cost), <code>SAObjLow</code> and <code>SAObjUp</code> (objective coefficient range), <code>Pi</code> (shadow price), and <code>SARHSLow</code> and <code>SARHSUp</code> (right-hand-side range). Gurobi writes infinity as <code>1e+100</code>.</p>
 <pre class="code">for v in m.getVars():
@@ -155,7 +157,7 @@ Plant3 slack: 0.0 price: 1.0 range: 12.0 to 24.0</pre>
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:10:39 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:26:10 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
