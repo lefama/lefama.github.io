@@ -11,18 +11,13 @@ IE 425: Industrial Systems Optimization
 {}{raw}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>How many optimization problems have you solved today without realizing it?</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>Operations research gives us a systematic, quantitative way to make decisions. This topic explains what the field is, where it is used, how a project unfolds in practice, and the vocabulary used throughout the course: decision variables, constraints, objective functions, feasible and optimal solutions. It ends with a first look at why some problems are too large to solve exactly, which is where heuristics come in.</p>
-</div>
-</div>
 ~~~
 
 == What Is Operations Research?
 ~~~
 {}{raw}
-<p><b>Operations research (OR)</b> is the discipline of using advanced analytical methods to make better decisions. Its tools include mathematical models, optimization algorithms, simulation, and statistics, and it is often marketed together with <i>analytics</i> (see the professional society INFORMS, <a href="https://www.informs.org">www.informs.org</a>).</p>
+<p>How did you get to class today? If you picked the cheapest way to get here on time, you already chose an objective (minimize cost) and a constraint (arrive before class starts).</p>
+<p><b>Operations research (OR)</b> uses mathematical models, optimization algorithms, simulation, and statistics to help people make decisions. The professional society <a href="https://www.informs.org">INFORMS</a> brings together researchers and practitioners in OR and analytics.</p>
 <p>The field started during World War II, when the Allies brought together scientists from many disciplines to decide how to use scarce military resources. Early projects included coordinating radar with antiaircraft batteries during the Battle of Britain, planning aircraft maintenance and inspection, and designing efficient search patterns for submarines. After the war, the same ideas spread to industry and government.</p>
 <p>Linear programming, the main model of this course, has a history of its own, from Fourier&rsquo;s work on linear inequalities in the 1820s to Dantzig&rsquo;s simplex method in 1947 and the interior-point methods of the 1980s. The graduate course IE 521 tells it in a <a href="/teaching/ie521/intro-lp/index.html#history">short timeline</a>.</p>
 <p>The name of this course reflects the two halves of the field: <i>industrial systems</i> are the application area, and <i>optimization</i> is the family of methods, one of the main sub-areas of OR.</p>
