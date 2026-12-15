@@ -72,7 +72,7 @@
 <p>is the <i>condition number</i>. With the step <span class="nw">\(t_k = 1/L\),</span> every step decreases the function by at least \(\|\nabla f(x_k)\|^2/(2L)\) [<a href="#ref-nesterov2018">4</a>]. From this:</p>
 <ul>
 <li>if \(f\) is convex, the error falls at least as fast as <span class="nw">\(1/k\):</span> \(f(x_k) - f^\star \le 2L\|x_0 - x^\star\|^2/(k+4)\) [<a href="#ref-nesterov2018">4</a>];</li>
-<li>if \(f\) is \(\mu\)-strongly convex, it falls geometrically: <span class="nw">\(f(x_k) - f^\star \le (1 - 1/\kappa)^k \,(f(x_0) - f^\star)\),</span> so reaching a relative accuracy \(\varepsilon\) takes about \(\kappa \ln(1/\varepsilon)\) iterations [<a href="#ref-nesterov2018">4</a>, <a href="#ref-boyd2004">2</a>].</li>
+<li>if \(f\) is \(\mu\)-strongly convex, it falls geometrically: the error \(f(x_k) - f^\star\) is at most <span class="nw">\((1 - 1/\kappa)^k \,(f(x_0) - f^\star)\),</span> so reaching a relative accuracy \(\varepsilon\) takes about \(\kappa \ln(1/\varepsilon)\) iterations [<a href="#ref-nesterov2018">4</a>, <a href="#ref-boyd2004">2</a>].</li>
 </ul>
 <p>So the condition number decides the speed. When \(\kappa\) is large, the level sets of \(f\) are long, narrow valleys: the gradient points mostly across the valley instead of along it, and the iterates make slow progress toward the minimizer. The demo below shows this on a two-variable quadratic.</p>
 
@@ -402,7 +402,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:07:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 21:12:47 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
