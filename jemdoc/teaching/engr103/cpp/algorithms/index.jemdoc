@@ -1,0 +1,472 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: addcss{../../../../jemdoc.css}
+# jemdoc: addcss{../../topic.css}
+= Algorithms and Problem Solving
+ENGR 103: Engineering Computation and Algorithmic Thinking {{&middot;}} C{{++}} track
+
+{{&larr;}} [/teaching/engr103/index.html Back to ENGR 103]
+
+~~~
+{}{raw}
+<script src="/teaching/engr103/code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span></span>
+<span><a href="/teaching/engr103/cpp/basics/index.html" rel="next">Next topic: Input, Output, Variables, and Operators &rarr;</a></span>
+</nav>
+<p class="track">C++ track. The same topic in Python: <a href="/teaching/engr103/python/algorithms/index.html">Algorithms and Problem Solving</a>.</p>
+<p>Before writing a single line of code, a programmer needs a plan. This topic is about making that plan: what an algorithm is, how George P&oacute;lya's four-step method organizes problem solving, and how to write a plan as <b>pseudocode</b> or draw it as a <b>flowchart</b>. It ends by turning plans into short C++ programs that you can run, change, and step through on this page.</p>
+<div class="blk key">
+<p><b>How to use this page.</b> Code boxes marked <b>&#9654; Run</b> are live: edit the code or the input and run it again. For the inputs listed under a box, you see the output that g++ produced right away; edited code and other inputs are sent to <a href="https://godbolt.org/">Compiler Explorer</a>, a free online compiler, to be compiled and run. The <b>Step through</b> boxes run a program one line at a time and show every variable. Quick checks and practice problems let you test yourself; their answers are hidden until you ask.</p>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#algorithms">Algorithms and computation</a></li>
+<li><a href="#polya">P&oacute;lya's four-step method</a></li>
+<li><a href="#pseudocode">Pseudocode</a></li>
+<li><a href="#flowcharts">Flowcharts</a></li>
+<li><a href="#stamps">Worked example: postage stamps</a></li>
+<li><a href="#structures">Sequence, selection, and repetition</a></li>
+<li><a href="#tracing">Tracing a flowchart by hand</a></li>
+<li><a href="#tocode">From plan to code</a></li>
+<li><a href="#cycle">The program development cycle</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads</a></li>
+</ol>
+</nav>
+
+<h2 id="algorithms">1. Algorithms and computation</h2>
+<div class="blk def">
+<p><span class="bl">Algorithm.</span> A set of instructions for solving a problem.</p>
+<p><span class="bl">Computation.</span> What happens when a computer follows (executes) those instructions.</p>
+</div>
+<p>A recipe is an algorithm; cooking the dish is the computation. In this course you will do both: first you design the algorithm, then you write it in a programming language so a computer can carry it out. The instructions in an algorithm must be</p>
+<ul>
+<li><b>precise:</b> every step has enough detail that there is no guessing,</li>
+<li><b>correct:</b> following the steps really solves the problem, for every valid input,</li>
+<li><b>understandable</b> by whoever carries them out. For a computer, that means written in a programming language, where spelling, order, and punctuation all matter.</li>
+</ul>
+<p>Computers are everywhere: desktops, laptops, servers, phones, cars, even pacemakers. They differ in speed, memory, and size, which is why the same task can need a different algorithm on a server than on a tiny device. An algorithm that is fast and uses little memory is called <b>efficient</b>.</p>
+<p>Here is an everyday algorithm from the first lecture: the steps to turn on a computer and open a web browser. The steps below are scrambled. Put them back in order.</p>
+<div class="order" data-seed="11">
+<p class="wtitle">Put the steps in order</p>
+<ol>
+<li>Sit in front of the computer.</li>
+<li>Press the power button.</li>
+<li>Wait for the operating system to load.</li>
+<li>Log in with your username and password.</li>
+<li>Open a web browser.</li>
+</ol>
+</div>
+<p>Even this simple list hides decisions: what if the computer is already on? What if the password is wrong? A person fills in those gaps without thinking; a computer cannot. Writing algorithms that leave nothing to guess is the main skill of this course.</p>
+<div class="qc">
+<p class="qq">An algorithm for a cash register says: &ldquo;Add the tax to the price.&rdquo; Which quality is it missing?</p>
+<ol class="qo">
+<li data-ok>Precise: it does not say how much the tax is or how to compute it.</li>
+<li>Correct: adding tax to a price is never right.</li>
+<li>Efficient: it takes too many steps.</li>
+</ol>
+<div class="qe"><p>The step is correct in spirit, but not precise: a computer needs the tax rate (say 8%) and the operation (price &times; 0.08), so a precise version is &ldquo;Set tax to price &times; 0.08. Set total to price + tax.&rdquo;</p></div>
+</div>
+
+<h2 id="polya">2. P&oacute;lya's four-step method</h2>
+<p>The mathematician George P&oacute;lya described a four-step strategy for solving problems, and it works just as well for programs. Every ENGR 103 homework follows it.</p>
+<div class="fig"><svg width="470" height="230" viewBox="0 0 470 230" class="fc" role="img" aria-label="Polya&#x27;s four steps in a cycle: 1 Understand the problem, 2 Devise a plan, 3 Carry out the plan, 4 Look back, and back to step 1 when the review finds a problem."><defs><marker id="ah-polya" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker></defs><rect x="25.0" y="19.0" width="170" height="52" rx="8" style="fill:#e8f0fb"/><text x="110.0" y="37.5">1. Understand</text><text x="110.0" y="52.5">the problem</text><rect x="275.0" y="19.0" width="170" height="52" rx="8" style="fill:#e6f4ea"/><text x="360.0" y="37.5">2. Devise</text><text x="360.0" y="52.5">a plan</text><rect x="275.0" y="154.0" width="170" height="52" rx="8" style="fill:#fdf1e2"/><text x="360.0" y="172.5">3. Carry out</text><text x="360.0" y="187.5">the plan</text><rect x="25.0" y="154.0" width="170" height="52" rx="8" style="fill:#fbe9e6"/><text x="110.0" y="172.5">4. Look back</text><text x="110.0" y="187.5">(review and test)</text><polyline points="195.0,45.0 275.0,45.0" marker-end="url(#ah-polya)"/><polyline points="360.0,71.0 360.0,154.0" marker-end="url(#ah-polya)"/><polyline points="275.0,180.0 195.0,180.0" marker-end="url(#ah-polya)"/><polyline points="110.0,154.0 110.0,71.0" marker-end="url(#ah-polya)" style="stroke-dasharray:5 4"/><text x="235.0" y="37.0" class="lab" style="text-anchor:middle">plan</text><text x="366.0" y="116.0" class="lab" style="text-anchor:start">code</text><text x="235.0" y="172.0" class="lab" style="text-anchor:middle">test</text><text x="104.0" y="116.0" class="lab" style="text-anchor:end">revise if needed</text></svg></div>
+<p class="cap"><b>Figure 1.</b> P&oacute;lya's method is a cycle: if looking back finds a problem, go back and fix your understanding or your plan.</p>
+<ol>
+<li><b>Understand the problem.</b> What is given (the <b>input</b>)? What must be found (the <b>output</b>)? How are they related? What assumptions are you making (for example, &ldquo;the number of sheets is a whole number greater than 0&rdquo;)?</li>
+<li><b>Devise a plan.</b> Write the steps as pseudocode or draw them as a flowchart, and prepare test cases: inputs with the outputs you expect, worked out by hand.</li>
+<li><b>Carry out the plan.</b> Translate the plan into code.</li>
+<li><b>Look back.</b> Run your test cases. Does the program give the expected output every time? If not, find out whether the problem is in the code, in the plan, or in your understanding of the problem.</li>
+</ol>
+<p>Problem solving usually goes wrong for a handful of reasons: too little practice, a wrong idea of what the problem asks, invalid logic, steps that leave something out, and not testing the result properly. Steps 1 and 2 protect you from most of these, which is why the course asks you to <b>think first, then code</b>. The two tools for step 2 are pseudocode and flowcharts.</p>
+
+<h2 id="pseudocode">3. Pseudocode</h2>
+<p><b>Pseudocode</b> describes the steps of an algorithm in short, English-like phrases. It focuses on <i>what</i> must happen, not on the rules of a particular programming language, so the same pseudocode can be translated into C, C++, Python, Julia, or anything else.</p>
+<ul>
+<li>It is compact: a plan rarely takes more than a page.</li>
+<li>It looks like the code you are about to write, which makes the translation easy.</li>
+<li>Many programmers prefer it to flowcharts for exactly those reasons.</li>
+</ul>
+<p>Good pseudocode names the inputs and outputs, gives names to the values it computes, and puts one action on each line:</p>
+<pre class="code pseudo">1. Input: number of sheets (call it sheets).
+2. Divide sheets by 5, obtaining stamps.
+3. Round stamps up to the next whole number.
+4. Output: stamps.</pre>
+
+<h2 id="flowcharts">4. Flowcharts</h2>
+<p>A <b>flowchart</b> draws the steps of an algorithm and shows how they connect. Each kind of step has its own shape:</p>
+<div class="fig"><svg width="560" height="92" viewBox="0 0 560 92" class="fc" role="img" aria-label="The standard flowchart shapes: flowline (arrow), terminal (rounded box), process (rectangle), decision (diamond), and input or output (parallelogram)."><defs><marker id="ah-shapes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker></defs><polyline points="20.0,34.0 90.0,34.0" marker-end="url(#ah-shapes)"/><rect class="term" x="117.0" y="18.0" width="86.0" height="32.0" rx="16.0"/><text x="160.0" y="34.0">START</text><rect x="227.0" y="15.0" width="86.0" height="38.0"/><text x="270.0" y="34.0"></text><polygon points="380.0,8.0 422.0,34.0 380.0,60.0 338.0,34.0"/><text x="380.0" y="34.0"></text><polygon points="459.0,16.0 545.0,16.0 525.0,52.0 439.0,52.0"/><text x="492.0" y="34.0"></text><text x="55.0" y="80.0" class="cap">Flowline</text><text x="160.0" y="80.0" class="cap">Terminal</text><text x="270.0" y="80.0" class="cap">Process</text><text x="380.0" y="80.0" class="cap">Decision</text><text x="492.0" y="80.0" class="cap">Input / Output</text></svg></div>
+<div class="tw"><table class="cp">
+<tr><th>Shape</th><th>Name</th><th>Used for</th></tr>
+<tr><td>Arrow</td><td>Flowline</td><td>Connects the shapes and shows the order in which steps happen.</td></tr>
+<tr><td>Rounded box</td><td>Terminal</td><td>The beginning (START) or the end (END) of the algorithm.</td></tr>
+<tr><td>Rectangle</td><td>Process</td><td>A computation or action, such as <code>total = price &times; quantity</code>.</td></tr>
+<tr><td>Diamond</td><td>Decision</td><td>A yes-or-no question (a comparison or a logical test). One arrow comes in and two or more leave; label each exit.</td></tr>
+<tr><td>Parallelogram</td><td>Input / Output</td><td>Reading data (input) or displaying results (output). Write the data inside the shape.</td></tr>
+</table></div>
+<div class="qc">
+<p class="qq">Which shape do you draw for &ldquo;Is the exam score at least 60?&rdquo;</p>
+<ol class="qo">
+<li>A rectangle (process)</li>
+<li>A parallelogram (input/output)</li>
+<li data-ok>A diamond (decision)</li>
+<li>A rounded box (terminal)</li>
+</ol>
+<div class="qe"><p>It is a yes-or-no question, so it is a decision: a diamond with two labeled exits, &ldquo;Yes&rdquo; and &ldquo;No&rdquo;.</p></div>
+</div>
+
+<h2 id="stamps">5. Worked example: postage stamps</h2>
+<div class="blk ex">
+<p><span class="bl">Problem.</span> Find the number of stamps to put on an envelope, given the number of sheets of paper to be mailed. One stamp is needed for every five sheets of paper, or any fraction of five.</p>
+</div>
+<h3>Step 1: Understand the problem</h3>
+<ul>
+<li><b>Given (input):</b> the number of sheets to be mailed, and the rule: one stamp for every five sheets or fraction thereof.</li>
+<li><b>Find (output):</b> the number of stamps, found by dividing the number of sheets by 5 and rounding the result <b>up</b> to the next whole number (6 sheets need 2 stamps, not 1.2).</li>
+<li><b>Assumption:</b> the number of sheets is a whole number greater than 0.</li>
+<li><b>In summary:</b> input &rarr; number of sheets; output &rarr; number of stamps.</li>
+</ul>
+<h3>Step 2: Devise a plan</h3>
+<div class="side">
+<div>
+<p>The pseudocode from Section 3 is the plan. The flowchart on the right draws the same four steps; it is a pure <b>sequence</b>: every step runs once, in order.</p>
+<pre class="code pseudo">1. Input: number of sheets (call it sheets).
+2. Divide sheets by 5, obtaining stamps.
+3. Round stamps up to the next whole number.
+4. Output: stamps.</pre>
+<p>Before coding, write the test plan: a few inputs with the output you expect, worked out by hand. Include the edge cases, where the answer changes:</p>
+<div class="tw"><table class="cp">
+<tr><th class="c">Sheets</th><th class="c">Sheets &divide; 5</th><th class="c">Expected stamps</th></tr>
+<tr><td class="c">1</td><td class="c">0.2</td><td class="c">1</td></tr>
+<tr><td class="c">5</td><td class="c">1.0</td><td class="c">1</td></tr>
+<tr><td class="c">6</td><td class="c">1.2</td><td class="c">2</td></tr>
+<tr><td class="c">10</td><td class="c">2.0</td><td class="c">2</td></tr>
+<tr><td class="c">11</td><td class="c">2.2</td><td class="c">3</td></tr>
+</table></div>
+</div>
+<div class="fig"><svg width="250" height="410" viewBox="0 0 250 410" class="fc" role="img" aria-label="Flowchart of the postage stamp problem: start, input the number of sheets, set stamps to sheets divided by 5, round stamps up to the next whole number, output stamps, end."><defs><marker id="ah-stamps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker></defs><rect class="term" x="77.0" y="7.0" width="96.0" height="30.0" rx="15.0"/><text x="125.0" y="22.0">START</text><polygon points="47.0,72.0 223.0,72.0 203.0,112.0 27.0,112.0"/><text x="125.0" y="84.5">Input: number of</text><text x="125.0" y="99.5">sheets (sheets)</text><rect x="37.0" y="148.0" width="176.0" height="40.0"/><text x="125.0" y="168.0">stamps = sheets / 5</text><rect x="37.0" y="222.0" width="176.0" height="44.0"/><text x="125.0" y="236.5">Round stamps up to the</text><text x="125.0" y="251.5">next whole number</text><polygon points="47.0,300.0 223.0,300.0 203.0,340.0 27.0,340.0"/><text x="125.0" y="320.0">Output: stamps</text><rect class="term" x="77.0" y="373.0" width="96.0" height="30.0" rx="15.0"/><text x="125.0" y="388.0">END</text><polyline points="125.0,37.0 125.0,72.0" marker-end="url(#ah-stamps)"/><polyline points="125.0,112.0 125.0,148.0" marker-end="url(#ah-stamps)"/><polyline points="125.0,188.0 125.0,222.0" marker-end="url(#ah-stamps)"/><polyline points="125.0,266.0 125.0,300.0" marker-end="url(#ah-stamps)"/><polyline points="125.0,340.0 125.0,373.0" marker-end="url(#ah-stamps)"/></svg></div>
+</div>
+<h3>Step 3: Carry out the plan</h3>
+<p>Each line of pseudocode becomes a line or two of code. Rounding up is done by <code>ceil</code> (&ldquo;ceiling&rdquo;) from the <code>&lt;cmath&gt;</code> library. Notice <code>5.0</code> instead of <code>5</code>: in C++, dividing one whole number by another throws away the fraction (6 / 5 is 1), and the topic on <a href="/teaching/engr103/cpp/basics/index.html#operators">operators</a> explains why.</p>
+
+
+<div class="cell" data-lang="cpp" data-title="Postage stamps">
+<pre class="src">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int sheets;
+    cout &lt;&lt; "Enter the number of sheets: ";
+    cin &gt;&gt; sheets;
+    int stamps = ceil(sheets / 5.0);
+    cout &lt;&lt; "Stamps needed: " &lt;&lt; stamps &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">6</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter the number of sheets: <span class="echo">6</span>
+Stamps needed: 2
+</pre></div>
+<script type="application/json" class="alts">{"1\n": "Enter the number of sheets: <span class=\"echo\">1<\/span>\nStamps needed: 1\n", "5\n": "Enter the number of sheets: <span class=\"echo\">5<\/span>\nStamps needed: 1\n", "6\n": "Enter the number of sheets: <span class=\"echo\">6<\/span>\nStamps needed: 2\n", "10\n": "Enter the number of sheets: <span class=\"echo\">10<\/span>\nStamps needed: 2\n", "11\n": "Enter the number of sheets: <span class=\"echo\">11<\/span>\nStamps needed: 3\n"}</script>
+</div>
+
+<p class="cell-note">The green text in the output is what the user typed. A program's output on screen mixes what it prints with what the user types, so this page shows both.</p>
+<h3>Step 4: Look back</h3>
+<p>Run the program with every input in the test plan (the buttons under the input box do it for you) and compare each result with the expected column. All five agree, so the program passes its tests. If one had disagreed, you would go back: is the code wrong, or was the plan wrong?</p>
+<div class="qc">
+<p class="qq">A classmate's program computes the stamps by rounding to the <i>nearest</i> whole number instead of rounding up. Which test from the plan catches the bug?</p>
+<ol class="qo">
+<li>5 sheets</li>
+<li>10 sheets</li>
+<li data-ok>6 sheets</li>
+</ol>
+<div class="qe"><p>6 &divide; 5 = 1.2 rounds to 1, but 6 sheets need 2 stamps. With 5 and 10 sheets the division has no fraction, so rounding up and rounding to the nearest give the same answer. (11 sheets catches the bug too: 2.2 rounds to 2, not 3.) Tests where the answer changes are the ones that find bugs.</p></div>
+</div>
+
+<h2 id="structures">6. Sequence, selection, and repetition</h2>
+<p>In the mid-1960s, mathematicians proved that any program, however complicated, can be built from only three <b>structures</b>, the basic units of programming logic:</p>
+<ul>
+<li><b>Sequence:</b> steps that run one after another, each exactly once. The stamps flowchart is a sequence.</li>
+<li><b>Selection:</b> a decision chooses which steps run. A <i>single</i> selection runs a step only if the condition is true; a <i>double</i> selection chooses between two steps.</li>
+<li><b>Repetition</b> (a <b>loop</b>): a decision sends the flow back so that steps repeat while a condition holds.</li>
+</ul>
+<div class="fig"><svg width="720" height="300" viewBox="0 0 720 300" class="fc" role="img" aria-label="The three control structures. Sequence: steps one after another. Selection: a decision chooses between two paths that join again. Repetition: a decision repeats a step until the condition is false."><defs><marker id="ah-structures" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker></defs><text x="85.0" y="14.0" class="cap">Sequence</text><rect x="30.0" y="43.0" width="110.0" height="34.0"/><text x="85.0" y="60.0">Step 1</text><rect x="30.0" y="113.0" width="110.0" height="34.0"/><text x="85.0" y="130.0">Step 2</text><rect x="30.0" y="183.0" width="110.0" height="34.0"/><text x="85.0" y="200.0">Step 3</text><polyline points="85.0,28.0 85.0,43.0" marker-end="url(#ah-structures)"/><polyline points="85.0,77.0 85.0,113.0" marker-end="url(#ah-structures)"/><polyline points="85.0,147.0 85.0,183.0" marker-end="url(#ah-structures)"/><polyline points="85.0,217.0 85.0,250.0" marker-end="url(#ah-structures)"/><text x="315.0" y="14.0" class="cap">Selection</text><polyline points="315.0,28.0 315.0,44.0" marker-end="url(#ah-structures)"/><polygon points="315.0,45.0 380.0,80.0 315.0,115.0 250.0,80.0"/><text x="315.0" y="80.0">Condition?</text><text x="241.0" y="72.0" class="lab" style="text-anchor:end">Yes</text><text x="389.0" y="72.0" class="lab" style="text-anchor:start">No</text><polyline points="250.0,80.0 215.0,80.0"/><polyline points="215.0,80.0 215.0,140.0" marker-end="url(#ah-structures)"/><polyline points="380.0,80.0 415.0,80.0"/><polyline points="415.0,80.0 415.0,140.0" marker-end="url(#ah-structures)"/><rect x="169.0" y="141.0" width="92.0" height="34.0"/><text x="215.0" y="158.0">Process A</text><rect x="369.0" y="141.0" width="92.0" height="34.0"/><text x="415.0" y="158.0">Process B</text><polyline points="215.0,175.0 215.0,215.0 315.0,215.0"/><polyline points="415.0,175.0 415.0,215.0 315.0,215.0"/><polyline points="315.0,215.0 315.0,250.0" marker-end="url(#ah-structures)"/><text x="610.0" y="14.0" class="cap">Repetition</text><polyline points="610.0,28.0 610.0,44.0" marker-end="url(#ah-structures)"/><polygon points="610.0,45.0 675.0,80.0 610.0,115.0 545.0,80.0"/><text x="610.0" y="80.0">Condition?</text><text x="616.0" y="128.0" class="lab" style="text-anchor:start">Yes</text><polyline points="610.0,115.0 610.0,141.0" marker-end="url(#ah-structures)"/><rect x="560.0" y="141.0" width="100.0" height="34.0"/><text x="610.0" y="158.0">Process</text><polyline points="610.0,175.0 610.0,195.0 525.0,195.0 525.0,34.0"/><polyline points="525.0,34.0 606.0,34.0" marker-end="url(#ah-structures)"/><text x="682.0" y="72.0" class="lab" style="text-anchor:start">No</text><polyline points="675.0,80.0 702.0,80.0"/><polyline points="702.0,80.0 702.0,250.0" marker-end="url(#ah-structures)"/><text x="85" y="268" class="lab">...</text><text x="315" y="268" class="lab">...</text><text x="702" y="268" class="lab">...</text></svg></div>
+<p class="cap"><b>Figure 2.</b> The three structures. Each has one way in and one way out, so they can be stacked and nested to build any program.</p>
+<p>Later topics turn these into code: selection becomes <code>if</code> and <code>else</code>, and repetition becomes <code>while</code> and <code>for</code> loops.</p>
+<div class="qc">
+<p class="qq">&ldquo;Keep asking for the password until the user types the correct one.&rdquo; Which structure is this?</p>
+<ol class="qo">
+<li>Sequence</li>
+<li>Selection</li>
+<li data-ok>Repetition</li>
+</ol>
+<div class="qe"><p>The same step (ask for the password) runs again and again while a condition holds (the password is wrong), so it is a loop.</p></div>
+</div>
+
+<h2 id="tracing">7. Tracing a flowchart by hand</h2>
+<p>Testing a plan before coding it means <b>tracing</b> it: following the arrows with a specific input and writing down every value. The flowchart below decides whether a person can enter a movie theater, given their age and the minimum age for the movie. Enter values, press <b>Start</b>, and follow the highlighted shape with <b>Next step</b>.</p>
+<div class="flow">
+<div class="fig"><svg width="520" height="470" viewBox="0 0 520 470" class="fc" role="img" aria-label="Flowchart: input the age and the minimum age; if age is at least the minimum age, output Allowed to enter, otherwise output Not allowed to enter; then end."><defs><marker id="ah-theater" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="ah"/></marker></defs><g data-node="start"><rect class="term" x="212.0" y="7.0" width="96.0" height="30.0" rx="15.0"/><text x="260.0" y="22.0">START</text></g><g data-node="in1"><polygon points="170.0,67.0 370.0,67.0 350.0,105.0 150.0,105.0"/><text x="260.0" y="86.0">Input: age</text></g><g data-node="in2"><polygon points="170.0,133.0 370.0,133.0 350.0,171.0 150.0,171.0"/><text x="260.0" y="152.0">Input: min_age</text></g><g data-node="dec"><polygon points="260.0,194.0 360.0,236.0 260.0,278.0 160.0,236.0"/><text x="260.0" y="236.0">age &gt;= min_age ?</text></g><g data-node="yes"><polygon points="25.0,310.0 215.0,310.0 195.0,350.0 5.0,350.0"/><text x="110.0" y="322.5">Output: "Allowed</text><text x="110.0" y="337.5">to enter."</text></g><g data-node="no"><polygon points="325.0,310.0 515.0,310.0 495.0,350.0 305.0,350.0"/><text x="410.0" y="322.5">Output: "Not allowed</text><text x="410.0" y="337.5">to enter."</text></g><g data-node="end"><rect class="term" x="212.0" y="425.0" width="96.0" height="30.0" rx="15.0"/><text x="260.0" y="440.0">END</text></g><polyline points="260.0,37.0 260.0,67.0" marker-end="url(#ah-theater)"/><polyline points="260.0,105.0 260.0,133.0" marker-end="url(#ah-theater)"/><polyline points="260.0,171.0 260.0,194.0" marker-end="url(#ah-theater)"/><polyline points="160.0,236.0 110.0,236.0"/><polyline points="110.0,236.0 110.0,310.0" marker-end="url(#ah-theater)"/><polyline points="360.0,236.0 410.0,236.0"/><polyline points="410.0,236.0 410.0,310.0" marker-end="url(#ah-theater)"/><text x="154.0" y="228.0" class="lab" style="text-anchor:end">Yes</text><text x="366.0" y="228.0" class="lab" style="text-anchor:start">No</text><polyline points="110.0,350.0 110.0,395.0 260.0,395.0"/><polyline points="410.0,350.0 410.0,395.0 260.0,395.0"/><polyline points="260.0,395.0 260.0,425.0" marker-end="url(#ah-theater)"/></svg></div>
+<script type="application/json">{"inputs":[{"name":"age","label":"age","value":17},{"name":"min_age","label":"min_age","value":17}],"start":"start","nodes":{"start":{"say":"START: the algorithm begins.","next":"in1"},"in1":{"say":"Input: read the age.","input":"age","next":"in2"},"in2":{"say":"Input: read the minimum age.","input":"min_age","next":"dec"},"dec":{"say":"Decision: is age >= min_age? Follow the Yes or the No arrow.","test":"age >= min_age","yes":"yes","no":"no"},"yes":{"say":"Output: Allowed to enter.","print":"Allowed to enter.","next":"end"},"no":{"say":"Output: Not allowed to enter.","print":"Not allowed to enter.","next":"end"},"end":{"say":"END: the algorithm stops.","end":true}}}</script>
+</div>
+<p>Try an age equal to the minimum age (17 and 17). The person may enter, because the test is &ldquo;at least&rdquo; (&ge;), not &ldquo;more than&rdquo; (&gt;). Tests on the boundary like this one catch the most common logic error in decisions.</p>
+
+<h2 id="tocode">8. From plan to code</h2>
+<p>Here are three more problems from the lectures, each with its plan and its code. Read the pseudocode first, then see how each line turns into code.</p>
+<h3>Movie tickets</h3>
+<p>Find the total cost of buying movie tickets, given the number of tickets and the price per ticket.</p>
+<pre class="code pseudo">1. Input: number of tickets (call it tickets).
+2. Input: price per ticket (call it price).
+3. Multiply tickets by price, obtaining total_cost.
+4. Output: total_cost.</pre>
+
+
+<div class="cell" data-lang="cpp" data-title="Movie tickets">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int tickets;
+    double price;
+    cout &lt;&lt; "Number of tickets: ";
+    cin &gt;&gt; tickets;
+    cout &lt;&lt; "Price per ticket: ";
+    cin &gt;&gt; price;
+    double total_cost = tickets * price;
+    cout &lt;&lt; "Total cost: " &lt;&lt; total_cost &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">3
+12.50</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Number of tickets: <span class="echo">3</span>
+Price per ticket: <span class="echo">12.50</span>
+Total cost: 37.5
+</pre></div>
+<script type="application/json" class="alts">{"3\n12.50\n": "Number of tickets: <span class=\"echo\">3<\/span>\nPrice per ticket: <span class=\"echo\">12.50<\/span>\nTotal cost: 37.5\n", "1\n9.75\n": "Number of tickets: <span class=\"echo\">1<\/span>\nPrice per ticket: <span class=\"echo\">9.75<\/span>\nTotal cost: 9.75\n", "4\n0\n": "Number of tickets: <span class=\"echo\">4<\/span>\nPrice per ticket: <span class=\"echo\">0<\/span>\nTotal cost: 0\n"}</script>
+</div>
+
+<h3>Can this person enter the theater?</h3>
+<p>This is the flowchart from Section 7. Its decision becomes an <code>if</code> and an <code>else</code>. Conditionals get their own topic later in the term; for now, read the code next to the flowchart.</p>
+
+
+<div class="cell" data-lang="cpp" data-title="Movie theater">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age, min_age;
+    cout &lt;&lt; "Enter your age: ";
+    cin &gt;&gt; age;
+    cout &lt;&lt; "Enter the minimum age: ";
+    cin &gt;&gt; min_age;
+    if (age &gt;= min_age) {
+        cout &lt;&lt; "Allowed to enter." &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Not allowed to enter." &lt;&lt; endl;
+    }
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">17
+17</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter your age: <span class="echo">17</span>
+Enter the minimum age: <span class="echo">17</span>
+Allowed to enter.
+</pre></div>
+<script type="application/json" class="alts">{"17\n17\n": "Enter your age: <span class=\"echo\">17<\/span>\nEnter the minimum age: <span class=\"echo\">17<\/span>\nAllowed to enter.\n", "16\n17\n": "Enter your age: <span class=\"echo\">16<\/span>\nEnter the minimum age: <span class=\"echo\">17<\/span>\nNot allowed to enter.\n", "20\n13\n": "Enter your age: <span class=\"echo\">20<\/span>\nEnter the minimum age: <span class=\"echo\">13<\/span>\nAllowed to enter.\n"}</script>
+</div>
+
+<h3>Final grade</h3>
+<p>Calculate the final grade in a course, given the homework, quiz, and exam scores, all equally weighted.</p>
+<pre class="code pseudo">1. Input: homework score (call it homework).
+2. Input: quiz score (call it quiz).
+3. Input: exam score (call it exam).
+4. Add homework, quiz, and exam, then divide the sum by 3, obtaining final_grade.
+5. Output: final_grade.</pre>
+<p>The box below runs the program one line at a time. Press <b>Next</b> and watch each variable appear when its line runs; the highlighted line is the one about to run.</p>
+
+
+<div class="trace" data-lang="cpp" data-title="Step through: final grade" data-stdin="90&#10;85&#10;80&#10;">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double homework, quiz, exam;
+    cout &lt;&lt; "Homework score: ";
+    cin &gt;&gt; homework;
+    cout &lt;&lt; "Quiz score: ";
+    cin &gt;&gt; quiz;
+    cout &lt;&lt; "Exam score: ";
+    cin &gt;&gt; exam;
+    double final_grade = (homework + quiz + exam) / 3;
+    cout &lt;&lt; "Final grade: " &lt;&lt; final_grade &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<script type="application/json">{"steps":[{"l":6,"f":[["main",[["homework","?"],["quiz","?"],["exam","?"]]]],"o":0},{"l":7,"f":[["main",[["homework","?"],["quiz","?"],["exam","?"]]]],"o":16},{"l":8,"f":[["main",[["homework","90"],["quiz","?"],["exam","?"]]]],"o":21},{"l":9,"f":[["main",[["homework","90"],["quiz","?"],["exam","?"]]]],"o":33},{"l":10,"f":[["main",[["homework","90"],["quiz","85"],["exam","?"]]]],"o":38},{"l":11,"f":[["main",[["homework","90"],["quiz","85"],["exam","?"]]]],"o":50},{"l":12,"f":[["main",[["homework","90"],["quiz","85"],["exam","80"]]]],"o":55},{"l":13,"f":[["main",[["homework","90"],["quiz","85"],["exam","80"],["final_grade","85"]]]],"o":55},{"l":14,"f":[["main",[["homework","90"],["quiz","85"],["exam","80"],["final_grade","85"]]]],"o":71},{"l":15,"f":[["main",[["homework","90"],["quiz","85"],["exam","80"],["final_grade","85"]]]],"o":71},{"l":0,"f":[],"o":71}],"out":"Homework score: \u000190\u0002\nQuiz score: \u000185\u0002\nExam score: \u000180\u0002\nFinal grade: 85\n"}</script>
+<noscript><pre class="out">Homework score: <span class="echo">90</span>
+Quiz score: <span class="echo">85</span>
+Exam score: <span class="echo">80</span>
+Final grade: 85
+</pre></noscript>
+</div>
+<p>A <code>?</code> means the variable exists but has no value yet: in C++, a variable declared without a value holds whatever was in memory, so never use it before giving it one.</p>
+
+<p>Notice the parentheses: without them, only the exam score would be divided by 3, because division happens before addition. The next topic covers this <a href="/teaching/engr103/cpp/basics/index.html#precedence">order of operations</a>.</p>
+
+<h2 id="cycle">9. The program development cycle</h2>
+<p>P&oacute;lya's method has a close cousin that many programmers use, the <b>program development cycle</b>. It splits the same work into six steps:</p>
+<div class="cards">
+<div class="card"><p><span class="no">1</span> <b>Analyze</b></p><p>Define the problem: what output is wanted, what input is given, and how they are related.</p></div>
+<div class="card"><p><span class="no">2</span> <b>Design</b></p><p>Plan a logical sequence of precise steps, usually as pseudocode or a flowchart, and check it by hand with test data.</p></div>
+<div class="card"><p><span class="no">3</span> <b>Choose the interface</b></p><p>Decide how the input arrives (typed by the user, read from a file) and how the output is shown, including the prompts the user sees.</p></div>
+<div class="card"><p><span class="no">4</span> <b>Code</b></p><p>Translate the algorithm into a programming language.</p></div>
+<div class="card"><p><span class="no">5</span> <b>Test and debug</b></p><p><i>Testing</i> finds the errors in a program; <i>debugging</i> removes them.</p></div>
+<div class="card"><p><span class="no">6</span> <b>Document</b></p><p>Collect everything that describes the program, including the comments in the code, so anyone can understand it.</p></div>
+</div>
+
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Coding first.</b> Starting to type before steps 1 and 2 usually means rewriting the program later. Ten minutes with pseudocode saves an hour of debugging.</li>
+<li><b>Vague steps.</b> &ldquo;Calculate the result&rdquo; is not a step a computer can follow. Say what is computed from what.</li>
+<li><b>Forgetting the edge cases.</b> Test the inputs where the answer changes: 5 and 6 sheets, an age equal to the minimum age.</li>
+<li><b>Mixing up shapes.</b> Input and output are parallelograms; computations are rectangles; questions are diamonds with labeled exits.</li>
+<li><b>Plan and code that disagree.</b> If the pseudocode says &ldquo;at least&rdquo; and the code tests <code>&gt;</code>, one of them is wrong. Keep them consistent.</li>
+</ul>
+
+<h2 id="practice">11. Practice exercises</h2>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
+<div id="exlist">
+<div class="exr">
+<p><b>1.</b> A school is organizing a field trip. Given the number of students and the number of seats on a bus, find how many buses are needed. Write the step 1 analysis (input, output, assumptions) and the pseudocode.</p>
+<details><summary>Hint</summary><p>It is the stamps problem in disguise: 61 students with 30 seats per bus need 3 buses, not 2.03.</p></details>
+<details><summary>Solution</summary>
+<p><b>Input:</b> number of students, seats per bus. <b>Output:</b> number of buses. <b>Assumptions:</b> both are whole numbers greater than 0.</p>
+<pre class="code pseudo">1. Input: number of students (call it students).
+2. Input: seats per bus (call it seats).
+3. Divide students by seats, obtaining buses.
+4. Round buses up to the next whole number.
+5. Output: buses.</pre>
+
+
+<div class="cell" data-lang="cpp" data-title="Buses">
+<pre class="src">#include &lt;cmath&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int students, seats;
+    cout &lt;&lt; "Number of students: ";
+    cin &gt;&gt; students;
+    cout &lt;&lt; "Seats per bus: ";
+    cin &gt;&gt; seats;
+    int buses = ceil(static_cast&lt;double&gt;(students) / seats);
+    cout &lt;&lt; "Buses needed: " &lt;&lt; buses &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">61
+30</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Number of students: <span class="echo">61</span>
+Seats per bus: <span class="echo">30</span>
+Buses needed: 3
+</pre></div>
+<script type="application/json" class="alts">{"61\n30\n": "Number of students: <span class=\"echo\">61<\/span>\nSeats per bus: <span class=\"echo\">30<\/span>\nBuses needed: 3\n", "60\n30\n": "Number of students: <span class=\"echo\">60<\/span>\nSeats per bus: <span class=\"echo\">30<\/span>\nBuses needed: 2\n", "1\n30\n": "Number of students: <span class=\"echo\">1<\/span>\nSeats per bus: <span class=\"echo\">30<\/span>\nBuses needed: 1\n"}</script>
+</div>
+<p><code>static_cast&lt;double&gt;(students)</code> turns the whole number into a decimal number before dividing, so the fraction is kept. The next topic explains it.</p>
+
+</details>
+</div>
+<div class="exr">
+<p><b>2.</b> Write pseudocode and draw (on paper) a flowchart that converts a temperature from degrees Fahrenheit to degrees Celsius, using C = (F &minus; 32) &times; 5 &divide; 9. Then give a test plan with three inputs.</p>
+<details><summary>Hint</summary><p>It is a sequence: input, one computation, output. Good test inputs have answers you know: water freezes at 32&deg;F (0&deg;C) and boils at 212&deg;F (100&deg;C).</p></details>
+<details><summary>Solution</summary>
+<pre class="code pseudo">1. Input: temperature in Fahrenheit (call it fahrenheit).
+2. Set celsius to (fahrenheit - 32) * 5 / 9.
+3. Output: celsius.</pre>
+<p>Flowchart: START &rarr; parallelogram &ldquo;Input: fahrenheit&rdquo; &rarr; rectangle &ldquo;celsius = (fahrenheit &minus; 32) &times; 5 &divide; 9&rdquo; &rarr; parallelogram &ldquo;Output: celsius&rdquo; &rarr; END. Test plan: 32 &rarr; 0, 212 &rarr; 100, &minus;40 &rarr; &minus;40.</p>
+
+
+<div class="cell" data-lang="cpp" data-title="Fahrenheit to Celsius">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double fahrenheit;
+    cout &lt;&lt; "Temperature in Fahrenheit: ";
+    cin &gt;&gt; fahrenheit;
+    double celsius = (fahrenheit - 32) * 5 / 9;
+    cout &lt;&lt; "Temperature in Celsius: " &lt;&lt; celsius &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">212</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Temperature in Fahrenheit: <span class="echo">212</span>
+Temperature in Celsius: 100
+</pre></div>
+<script type="application/json" class="alts">{"32\n": "Temperature in Fahrenheit: <span class=\"echo\">32<\/span>\nTemperature in Celsius: 0\n", "212\n": "Temperature in Fahrenheit: <span class=\"echo\">212<\/span>\nTemperature in Celsius: 100\n", "-40\n": "Temperature in Fahrenheit: <span class=\"echo\">-40<\/span>\nTemperature in Celsius: -40\n", "98.6\n": "Temperature in Fahrenheit: <span class=\"echo\">98.6<\/span>\nTemperature in Celsius: 37\n"}</script>
+</div>
+
+</details>
+</div>
+<div class="exr">
+<p><b>3.</b> A classmate wrote this pseudocode for the theater problem. Find the input that shows it is wrong, and fix it.</p>
+<pre class="code pseudo">1. Input: age.
+2. Input: min_age.
+3. If age &gt; min_age, output "Allowed to enter."
+4. Otherwise, output "Not allowed to enter."</pre>
+<details><summary>Hint</summary><p>Try the boundary: what happens when the person is exactly the minimum age?</p></details>
+<details><summary>Solution</summary><p>With age = 17 and min_age = 17, the test 17 &gt; 17 is false, so the plan says &ldquo;Not allowed&rdquo;, but a 17-year-old meets a minimum age of 17. Step 3 should test age &ge; min_age (at least the minimum age).</p></details>
+</div>
+<div class="exr">
+<p><b>4.</b> Name the structure (sequence, selection, or repetition) that each description needs most.</p>
+<ol type="a">
+<li>Compute the area of a rectangle from its length and width.</li>
+<li>Print &ldquo;Freezing&rdquo; if the temperature is below 0&deg;C.</li>
+<li>Add up the scores of all 30 students in a class.</li>
+<li>Charge $5 for children and $12 for adults.</li>
+</ol>
+<details><summary>Solution</summary><p>(a) Sequence. (b) Selection (single: something happens only when the condition is true). (c) Repetition (the same step, add the next score, runs 30 times). (d) Selection (double: one of two prices).</p></details>
+</div>
+<div class="exr">
+<p><b>5.</b> Write a test plan for the final grade program: at least four inputs (homework, quiz, exam) with the expected final grade. Include at least one case that would catch a missing pair of parentheses.</p>
+<details><summary>Solution</summary>
+<div class="tw"><table class="cp">
+<tr><th class="c">Homework</th><th class="c">Quiz</th><th class="c">Exam</th><th class="c">Expected</th><th>Why</th></tr>
+<tr><td class="c">90</td><td class="c">85</td><td class="c">80</td><td class="c">85</td><td>an ordinary case</td></tr>
+<tr><td class="c">100</td><td class="c">100</td><td class="c">100</td><td class="c">100</td><td>the largest scores</td></tr>
+<tr><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td>the smallest scores</td></tr>
+<tr><td class="c">60</td><td class="c">60</td><td class="c">90</td><td class="c">70</td><td>without parentheses the program computes 60 + 60 + 90 / 3 = 150</td></tr>
+</table></div>
+<p>The all-equal cases cannot catch the missing parentheses on their own: 100 + 100 + 100/3 = 233.3 is clearly wrong, but you need an expected value to compare with. Any case where you worked out the answer by hand will do.</p>
+</details>
+</div>
+<div class="exr">
+<p><b>6.</b> <i>(Challenge.)</i> Class starts at a time given in hours and minutes (for example 16:00), and the current time is also given in hours and minutes (for example 15:42). Use P&oacute;lya's steps 1 and 2 to plan an algorithm that outputs how many minutes are left until class. State your assumptions.</p>
+<details><summary>Hint</summary><p>Convert both times to &ldquo;minutes since midnight&rdquo; first: 15:42 is 15 &times; 60 + 42 = 942 minutes.</p></details>
+<details><summary>Solution</summary>
+<p><b>Assumptions:</b> both times are on the same day, in 24-hour format, and the current time is not after the class time.</p>
+<pre class="code pseudo">1. Input: class hour and class minute.
+2. Input: current hour and current minute.
+3. Set class_total to class hour * 60 + class minute.
+4. Set now_total to current hour * 60 + current minute.
+5. Set minutes_left to class_total - now_total.
+6. Output: minutes_left.</pre>
+<p>Test plan: class 16:00, now 15:42 &rarr; 18; class 16:00, now 16:00 &rarr; 0; class 9:30, now 8:45 &rarr; 45.</p>
+</details>
+</div>
+</div>
+
+<h2 id="later">12. Where this leads</h2>
+<p>Every program in ENGR 103 starts with the steps on this page. The next topic, <a href="/teaching/engr103/cpp/basics/index.html">Input, Output, Variables, and Operators</a>, explains the code you saw here line by line: how a program prints output and reads input, what variables and data types are, and how C++ evaluates arithmetic. Selection and repetition come back later in the term as conditionals and loops.</p>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span></span>
+<span><a href="/teaching/engr103/cpp/basics/index.html" rel="next">Next topic: Input, Output, Variables, and Operators &rarr;</a></span>
+</nav>
+</div></div>
+~~~

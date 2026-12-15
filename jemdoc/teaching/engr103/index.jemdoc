@@ -30,10 +30,22 @@ Students completing this course should be able to:
 . Acquire and apply new knowledge from external sources in engineering computation.
 . Refine goals for academic, personal, and professional achievement by generating a resume, digital portfolio, and\/or code repository.
 
-== Topics
-- Computational thinking and algorithms
-- Syntax vs. semantics; representations: types and identifiers
-- Input\/output, arithmetic expressions, and functions
+== Topics{{<span id="topics"></span>}}
+Each topic has a study page with a summary, examples you can run and step through line by line, quick checks, and practice problems with solutions. Every topic comes in two versions, one in Python and one in C{{++}}. Please, if you find any error or have any comment, just shoot me an email at leandro dot maia at oregonstate dot edu.
+
+*Python*
+- [/teaching/engr103/python/algorithms/index.html Algorithms and problem solving]: Pólya's method, pseudocode, and flowcharts
+- [/teaching/engr103/python/basics/index.html Input, output, variables, and operators]: syntax, data types, and the order of operations
+- [/teaching/engr103/python/strings/index.html Strings, escape sequences, and the math module]: comments, compound operators, and string indexing
+- [/teaching/engr103/python/functions/index.html Functions]: parameters, return values, scope, and stubs
+
+*C{{++}}*
+- [/teaching/engr103/cpp/algorithms/index.html Algorithms and problem solving]: Pólya's method, pseudocode, and flowcharts
+- [/teaching/engr103/cpp/basics/index.html Input, output, variables, and operators]: declarations, data types, integer division, and the order of operations
+- [/teaching/engr103/cpp/strings/index.html Strings, escape sequences, and the cmath library]: comments, compound operators, output precision, and string indexing
+- [/teaching/engr103/cpp/functions/index.html Functions]: parameters, return values, prototypes, scope, and references
+
+*Later in the term*
 - Control structures: conditionals and relational\/logical operators
 - Control structures: repetition (while and for loops)
 - Linear structures: 1D and 2D arrays (lists)

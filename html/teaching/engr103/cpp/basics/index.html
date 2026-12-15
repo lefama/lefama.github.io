@@ -1,0 +1,627 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<title>Input, Output, Variables, and Operators in C++</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Input, Output, Variables, and Operators in C++</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; C++ track</div>
+</div>
+<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
+<script src="/teaching/engr103/code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/engr103/cpp/algorithms/index.html" rel="prev">&larr; Previous topic: Algorithms and Problem Solving</a></span>
+<span><a href="/teaching/engr103/cpp/strings/index.html" rel="next">Next topic: Strings, Escape Sequences, and cmath &rarr;</a></span>
+</nav>
+<p class="track">C++ track. The same topic in Python: <a href="/teaching/engr103/python/basics/index.html">Input, Output, Variables, and Operators in Python</a>.</p>
+<p>This topic covers the first C++ you write: printing output, reading input, storing values in variables, and doing arithmetic. It follows Lectures 2 and 3, translated to C++. C++ is stricter than Python in a few ways that matter from day one: every statement ends with a semicolon, every variable has a type that you declare, and dividing two whole numbers gives a whole number. This page points out each of those differences as it goes.</p>
+<div class="blk key">
+<p><b>Running the examples.</b> Each C++ box shows the output that the g++ compiler (C++20) produced, and boxes with an input have buttons that show the output for several other inputs right away. Change the code or type a different input and press <b>&#9654; Run</b>: your version is sent to <a href="https://godbolt.org/">Compiler Explorer</a>, a free online compiler, which compiles it, runs it, and sends back the output and any compiler messages. The <b>Step through</b> boxes run a program one line at a time.</p>
+</div>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#syntax">Syntax, semantics, and compiling</a></li>
+<li><a href="#output">Output with cout</a></li>
+<li><a href="#variables">Variables and assignment</a></li>
+<li><a href="#naming">Naming variables</a></li>
+<li><a href="#types">Data types</a></li>
+<li><a href="#input">Input with cin</a></li>
+<li><a href="#operators">Arithmetic operators</a></li>
+<li><a href="#precedence">Precedence: the order of operations</a></li>
+<li><a href="#together">Putting it together</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads</a></li>
+</ol>
+</nav>
+
+<h2 id="syntax">1. Syntax, semantics, and compiling</h2>
+<div class="blk def">
+<p><span class="bl">Syntax.</span> The rules for writing valid code in a language, like grammar and spelling in English. Spelling matters, order matters, and punctuation matters: in C++, a missing semicolon or brace stops everything.</p>
+<p><span class="bl">Semantics.</span> What the code means: what happens when it runs.</p>
+</div>
+<p>A C++ program is not run directly. First a <b>compiler</b> (this page uses g++) checks the whole program and translates it into an <b>executable</b> file of machine instructions; then you run the executable. Every C++ program in this course has the same skeleton:</p>
+<pre class="code" data-lang="cpp" data-ln>#include &lt;iostream&gt;   // lets the program use cout and cin
+using namespace std;  // lets us write cout instead of std::cout
+
+int main() {
+    // The statements of the program go here, each ending with ;
+    return 0;         // 0 tells the system that the program ended normally
+}</pre>
+<p>The program starts at the first line inside <code>main</code> and runs to its <code>return</code>. The braces <code>{ }</code> mark where <code>main</code> begins and ends. When code breaks a syntax rule, the compiler refuses to build the program and reports a <b>compiler error</b>. The program below is missing a semicolon:</p>
+<div class="cell" data-lang="cpp" data-title="A compiler error">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, ENGR 103!" &lt;&lt; endl
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Compiler error:
+main.cpp: In function ‘int main()’:
+main.cpp:5:39: error: expected ‘;’ before ‘return’
+    5 |     cout &lt;&lt; "Hello, ENGR 103!" &lt;&lt; endl
+      |                                       ^
+      |                                       ;
+    6 |     return 0;
+      |     ~~~~~~</span></pre></div>
+</div>
+<p>The message gives the file, the line and column (<code>main.cpp:5:39</code>), and what the compiler expected. Notice that it points at the end of line 5 even though the next line is where it noticed the problem. There are three kinds of errors:</p>
+<ul>
+<li><b>Compile-time (syntax) error:</b> the code breaks a rule, so no executable is built.</li>
+<li><b>Runtime error:</b> the program compiles and starts, but does something impossible (such as dividing an integer by zero) and crashes.</li>
+<li><b>Logic error:</b> the program runs and finishes, but gives the wrong answer. Only testing (P&oacute;lya's step 4) catches these.</li>
+</ul>
+
+<h2 id="output">2. Output with cout</h2>
+<p><code>cout</code> (&ldquo;character output&rdquo;) sends values to the screen. The <b>insertion operator</b> <code>&lt;&lt;</code> sends each value in turn, and you can chain as many as you like. <code>endl</code> ends the line. Text goes between <b>double quotes</b>: a <b>string literal</b>.</p>
+<div class="cell" data-lang="cpp" data-title="Printing">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World!" &lt;&lt; endl;
+    cout &lt;&lt; "It's Monday." &lt;&lt; endl;
+    cout &lt;&lt; "Total: " &lt;&lt; 3 &lt;&lt; " items" &lt;&lt; endl;
+    cout &lt;&lt; endl;
+    cout &lt;&lt; "Hello there. ";
+    cout &lt;&lt; "How are you?" &lt;&lt; endl;
+    cout &lt;&lt; "First line\nSecond line\n";
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Hello World!
+It's Monday.
+Total: 3 items
+
+Hello there. How are you?
+First line
+Second line
+</pre></div>
+</div>
+<ul>
+<li><code>cout</code> adds nothing on its own: no spaces between values and no line break at the end. Put the spaces inside the quotes (<code>"Total: "</code>) and end lines with <code>endl</code>.</li>
+<li><code>cout &lt;&lt; endl;</code> alone prints an empty line. Without <code>endl</code>, the next output continues on the same line.</li>
+<li><code>"\n"</code> inside a string also starts a new line; the next topic covers these <a href="/teaching/engr103/cpp/strings/index.html#escapes">escape sequences</a>.</li>
+<li>Single quotes are <i>not</i> another way to write strings in C++: <code>'A'</code> is a single character (type <code>char</code>), and <code>'Hi'</code> is a mistake.</li>
+</ul>
+<p>Whitespace is part of the output. When an assignment shows the expected output, match it exactly, including every space.</p>
+<div class="qc">
+<p class="qq">What does <code>cout &lt;&lt; "A" &lt;&lt; "B" &lt;&lt; endl &lt;&lt; "C";</code> print?</p>
+<ol class="qo">
+<li><code>A B C</code> on one line</li>
+<li><code>ABC</code> on one line</li>
+<li data-ok><code>AB</code> on one line and <code>C</code> on the next</li>
+</ol>
+<div class="qe"><p><code>cout</code> adds no spaces, so A and B are printed together; <code>endl</code> then ends the line, and C starts the next one.</p></div>
+</div>
+
+<h2 id="variables">3. Variables and assignment</h2>
+<p>A <b>variable</b> is a named place in memory that holds a value. In C++, every variable must be <b>declared</b> with a <b>type</b> before it is used, and its type never changes:</p>
+<pre class="code" data-lang="cpp">int count = 3;        // declare an int and give it the value 3
+double price;         // declare a double with no value yet
+price = 12.50;        // assign a value later</pre>
+<div class="blk key">
+<p><code>x = 3;</code> is an <b>assignment</b>, not an equation. C++ first evaluates the right side, then stores the result in the variable on the left. That is why <code>x = x + 1;</code> makes sense in a program (&ldquo;take the value of x, add 1, store it back in x&rdquo;) even though it is impossible in algebra.</p>
+</div>
+<p>Step through this program and watch the variables change.</p>
+<div class="trace" data-lang="cpp" data-title="Step through: assignment">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x = 3;
+    int y = x + 2;
+    x = x + 1;
+    y = y * x;
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<script type="application/json">{"steps":[{"l":5,"f":[["main",[]]],"o":0},{"l":6,"f":[["main",[["x","3"]]]],"o":0},{"l":7,"f":[["main",[["x","3"],["y","5"]]]],"o":0},{"l":8,"f":[["main",[["x","4"],["y","5"]]]],"o":0},{"l":9,"f":[["main",[["x","4"],["y","20"]]]],"o":0},{"l":10,"f":[["main",[["x","4"],["y","20"]]]],"o":5},{"l":11,"f":[["main",[["x","4"],["y","20"]]]],"o":5},{"l":0,"f":[],"o":5}],"out":"4 20\n"}</script>
+<noscript><pre class="out">4 20
+</pre></noscript>
+</div>
+<p>When line 7 runs, <code>x</code> becomes 4, but <code>y</code> stays 5: <code>y</code> got a copy of the value of <code>x + 2</code>, not a link to <code>x</code>.</p>
+<p>A variable declared without a value is <b>uninitialized</b>: it holds whatever happened to be in that memory, and C++ does not warn you at run time. The step-through boxes show such a variable as <code>?</code>. Always give a variable a value before you use it. A value that must never change is declared <code>const</code>: <code>const int MAX_SCORE = 100;</code>. Trying to assign to it later is a compiler error.</p>
+
+<h2 id="naming">4. Naming variables</h2>
+<p>C++'s rules for names (also called <b>identifiers</b>) are the same as Python's:</p>
+<ul>
+<li>Use only letters (A&ndash;Z, a&ndash;z), digits (0&ndash;9), and underscores (_).</li>
+<li>Start with a letter or an underscore, never a digit. No spaces and no special characters such as <code>-</code>, <code>#</code>, or <code>$</code>.</li>
+<li>Names are case sensitive: <code>total</code>, <code>Total</code>, and <code>TOTAL</code> are three different variables.</li>
+<li>Keywords such as <code>int</code>, <code>double</code>, <code>return</code>, <code>class</code>, and <code>new</code> cannot be names. C++ has more keywords than Python.</li>
+<li>Names containing two underscores in a row, or starting with an underscore and a capital letter, are reserved for the compiler and the standard library.</li>
+</ul>
+<p>For style, this course writes variable names in lowercase with words separated by underscores (<code>process_time</code>, <code>inside_temp</code>, called <b>snake_case</b>) and constants in all capitals (<code>MAX_SCORE</code>). Many C++ programmers write <code>processTime</code> instead (<b>camelCase</b>); either is fine as long as you are consistent. Avoid <code>l</code>, <code>O</code>, and <code>I</code> as one-letter names, since they look like 1 and 0 in some fonts.</p>
+<div class="namechk" data-lang="cpp" data-start="final grade" data-examples="final grade,2nd_place,process_time,insideTemp,MAX_SCORE,class,new,l,total$,_Value">
+<p class="wtitle">Name checker</p>
+</div>
+
+<h2 id="types">5. Data types</h2>
+<p>The type of a variable tells C++ how much memory to use, how to interpret the bits stored there, and which operations make sense.</p>
+<div class="tw"><table class="cp">
+<tr><th>Type</th><th>What it holds</th><th>Examples</th></tr>
+<tr><td><code>int</code></td><td>Whole numbers, positive or negative (about &plusmn;2.1 billion)</td><td><code>1</code>, <code>66</code>, <code>-5465</code></td></tr>
+<tr><td><code>double</code></td><td>Numbers with a decimal point, with about 15&ndash;16 significant digits</td><td><code>0.67</code>, <code>2.1598</code>, <code>-1.0</code></td></tr>
+<tr><td><code>char</code></td><td>A single character, in <b>single</b> quotes</td><td><code>'A'</code>, <code>'7'</code>, <code>' '</code></td></tr>
+<tr><td><code>string</code></td><td>Text: a sequence of characters, in <b>double</b> quotes. Needs <code>#include &lt;string&gt;</code>.</td><td><code>"Hello World"</code>, <code>"ENGR 103"</code>, <code>"42"</code></td></tr>
+<tr><td><code>bool</code></td><td>Truth values, used in logic</td><td><code>true</code>, <code>false</code></td></tr>
+</table></div>
+<p>There is also <code>float</code>, a decimal type with only about 7 significant digits; use <code>double</code> unless you have a reason not to.</p>
+<div class="cell" data-lang="cpp" data-title="Values of each type">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int students = 66;
+    double average = 2.1598;
+    char grade = 'A';
+    string course = "ENGR 103";
+    bool passed = true;
+    cout &lt;&lt; students &lt;&lt; " " &lt;&lt; average &lt;&lt; " " &lt;&lt; grade &lt;&lt; " "
+         &lt;&lt; course &lt;&lt; " " &lt;&lt; passed &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">66 2.1598 A ENGR 103 1
+</pre></div>
+</div>
+<p>Notice that <code>cout</code> prints <code>true</code> as <code>1</code> (and <code>false</code> as <code>0</code>). A statement can continue on the next line, as the <code>cout</code> here does; the semicolon marks where it ends.</p>
+<h3>Converting between types</h3>
+<p>C++ converts between number types automatically when it can, and you can ask for a conversion explicitly with <code>static_cast&lt;type&gt;(value)</code>. Text and numbers are converted with functions:</p>
+<div class="cell" data-lang="cpp" data-title="Converting between types">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int whole = 7;
+    double d = whole;                        // int to double: 7.0, printed as 7
+    cout &lt;&lt; d / 2 &lt;&lt; endl;
+    cout &lt;&lt; static_cast&lt;int&gt;(7.9) &lt;&lt; endl;   // drops the fraction: 7
+    cout &lt;&lt; static_cast&lt;double&gt;(whole) / 2 &lt;&lt; endl;
+    cout &lt;&lt; stoi("35") + 5 &lt;&lt; endl;          // string to int
+    cout &lt;&lt; stod("2.5") * 2 &lt;&lt; endl;         // string to double
+    cout &lt;&lt; to_string(35) + "5" &lt;&lt; endl;     // int to string
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">3.5
+7
+3.5
+40
+5
+355
+</pre></div>
+</div>
+<p>Converting a <code>double</code> to an <code>int</code> drops the fraction instead of rounding: 7.9 becomes 7. Notice also that <code>cout</code> prints the double 7.0 as just <code>7</code>, and prints at most 6 significant digits by default; the next topic shows how to <a href="/teaching/engr103/cpp/strings/index.html#math">print more digits</a>.</p>
+
+<h2 id="input">6. Input with cin</h2>
+<p><code>cin</code> (&ldquo;character input&rdquo;) reads what the user types. The <b>extraction operator</b> <code>&gt;&gt;</code> reads a value and stores it in a variable, converting the typed text to the variable's type. So, unlike Python, no conversion is needed: the variable's type decides what is read.</p>
+<div class="cell" data-lang="cpp" data-title="Integer input">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;
+    cout &lt;&lt; "Enter your age: ";
+    cin &gt;&gt; age;
+    cout &lt;&lt; "Next year you will be " &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">19</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter your age: <span class="echo">19</span>
+Next year you will be 20
+</pre></div>
+<script type="application/json" class="alts">{"19\n": "Enter your age: <span class=\"echo\">19<\/span>\nNext year you will be 20\n", "7\n": "Enter your age: <span class=\"echo\">7<\/span>\nNext year you will be 8\n", "100\n": "Enter your age: <span class=\"echo\">100<\/span>\nNext year you will be 101\n"}</script>
+</div>
+<p>The prompt is just output: print it with <code>cout</code> before reading. One <code>cin</code> can read several values, separated by spaces or by new lines:</p>
+<div class="cell" data-lang="cpp" data-title="Two values at once">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double length, width;
+    cout &lt;&lt; "Enter the length and the width: ";
+    cin &gt;&gt; length &gt;&gt; width;
+    cout &lt;&lt; "Area: " &lt;&lt; length * width &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">4.5 3</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter the length and the width: <span class="echo">4.5 3</span>
+Area: 13.5
+</pre></div>
+<script type="application/json" class="alts">{"4.5 3\n": "Enter the length and the width: <span class=\"echo\">4.5 3<\/span>\nArea: 13.5\n", "10 10\n": "Enter the length and the width: <span class=\"echo\">10 10<\/span>\nArea: 100\n", "2.25 1.5\n": "Enter the length and the width: <span class=\"echo\">2.25 1.5<\/span>\nArea: 3.375\n"}</script>
+</div>
+<p>What if the user types something that is not a number? <code>cin</code> fails: the variable gets 0, and every later read is skipped. The box below runs the same program with the input <code>abc</code>: <code>age</code> becomes 0, so it prints 1.</p>
+<div class="cell" data-lang="cpp" data-title="Input that is not a number">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;
+    cout &lt;&lt; "Enter your age: ";
+    cin &gt;&gt; age;
+    cout &lt;&lt; "Next year you will be " &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">abc</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter your age: <span class="echo">abc</span>
+Next year you will be 1
+</pre></div>
+</div>
+<p><code>cin &gt;&gt;</code> reads one word at a time: it stops at the first space. To read a whole line of text, such as a full name, use <code>getline(cin, name);</code> with a <code>string name;</code>.</p>
+<div class="qc">
+<p class="qq">With <code>int n;</code> and <code>cin &gt;&gt; n;</code>, the user types <code>3.7</code>. What does <code>n</code> hold?</p>
+<ol class="qo">
+<li><code>3.7</code></li>
+<li><code>4</code></li>
+<li data-ok><code>3</code></li>
+</ol>
+<div class="qe"><p><code>cin</code> reads characters as long as they can be part of an <code>int</code>: it takes <code>3</code> and stops at the decimal point, leaving <code>.7</code> waiting to be read by the next <code>cin</code>. Use a <code>double</code> when the input can have decimals.</p></div>
+</div>
+
+<h2 id="operators">7. Arithmetic operators</h2>
+<div class="tw"><table class="cp">
+<tr><th class="c">Operator</th><th>Meaning</th><th>Example</th><th class="c">Result</th></tr>
+<tr><td class="c"><code>+</code></td><td>Addition</td><td><code>7 + 2</code></td><td class="c"><code>9</code></td></tr>
+<tr><td class="c"><code>-</code></td><td>Subtraction, and negation (unary minus)</td><td><code>7 - 2</code>, <code>-x</code></td><td class="c"><code>5</code></td></tr>
+<tr><td class="c"><code>*</code></td><td>Multiplication</td><td><code>7 * 2</code></td><td class="c"><code>14</code></td></tr>
+<tr><td class="c"><code>/</code></td><td>Division. If <b>both</b> numbers are ints, the result is an int and the fraction is dropped.</td><td><code>7 / 2</code>, <code>7 / 2.0</code></td><td class="c"><code>3</code>, <code>3.5</code></td></tr>
+<tr><td class="c"><code>%</code></td><td>Modulo: the <b>remainder</b> of an integer division (ints only)</td><td><code>7 % 2</code></td><td class="c"><code>1</code></td></tr>
+</table></div>
+<div class="blk key">
+<p><b>Integer division is the most common C++ surprise.</b> <code>7 / 2</code> is <code>3</code>, and <code>1 / 2</code> is <code>0</code>. As soon as one of the two numbers is a <code>double</code>, the division is done with decimals: <code>7 / 2.0</code>, <code>7.0 / 2</code>, and <code>static_cast&lt;double&gt;(7) / 2</code> are all <code>3.5</code>.</p>
+</div>
+<p>C++ has <b>no exponent operator</b>: <code>**</code> does not exist, and <code>^</code> means something else entirely. Powers use the <code>pow</code> function from the <code>&lt;cmath&gt;</code> library, covered in the <a href="/teaching/engr103/cpp/strings/index.html#math">next topic</a>. For the remainder, <code>24 % 10</code> is 4 (24 &divide; 10 is 2 with remainder 4), <code>50 % 50</code> is 0, and <code>1 % 2</code> is 1. Together, <code>/</code> and <code>%</code> on ints split a quantity into whole units and what is left over:</p>
+<div class="cell" data-lang="cpp" data-title="/ and % together">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int total_minutes = 135;
+    int hours = total_minutes / 60;
+    int minutes = total_minutes % 60;
+    cout &lt;&lt; total_minutes &lt;&lt; " minutes is " &lt;&lt; hours &lt;&lt; " hours and "
+         &lt;&lt; minutes &lt;&lt; " minutes" &lt;&lt; endl;
+    cout &lt;&lt; "17 % 2 is " &lt;&lt; 17 % 2 &lt;&lt; ", so 17 is odd" &lt;&lt; endl;
+    cout &lt;&lt; -7 / 2 &lt;&lt; " " &lt;&lt; -7 % 2 &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">135 minutes is 2 hours and 15 minutes
+17 % 2 is 1, so 17 is odd
+-3 -1
+</pre></div>
+</div>
+<p>The last line shows negative numbers: C++ drops the fraction of &minus;3.5, giving &minus;3 (it rounds <i>toward zero</i>), and the remainder takes the sign of the first number, giving &minus;1. Python gives &minus;4 and 1 for the same expressions, so take care when translating code between the two languages.</p>
+
+<h2 id="precedence">8. Precedence: the order of operations</h2>
+<p>When an expression has several operators, C++ follows rules of <b>precedence</b> to decide which to do first, as in algebra.</p>
+<div class="tw"><table class="cp">
+<tr><th class="c">Order</th><th class="c">Operators</th><th>Rule</th><th>Example</th></tr>
+<tr><td class="c">1</td><td class="c"><code>( )</code></td><td>Parentheses first</td><td>In <code>2 * (x + 1)</code>, <code>x + 1</code> is computed first, then multiplied by 2.</td></tr>
+<tr><td class="c">2</td><td class="c"><code>-x</code></td><td>Unary minus (negation)</td><td>In <code>2 * -x</code>, <code>-x</code> is computed first, then multiplied by 2.</td></tr>
+<tr><td class="c">3</td><td class="c"><code>* / %</code></td><td>Multiplication, division, and remainder, with equal precedence</td><td>In <code>3 + 2 * x</code>, <code>2 * x</code> is computed first.</td></tr>
+<tr><td class="c">4</td><td class="c"><code>+ -</code></td><td>Addition and subtraction, with equal precedence</td><td>Spacing does not matter: <code>3+2 * x</code> still computes <code>2 * x</code> first.</td></tr>
+</table></div>
+<p>Operators with equal precedence are evaluated <b>left to right</b>: in <code>x * 2 / 3</code>, <code>x * 2</code> comes first. With integer division this can change the answer: <code>7 / 2 * 2</code> is <code>3 * 2 = 6</code>, but <code>7 * 2 / 2</code> is 7.</p>
+<div class="exprs" data-lang="cpp" data-start="3 + 2 * 4" data-examples="3 + 2 * 4|(3 + 2) * 4|(90 + 85 + 80) / 3|(90 + 85 + 80) / 3.0|7 / 2 * 2 + 7 % 2|1 / 2 * 10.0|1.0 / 2 * 10|-7 / 2|-7 % 2|7 % 2.0">
+<p class="wtitle">Expression stepper: type an expression with numbers, or pick one, and see the order C++ follows. A number with a decimal point is a double; without one, it is an int.</p>
+</div>
+<p>Parentheses also make an expression easier to read when the order is not obvious, and they prevent mistakes from a wrong guess about precedence. Adding them where they are not required is a matter of style, not a rule.</p>
+<div class="qc">
+<p class="qq">With <code>int a = 90, b = 85, c = 80;</code>, what is <code>(a + b + c) / 3</code>?</p>
+<ol class="qo">
+<li><code>85.0</code></li>
+<li data-ok><code>85</code></li>
+<li><code>116</code></li>
+</ol>
+<div class="qe"><p>The sum is 255 and 255 / 3 is exactly 85, an int. With scores 90, 85, and 81 the average should be 85.33, but integer division gives 85: write <code>/ 3.0</code> to keep the fraction. (116 is what you get without the parentheses: 90 + 85 + 26.)</p></div>
+</div>
+
+<h2 id="together">9. Putting it together</h2>
+<p>This program reads a number of seconds and splits it into hours, minutes, and seconds, with integer division and the remainder. Step through it to see each value as it is computed.</p>
+<div class="trace" data-lang="cpp" data-title="Step through: seconds to hours, minutes, and seconds" data-stdin="4000&#10;">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int total;
+    cout &lt;&lt; "Enter a number of seconds: ";
+    cin &gt;&gt; total;
+    int hours = total / 3600;
+    int remaining = total % 3600;
+    int minutes = remaining / 60;
+    int seconds = remaining % 60;
+    cout &lt;&lt; total &lt;&lt; " seconds is " &lt;&lt; hours &lt;&lt; " h " &lt;&lt; minutes
+         &lt;&lt; " min " &lt;&lt; seconds &lt;&lt; " s" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<script type="application/json">{"steps":[{"l":6,"f":[["main",[["total","?"]]]],"o":0},{"l":7,"f":[["main",[["total","?"]]]],"o":27},{"l":8,"f":[["main",[["total","4000"]]]],"o":34},{"l":9,"f":[["main",[["total","4000"],["hours","1"]]]],"o":34},{"l":10,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"]]]],"o":34},{"l":11,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"]]]],"o":34},{"l":12,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":34},{"l":13,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":54},{"l":14,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":65},{"l":15,"f":[["main",[["total","4000"],["hours","1"],["remaining","400"],["minutes","6"],["seconds","40"]]]],"o":65},{"l":0,"f":[],"o":65}],"out":"Enter a number of seconds: \u00014000\u0002\n4000 seconds is 1 h 6 min 40 s\n"}</script>
+<noscript><pre class="out">Enter a number of seconds: <span class="echo">4000</span>
+4000 seconds is 1 h 6 min 40 s
+</pre></noscript>
+</div>
+<p>The same program with buttons for other inputs:</p>
+<div class="cell" data-lang="cpp" data-title="Seconds to hours, minutes, and seconds">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int total;
+    cout &lt;&lt; "Enter a number of seconds: ";
+    cin &gt;&gt; total;
+    int hours = total / 3600;
+    int remaining = total % 3600;
+    int minutes = remaining / 60;
+    int seconds = remaining % 60;
+    cout &lt;&lt; total &lt;&lt; " seconds is " &lt;&lt; hours &lt;&lt; " h " &lt;&lt; minutes
+         &lt;&lt; " min " &lt;&lt; seconds &lt;&lt; " s" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">4000</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter a number of seconds: <span class="echo">4000</span>
+4000 seconds is 1 h 6 min 40 s
+</pre></div>
+<script type="application/json" class="alts">{"4000\n": "Enter a number of seconds: <span class=\"echo\">4000<\/span>\n4000 seconds is 1 h 6 min 40 s\n", "59\n": "Enter a number of seconds: <span class=\"echo\">59<\/span>\n59 seconds is 0 h 0 min 59 s\n", "3600\n": "Enter a number of seconds: <span class=\"echo\">3600<\/span>\n3600 seconds is 1 h 0 min 0 s\n", "86399\n": "Enter a number of seconds: <span class=\"echo\">86399<\/span>\n86399 seconds is 23 h 59 min 59 s\n"}</script>
+</div>
+
+<h2 id="mistakes">10. Common mistakes</h2>
+<ul class="mist">
+<li><b>Missing semicolons.</b> Every statement ends with <code>;</code>. The compiler often reports the error on the line <i>after</i> the missing one.</li>
+<li><b>Integer division.</b> <code>(a + b + c) / 3</code> with int variables drops the fraction. Use <code>3.0</code>, or make the variables <code>double</code>.</li>
+<li><b>Using <code>^</code> or <code>**</code> for powers.</b> In C++, <code>2 ^ 3</code> is 1 (a bit operation) and <code>**</code> is an error. Use <code>pow(2, 3)</code> from <code>&lt;cmath&gt;</code>.</li>
+<li><b>Using a variable before giving it a value.</b> An uninitialized variable holds garbage; the program may even seem to work on your computer and fail on another.</li>
+<li><b>Forgetting an <code>#include</code>.</b> <code>string</code> needs <code>&lt;string&gt;</code>; <code>sqrt</code> and <code>pow</code> need <code>&lt;cmath&gt;</code>.</li>
+<li><b>Single quotes around text.</b> <code>'Hello'</code> is not a string; use <code>"Hello"</code>. Single quotes hold exactly one character.</li>
+<li><b>Reading decimals into an int.</b> <code>cin &gt;&gt;</code> into an <code>int</code> stops at the decimal point.</li>
+<li><b>Output that is almost right.</b> <code>cout</code> adds no spaces: <code>cout &lt;&lt; "Total:" &lt;&lt; 3</code> prints <code>Total:3</code>.</li>
+</ul>
+
+<h2 id="practice">11. Practice exercises</h2>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
+<div id="exlist">
+<div class="exr">
+<p><b>1.</b> This program has three errors. Read the compiler's messages and find all three.</p>
+<div class="cell" data-lang="cpp" data-title="Find the errors">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Welcome to ENGR 103 &lt;&lt; endl;
+    Cout &lt;&lt; "Let's start." &lt;&lt; endl;
+    cout &lt;&lt; 'It is Monday.' &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Compiler error:
+main.cpp:5:13: warning: missing terminating " character
+    5 |     cout &lt;&lt; "Welcome to ENGR 103 &lt;&lt; endl;
+      |             ^
+main.cpp:5:13: error: missing terminating " character
+    5 |     cout &lt;&lt; "Welcome to ENGR 103 &lt;&lt; endl;
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.cpp:7:13: warning: character constant too long for its type
+    7 |     cout &lt;&lt; 'It is Monday.' &lt;&lt; endl;
+      |             ^~~~~~~~~~~~~~~
+main.cpp: In function ‘int main()’:
+main.cpp:6:5: error: ‘Cout’ was not declared in this scope
+    6 |     Cout &lt;&lt; "Let's start." &lt;&lt; endl;
+      |     ^~~~</span></pre></div>
+</div>
+<details><summary>Solution</summary>
+<p>Line 5 is missing the closing quote of the string. Line 6 has a capital C: <code>Cout</code> is not declared. Line 7 puts text in single quotes, which C++ reads as a (multi-)character constant, not a string; g++ warns about it and prints a number.</p>
+<div class="cell" data-lang="cpp" data-title="Fixed">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Welcome to ENGR 103" &lt;&lt; endl;
+    cout &lt;&lt; "Let's start." &lt;&lt; endl;
+    cout &lt;&lt; "It is Monday." &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Welcome to ENGR 103
+Let's start.
+It is Monday.
+</pre></div>
+</div>
+</details>
+</div>
+<div class="exr">
+<p><b>2.</b> With <code>int a = 7, b = 2;</code> and <code>double c = 2.0;</code>, write down the value of each expression: <code>a / b</code>, <code>a / c</code>, <code>a % b</code>, <code>-a / b</code>, <code>a / b * b</code>, <code>static_cast&lt;double&gt;(a) / b</code>.</p>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="cpp" data-title="Check">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 7, b = 2;
+    double c = 2.0;
+    cout &lt;&lt; a / b &lt;&lt; " " &lt;&lt; a / c &lt;&lt; " " &lt;&lt; a % b &lt;&lt; " " &lt;&lt; -a / b &lt;&lt; " "
+         &lt;&lt; a / b * b &lt;&lt; " " &lt;&lt; static_cast&lt;double&gt;(a) / b &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">3 3.5 1 -3 6 3.5
+</pre></div>
+</div>
+<p>3 (int division), 3.5, 1, &minus;3 (toward zero), 6 (3 &times; 2), 3.5.</p>
+</details>
+</div>
+<div class="exr">
+<p><b>3.</b> Write a program that reads the length and the width of a rectangular room in meters (they can have decimals) and prints its area and its perimeter.</p>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="cpp" data-title="Room">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double length, width;
+    cout &lt;&lt; "Length (m): ";
+    cin &gt;&gt; length;
+    cout &lt;&lt; "Width (m): ";
+    cin &gt;&gt; width;
+    double area = length * width;
+    double perimeter = 2 * (length + width);
+    cout &lt;&lt; "Area: " &lt;&lt; area &lt;&lt; " square meters" &lt;&lt; endl;
+    cout &lt;&lt; "Perimeter: " &lt;&lt; perimeter &lt;&lt; " meters" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">4.5
+3</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Length (m): <span class="echo">4.5</span>
+Width (m): <span class="echo">3</span>
+Area: 13.5 square meters
+Perimeter: 15 meters
+</pre></div>
+<script type="application/json" class="alts">{"4.5\n3\n": "Length (m): <span class=\"echo\">4.5<\/span>\nWidth (m): <span class=\"echo\">3<\/span>\nArea: 13.5 square meters\nPerimeter: 15 meters\n", "10\n10\n": "Length (m): <span class=\"echo\">10<\/span>\nWidth (m): <span class=\"echo\">10<\/span>\nArea: 100 square meters\nPerimeter: 40 meters\n", "2.25\n1.5\n": "Length (m): <span class=\"echo\">2.25<\/span>\nWidth (m): <span class=\"echo\">1.5<\/span>\nArea: 3.375 square meters\nPerimeter: 7.5 meters\n"}</script>
+</div>
+</details>
+</div>
+<div class="exr">
+<p><b>4.</b> Evaluate <code>2 + 3 * 14 / 5 - 1</code> and <code>2 + 3 * 14 / 5.0 - 1</code> by hand. Then check your steps in the expression stepper in Section 8.</p>
+<details><summary>Solution</summary><p>First: <code>3 * 14</code> = 42, <code>42 / 5</code> = 8 (int), <code>2 + 8</code> = 10, <code>10 - 1</code> = 9. Second: 42, then <code>42 / 5.0</code> = 8.4, then 10.4, then 9.4.</p></details>
+</div>
+<div class="exr">
+<p><b>5.</b> This program should print the average of three test scores. For the scores 90, 85, and 81 it prints 85 instead of 85.3333. Find the bug and fix it.</p>
+<div class="cell" data-lang="cpp" data-title="Buggy average">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int s1, s2, s3;
+    cout &lt;&lt; "Enter three scores: ";
+    cin &gt;&gt; s1 &gt;&gt; s2 &gt;&gt; s3;
+    double average = (s1 + s2 + s3) / 3;
+    cout &lt;&lt; "Average: " &lt;&lt; average &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">90 85 81</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter three scores: <span class="echo">90 85 81</span>
+Average: 85
+</pre></div>
+</div>
+<details><summary>Solution</summary><p>Storing the result in a <code>double</code> is too late: <code>(s1 + s2 + s3) / 3</code> is computed with ints, so the fraction is already gone. Divide by <code>3.0</code> instead: <code>double average = (s1 + s2 + s3) / 3.0;</code> prints <code>Average: 85.3333</code>.</p></details>
+</div>
+<div class="exr">
+<p><b>6.</b> <i>(Challenge.)</i> A vending machine gives change using as few coins as possible. Write a program that reads an amount in cents (for example 87) and prints how many quarters (25&cent;), dimes (10&cent;), nickels (5&cent;), and pennies (1&cent;) to give.</p>
+<details><summary>Hint</summary><p>Same idea as the seconds program: <code>/</code> on ints gives how many coins of one kind fit, and <code>%</code> gives what is left for the smaller coins.</p></details>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="cpp" data-title="Change maker">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int cents;
+    cout &lt;&lt; "Amount in cents: ";
+    cin &gt;&gt; cents;
+    int quarters = cents / 25;
+    cents = cents % 25;
+    int dimes = cents / 10;
+    cents = cents % 10;
+    int nickels = cents / 5;
+    int pennies = cents % 5;
+    cout &lt;&lt; "Quarters: " &lt;&lt; quarters &lt;&lt; endl;
+    cout &lt;&lt; "Dimes: " &lt;&lt; dimes &lt;&lt; endl;
+    cout &lt;&lt; "Nickels: " &lt;&lt; nickels &lt;&lt; endl;
+    cout &lt;&lt; "Pennies: " &lt;&lt; pennies &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">87</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Amount in cents: <span class="echo">87</span>
+Quarters: 3
+Dimes: 1
+Nickels: 0
+Pennies: 2
+</pre></div>
+<script type="application/json" class="alts">{"87\n": "Amount in cents: <span class=\"echo\">87<\/span>\nQuarters: 3\nDimes: 1\nNickels: 0\nPennies: 2\n", "99\n": "Amount in cents: <span class=\"echo\">99<\/span>\nQuarters: 3\nDimes: 2\nNickels: 0\nPennies: 4\n", "25\n": "Amount in cents: <span class=\"echo\">25<\/span>\nQuarters: 1\nDimes: 0\nNickels: 0\nPennies: 0\n", "4\n": "Amount in cents: <span class=\"echo\">4<\/span>\nQuarters: 0\nDimes: 0\nNickels: 0\nPennies: 4\n"}</script>
+</div>
+</details>
+</div>
+</div>
+
+<h2 id="later">12. Where this leads</h2>
+<p>You can now write a complete sequence program: read input, compute, print. The next topic, <a href="/teaching/engr103/cpp/strings/index.html">Strings, Escape Sequences, and cmath</a>, adds comments, special characters in strings, more operators, the math functions in <code>&lt;cmath&gt;</code> (like <code>ceil</code> from the stamps problem and <code>pow</code> for powers), and a closer look at strings.</p>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/engr103/cpp/algorithms/index.html" rel="prev">&larr; Previous topic: Algorithms and Problem Solving</a></span>
+<span><a href="/teaching/engr103/cpp/strings/index.html" rel="next">Next topic: Strings, Escape Sequences, and cmath &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-14 20:21:44 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>

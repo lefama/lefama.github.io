@@ -1,0 +1,406 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<title>Strings, Escape Sequences, and the Math Module in Python</title>
+</head>
+<body>
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/software.html">Software</a></div>
+<div class="menu-category">Miscellaneous</div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Strings, Escape Sequences, and the Math Module in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; Python track</div>
+</div>
+<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
+<script src="/teaching/engr103/code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="pager" aria-label="Previous and next topic">
+<span><a href="/teaching/engr103/python/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
+<span><a href="/teaching/engr103/python/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+</nav>
+<p class="track">Python track. The same topic in C++: <a href="/teaching/engr103/cpp/strings/index.html">Strings, Escape Sequences, and the cmath Library in C++</a>.</p>
+<p>This topic follows Lecture 4. It covers how to comment code, how to put special characters such as quotes and line breaks inside strings, shorthand operators like <code>+=</code>, the ready-made functions in Python's <code>math</code> module, and how to work with the characters of a string one at a time.</p>
+<nav class="toc" aria-labelledby="toc-title">
+<p id="toc-title"><b>On this page</b></p>
+<ol>
+<li><a href="#comments">Comments</a></li>
+<li><a href="#escapes">Escape sequences</a></li>
+<li><a href="#raw">Raw strings</a></li>
+<li><a href="#compound">Compound operators</a></li>
+<li><a href="#math">The math module</a></li>
+<li><a href="#strings">Working with strings</a></li>
+<li><a href="#tracing">Tracing your own code</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice exercises</a></li>
+<li><a href="#later">Where this leads</a></li>
+</ol>
+</nav>
+
+<h2 id="comments">1. Comments</h2>
+<p>A <b>comment</b> is a note for people reading the code; Python ignores it. Everything from a <code>#</code> to the end of the line is a comment. A comment on a line of its own describes the code below it (a <b>block comment</b>); a comment at the end of a line of code is an <b>inline comment</b>.</p>
+<div class="cell" data-lang="py" data-title="Comments">
+<pre class="src"># Convert a distance from miles to kilometers.
+# One mile is exactly 1.609344 kilometers.
+KM_PER_MILE = 1.609344
+
+miles = 26.2  # Length of a marathon
+km = miles * KM_PER_MILE
+print(miles, "miles is", km, "km")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">26.2 miles is 42.1648128 km
+</pre></div>
+</div>
+<p>PEP 8, Python's style guide, gives some rules for good comments:</p>
+<ol>
+<li><b>Comments that contradict the code are worse than no comments.</b> When you change the code, update its comments too.</li>
+<li><b>Write comments as complete sentences.</b> Start with a capital letter, unless the first word is a variable name, which keeps its own case.</li>
+<li><b>Block comments</b> are one or more paragraphs of complete sentences, each ending in a period.</li>
+</ol>
+<p>Explain <i>why</i> the code does something, not what every line obviously does. <code>x = x + 1  # Add 1 to x</code> adds nothing; <code>tries = tries + 1  # Count this attempt toward the limit of 3</code> helps.</p>
+
+<h2 id="escapes">2. Escape sequences</h2>
+<p>Some characters cannot be typed directly inside a string: a double quote would end a string that started with a double quote, and pressing Enter would end the line of code. An <b>escape sequence</b> solves this: a backslash <code>\</code> followed by a character stands for a special character or action.</p>
+<div class="tw"><table class="cp">
+<tr><th class="c">Escape</th><th>Meaning</th><th>Example code</th><th>Output</th></tr>
+<tr><td class="c"><code>\\</code></td><td>Backslash</td><td><code>print('\\home\\users\\')</code></td><td><code>\home\users\</code></td></tr>
+<tr><td class="c"><code>\'</code></td><td>Single quote</td><td><code>print('Name: John O\'Donald')</code></td><td><code>Name: John O'Donald</code></td></tr>
+<tr><td class="c"><code>\"</code></td><td>Double quote</td><td><code>print("He said, \"Hello friend!\"")</code></td><td><code>He said, "Hello friend!"</code></td></tr>
+<tr><td class="c"><code>\n</code></td><td>Newline: start a new line</td><td><code>print('My name...\nIs John...')</code></td><td>two lines</td></tr>
+<tr><td class="c"><code>\t</code></td><td>Tab: indent</td><td><code>print('1. Bake cookies\n\t1.1. Preheat oven')</code></td><td>the second line is indented</td></tr>
+</table></div>
+<div class="cell" data-lang="py" data-title="Escape sequences">
+<pre class="src">print('\\home\\users\\')
+print('Name: John O\'Donald')
+print("He said, \"Hello friend!\"")
+print('My name...\nIs John...')
+print('1. Bake cookies\n\t1.1. Preheat oven')
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">\home\users\
+Name: John O'Donald
+He said, "Hello friend!"
+My name...
+Is John...
+1. Bake cookies
+	1.1. Preheat oven
+</pre></div>
+</div>
+<p>The page colors escape sequences inside strings so you can spot them. The next box has three bugs from the class activity. Run it, then fix each line.</p>
+<div class="cell" data-lang="py" data-title="Find the bugs">
+<pre class="src">print("My name is "Leandro"")
+print("Path: C:\new_folder\test")
+print("First line\nSecond line\Third line")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">  File "main.py", line 1
+    print("My name is "Leandro"")
+          ^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?</span></pre></div>
+</div>
+<div class="qc">
+<p class="qq">After you fix the first line, the program runs, but the second line prints something strange. Why?</p>
+<ol class="qo">
+<li>Windows paths cannot be printed in Python.</li>
+<li data-ok><code>\n</code> and <code>\t</code> inside the path are read as a newline and a tab.</li>
+<li>The colon after <code>C</code> must be escaped.</li>
+</ol>
+<div class="qe"><p>Python sees <code>\n</code> in <code>\new_folder</code> and <code>\t</code> in <code>\test</code> as escape sequences. Fix it by doubling each backslash (<code>"C:\\new_folder\\test"</code>) or with a raw string, next section. On the third line, <code>\T</code> is not an escape sequence; Python keeps the backslash as it is (and recent versions warn about it), so write <code>\n</code> as intended.</p></div>
+</div>
+
+<h2 id="raw">3. Raw strings</h2>
+<p>A <b>raw string</b> treats every backslash as an ordinary character, so escape sequences are not interpreted. Put an <code>r</code> (or <code>R</code>) just before the opening quote. Raw strings are handy for Windows file paths:</p>
+<div class="cell" data-lang="py" data-title="Raw strings">
+<pre class="src">s = r"C:\new_folder\test"
+print(s)
+print(r"C:\new_folder\test")
+print("C:\new_folder\test")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">C:\new_folder\test
+C:\new_folder\test
+C:
+ew_folder	est
+</pre></div>
+</div>
+<p>The first two lines print the path exactly as written. The last line, without the <code>r</code>, turns <code>\n</code> into a line break and <code>\t</code> into a tab.</p>
+
+<h2 id="compound">4. Compound operators</h2>
+<p>Updating a variable from its own value is so common that Python has shorthand for it. A <b>compound operator</b> combines an arithmetic operator with <code>=</code>:</p>
+<div class="tw"><table class="cp">
+<tr><th>Operator</th><th>With the compound operator</th><th>Same as</th></tr>
+<tr><td>Addition</td><td><code>age += 1</code></td><td><code>age = age + 1</code></td></tr>
+<tr><td>Subtraction</td><td><code>age -= 1</code></td><td><code>age = age - 1</code></td></tr>
+<tr><td>Multiplication</td><td><code>age *= 2</code></td><td><code>age = age * 2</code></td></tr>
+<tr><td>Division</td><td><code>age /= 2</code></td><td><code>age = age / 2</code></td></tr>
+<tr><td>Floor division</td><td><code>age //= 2</code></td><td><code>age = age // 2</code></td></tr>
+<tr><td>Modulo</td><td><code>age %= 2</code></td><td><code>age = age % 2</code></td></tr>
+<tr><td>Exponent</td><td><code>age **= 2</code></td><td><code>age = age ** 2</code></td></tr>
+</table></div>
+<p>Work out what this program prints before you step through it (this is the class activity):</p>
+<div class="trace" data-lang="py" data-title="Step through: compound operators">
+<pre class="src">x = 10
+x += 3
+x *= 2
+x -= 4
+print(x)
+y = 25
+y //= 4
+y += 6
+print(y)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["x","10"]]]],"o":0},{"l":3,"f":[["Global frame",[["x","13"]]]],"o":0},{"l":4,"f":[["Global frame",[["x","26"]]]],"o":0},{"l":5,"f":[["Global frame",[["x","22"]]]],"o":0},{"l":6,"f":[["Global frame",[["x","22"]]]],"o":3},{"l":7,"f":[["Global frame",[["x","22"],["y","25"]]]],"o":3},{"l":8,"f":[["Global frame",[["x","22"],["y","6"]]]],"o":3},{"l":9,"f":[["Global frame",[["x","22"],["y","12"]]]],"o":3},{"l":0,"f":[["Global frame",[["x","22"],["y","12"]]]],"o":6}],"out":"22\n12\n"}</script>
+<noscript><pre class="out">22
+12
+</pre></noscript>
+</div>
+
+<h2 id="math">5. The math module</h2>
+<p>Python comes with many <b>modules</b>, collections of ready-made functions. The <code>math</code> module has the usual mathematical functions and constants. To use it, write <code>import math</code> at the top of the program, then reach each function with a dot: <code>math.sqrt(9)</code> is &ldquo;the <code>sqrt</code> function from the <code>math</code> module.&rdquo;</p>
+<div class="tw"><table class="cp">
+<tr><th>Function</th><th>What it does</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>math.sqrt(x)</code></td><td>Square root</td><td><code>math.sqrt(16)</code></td><td><code>4.0</code></td></tr>
+<tr><td><code>math.pow(x, y)</code></td><td>x to the power y (as a float)</td><td><code>math.pow(2, 10)</code></td><td><code>1024.0</code></td></tr>
+<tr><td><code>math.ceil(x)</code></td><td>Round <b>up</b> to a whole number</td><td><code>math.ceil(1.2)</code></td><td><code>2</code></td></tr>
+<tr><td><code>math.floor(x)</code></td><td>Round <b>down</b> to a whole number</td><td><code>math.floor(1.8)</code></td><td><code>1</code></td></tr>
+<tr><td><code>math.fabs(x)</code></td><td>Absolute value (as a float)</td><td><code>math.fabs(-3)</code></td><td><code>3.0</code></td></tr>
+<tr><td><code>math.factorial(n)</code></td><td>n! = n &times; (n &minus; 1) &times; &hellip; &times; 1</td><td><code>math.factorial(5)</code></td><td><code>120</code></td></tr>
+<tr><td><code>math.exp(x)</code></td><td>e<sup>x</sup></td><td><code>math.exp(1)</code></td><td><code>2.718281828459045</code></td></tr>
+<tr><td><code>math.log(x)</code>, <code>math.log(x, base)</code></td><td>Natural logarithm; logarithm in another base</td><td><code>math.log(100, 10)</code></td><td><code>2.0</code></td></tr>
+<tr><td><code>math.sin(x)</code>, <code>math.cos(x)</code>, <code>math.tan(x)</code></td><td>Trigonometry, with x in <b>radians</b></td><td><code>math.cos(0)</code></td><td><code>1.0</code></td></tr>
+<tr><td><code>math.asin(x)</code>, <code>math.acos(x)</code>, <code>math.atan(x)</code></td><td>Inverse trigonometry (result in radians)</td><td><code>math.acos(-1)</code></td><td><code>3.141592653589793</code></td></tr>
+<tr><td><code>math.atan2(y, x)</code></td><td>Angle of the point (x, y), in radians</td><td><code>math.atan2(1, 1)</code></td><td><code>0.7853981633974483</code></td></tr>
+<tr><td><code>math.hypot(x, y, ...)</code></td><td>Length of a vector from the origin</td><td><code>math.hypot(3, 4)</code></td><td><code>5.0</code></td></tr>
+<tr><td><code>math.degrees(x)</code>, <code>math.radians(x)</code></td><td>Convert radians to degrees and back</td><td><code>math.degrees(math.pi)</code></td><td><code>180.0</code></td></tr>
+<tr><td><code>math.pi</code>, <code>math.e</code></td><td>The constants &pi; = 3.14159&hellip; and e = 2.71828&hellip;</td><td><code>math.pi</code></td><td><code>3.141592653589793</code></td></tr>
+</table></div>
+<p>The <a href="https://docs.python.org/3/library/math.html">Python documentation</a> lists every function in the module. Some engineering calculations:</p>
+<div class="cell" data-lang="py" data-title="Using the math module">
+<pre class="src">import math
+
+radius = float(input("Radius of the circle (m): "))
+angle_deg = float(input("Angle of the ramp (degrees): "))
+
+area = math.pi * radius ** 2
+print("Circle area:", area, "m^2")
+print("Hypotenuse of a 3-4 right triangle:", math.hypot(3, 4))
+print("sin of the angle:", math.sin(math.radians(angle_deg)))
+print("Rounded up:", math.ceil(area), " Rounded down:", math.floor(area))
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">5
+30</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Radius of the circle (m): <span class="echo">5</span>
+Angle of the ramp (degrees): <span class="echo">30</span>
+Circle area: 78.53981633974483 m^2
+Hypotenuse of a 3-4 right triangle: 5.0
+sin of the angle: 0.49999999999999994
+Rounded up: 79  Rounded down: 78
+</pre></div>
+<script type="application/json" class="alts">{"5\n30\n": "Radius of the circle (m): <span class=\"echo\">5<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">30<\/span>\nCircle area: 78.53981633974483 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 0.49999999999999994\nRounded up: 79  Rounded down: 78\n", "10\n45\n": "Radius of the circle (m): <span class=\"echo\">10<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">45<\/span>\nCircle area: 314.1592653589793 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 0.7071067811865475\nRounded up: 315  Rounded down: 314\n", "2\n90\n": "Radius of the circle (m): <span class=\"echo\">2<\/span>\nAngle of the ramp (degrees): <span class=\"echo\">90<\/span>\nCircle area: 12.566370614359172 m^2\nHypotenuse of a 3-4 right triangle: 5.0\nsin of the angle: 1.0\nRounded up: 13  Rounded down: 12\n"}</script>
+</div>
+<p>Look at the sine of 30&deg;: Python prints 0.49999999999999994, not exactly 0.5. Computers store most decimal numbers in binary with a tiny rounding error, so results with floats are often off in the last digits. Never test two floats for exact equality; that comes back when you study conditions.</p>
+<div class="qc">
+<p class="qq">You need the number of 12-egg cartons for <code>eggs</code> eggs (a partly filled carton still counts). Which expression is right?</p>
+<ol class="qo">
+<li><code>math.floor(eggs / 12)</code></li>
+<li data-ok><code>math.ceil(eggs / 12)</code></li>
+<li><code>eggs // 12</code></li>
+</ol>
+<div class="qe"><p>Like the stamps problem, a fraction of a carton still needs a whole carton, so round up. Both <code>math.floor(eggs / 12)</code> and <code>eggs // 12</code> round down: 13 eggs would get only 1 carton.</p></div>
+</div>
+
+<h2 id="strings">6. Working with strings</h2>
+<p>A string is a <b>sequence</b> of characters, and each character has a position called its <b>index</b>. Indexing starts at <b>0</b>, not 1. You can:</p>
+<ul>
+<li>get the number of characters with <code>len(s)</code>,</li>
+<li>get the character at index <code>i</code> with <code>s[i]</code>; the last character is <code>s[len(s) - 1]</code>, which Python also lets you write as <code>s[-1]</code>,</li>
+<li>join (<b>concatenate</b>) strings with <code>+</code>, and repeat a string with <code>*</code>.</li>
+</ul>
+<div class="strx" data-lang="py" data-var="city" data-start="Corvallis">
+<p class="wtitle">String explorer: type any text, click an index, or type one</p>
+</div>
+<div class="cell" data-lang="py" data-title="Strings">
+<pre class="src">city = "Corvallis"
+print(len(city))
+print(city[0], city[4], city[len(city) - 1])
+greeting = "Go " + "Beavs" + "!"
+print(greeting)
+print("ha" * 3)
+print("Room " + str(112))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">9
+C a s
+Go Beavs!
+hahaha
+Room 112
+</pre></div>
+</div>
+<p>The last line converts the number to a string first, because <code>+</code> cannot join a string and an int. Strings are <b>immutable</b>: you can read a character with <code>[]</code>, but you cannot change it. Build a new string instead.</p>
+<div class="cell" data-lang="py" data-title="Strings cannot be changed">
+<pre class="src">city = "corvallis"
+city[0] = "C"
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="err">Traceback (most recent call last):
+  File "main.py", line 2, in &lt;module&gt;
+    city[0] = "C"
+TypeError: 'str' object does not support item assignment</span></pre></div>
+</div>
+<div class="cell" data-lang="py" data-title="Build a new string instead">
+<pre class="src">city = "corvallis"
+city = "C" + city[1:]
+print(city)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Corvallis
+</pre></div>
+</div>
+<p><code>city[1:]</code> is a <b>slice</b>: the part of the string from index 1 to the end. Slices are covered in more detail with lists.</p>
+<div class="qc">
+<p class="qq">With <code>city = "Corvallis"</code>, what is <code>city[4]</code>?</p>
+<ol class="qo">
+<li><code>'v'</code></li>
+<li data-ok><code>'a'</code></li>
+<li><code>'l'</code></li>
+</ol>
+<div class="qe"><p>Counting from 0: C is 0, o is 1, r is 2, v is 3, a is 4. Click index 4 in the explorer to see it.</p></div>
+</div>
+
+<h2 id="tracing">7. Tracing your own code</h2>
+<p>Every step-through box on these pages has an <b>Edit and step through</b> button: change the code (or its input), and the box runs your version one line at a time, right in your browser. For a program of your own, such as a homework, <a href="https://pythontutor.com/">Python Tutor</a> does the same: paste the program, press &ldquo;Visualize Execution&rdquo;, and move forward and back one line at a time while it draws every variable. Stepping through code is the fastest way to find a logic error once a program gets longer than a few lines.</p>
+
+<h2 id="mistakes">8. Common mistakes</h2>
+<ul class="mist">
+<li><b>Single backslashes in paths.</b> <code>"C:\new"</code> contains a newline. Use <code>"C:\\new"</code> or <code>r"C:\new"</code>.</li>
+<li><b>Forgetting <code>import math</code>,</b> or calling <code>sqrt(9)</code> instead of <code>math.sqrt(9)</code>: both give <code>NameError</code>.</li>
+<li><b>Degrees in trigonometry.</b> <code>math.sin(30)</code> is the sine of 30 <i>radians</i>. Convert with <code>math.radians(30)</code>.</li>
+<li><b>Counting indices from 1.</b> The first character is <code>s[0]</code>; the last is <code>s[len(s) - 1]</code>, and <code>s[len(s)]</code> is an <code>IndexError</code>.</li>
+<li><b>Joining a string and a number with <code>+</code>.</b> Convert first with <code>str()</code>, or pass both to <code>print</code> separated by a comma.</li>
+<li><b>Writing <code>=+</code> instead of <code>+=</code>.</b> <code>x =+ 3</code> is legal but means <code>x = +3</code>.</li>
+</ul>
+
+<h2 id="practice">9. Practice exercises</h2>
+<p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
+<div id="exlist">
+<div class="exr">
+<p><b>1.</b> Write one <code>print</code> call (using escape sequences) that produces exactly this output:</p>
+<pre class="out">Item	Price
+"Pen"	$1.50
+C:\store\list</pre>
+<details><summary>Hint</summary><p>The gap between the columns is a tab (<code>\t</code>), the lines are separated by <code>\n</code>, and the quotes and backslashes need escapes.</p></details>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="py" data-title="One print call">
+<pre class="src">print("Item\tPrice\n\"Pen\"\t$1.50\nC:\\store\\list")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Item	Price
+"Pen"	$1.50
+C:\store\list
+</pre></div>
+</div>
+</details>
+</div>
+<div class="exr">
+<p><b>2.</b> Predict the output before you reveal it.</p>
+<pre class="code" data-lang="py" data-ln>n = 7
+n *= 3
+n //= 2
+n %= 4
+n **= 2
+print(n)</pre>
+<details class="out"><summary>Show the output</summary><pre class="out">4
+</pre></details>
+<details><summary>Solution</summary><p>n goes 7 &rarr; 21 &rarr; 10 &rarr; 2 &rarr; 4, so it prints 4.</p></details>
+</div>
+<div class="exr">
+<p><b>3.</b> A ladder 6 m long leans against a wall at 70&deg; from the ground. Write a program that prints how high up the wall it reaches (height = length &times; sin(angle)), rounded <b>down</b> to a whole number of centimeters.</p>
+<details><summary>Hint</summary><p>Convert the angle with <code>math.radians</code>. The height in centimeters is 100 times the height in meters; round down with <code>math.floor</code>.</p></details>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="py" data-title="Ladder">
+<pre class="src">import math
+
+LENGTH_M = 6
+ANGLE_DEG = 70
+height_m = LENGTH_M * math.sin(math.radians(ANGLE_DEG))
+print("The ladder reaches", math.floor(height_m * 100), "cm up the wall.")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">The ladder reaches 563 cm up the wall.
+</pre></div>
+</div>
+</details>
+</div>
+<div class="exr">
+<p><b>4.</b> Write a program that reads a word and prints its first letter, its last letter, and its length, like this for <code>Oregon</code>: <code>First: O, last: n, length: 6</code>.</p>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="py" data-title="First and last letters">
+<pre class="src">word = input("Enter a word: ")
+print("First: " + word[0] + ", last: " + word[len(word) - 1] + ", length: " + str(len(word)))
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">Oregon</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter a word: <span class="echo">Oregon</span>
+First: O, last: n, length: 6
+</pre></div>
+<script type="application/json" class="alts">{"Oregon\n": "Enter a word: <span class=\"echo\">Oregon<\/span>\nFirst: O, last: n, length: 6\n", "Beavers\n": "Enter a word: <span class=\"echo\">Beavers<\/span>\nFirst: B, last: s, length: 7\n", "a\n": "Enter a word: <span class=\"echo\">a<\/span>\nFirst: a, last: a, length: 1\n"}</script>
+</div>
+<p>With a single letter, the first and last letters are the same. With an empty word (just pressing Enter), <code>word[0]</code> is an <code>IndexError</code>, which you will learn to avoid with conditionals.</p>
+</details>
+</div>
+<div class="exr">
+<p><b>5.</b> <i>(Challenge.)</i> Read a person's first name and last name and print their initials with periods, in capital letters, for example <code>leandro maia</code> &rarr; <code>L.M.</code></p>
+<details><summary>Hint</summary><p>Take the character at index 0 of each name. Strings have a method <code>.upper()</code> that gives an uppercase copy: <code>"m".upper()</code> is <code>"M"</code>.</p></details>
+<details><summary>Solution</summary>
+<div class="cell" data-lang="py" data-title="Initials">
+<pre class="src">first = input("First name: ")
+last = input("Last name: ")
+initials = first[0].upper() + "." + last[0].upper() + "."
+print(initials)
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">leandro
+maia</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">First name: <span class="echo">leandro</span>
+Last name: <span class="echo">maia</span>
+L.M.
+</pre></div>
+<script type="application/json" class="alts">{"leandro\nmaia\n": "First name: <span class=\"echo\">leandro<\/span>\nLast name: <span class=\"echo\">maia<\/span>\nL.M.\n", "Benny\nBeaver\n": "First name: <span class=\"echo\">Benny<\/span>\nLast name: <span class=\"echo\">Beaver<\/span>\nB.B.\n"}</script>
+</div>
+</details>
+</div>
+</div>
+
+<h2 id="later">10. Where this leads</h2>
+<p>The programs so far run from top to bottom in one block. The next topic, <a href="/teaching/engr103/python/functions/index.html">Functions</a>, shows how to break a program into named pieces that each do one job, the way <code>math.sqrt</code> does one job for you.</p>
+<nav class="pager bottom" aria-label="Previous and next topic">
+<span><a href="/teaching/engr103/python/basics/index.html" rel="prev">&larr; Previous topic: Input, Output, Variables, and Operators</a></span>
+<span><a href="/teaching/engr103/python/functions/index.html" rel="next">Next topic: Functions &rarr;</a></span>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-14 20:21:44 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<!-- This script will be injected in the pages of the site to collect visiting info fpr Google analytics.-->
+<!-- Use your GoogleAnalytics ID, update the following code and the MY_ID with yours (used two times.)  -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=MY_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'MY_ID');
+</script>
+</body>
+</html>
