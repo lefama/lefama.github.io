@@ -119,21 +119,16 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 .geo-fig line.iw-gh { stroke: #c8462b; stroke-opacity: 0.35; stroke-width: 1.1; stroke-dasharray: 4 4; }
 </style>
 <p><em>Sometimes all you need is a pencil, a ruler, and two decision variables.</em></p>
-<div class="infoblock">
-<div class="blocktitle">In this topic</div>
-<div class="blockcontent">
-<p>A linear program with two decision variables can be solved by drawing it. Doing so shows the ideas that every linear programming method relies on: the feasible region, feasible and optimal solutions, corner points, and the four possible outcomes of a linear program. It is also the geometric picture behind the simplex method, the next topic of the course.</p>
-</div>
-</div>
 <h2>Running Example: Production Planning</h2>
-<p>A company makes two products in batches, using three plants. The table gives the number of production hours that one batch of each product uses in each plant, the number of hours each plant has available per week, and the profit per batch. How many batches of each product should the company produce per week to maximize its total profit?</p>
-<table class="cp">
+<p>A company makes two products using three plants. How many batches of each product should it make each week to maximize profit? With one axis for each product, we can draw every feasible production plan and see where profit is highest.</p>
+<p>The table gives the hours per batch at each plant, the total hours available per week, and the profit per batch.</p>
+<div class="geo-wrap tw"><table class="cp">
 <tr><th class="l">Plant</th><th>Product 1</th><th>Product 2</th><th>Hours available</th></tr>
 <tr><td class="l">Plant 1</td><td>1</td><td>0</td><td>4</td></tr>
 <tr><td class="l">Plant 2</td><td>0</td><td>2</td><td>12</td></tr>
 <tr><td class="l">Plant 3</td><td>3</td><td>2</td><td>18</td></tr>
 <tr><td class="l">Profit per batch</td><td>$3,000</td><td>$5,000</td><td></td></tr>
-</table>
+</table></div>
 <p>Let \(x_1\) and \(x_2\) be the numbers of batches of products 1 and 2 produced per week, and let \(Z\) be the total weekly profit in thousands of dollars. The model is</p>
 \[
 \begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
@@ -484,7 +479,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <span class="gl s z" style="left:257.2px;top:209.9px">\(\text{increasing } Z\)</span>
 </div><p class="lp-sub">Optimal: \(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\), \(Z = \tfrac{92}{3}\)</p></div></div>
 <p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 4x_1 + 3x_2\) at the corner points, the largest value is at <span class="nw">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\):</span> the optimal solution is \((x_1, x_2) = \left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) with <span class="nw">\(Z = \tfrac{92}{3} \approx 30.67\).</span> Its coordinates are not integers, which is perfectly normal for a linear program.</p>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((6, 0)\)</td><td>\(24\)</td></tr><tr class="best"><td>\((\tfrac{20}{3}, \tfrac{4}{3})\)</td><td>\(\tfrac{92}{3}\)</td></tr><tr><td>\((3, 5)\)</td><td>\(27\)</td></tr><tr><td>\((0, 5)\)</td><td>\(15\)</td></tr></table>
+<div class="geo-wrap tw"><table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((6, 0)\)</td><td>\(24\)</td></tr><tr class="best"><td>\((\tfrac{20}{3}, \tfrac{4}{3})\)</td><td>\(\tfrac{92}{3}\)</td></tr><tr><td>\((3, 5)\)</td><td>\(27\)</td></tr><tr><td>\((0, 5)\)</td><td>\(15\)</td></tr></table></div>
 <p class="part"><b>(c)</b>&nbsp; \(x_1 + x_2 \le 8\) and \(2x_1 - x_2 \le 12\) are binding (they hold with equality). The constraint \(x_2 \le 5\) is not binding: it has slack <span class="nw">\(5 - \tfrac{4}{3} = \tfrac{11}{3}\).</span></p>
 </details>
 </div>
@@ -517,7 +512,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <span class="gl c" style="left:218px;top:90px">\(\text{feasible region}\)</span>
 </div><p class="lp-sub">Optimal: \((3, 1)\), \(Z = 9\)</p></div></div>
 <p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 2x_1 + 3x_2\) at the corner points, the smallest value is at <span class="nw">\((3, 1)\):</span> the optimal solution is \((x_1, x_2) = (3, 1)\) with <span class="nw">\(Z = 9\).</span> Even though the region is unbounded, we are minimizing, so the objective line moves toward the origin and stops at <span class="nw">\((3, 1)\).</span></p>
-<table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 6)\)</td><td>\(18\)</td></tr><tr><td>\((1, 3)\)</td><td>\(11\)</td></tr><tr class="best"><td>\((3, 1)\)</td><td>\(9\)</td></tr><tr><td>\((6, 0)\)</td><td>\(12\)</td></tr></table>
+<div class="geo-wrap tw"><table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 6)\)</td><td>\(18\)</td></tr><tr><td>\((1, 3)\)</td><td>\(11\)</td></tr><tr class="best"><td>\((3, 1)\)</td><td>\(9\)</td></tr><tr><td>\((6, 0)\)</td><td>\(12\)</td></tr></table></div>
 <p class="part"><b>(c)</b>&nbsp; \(x_1 + x_2 \ge 4\) and \(x_1 + 3x_2 \ge 6\) are binding. The constraint \(3x_1 + x_2 \ge 6\) is not binding: at <span class="nw">\((3, 1)\),</span> <span class="nw">\(3x_1 + x_2 = 10\),</span> so it has surplus <span class="nw">\(4\).</span></p>
 <p class="part"><b>(d)</b>&nbsp; No. When maximizing, the objective line moves up and to the right, and since the feasible region is unbounded in that direction, \(Z\) can be made as large as we like: the objective is unbounded and there is no optimal solution.</p>
 </details>
@@ -541,7 +536,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 </details>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 22:44:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:48:06 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
