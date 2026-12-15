@@ -15,12 +15,9 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <span><a href="/teaching/ie521/preliminaries/index.html">&larr; Overview: Mathematical Preliminaries</a></span>
 <span><a href="/teaching/ie521/preliminaries/linear-algebra/index.html" rel="next">Next: Linear Algebra for Linear Programming &rarr;</a></span>
 </nav>
-<div class="infoblock">
-<div class="blocktitle">Why this matters for LP and IP</div>
-<div class="blockcontent">
-<p>Almost every result in this course is a precise statement about <i>all</i> feasible points, or about the <i>existence</i> of a point with some property. The claim &ldquo;\(x^*\) is optimal&rdquo; is a statement about infinitely many feasible points at once, so checking examples can never establish it; it needs an argument. This page sets out the language used to state such claims and the standard ways to prove or disprove them, using small LP and IP statements as examples.</p>
-</div>
-</div>
+<p>To prove that \(x^*\) is optimal, we have to rule out every better feasible point. We&rsquo;ll learn how to state such claims precisely, prove them, and recognize when a single counterexample settles the question.</p>
+<details class="lesson-extra lesson-goals">
+<summary>Learning objectives</summary>
 <div class="lo">
 <p><b>After working through this page, you should be able to:</b></p>
 <ol>
@@ -31,8 +28,10 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <li>disprove a universal claim with a counterexample, and prove that a feasible point is optimal with a valid bound.</li>
 </ol>
 </div>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#sets">Sets, functions, and vector inequalities</a></li>
 <li><a href="#quantifiers">Quantifiers and negation</a></li>
@@ -45,6 +44,7 @@ IE 521: Industrial Systems Optimization I {{&middot;}} Mathematical Preliminarie
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="sets">1. Sets, functions, and vector inequalities</h2>
 <p>A <b>set</b> is a collection of objects, called its <b>elements</b>. We write \(x \in S\) when \(x\) is an element of <span class="nw">\(S\),</span> and \(x \notin S\) otherwise. The sets used most in this course are \(\mathbb{R}\) (the real numbers), \(\mathbb{Z}\) (the integers), \(\mathbb{R}^n\) (column vectors with \(n\) real components), \(\mathbb{Z}^n\) (vectors with integer components), and feasible sets written in <b>set-builder notation</b>, such as <span class="nw">\(\{x \in \mathbb{R}^n : Ax \le b\}\),</span> read &ldquo;the set of all \(x\) in \(\mathbb{R}^n\) such that <span class="nw">\(Ax \le b\).</span>&rdquo;</p>
 <div class="blk def" id="def-sets">
