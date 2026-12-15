@@ -43,6 +43,16 @@ all : $(PHDOCS)
 	cp -f -r ./eqs ./html | true
 	@echo "Website building is complete !"
 
+# Only the IE 425 and IE 521 course notes share the responsive layout.
+IE_PAGES := $(filter html/teaching/ie425/% html/teaching/ie521/%,$(PHDOCS))
+PAGE_CONFIG = website.conf
+$(IE_PAGES): PAGE_CONFIG = ie-notes.conf
+$(IE_PAGES): ie-notes.conf | html/teaching/ie-notes.css
+
+html/teaching/ie-notes.css: jemdoc/teaching/ie-notes.css
+	mkdir -p $(@D)
+	cp $< $@
+
 html/%.html : jemdoc/%.jemdoc jemdoc/jemdoc.css
 	$(eval HTML_FILE_PATH := $@)
 	$(eval JEMDOC_FILE_PATH := $<)
@@ -53,7 +63,7 @@ html/%.html : jemdoc/%.jemdoc jemdoc/jemdoc.css
 	mkdir -p $(HTML_DIR)
 	cp $(JEMDOC_DIR)/*.* $(HTML_DIR)
 	rm -f $(HTML_DIR)/$(JEMDOC_FILE_NAME)
-	./jemdoc.py -c website.conf -o $@ $<
+	./jemdoc.py -c $(PAGE_CONFIG) -o $@ $<
 
 .PHONY : clean
 clean :
