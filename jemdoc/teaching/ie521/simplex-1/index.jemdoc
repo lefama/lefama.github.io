@@ -17,12 +17,15 @@ IE 521: Industrial Systems Optimization I
 <span><a href="/teaching/ie521/simplex-2/index.html" rel="next">Next: The Simplex Method II &rarr;</a></span>
 </nav>
 <p><em>If an optimal vertex exists, how do we find it without checking every vertex?</em></p>
-<p>The previous topic proved that the corners of a feasible region are its basic feasible solutions, and that a linear program with a finite optimal value has an optimal corner. The <b>simplex method</b>, published by George Dantzig in 1947, turns these facts into an algorithm: start at a corner, and move along an edge to an adjacent corner with a better objective value, until no edge improves it. This page develops the method as the course slides do: first on an example, then in matrix notation with proofs, and finally as the two implementations used in practice, the full tableau and the revised simplex method. <a href="/teaching/ie521/simplex-2/index.html">The Simplex Method II</a> continues with how to find a first corner (Phase I), what degeneracy does to the method, and how fast it is.</p>
-<div class="bk">
-<p><b>Coming from IE 425?</b> On <a href="/teaching/ie425/simplex/index.html">The Simplex Method</a> you ran the method on tableaux whose row 0 encodes <span class="nw">\(Z - c^\mathsf{T} x = 0\),</span> so the most negative coefficient entered. Here row 0 holds the <i>reduced costs</i> themselves, so a positive entry enters, and the top-right corner holds \(-\zeta\) instead of <span class="nw">\(Z\).</span> The pivots are the same arithmetic. What is new is the matrix form, <span class="nw">\(x_B = B^{-1} b - B^{-1} N x_N\),</span> which explains why each rule works and leads to proofs of optimality, of the step to a new corner, and of termination. <a href="#conventions">Table 1</a> lines up the conventions of the course, of IE 425, and of the two textbooks.</p>
-</div>
+<p>Starting at a given corner, we&rsquo;ll use George Dantzig&rsquo;s <b>simplex method</b> to decide where to move next and how to recognize an optimal solution. <a href="/teaching/ie521/simplex-2/index.html">The Simplex Method II</a> takes up the question of how to find that first corner.</p>
+<details class="lesson-extra lesson-review">
+<summary>Coming from IE 425?</summary>
+<p>In <a href="/teaching/ie425/simplex/index.html">The Simplex Method</a>, row 0 represented <span class="nw">\(Z - c^\mathsf{T} x = 0\),</span> so we chose the entering variable with the most negative coefficient. Here row 0 contains the <i>reduced costs</i>. We look for a positive entry, and the top right entry is \(-\zeta\) instead of <span class="nw">\(Z\).</span> See <a href="#conventions">Table 1</a> for the conventions used in both courses and the two textbooks.</p>
+<p>The pivot operations are the same. The matrix form <span class="nw">\(x_B = B^{-1} b - B^{-1} N x_N\)</span> lets us prove when a step improves the objective, how to certify optimality, and under what conditions the method terminates.</p>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#idea">From corners to an algorithm</a></li>
 <li><a href="#dictionaries">Dictionaries and tableaux</a></li>
@@ -39,6 +42,7 @@ IE 521: Industrial Systems Optimization I
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="idea">1. From corners to an algorithm</h2>
 <p>From the previous topic we know the following about an LP whose feasible set is nonempty (<a href="/teaching/ie521/geometry/index.html#thm-opt2">Theorem 6</a> and <a href="/teaching/ie521/geometry/index.html#cor-attain">Corollary 3</a> there, which are stated for minimization; for maximization, apply them to \(-c\)):</p>
 <ul>
