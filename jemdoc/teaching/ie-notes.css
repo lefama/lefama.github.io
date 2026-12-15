@@ -111,6 +111,8 @@
 #layout-content table { line-height: 1.32; overflow-wrap: normal; }
 #layout-content :is(table.cp,table.tab) th { color: var(--heading); }
 #layout-content :is(.tab,.xl,.bx-m) { line-height: 1.2; }
+#layout-content table.tab.fx :is(th,td) { padding-inline: 4px; }
+#layout-content table.tab.fx th.b { font-size: .93em; }
 #layout-content :is(.stw,.sxw,.cyw,.iw,.bx) p { line-height: 1.4; }
 #layout-content .fig svg[viewBox] { max-width: 100%; height: auto; }
 #layout-content .fig svg:not([viewBox]) { flex-shrink: 0; }
@@ -148,8 +150,16 @@
   #layout-content :is(h2,h3) { line-height: 1.3; }
   #layout-content p + :is(ol,ul) { margin-top: 0; }
   #layout-content .pp-fig > * { flex-shrink: 0; }
-  #layout-content mjx-container:not([display="true"]):not([width="full"]) {
-    max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: .16em 0;
+  /* An inline MathJax container ignores max-width. Bound text formulas only,
+     leaving the positioning of graph labels and table entries alone. */
+  #layout-content :is(p,li,dd,dt,summary) mjx-container:not([display="true"]):not([width="full"]) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    padding: .22em 0;
+    margin-block: -.22em;
   }
 }
 @media (max-width: 660px) {
