@@ -10,24 +10,27 @@
 <style>
 .ch-head { display: flex; flex-wrap: wrap; gap: 1.6em; align-items: flex-start; margin-top: 0.4em; }
 .ch-cover { flex: 0 0 200px; width: 200px; height: auto; }
-.ch-text { flex: 1 1 320px; min-width: 240px; }
-.ch-epi { margin: 0 0 1.1em 0; padding: 0.1em 0 0.1em 1em; border-left: 3px solid #E8A317; }
-.ch-epi p { margin: 0.2em 0; font-style: italic; color: #333; }
-.ch-epi p.ch-who { font-style: normal; font-size: 90%; color: #666; }
+.ch-text { flex: 1 1 320px; min-width: 0; max-width: 42em; }
 .ch-text p { line-height: 1.45; }
-p.ch-cap { font-size: 92%; color: #444; margin-top: 1.1em; }
+.ch-about { margin: 1.1em 0 0.4em; }
+.ch-about > summary { cursor: pointer; width: fit-content; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; }
+.ch-about > summary:hover { background: #e6edf8; }
+.ch-about > summary:focus-visible { outline: 2px solid #224b8d; outline-offset: 3px; }
+.ch-about p { margin-top: 0.8em; font-size: 95%; color: #444; }
 .ch-prob { margin: 0.4em 0 1.2em 0; line-height: 1.4; }
 .ch-prob p { margin: 0.25em 0 0 0; }
 .oly-src { font-size: 90%; color: #555; }
 .ch-nav { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; padding-top: 0.6em; border-top: 0.5px solid #c4c4c4; }
 </style>
 <div class="ch-head">
-<img class="ch-cover" src="/images/olympiad-number-theory.svg" alt="Chapter 4: Number Theory" />
+<img class="ch-cover" src="/images/olympiad-number-theory.svg" alt="A spiral of integers from 1 to 225. Red dots include 13, 29, and 41. Blue dots include 7, 11, and 19." />
 <div class="ch-text">
-<div class="ch-epi"><p>&ldquo;Mathematics is the queen of the sciences and number theory is the queen of mathematics.&rdquo;</p><p class="ch-who">&mdash; Carl Friedrich Gauss</p></div>
-<p>Number theory is about the integers: divisibility, primes, congruences and the floor function. Many of its problems are simple to state and still need a real idea to solve.</p>
-<p>This chapter has a classic identity about lattice points and an IMO Shortlist problem about quadratic residues.</p>
-<p class="ch-cap"><b>About the cover.</b> The Ulam spiral of the numbers \(1\) to \(225\), starting from the black square in the center. Primes \(p \equiv 1 \pmod 4\) are red, primes \(p \equiv 3 \pmod 4\) are blue and \(2\) is black. The red primes are exactly the odd primes that are a sum of two squares, and the ones for which \(-1\) is a quadratic residue.</p>
+<p>Pick a red prime on the cover, say \(13\), \(29\), or \(41\), and try to write it as the sum of two squares of integers.</p>
+<p>Now try a blue one, say \(7\), \(11\), or \(19\). Let me know if you succeed!</p>
+<details class="ch-about">
+<summary>About the cover</summary>
+<p>The cover shows the Ulam spiral from \(1\) to \(225\). The red primes are congruent to \(1\) modulo \(4\), and the blue ones to \(3\). Fermat&rsquo;s two-square theorem tells us that every red prime is a sum of two squares. A square can only leave a remainder of \(0\) or \(1\) when divided by \(4\), so two squares can never add up to a blue prime. The only even prime, \(2=1^2+1^2\), is black.</p>
+</details>
 </div>
 </div>
 ~~~
