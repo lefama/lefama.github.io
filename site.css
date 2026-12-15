@@ -181,7 +181,7 @@ body {
 }
 #layout-content > .ch-prob p {
   margin: .22em 0 0;
-  font-size: .94em;
+  font-size: clamp(.9em, 1.9vw, .94em);
   line-height: 1.36;
 }
 @media screen and (min-width: 700px) {
