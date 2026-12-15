@@ -32,24 +32,27 @@
 <style>
 .ch-head { display: flex; flex-wrap: wrap; gap: 1.6em; align-items: flex-start; margin-top: 0.4em; }
 .ch-cover { flex: 0 0 200px; width: 200px; height: auto; }
-.ch-text { flex: 1 1 320px; min-width: 240px; }
-.ch-epi { margin: 0 0 1.1em 0; padding: 0.1em 0 0.1em 1em; border-left: 3px solid #E8A317; }
-.ch-epi p { margin: 0.2em 0; font-style: italic; color: #333; }
-.ch-epi p.ch-who { font-style: normal; font-size: 90%; color: #666; }
+.ch-text { flex: 1 1 320px; min-width: 0; max-width: 42em; }
 .ch-text p { line-height: 1.45; }
-p.ch-cap { font-size: 92%; color: #444; margin-top: 1.1em; }
+.ch-about { margin: 1.1em 0 0.4em; }
+.ch-about > summary { cursor: pointer; width: fit-content; padding: 0.3em 0.9em; border: 1px solid #9fb3d6; border-radius: 4px; background: #f3f6fb; color: #224b8d; font-weight: bold; }
+.ch-about > summary:hover { background: #e6edf8; }
+.ch-about > summary:focus-visible { outline: 2px solid #224b8d; outline-offset: 3px; }
+.ch-about p { margin-top: 0.8em; font-size: 95%; color: #444; }
 .ch-prob { margin: 0.4em 0 1.2em 0; line-height: 1.4; }
 .ch-prob p { margin: 0.25em 0 0 0; }
 .oly-src { font-size: 90%; color: #555; }
 .ch-nav { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; padding-top: 0.6em; border-top: 0.5px solid #c4c4c4; }
 </style>
 <div class="ch-head">
-<img class="ch-cover" src="/images/olympiad-combinatorics.svg" alt="Chapter 2: Combinatorics" />
+<img class="ch-cover" src="/images/olympiad-combinatorics.svg" alt="A triangle divided into smaller triangles. The corners have three different colors, and each side uses only the colors of its endpoints." />
 <div class="ch-text">
-<div class="ch-epi"><p>&ldquo;Read Euler, read Euler, he is the master of us all.&rdquo;</p><p class="ch-who">&mdash; Pierre-Simon Laplace</p></div>
-<p>Combinatorics is the part of olympiad mathematics with the fewest formulas to memorize and the most ideas to invent: counting in two ways, colorings, invariants and constructions.</p>
-<p>The problems here go from a classic lemma about colorings to a question about how quickly a number can be built by adding.</p>
-<p class="ch-cap"><b>About the cover.</b> A Sperner coloring. The three corners get three different colors, and each side uses only the colors of its two ends. The shaded small triangles are the ones that show all three colors, and there is always an odd number of them. This is Problem 1 below.</p>
+<p>How many small triangles on the cover have all three colors at their vertices? Now change the colors of a few interior dots and count again.</p>
+<p>I bet I can tell you whether your answer is odd or even without seeing your drawing.</p>
+<details class="ch-about">
+<summary>About the cover</summary>
+<p>The three shaded triangles each have all three colors. Try any coloring that gives the three corners different colors and uses only the colors of the two endpoints along each side. No matter how you color the interior dots, the number of triangles with all three colors is always odd. Can you see why? Take a look at Problem 1.</p>
+</details>
 </div>
 </div>
 <h2>Problems</h2>
@@ -59,7 +62,7 @@ p.ch-cap { font-size: 92%; color: #444; margin-top: 1.1em; }
 <div class="ch-nav"><a href="/matholympiad/algebra/index.html">&larr; Chapter 1: Algebra</a><a href="/matholympiad/geometry/index.html">Chapter 3: Geometry &rarr;</a></div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:35:41 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 22:10:41 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
