@@ -17,12 +17,15 @@ IE 521: Industrial Systems Optimization I
 <span><a href="/teaching/ie521/geometry/index.html" rel="next">Next topic: The Geometry of Linear Programming &rarr;</a></span>
 </nav>
 <p><em>How much mathematics can possibly hide behind a few linear inequalities?</em></p>
-<p>A <b>linear program</b> (LP) asks for the best value of a linear function of finitely many real variables, subject to finitely many linear equations and inequalities. This topic explains why a problem that simple deserves a whole course, sketches how the subject grew, and fixes the language used for the rest of IE 521: the general linear program, feasible and optimal solutions, canonical and standard forms and the conversions between them, the possible outcomes of an LP, and how objectives such as absolute values and maxima of linear functions become linear programs.</p>
-<div class="bk">
-<p><b>Coming from IE 425?</b> This page builds on the modeling basics covered there: the parts of a formulation and the four assumptions of linear programming (proportionality, additivity, divisibility, and certainty) on <a href="/teaching/ie425/lp-formulations/index.html">Linear Programming Formulations</a>, and solving two-variable LPs on <a href="/teaching/ie425/graphical/index.html">The Graphical Method</a>, whose interactive figure shows the feasible region, level lines, and corner points. Review those pages first if they are new to you. Notation follows the <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a>: vectors are columns, \(x^\mathsf{T} y\) is the inner product, and inequalities between vectors hold componentwise.</p>
-</div>
+<p>A <b>linear program</b> (LP) optimizes a linear function of finitely many variables subject to finitely many linear equations and inequalities. We&rsquo;ll see how to put different models into this form and how to tell what can happen when we try to solve them.</p>
+<details class="lesson-extra lesson-review">
+<summary>Coming from IE 425?</summary>
+<p>Review the parts of a model and the four assumptions of linear programming (proportionality, additivity, divisibility, and certainty) in <a href="/teaching/ie425/lp-formulations/index.html">Linear Programming Formulations</a>. The interactive figure in <a href="/teaching/ie425/graphical/index.html">The Graphical Method</a> shows how the feasible region, level lines, and corner points fit together in two dimensions.</p>
+<p>We follow the <a href="/teaching/ie521/preliminaries/index.html">Mathematical Preliminaries</a>. Vectors are columns, \(x^\mathsf{T} y\) is the inner product, and inequalities between vectors hold componentwise.</p>
+</details>
+<details class="lesson-extra lesson-contents">
+<summary id="toc-title">Table of contents</summary>
 <nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
 <ol>
 <li><a href="#why">Why linear programming?</a></li>
 <li><a href="#history">A short history</a></li>
@@ -38,6 +41,7 @@ IE 521: Industrial Systems Optimization I
 <li><a href="#references">References and further reading</a></li>
 </ol>
 </nav>
+</details>
 <h2 id="why">1. Why linear programming?</h2>
 <p>In a linear program, the objective and every constraint are linear (more precisely, affine) functions of the decision variables. LP is also called <b>linear optimization</b>, and it is the simplest case of <b>convex optimization</b>. Four reasons put it at the center of operations research.</p>
 <div class="cards why">
