@@ -4,9 +4,9 @@
 <head>
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../../topic.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
 <title>Functions in C++</title>
 </head>
 <body>
@@ -27,113 +27,58 @@
 <td id="layout-content">
 <div id="toptitle">
 <h1>Functions in C++</h1>
-<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking &middot; C++ track</div>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
 </div>
-<p>&larr; <a href="/teaching/engr103/index.html">Back to ENGR 103</a></p>
-<script src="/teaching/engr103/code.js" defer></script>
+<script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/cpp/strings/index.html" rel="prev">&larr; Previous topic: Strings, Escape Sequences, and cmath</a></span>
-<span><a href="/teaching/engr103/index.html#topics">All ENGR 103 topics &rarr;</a></span>
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/functions/index.html">View in Python</a>
 </nav>
-<p class="track">C++ track. The same topic in Python: <a href="/teaching/engr103/python/functions/index.html">Functions in Python</a>.</p>
-<p>As programs grow, writing everything inside <code>main</code> stops working: it gets hard to read, hard to test, and the same lines end up copied in several places. <b>Functions</b> fix this by giving a name to a piece of code that does one job. This topic follows Lectures 5 and 6, translated to C++: how to define and call functions, pass them values, get results back, and where variables live (their <b>scope</b>). It also covers two things C++ adds: functions must be declared before they are called, and parameters can be <b>references</b>.</p>
-<nav class="toc" aria-labelledby="toc-title">
-<p id="toc-title"><b>On this page</b></p>
-<ol>
-<li><a href="#why">Why use functions?</a></li>
-<li><a href="#define">Defining and calling a function</a></li>
-<li><a href="#params">Parameters and arguments</a></li>
-<li><a href="#return">Returning a value, or not (void)</a></li>
-<li><a href="#order">Declare before use: function prototypes</a></li>
-<li><a href="#scope">Variable scope</a></li>
-<li><a href="#reference">Pass by value and pass by reference</a></li>
-<li><a href="#nested">Functions that call functions</a></li>
-<li><a href="#stubs">Function stubs: build a program in small steps</a></li>
-<li><a href="#good">Writing good functions</a></li>
-<li><a href="#mistakes">Common mistakes</a></li>
-<li><a href="#practice">Practice exercises</a></li>
-<li><a href="#later">Where this leads</a></li>
-</ol>
-</nav>
-
-<h2 id="why">1. Why use functions?</h2>
-<ul>
-<li><b>Modularity.</b> A big task becomes several small ones, each easier to understand, write, and organize.</li>
-<li><b>Code reuse.</b> Write the code once and call it as many times as you need, in this program or in others. Less code means fewer places for bugs.</li>
-<li><b>Easier debugging and testing.</b> A function can be tested on its own (<b>unit testing</b>), so when something breaks you search one small function instead of a long block of code.</li>
-</ul>
-<p>You have already used functions that someone else wrote, such as <code>sqrt</code>, <code>pow</code>, and <code>ceil</code> from <code>&lt;cmath&gt;</code>, and you have written one function in every program: <code>main</code>. Now you will write more.</p>
-
-<h2 id="define">2. Defining and calling a function</h2>
-<p>This program from the lecture computes a 20% sales tax with a function:</p>
-<div class="cell" data-lang="cpp" data-title="Sales tax">
-<pre class="src">#include &lt;iomanip&gt;
-#include &lt;iostream&gt;
-using namespace std;
-
-// Return the 20% tax on a price without tax.
-double calc_tax(double price_wo_tax) {
-    double tax = price_wo_tax * 0.20;
-    return tax;
-}
-
-int main() {
-    double price;
-    cout &lt;&lt; "Enter the price of the item: ";
-    cin &gt;&gt; price;
-    double final_price = price + calc_tax(price);
-    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
-    cout &lt;&lt; "The item's original price is $" &lt;&lt; price &lt;&lt; endl;
-    cout &lt;&lt; "The item's price plus 20% tax is $" &lt;&lt; final_price &lt;&lt; endl;
-    return 0;
-}
-</pre>
-<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">50</textarea></div>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter the price of the item: <span class="echo">50</span>
-The item's original price is $50.00
-The item's price plus 20% tax is $60.00
-</pre></div>
-<script type="application/json" class="alts">{"50\n": "Enter the price of the item: <span class=\"echo\">50<\/span>\nThe item's original price is $50.00\nThe item's price plus 20% tax is $60.00\n", "19.99\n": "Enter the price of the item: <span class=\"echo\">19.99<\/span>\nThe item's original price is $19.99\nThe item's price plus 20% tax is $23.99\n", "100\n": "Enter the price of the item: <span class=\"echo\">100<\/span>\nThe item's original price is $100.00\nThe item's price plus 20% tax is $120.00\n"}</script>
-</div>
-<ul>
-<li>A <b>function definition</b> starts with a <b>header</b>: the type of value the function returns (<code>double</code>), its name (<code>calc_tax</code>), and its parameters in parentheses, each with its own type (<code>double price_wo_tax</code>).</li>
-<li>The code that belongs to the function (its <b>body</b>) is between braces <code>{ }</code>.</li>
-<li>The keyword <code>return</code> sends a value back to the code that called the function. Its type must match the return type in the header.</li>
-<li>Defining a function does not run it. A function runs only when it is <b>called</b> by name, with parentheses: <code>calc_tax(price)</code>.</li>
-<li>Every program starts in <code>main</code>, which is itself a function that returns an <code>int</code> to the operating system.</li>
-</ul>
-<p>(<code>fixed</code> and <code>setprecision(2)</code> print money with two decimals; see <a href="/teaching/engr103/cpp/strings/index.html#digits">how many digits cout prints</a>.) Step through the program to see the order in which the lines run: the program starts in <code>main</code>, jumps into <code>calc_tax</code>, and comes back.</p>
-<div class="trace" data-lang="cpp" data-title="Step through: calls and returns" data-stdin="50&#10;">
+<p id="why">An item costs $50 and the sales tax is 20%. Before you run this program, predict two values. <b>What does <code>calc_tax</code> return? What does the program print?</b></p>
+<div class="cell" data-lang="cpp" data-title="Tax and total price">
 <pre class="src">#include &lt;iostream&gt;
-using namespace std;
 
-double calc_tax(double price_wo_tax) {
-    double tax = price_wo_tax * 0.20;
-    return tax;
+double calc_tax(double price) {
+    return 0.20 * price;
 }
 
 int main() {
-    double price;
-    cout &lt;&lt; "Enter the price of the item: ";
-    cin &gt;&gt; price;
-    double final_price = price + calc_tax(price);
-    cout &lt;&lt; "Price plus tax: " &lt;&lt; final_price &lt;&lt; endl;
+    double cost = 50;
+    double total = cost + calc_tax(cost);
+    std::cout &lt;&lt; total &lt;&lt; '\n';
     return 0;
 }
 </pre>
-<script type="application/json">{"steps":[{"l":11,"f":[["main",[["price","?"]]]],"o":0},{"l":12,"f":[["main",[["price","?"]]]],"o":29},{"l":13,"f":[["main",[["price","50"]]]],"o":34},{"l":5,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"]]]],"o":34},{"l":6,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"],["tax","10"]]]],"o":34},{"l":7,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"],["tax","10"]]]],"o":34},{"l":14,"f":[["main",[["price","50"],["final_price","60"]]]],"o":34},{"l":15,"f":[["main",[["price","50"],["final_price","60"]]]],"o":53},{"l":16,"f":[["main",[["price","50"],["final_price","60"]]]],"o":53},{"l":0,"f":[],"o":53}],"out":"Enter the price of the item: \u000150\u0002\nPrice plus tax: 60\n"}</script>
-<noscript><pre class="out">Enter the price of the item: <span class="echo">50</span>
-Price plus tax: 60
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">60
+</pre></div>
+</div>
+<div class="trace" data-lang="cpp" data-title="Step through: tax and total price">
+<pre class="src">#include &lt;iostream&gt;
+
+double calc_tax(double price) {
+    return 0.20 * price;
+}
+
+int main() {
+    double cost = 50;
+    double total = cost + calc_tax(cost);
+    std::cout &lt;&lt; total &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<script type="application/json">{"steps":[{"l":8,"f":[["main",[]]],"o":0},{"l":9,"f":[["main",[["cost","50"]]]],"o":0},{"l":4,"f":[["main",[["cost","50"]]],["calc_tax",[["price","50"]]]],"o":0},{"l":4,"f":[["main",[["cost","50"]]],["calc_tax",[["price","50"]],"10"]],"o":0,"r":1},{"l":10,"f":[["main",[["cost","50"],["total","60"]]]],"o":0},{"l":11,"f":[["main",[["cost","50"],["total","60"]]]],"o":3},{"l":11,"f":[["main",[["cost","50"],["total","60"]],"0"]],"o":3,"r":1},{"l":0,"f":[],"o":3}],"out":"60\n"}</script>
+<noscript><pre class="out">60
 </pre></noscript>
 </div>
-<p>Each call gets its own <b>frame</b> on the <b>call stack</b>, a box that holds that call's variables. When <code>calc_tax</code> returns, its frame disappears, and the returned value (10) takes the place of the call in the expression <code>price + calc_tax(price)</code>.</p>
 
-<h2 id="params">3. Parameters and arguments</h2>
-<div class="blk def">
-<p><span class="bl">Parameter.</span> A variable declared in the parentheses of a function <i>definition</i>, with its type.</p>
-<p><span class="bl">Argument.</span> The value given for a parameter when the function is <i>called</i>. Arguments can be values, variables, or any expression.</p>
-</div>
+<h2 id="define">How a function call works</h2>
+<p>Start in <code>main</code>. To calculate <code>total</code>, the program calls <code>calc_tax(cost)</code>. The first <code>double</code> in the definition gives the return type. The braces enclose the function’s <b>body</b>.</p>
+<p id="params">The <b>parameter</b> is <code>double price</code> in the definition. The <b>argument</b> is the expression <code>cost</code> in the call. Its value is <code>50</code>, so <code>calc_tax</code> returns <code>0.20 * 50</code>, or <code>10</code>.</p>
+<p>Now read the calculation as <code>50 + 10</code>. The program prints <code>60</code>. The final <code>return 0;</code> tells the operating system that <code>main</code> finished successfully. What would change if <code>cost</code> were <code>75</code>?</p>
+<details class="more"><summary>What happens with two arguments?</summary>
+<p>In <code>add_two_numbers(5, 8)</code>, the first argument supplies <code>num1</code> and the second supplies <code>num2</code>. A positional argument can also be an expression. For <code>a = 10</code>, what values does <code>add_two_numbers(a, a * 2)</code> receive?</p><p>Each parameter also has a type. For example, passing <code>2.9</code> to an <code>int</code> parameter gives it the value <code>2</code>.</p>
 <div class="cell" data-lang="cpp" data-title="Two parameters">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -154,7 +99,7 @@ int main() {
 30
 </pre></div>
 </div>
-<p>In <code>add_two_numbers(5, 8)</code>, the arguments 5 and 8 are matched to the parameters <b>in order</b>: <code>num1</code> gets 5 and <code>num2</code> gets 8. The names of the arguments do not matter; only their positions do. Each argument is converted to the parameter's type if needed: passing 2.9 to an <code>int</code> parameter gives the function 2. Predict what this program prints (the class activity), then step through it:</p>
+<p>Now consider <code>mystery(a, b)</code>, which returns <code>a + b</code>. Predict the value of <code>mystery(mystery(1, 2), 3)</code> before tracing the calls.</p>
 <div class="trace" data-lang="cpp" data-title="Step through: arguments">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -179,10 +124,16 @@ int main() {
 6
 </pre></noscript>
 </div>
-<p>The last call has a call inside it. C++ first evaluates the argument <code>mystery(1, 2)</code>, which is 3, and only then calls <code>mystery(3, 3)</code>.</p>
+<p>The inner call returns <code>3</code>. The outer call then becomes <code>mystery(3, 3)</code> and returns <code>6</code>.</p>
+</details>
 
-<h2 id="return">4. Returning a value, or not (void)</h2>
-<p>A function whose header names a type, such as <code>double</code>, must <code>return</code> a value of that type, which the caller can store, print, or use in a calculation. A function that returns nothing has the return type <b><code>void</code></b>; it is used for what it <i>does</i>, such as printing. The first two class activities make the difference clear: one function <i>prints</i> &pi;, the other <i>returns</i> it.</p>
+<h2 id="return">What if the function only prints the tax?</h2>
+<p>Suppose we change the return type of <code>calc_tax</code> to <code>void</code> and replace its body with <code>std::cout &lt;&lt; 0.20 * price;</code>. Will the original line that computes <code>total</code> still compile?</p>
+<details class="more"><summary>Show explanation</summary>
+<p>No. A <code>void</code> function supplies no value for the addition in <code>cost + calc_tax(cost)</code>. Keep the return type <code>double</code> and return the tax so that <code>main</code> can use it in the sum.</p>
+</details>
+<details class="more"><summary>Using a returned value to calculate a circumference</summary>
+<p>Compare <code>print_pi()</code> and <code>get_pi()</code>. Which call can you multiply by a radius?</p>
 <div class="cell" data-lang="cpp" data-title="Printing versus returning">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -207,7 +158,7 @@ int main() {
 Twice pi is 6.28319
 </pre></div>
 </div>
-<p>Using the result of a <code>void</code> function makes no sense, and C++ catches it at compile time:</p>
+<p>Try assigning the result of <code>print_pi()</code> to a <code>double</code>. The compiler rejects the assignment because <code>print_pi</code> has return type <code>void</code>.</p>
 <div class="cell" data-lang="cpp" data-title="A void function has no value">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -229,7 +180,7 @@ main.cpp:10:28: error: void value not ignored as it ought to be
    10 |     double value = print_pi();
       |                    ~~~~~~~~^~</span></pre></div>
 </div>
-<p>Activity 3 uses the returning version to compute the circumference of a circle, C = 2&pi;r:</p>
+<p>Use <code>get_pi()</code> to supply the value of &pi; in the formula for circumference, 2&pi;<i>r</i>.</p>
 <div class="cell" data-lang="cpp" data-title="Circumference">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -254,52 +205,10 @@ Circumference: 12.5664
 </pre></div>
 <script type="application/json" class="alts">{"2\n": "Radius of the circle: <span class=\"echo\">2<\/span>\nCircumference: 12.5664\n", "0.5\n": "Radius of the circle: <span class=\"echo\">0.5<\/span>\nCircumference: 3.14159\n", "10\n": "Radius of the circle: <span class=\"echo\">10<\/span>\nCircumference: 62.8319\n"}</script>
 </div>
-<div class="qc">
-<p class="qq">A function is declared <code>double average(int a, int b)</code>, but its body forgets the <code>return</code> statement. What happens?</p>
-<ol class="qo">
-<li>The function returns 0.</li>
-<li data-ok>It compiles (with a warning), but the value the caller gets is garbage: undefined behavior.</li>
-<li>The program cannot compile.</li>
-</ol>
-<div class="qe"><p>Reaching the end of a non-void function without <code>return</code> is undefined behavior in C++. g++ warns with <code>-Wall</code> (&ldquo;no return statement in function returning non-void&rdquo;), so always compile with warnings on and read them.</p></div>
-</div>
-
-<h2 id="order">5. Declare before use: function prototypes</h2>
-<p>C++ reads a file from top to bottom, and a function must be <b>declared</b> before the line that calls it. So far every function was defined above <code>main</code>. If you prefer <code>main</code> at the top, where it reads like a summary of the program, declare each function first with a <b>function prototype</b>: its header followed by a semicolon. The full definition can then come later.</p>
-<div class="cell" data-lang="cpp" data-title="A prototype">
-<pre class="src">#include &lt;iostream&gt;
-using namespace std;
-
-double to_celsius(double fahrenheit);  // prototype: declares the function
-
-int main() {
-    double f;
-    cout &lt;&lt; "Temperature in Fahrenheit: ";
-    cin &gt;&gt; f;
-    cout &lt;&lt; "In Celsius: " &lt;&lt; to_celsius(f) &lt;&lt; endl;
-    return 0;
-}
-
-double to_celsius(double fahrenheit) {  // definition: the full function
-    return (fahrenheit - 32) * 5 / 9;
-}
-</pre>
-<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">10</textarea></div>
-<div class="io-out"><div class="io-label o">Output</div><pre class="out">Temperature in Fahrenheit: <span class="echo">10</span>
-In Celsius: -12.2222
-</pre></div>
-</div>
-<p>Delete the prototype line and the compiler stops at the call with <code>'to_celsius' was not declared in this scope</code>.</p>
-
-<h2 id="scope">6. Variable scope</h2>
-<p>A variable exists only inside the region of the program where it was declared. That region is its <b>scope</b>.</p>
-<ul>
-<li>A variable declared inside a function is <b>local</b>: it belongs to that function and can only be used there. It disappears when the function returns. The parameters are local variables too.</li>
-<li>A variable declared outside every function is <b>global</b>: it can be used anywhere in the file below its declaration.</li>
-<li>C++ also has <b>block scope</b>: a variable declared inside any pair of braces (for example, the body of an <code>if</code>) exists only inside those braces.</li>
-<li>If a function declares a variable with the same name as one outside it, they are <b>two separate variables</b>; inside the function, the local one hides (<b>shadows</b>) the outer one.</li>
-</ul>
-<p>Predict the two lines this program prints (Activity 1 from the lecture), then step through it and watch the two different <code>x</code> variables:</p>
+</details>
+<h2 id="scope">Where can we use a variable?</h2>
+<p>A name’s <b>scope</b> determines where we can use it. The parameter <code>price</code> is local to <code>calc_tax</code>. To display the original price in <code>main</code>, use <code>cost</code>. Variables declared inside a block are visible from their declarations to the closing brace, unless a more local declaration hides them.</p>
+<p>Suppose a global <code>x</code> holds <code>10</code>. Inside <code>update_value</code>, a local <code>x</code> holding <code>25</code> hides the global one. This is called <b>shadowing</b>. Predict the two lines of output.</p>
 <div class="trace" data-lang="cpp" data-title="Step through: local and global">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -322,7 +231,8 @@ int main() {
 Outside function: 10
 </pre></noscript>
 </div>
-<p>Activity 2 from the lecture defines one function <i>inside</i> another. Python allows that, but C++ does not: every function is defined at the top level of the file.</p>
+<details class="more"><summary>Can I define one function inside another?</summary>
+<p>A C++ function body cannot contain the definition of another ordinary function. Try compiling this example.</p>
 <div class="cell" data-lang="cpp" data-title="No functions inside functions">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -352,7 +262,7 @@ main.cpp:5:9: warning: unused variable ‘x’ [-Wunused-variable]
     5 |     int x = 4;
       |         ^</span></pre></div>
 </div>
-<p>In C++ the inner function becomes a separate function, and the value it needs is passed as an argument instead of being found in an enclosing scope:</p>
+<p>Define <code>inner</code> separately and pass it the value of <code>x</code>. Now the call <code>outer(6)</code> gives <code>6 + 4</code>.</p>
 <div class="cell" data-lang="cpp" data-title="The C++ way">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -374,12 +284,10 @@ int main() {
 <div class="io-out"><div class="io-label o">Output</div><pre class="out">10
 </pre></div>
 </div>
-<div class="blk key">
-<p><b>Avoid global variables.</b> When any function can change a variable, a bug can come from anywhere in the program, so programs with global variables are harder to debug, test, and maintain. Declare variables inside <code>main</code> (or the function that needs them) and pass them to other functions as arguments. Global <i>constants</i>, declared <code>const</code>, are fine: nobody can change them.</p>
-</div>
-
-<h2 id="reference">7. Pass by value and pass by reference</h2>
-<p>By default, a parameter receives a <b>copy</b> of its argument (<b>pass by value</b>). Changing the parameter inside the function does not change the caller's variable:</p>
+</details>
+<h3 id="reference">Passing by value and by reference</h3>
+<p>With <code>int n</code>, a function receives a copy of the argument. With <code>int&amp; n</code>, the parameter refers to the caller’s variable. A change to <code>n</code> then changes that variable too.</p>
+<details class="more" id="double-example"><summary>Does doubling a parameter change the original number?</summary>
 <pre class="code" data-lang="cpp" data-ln>#include &lt;iostream&gt;
 using namespace std;
 
@@ -396,7 +304,8 @@ int main() {
 }</pre>
 <details class="out"><summary>Show the output</summary><pre class="out">5 10
 </pre></details>
-<p>Sometimes a function <i>should</i> change the caller's variables, for example to swap two values or to return two results. Then declare the parameter as a <b>reference</b> by adding <code>&amp;</code> to its type: <code>int&amp; a</code>. A reference parameter is not a copy; it is another name for the caller's variable. Step through and watch <code>x</code> and <code>y</code> in <code>main</code> change while <code>swap_values</code> runs:</p>
+</details>
+<p>To swap two variables, we want both changes to reach <code>main</code>. Watch <code>swap_values</code> exchange <code>3</code> and <code>8</code> through its two reference parameters. With two copies, the original values would stay in place.</p>
 <div class="trace" data-lang="cpp" data-title="Step through: reference parameters">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -419,10 +328,94 @@ int main() {
 <noscript><pre class="out">8 3
 </pre></noscript>
 </div>
-<p>Without the two <code>&amp;</code>, the function would swap its own copies and <code>main</code> would still print <code>3 8</code>. Use reference parameters only when the function really must change its arguments; returning a value is clearer whenever one result is enough.</p>
 
-<h2 id="nested">8. Functions that call functions</h2>
-<p>Any function can call other functions. A chain of calls like <code>main</code> &rarr; <code>stamps_needed</code> &rarr; <code>ceil</code> is called <b>nested</b> or <b>hierarchical</b> function calls. Here is the stamps problem from the first topic, split into functions. <code>show_result</code> is a <code>void</code> function: it only prints, which keeps <code>main</code> short.</p>
+<h2 id="nested">Building a program with functions</h2>
+<p id="good">Give each function one job that you can test separately. For example, check that <code>calc_tax(50)</code> gives the correct tax before adding input and output. In this course, aim for at most 30 lines per function. Keep the main steps in <code>main</code> and pass data to the other functions as arguments.</p>
+<p id="order">Declare each function before its first call. To put the definition of <code>calc_tax</code> after <code>main</code>, write the <b>prototype</b> <code>double calc_tax(double price);</code> above <code>main</code>.</p>
+<details class="more"><summary>Using a prototype for a temperature conversion</summary>
+<div class="cell" data-lang="cpp" data-title="A prototype">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+double to_celsius(double fahrenheit);  // prototype: declares the function
+
+int main() {
+    double f;
+    cout &lt;&lt; "Temperature in Fahrenheit: ";
+    cin &gt;&gt; f;
+    cout &lt;&lt; "In Celsius: " &lt;&lt; to_celsius(f) &lt;&lt; endl;
+    return 0;
+}
+
+double to_celsius(double fahrenheit) {  // definition: the full function
+    return (fahrenheit - 32) * 5 / 9;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">10</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Temperature in Fahrenheit: <span class="echo">10</span>
+In Celsius: -12.2222
+</pre></div>
+</div>
+<p>Remove the prototype and try again. When the compiler reaches the call in <code>main</code>, it has no declaration for <code>to_celsius</code>.</p>
+</details>
+<details class="more"><summary>Sales tax with user input and a call from <code>main</code></summary>
+<p>The lecture version reads a price with <code>cin</code>. It uses <a href="/teaching/engr103/cpp/strings/index.html#digits"><code>fixed</code> and <code>setprecision(2)</code></a> to display each amount with two decimal places.</p>
+<div class="cell" data-lang="cpp" data-title="Sales tax">
+<pre class="src">#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+// Return the 20% tax on a price without tax.
+double calc_tax(double price_wo_tax) {
+    double tax = price_wo_tax * 0.20;
+    return tax;
+}
+
+int main() {
+    double price;
+    cout &lt;&lt; "Enter the price of the item: ";
+    cin &gt;&gt; price;
+    double final_price = price + calc_tax(price);
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    cout &lt;&lt; "The item's original price is $" &lt;&lt; price &lt;&lt; endl;
+    cout &lt;&lt; "The item's price plus 20% tax is $" &lt;&lt; final_price &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line, as if typed at the keyboard)</div><textarea class="stdin" rows="2" spellcheck="false" aria-label="Program input">50</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Enter the price of the item: <span class="echo">50</span>
+The item's original price is $50.00
+The item's price plus 20% tax is $60.00
+</pre></div>
+<script type="application/json" class="alts">{"50\n": "Enter the price of the item: <span class=\"echo\">50<\/span>\nThe item's original price is $50.00\nThe item's price plus 20% tax is $60.00\n", "19.99\n": "Enter the price of the item: <span class=\"echo\">19.99<\/span>\nThe item's original price is $19.99\nThe item's price plus 20% tax is $23.99\n", "100\n": "Enter the price of the item: <span class=\"echo\">100<\/span>\nThe item's original price is $100.00\nThe item's price plus 20% tax is $120.00\n"}</script>
+</div>
+<p>Trace this shorter version. Each active call has a <b>frame</b> that holds its local variables. When <code>calc_tax</code> returns, its frame disappears and the calculation resumes in <code>main</code>.</p>
+<div class="trace" data-lang="cpp" data-title="Step through: calls and returns" data-stdin="50&#10;">
+<pre class="src">#include &lt;iostream&gt;
+using namespace std;
+
+double calc_tax(double price_wo_tax) {
+    double tax = price_wo_tax * 0.20;
+    return tax;
+}
+
+int main() {
+    double price;
+    cout &lt;&lt; "Enter the price of the item: ";
+    cin &gt;&gt; price;
+    double final_price = price + calc_tax(price);
+    cout &lt;&lt; "Price plus tax: " &lt;&lt; final_price &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<script type="application/json">{"steps":[{"l":11,"f":[["main",[["price","?"]]]],"o":0},{"l":12,"f":[["main",[["price","?"]]]],"o":29},{"l":13,"f":[["main",[["price","50"]]]],"o":34},{"l":5,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"]]]],"o":34},{"l":6,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"],["tax","10"]]]],"o":34},{"l":7,"f":[["main",[["price","50"]]],["calc_tax",[["price_wo_tax","50"],["tax","10"]]]],"o":34},{"l":14,"f":[["main",[["price","50"],["final_price","60"]]]],"o":34},{"l":15,"f":[["main",[["price","50"],["final_price","60"]]]],"o":53},{"l":16,"f":[["main",[["price","50"],["final_price","60"]]]],"o":53},{"l":0,"f":[],"o":53}],"out":"Enter the price of the item: \u000150\u0002\nPrice plus tax: 60\n"}</script>
+<noscript><pre class="out">Enter the price of the item: <span class="echo">50</span>
+Price plus tax: 60
+</pre></noscript>
+</div>
+</details>
+<details class="more"><summary>How many stamps do 11 sheets need?</summary>
+<p>One stamp covers up to five sheets. Inside <code>stamps_needed</code>, <code>static_cast&lt;double&gt;(sheets)</code> makes the division give <code>2.2</code> for 11 sheets. Then <code>ceil</code> rounds up to three stamps. Integer division would lose the fraction before <code>ceil</code> could use it. The separate function <code>show_result</code> displays the answer. Try 10 sheets, then 11. What changes?</p>
 <div class="cell" data-lang="cpp" data-title="Stamps with functions">
 <pre class="src">#include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -455,10 +448,11 @@ Stamps needed:  3
 </pre></div>
 <script type="application/json" class="alts">{"1\n": "Enter the number of sheets: <span class=\"echo\">1<\/span>\nSheets to mail: 1\nStamps needed:  1\n", "5\n": "Enter the number of sheets: <span class=\"echo\">5<\/span>\nSheets to mail: 5\nStamps needed:  1\n", "6\n": "Enter the number of sheets: <span class=\"echo\">6<\/span>\nSheets to mail: 6\nStamps needed:  2\n", "11\n": "Enter the number of sheets: <span class=\"echo\">11<\/span>\nSheets to mail: 11\nStamps needed:  3\n"}</script>
 </div>
-<p>Read <code>main</code> alone and you know what the program does; read the other functions to see how.</p>
-
-<h2 id="stubs">9. Function stubs: build a program in small steps</h2>
-<p>Write a little code, compile and test it, then write a little more. A <b>function stub</b> helps: it is a function definition whose body is not written yet. Stubs let you write and test the overall structure of a program (<code>main</code> and the calls) before you work out the details of each function. If the function must return a value, return a temporary &ldquo;dummy&rdquo; value until the real code is done.</p>
+<p>The functions share a constant, <code>SHEETS_PER_STAMP</code>. Passing other values as arguments makes it easier to see where they come from and avoids relying on global variables that may change.</p>
+</details>
+<p id="stubs">If the calculation is still unfinished, write a <b>stub</b>. This temporary function accepts the planned arguments and returns a placeholder so you can test the calls in <code>main</code>.</p>
+<details class="more"><summary>From a stub to a working calculation</summary>
+<p>First, check that <code>main</code> receives the placeholder <code>-1</code>. The <code>FIXME</code> message marks the unfinished work.</p>
 <div class="cell" data-lang="cpp" data-title="A stub">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -483,7 +477,7 @@ FIXME: finish steps_to_calories
 Calories burned: -1
 </pre></div>
 </div>
-<p>The program already compiles and runs, and the <code>FIXME</code> line reminds you what is left. Once the structure works, fill in the stub. Assuming about 0.04 calories per step:</p>
+<p>For this exercise, assume 0.04 calories per step. Replace the stub and check the result for 8,000 steps by hand.</p>
 <div class="cell" data-lang="cpp" data-title="The finished function">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -509,32 +503,33 @@ Calories burned: 320
 </pre></div>
 <script type="application/json" class="alts">{"8000\n": "Steps walked today: <span class=\"echo\">8000<\/span>\nCalories burned: 320\n", "10000\n": "Steps walked today: <span class=\"echo\">10000<\/span>\nCalories burned: 400\n", "0\n": "Steps walked today: <span class=\"echo\">0<\/span>\nCalories burned: 0\n"}</script>
 </div>
-
-<h2 id="good">10. Writing good functions</h2>
+</details>
+<details class="more" id="mistakes"><summary>What to check when a function fails</summary>
 <ul>
-<li><b>One job per function.</b> Each function should have a behavior that is easy to recognize from its name: <code>stamps_needed</code>, <code>show_result</code>.</li>
-<li><b>Keep functions short.</b> The course guideline is no more than 30 lines per function. A longer function usually does several jobs and should be split.</li>
-<li><b>Make <code>main</code> read like a summary.</b> Someone reading <code>main</code>, and any function that calls other functions, should understand the program from the sequence of calls alone. Breaking a program's behavior into a good set of functions is one of the skills that marks a good programmer.</li>
-<li><b>Pass values in, return values out.</b> Prefer parameters and <code>return</code> to global variables, and prefer returning a value to changing a reference parameter.</li>
+<li>Declare a type for every parameter. Check that the prototype and definition agree on the return type and parameter types.</li>
+<li>Call <code>print_pi()</code> with parentheses. Writing <code>print_pi;</code> alone does not call it.</li>
+<li>Read compiler warnings about missing returns. Use a reference parameter if a change must reach the caller.</li>
+<li>Check the order of the arguments. For a calculation such as 2 raised to the third power, reversing the arguments changes the result from 8 to 9.</li>
+<li>Use a local name only where it is in scope. If the caller needs the value, return it.</li>
 </ul>
+</details>
 
-<h2 id="mistakes">11. Common mistakes</h2>
-<ul class="mist">
-<li><b>Calling a function before it is declared.</b> Define it above the call, or add a prototype.</li>
-<li><b>A prototype that does not match the definition</b> (different parameter types or return type): the linker reports an &ldquo;undefined reference&rdquo;.</li>
-<li><b>Missing parameter types.</b> <code>int add(a, b)</code> is an error; write <code>int add(int a, int b)</code>.</li>
-<li><b>Forgetting <code>return</code></b> in a non-void function: the caller gets garbage. Read the compiler's warnings.</li>
-<li><b>Expecting a parameter change to reach the caller.</b> Parameters are copies unless they are references (<code>&amp;</code>).</li>
-<li><b>Calling without parentheses.</b> <code>print_pi;</code> does nothing; write <code>print_pi();</code>.</li>
-<li><b>Arguments in the wrong order.</b> Only the position decides which parameter gets which argument.</li>
-<li><b>Using a local variable outside its function or block:</b> <code>'tax' was not declared in this scope</code>. Return the value instead.</li>
-</ul>
-
-<h2 id="practice">12. Practice exercises</h2>
+<h2 id="practice">Practice exercises</h2>
+<details class="more checks"><summary>Quick check</summary>
+<div class="qc">
+<p class="qq">What happens if execution reaches the closing brace of <code>double average(int a, int b)</code> without a <code>return</code> statement?</p>
+<ol class="qo">
+<li>The function returns zero.</li>
+<li data-ok>The program has undefined behavior.</li>
+<li>The compiler must reject the program.</li>
+</ol>
+<div class="qe"><p>A compiler may warn about the missing return. Every path that completes this calculation should return a value, for example <code>return (a + b) / 2.0;</code> for small integers. The function <code>main</code> has a special rule that lets it omit the final <code>return 0;</code>.</p></div>
+</div>
+</details>
 <p class="sa"><button type="button" class="tgl" data-target="exlist" aria-pressed="false">Show all hints and solutions</button></p>
 <div id="exlist">
 <div class="exr">
-<p><b>1.</b> Find the errors in this function from the lecture activity (translated to C++). It should print 15.</p>
+<p><b>1.</b> Fix the two errors so that the program prints <code>15</code>.</p>
 <div class="cell" data-lang="cpp" data-title="Find the errors">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -559,7 +554,7 @@ main.cpp:5:25: error: ‘Width’ was not declared in this scope; did you mean �
       |                         ^~~~~
       |                         wcwidth</span></pre></div>
 </div>
-<details><summary>Solution</summary><p>The parameter <code>width</code> has no type, and <code>Width</code> should be <code>width</code> (names are case sensitive).</p>
+<details><summary>Show solution</summary><p>The parameter <code>width</code> has no type, and <code>Width</code> should be <code>width</code> (names are case sensitive).</p>
 <div class="cell" data-lang="cpp" data-title="Fixed">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -581,7 +576,7 @@ int main() {
 </div>
 <div class="exr">
 <p><b>2.</b> Write a function <code>add_three</code> that returns the sum of three integers, and a <code>main</code> that reads three integers and prints their sum using the function.</p>
-<details><summary>Solution</summary>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Add three">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -607,13 +602,13 @@ Sum: 15
 </details>
 </div>
 <div class="exr">
-<p><b>3.</b> What does the pass-by-value program in Section 7 print? What would it print if the parameter were <code>int&amp; n</code>?</p>
-<details><summary>Solution</summary><p>As written it prints <code>5 10</code>: the function doubles its own copy. With <code>int&amp; n</code>, the function doubles <code>main</code>'s <code>n</code> itself, so it prints <code>10 10</code>.</p></details>
+<p><b>3.</b> What does the <a href="#double-example">doubling example</a> print? What would it print if the parameter were <code>int&amp; n</code>?</p>
+<details><summary>Show solution</summary><p>As written it prints <code>5 10</code>: the function doubles its own copy. With <code>int&amp; n</code>, the function doubles <code>main</code>'s <code>n</code> itself, so it prints <code>10 10</code>.</p></details>
 </div>
 <div class="exr">
 <p><b>4.</b> Write a function <code>void split_time(int total, int&amp; hours, int&amp; minutes)</code> that splits a number of minutes into hours and minutes, and a <code>main</code> that uses it for 135 minutes.</p>
-<details><summary>Hint</summary><p>The function cannot return two values, so it stores them in the caller's variables through the two reference parameters.</p></details>
-<details><summary>Solution</summary>
+<details><summary>Hint</summary><p>Assign <code>total / 60</code> and <code>total % 60</code> to the two reference parameters. Both assignments update the caller’s variables.</p></details>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Two results through references">
 <pre class="src">#include &lt;iostream&gt;
 using namespace std;
@@ -636,8 +631,8 @@ int main() {
 </details>
 </div>
 <div class="exr">
-<p><b>5.</b> A road trip costs fuel plus tolls. Plan a program with these functions: <code>fuel_cost(miles, mpg, price_per_gallon)</code>, <code>toll_cost(number_of_tolls)</code> at $3.50 each, and <code>main</code>, with <code>main</code> first and prototypes above it. Write it with stubs that return dummy values, check that it compiles and runs, then fill in the stubs.</p>
-<details><summary>Solution</summary>
+<p><b>5.</b> A road trip costs fuel plus tolls. Use <code>fuel_cost(miles, mpg, price_per_gallon)</code>, <code>toll_cost(number_of_tolls)</code> at $3.50 per toll, and <code>main</code>, with <code>main</code> first and prototypes above it. Write it with stubs that return dummy values, check that it compiles and runs, then fill in the stubs.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Road trip">
 <pre class="src">#include &lt;iomanip&gt;
 #include &lt;iostream&gt;
@@ -688,8 +683,8 @@ Total trip cost: $49.50
 </details>
 </div>
 <div class="exr">
-<p><b>6.</b> <i>(Challenge.)</i> Write a program for a weighted final grade: homework counts 20%, studios 30%, participation 20%, and exams 30%. Use a function <code>weighted_grade</code> that returns the grade, a void function <code>show_grade</code> that prints it with one decimal, and <code>main</code>. Keep the four weights as global constants.</p>
-<details><summary>Solution</summary>
+<p><b>6.</b> <i>(Challenge.)</i> Use the following weights for a sample grade calculation. Homework counts 20%, studios 30%, participation 20%, and exams 30%. Use a function <code>weighted_grade</code> that returns the grade, a void function <code>show_grade</code> that prints it with one decimal, and <code>main</code>. Keep the four weights as global constants.</p>
+<details><summary>Show solution</summary>
 <div class="cell" data-lang="cpp" data-title="Weighted grade">
 <pre class="src">#include &lt;iomanip&gt;
 #include &lt;iostream&gt;
@@ -726,16 +721,15 @@ Final grade: 91.6
 </div>
 </div>
 
-<h2 id="later">13. Where this leads</h2>
-<p>From now on, every program in the course is built from functions, with <code>main</code> at the top of the call chain. The next topics add <b>conditionals</b> (<code>if</code>, <code>else if</code>, <code>else</code>), which let a function make decisions, and then <b>loops</b>, which let it repeat work. More topic pages will appear here as the course reaches them.</p>
+<p id="later">Next, we will use conditionals to choose which statements run and loops to repeat them.</p>
 <nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/engr103/cpp/strings/index.html" rel="prev">&larr; Previous topic: Strings, Escape Sequences, and cmath</a></span>
-<span><a href="/teaching/engr103/index.html#topics">All ENGR 103 topics &rarr;</a></span>
+<a rel="prev" href="/teaching/engr103/cpp/strings/index.html">&larr; Strings and math functions</a>
+<a href="/teaching/engr103/index.html#topics">All topics &rarr;</a>
 </nav>
 </div></div>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-14 21:35:38 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-14 21:43:32 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
