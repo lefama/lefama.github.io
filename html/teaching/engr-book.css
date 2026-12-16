@@ -1,0 +1,55 @@
+/* ENGR 103 keeps the original editors, traces and quizzes in both views. */
+@media screen {
+  .engr-book .topic-nav .reader-switch { margin: 0; float: none; }
+  body.engr-book.book-open { --measure: 100%; }
+  .book-open #layout-content :is(.topic-nav, nav.toc, p.track) { display: none; }
+  .book-open .reader-bar :is(.reader-practice, .reader-language) {
+    flex: none;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .book-open #layout-content .pn > p { margin-bottom: .8em; }
+  .book-open #layout-content details.more > summary { break-inside: avoid; }
+  .book-open #layout-content details.more:not([open]) > summary { break-after: auto; }
+  .book-open #layout-content :is(.exr, .blk) { margin-block: .9em; }
+  .book-open #layout-content .pager.bottom { break-inside: avoid; }
+  .book-open #layout-content :is(.study-example, .qc, .order, .flow, .namechk, .exprs, .strx,
+                                 .cell:not(.study-example .cell), .trace:not(.study-example .trace)) {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(var(--page-height) - 4px);
+    overflow: auto;
+    break-inside: avoid;
+    overscroll-behavior: contain;
+  }
+  .book-open #layout-content .study-example { margin: .6em 0 .9em; }
+  .book-open #layout-content .study-example > :is(.cell,.trace) { margin-bottom: 0; }
+  .book-open #layout-content .study-example > pre.reading { max-height: none; }
+  .book-open #layout-content .study-example .study-tools { padding-block: .16em; }
+  .book-open #layout-content :is(.cell-btns,.tr-ctl,.nc-row) { flex-wrap: wrap; }
+  .book-open #layout-content :is(.cell-title,.tr-code,.tr-mem,.nc-row input,.tr-ctl input) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .book-open #layout-content .tr-main { padding: .4em .5em 0; }
+  .book-open #layout-content .tr-code { flex-basis: 20em; }
+  .book-open #layout-content .tr-mem { flex-basis: 12em; overflow-x: auto; }
+  .book-open #layout-content .tr-ctl { gap: .3em; }
+  .book-open #layout-content .tr-ctl button { padding-inline: .5em; }
+  .book-open #layout-content :is(.io-out,.tr-out) pre.out { max-height: none; }
+  /* The highlighter, line numbers and transparent textarea must scroll together. */
+  .book-open #layout-content .edw { max-width: 100%; box-sizing: border-box; }
+  .book-open #layout-content .edw pre {
+    overflow: visible;
+    max-width: none;
+    max-height: none;
+    line-height: inherit;
+  }
+  .book-open #layout-content .side { display: block; }
+}
+@media screen and (max-width: 960px) {
+  .book-open .reader-bar .reader-practice { display: none; }
+}
