@@ -1,3 +1,4 @@
+# jemdoc: addjs{../course}
 # jemdoc: menu{MENU}{teaching.html}
 # jemdoc: addcss{../../../jemdoc.css}
 # jemdoc: addcss{../course.css}
@@ -9,14 +10,26 @@ IE 425: Industrial Systems Optimization
 
 ~~~
 {}{raw}
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 9 of 9</span>
+<a href="#example">Improve a tour</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Would you ever accept a worse solution to eventually find a better one?</em></p>
+<p>A delivery truck leaves in ten minutes. Can you find a good route before it leaves? Proving that you have found the shortest possible route might take much longer.</p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Remember the <a href="../intro/index.html#warehouse">delivery routes in the first lesson</a>? This time the driver makes a round trip through five cities. Can you shorten the trip by changing just two roads? And if you can&rsquo;t, have you found the shortest route? We&rsquo;ll try it, then see how a genetic algorithm combines two solutions to search for a better one.</p>
+</div>
+</div>
 ~~~
 
 == Why Heuristics?
 ~~~
 {}{raw}
-<p>A delivery truck leaves in ten minutes. Can you find a good route before it leaves? Proving that you have found the shortest possible route might take much longer.</p>
 <p>A <b>heuristic</b> can help you find a route quickly. If every small change makes the route longer, a <b>metaheuristic</b> such as simulated annealing may accept a longer route temporarily to explore other possibilities.</p>
 <dl class="terms">
 <dt>Heuristic</dt>
@@ -26,12 +39,9 @@ IE 425: Industrial Systems Optimization
 <dt>Improvement heuristic (local search)</dt>
 <dd>Starts from a complete solution and repeatedly makes small changes that improve it, until no small change helps. The result is a <i>local optimum</i>, which need not be a global optimum.</dd>
 </dl>
-~~~
 
-== Construction and Improvement: The Traveling Salesman Problem
-~~~
-{}{raw}
-<p>The traveling salesman problem asks for the shortest tour that visits every city exactly once and returns to the start. With \(N\) cities and a fixed start there are \((N - 1)!\) ordered tours, or \((N - 1)!/2\) distinct tours when distances are symmetric. The distances (in miles) between five cities are:</p>
+<h2 id="example">Construction and Improvement: The Traveling Salesman Problem</h2>
+<p>The traveling salesman problem asks for the shortest tour that visits every city exactly once and returns to the start. Fix the starting city and arrange the other \(N-1\) cities in any order. That gives \((N-1)!\) tours. With symmetric distances, a tour and its reverse have the same length, so we need to check only \((N-1)!/2\) tours for \(N \ge 3\). Here are the distances in miles for five cities.</p>
 <div class="tw"><table class="cp">
 <tr><th>City</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
 <tr><td>1</td><td>&ndash;</td><td>132</td><td>217</td><td>164</td><td>58</td></tr>
@@ -41,12 +51,52 @@ IE 425: Industrial Systems Optimization
 <tr><td>5</td><td>58</td><td>79</td><td>303</td><td>196</td><td>&ndash;</td></tr>
 </table></div><dl class="terms">
 <dt>Nearest neighbor (construction)</dt>
-<dd>Start at a city; repeatedly move to the closest city not yet visited; when all are visited, return to the start. From city 1: 1 &rarr; 5 (58) &rarr; 2 (79) &rarr; 4 (201) &rarr; 3 (113) &rarr; 1 (217), a tour of 668 miles. Starting from city 3 instead gives 3 &rarr; 4 &rarr; 1 &rarr; 5 &rarr; 2 &rarr; 3 = 704: the result depends on the starting city.</dd>
-<dt>2-opt (improvement)</dt>
-<dd>Remove two edges of the tour, reverse the cities between them, and reconnect with two new edges; keep the change if the tour gets shorter. Repeat until no such move helps.</dd>
+<dd>Go to the closest unvisited city at each step, then return to the start. Try starting at city 1. Its closest neighbor is city 5, just 58 miles away. Now read row 5. City 1 is closest, but we&rsquo;ve already been there. Where should we go next?</dd>
 </dl>
-<p><b>Example of a 2-opt move.</b> In the tour 1&ndash;2&ndash;3&ndash;4&ndash;5&ndash;1 (789 miles), remove edges 1&ndash;2 (132) and 4&ndash;5 (196), reverse 2&ndash;3&ndash;4 into 4&ndash;3&ndash;2, and reconnect with 1&ndash;4 (164) and 2&ndash;5 (79). The new tour 1&ndash;4&ndash;3&ndash;2&ndash;5&ndash;1 is \(328 - 243 = 85\) miles shorter: 704 miles. Applied to the nearest-neighbor tour from city 3, a 2-opt move (remove 4&ndash;1 and 2&ndash;3, add 4&ndash;2 and 1&ndash;3) shortens it from 704 to 668 miles.</p>
-<p>With only 12 distinct tours we can check that 668 is optimal here, but in general neither construction nor improvement proves optimality: construction gives a first answer quickly, and improvement refines it until it reaches a local optimum.</p>
+<details><summary>Finish the tour and compare two starting cities</summary>
+<p>City 2 is the closest <i>unvisited</i> city, 79 miles away.</p>
+<p>From city 1 we get 1 &rarr; 5 &rarr; 2 &rarr; 4 &rarr; 3 &rarr; 1, a total of \(58+79+201+113+217=668\) miles.</p>
+<p>From city 3 we get 3 &rarr; 4 &rarr; 1 &rarr; 5 &rarr; 2 &rarr; 3, a total of \(113+164+58+79+290=704\) miles. The last leg alone costs 290 miles.</p>
+</details>
+<dl class="terms">
+<dt>2-opt (improvement)</dt>
+<dd>Remove two edges that do not share a city. Reconnect the two remaining paths into a single tour by reversing one path. Keep the change if the tour gets shorter. Repeat until no such move helps.</dd>
+</dl>
+<p><b>Try a 2-opt move.</b> Suppose the driver visits the cities in numerical order, a 789-mile trip. Trace both tours from city 1. Can you tell how many miles the driver saves without adding up all five distances again?</p>
+<style>
+.mh-pair { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 32px; }
+.mh-pair svg { flex:0 1 280px; min-width:0; font:16px Georgia,serif; fill:#243446; text-anchor:middle; }
+.mh-tour circle { fill:#fff; stroke:#243446; stroke-width:1.5; }
+.mh-tour .miles { paint-order:stroke; stroke:white; stroke-width:7; stroke-linejoin:round; font-weight:bold; }
+</style>
+<figure class="lesson-figure fig">
+<div class="mh-pair mh-tour">
+<svg width="280" height="228" viewBox="0 0 280 228" role="img" aria-label="Original tour 1, 2, 3, 4, 5, 1. Remove roads 1 to 2, 132 miles, and 4 to 5, 196 miles.">
+<text x="140" y="18" font-weight="bold">Remove two roads</text>
+<path d="M37 58V178 M177 58L245 118L177 178" fill="none" stroke="#687889" stroke-width="2"/>
+<path d="M37 58L177 178 M37 178L177 58" fill="none" stroke="#b44326" stroke-width="3" stroke-dasharray="7 4"/>
+<g class="miles" fill="#b44326"><text x="74" y="95">132</text><text x="140" y="95">196</text></g>
+<circle cx="37" cy="58" r="15"/><circle cx="177" cy="178" r="15"/><circle cx="245" cy="118" r="15"/><circle cx="177" cy="58" r="15"/><circle cx="37" cy="178" r="15"/>
+<text x="37" y="63">1</text><text x="177" y="183">2</text><text x="245" y="123">3</text><text x="177" y="63">4</text><text x="37" y="183">5</text>
+<text x="140" y="219">1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5 &rarr; 1</text>
+</svg>
+<svg width="280" height="228" viewBox="0 0 280 228" role="img" aria-label="New tour 1, 4, 3, 2, 5, 1. Add roads 1 to 4, 164 miles, and 2 to 5, 79 miles.">
+<text x="140" y="18" font-weight="bold">Reconnect the paths</text>
+<path d="M37 58V178 M177 58L245 118L177 178" fill="none" stroke="#687889" stroke-width="2"/>
+<path d="M37 58H177 M37 178H177" fill="none" stroke="#224b8d" stroke-width="3"/>
+<g class="miles" fill="#224b8d"><text x="107" y="63">164</text><text x="107" y="183">79</text></g>
+<circle cx="37" cy="58" r="15"/><circle cx="177" cy="178" r="15"/><circle cx="245" cy="118" r="15"/><circle cx="177" cy="58" r="15"/><circle cx="37" cy="178" r="15"/>
+<text x="37" y="63">1</text><text x="177" y="183">2</text><text x="245" y="123">3</text><text x="177" y="63">4</text><text x="37" y="183">5</text>
+<text x="140" y="219">1 &rarr; 4 &rarr; 3 &rarr; 2 &rarr; 5 &rarr; 1</text>
+</svg>
+</div>
+<figcaption>The driver travels the same three gray roads. Reversing 2 &rarr; 3 &rarr; 4 costs nothing extra because the distances are symmetric. The drawings are schematic.</figcaption>
+</figure>
+<details><summary>How much did we save? Can we do better?</summary>
+<p>We removed \(132+196=328\) miles and added \(164+79=243\). We saved <b>85 miles</b>, so the new trip is \(789-85=704\) miles.</p>
+<p>Start at city 3 and trace the new tour toward 4. It&rsquo;s the nearest-neighbor tour from city 3! Replace 4&ndash;1 and 2&ndash;3 with 4&ndash;2 and 1&ndash;3 to save another \((164+290)-(201+217)=36\) miles. This gives 3 &rarr; 4 &rarr; 2 &rarr; 5 &rarr; 1 &rarr; 3, or <b>668 miles</b>.</p>
+</details>
+<p>When no pair of roads gives a shorter trip, we have a <b>local optimum</b> for 2-opt. Here we can also check all 12 distinct tours and verify that the shortest is 668 miles. That separate check is what establishes global optimality.</p>
 ~~~
 
 == From Heuristics to Metaheuristics
@@ -69,30 +119,99 @@ IE 425: Industrial Systems Optimization
 <ol class="steps">
 <li>Create an initial population (often at random) and evaluate the fitness of each member.</li>
 <li>Select parents, favoring fitter members but keeping some diversity.</li>
-<li>Create children by crossover, then apply mutation.</li>
+<li>Create children by crossover, apply mutation, and evaluate the children&rsquo;s fitness.</li>
 <li>Choose the survivors that form the next population.</li>
 <li>Check the stopping rule; if it is not met, return to step 2.</li>
 </ol>
-<p><b>Example.</b> Find the integer \(x \in \{0, 1, \ldots, 31\}\) that maximizes the function in Figure 1. It has two peaks: \(f(5) \approx 3.30\) million and the global maximum \(f(20) = 4.40\) million.</p>
-<div class="fig"><svg width="420" height="210" viewBox="0 0 420 210" class="plot" role="img" aria-label="Graph of f(x)"><line x1="52.0" y1="177.2" x2="404.0" y2="177.2" class="ax"/><line x1="52.0" y1="177.2" x2="52.0" y2="14.0" class="ax"/><line x1="52.0" y1="143.2" x2="393.0" y2="143.2" class="gr"/><text x="47.0" y="147.2" class="e">1M</text><line x1="52.0" y1="109.19999999999999" x2="393.0" y2="109.19999999999999" class="gr"/><text x="47.0" y="113.19999999999999" class="e">2M</text><line x1="52.0" y1="75.19999999999999" x2="393.0" y2="75.19999999999999" class="gr"/><text x="47.0" y="79.19999999999999" class="e">3M</text><line x1="52.0" y1="41.199999999999996" x2="393.0" y2="41.199999999999996" class="gr"/><text x="47.0" y="45.199999999999996" class="e">4M</text><text x="52.0" y="192.2" class="m">0</text><text x="107.0" y="192.2" class="m">5</text><text x="162.0" y="192.2" class="m">10</text><text x="217.0" y="192.2" class="m">15</text><text x="272.0" y="192.2" class="m">20</text><text x="327.0" y="192.2" class="m">25</text><text x="382.0" y="192.2" class="m">30</text><polyline points="52.0,177.2 54.8,162.6 57.5,149.4 60.2,137.5 63.0,126.8 65.8,117.2 68.5,108.7 71.2,101.2 74.0,94.6 76.8,88.9 79.5,83.9 82.2,79.6 85.0,76.1 87.8,73.1 90.5,70.6 93.2,68.7 96.0,67.2 98.8,66.1 101.5,65.4 104.2,65.0 107.0,64.9 109.8,65.0 112.5,65.3 115.2,65.8 118.0,66.4 120.8,67.2 123.5,68.0 126.2,68.9 129.0,69.8 131.8,70.7 134.5,71.6 137.2,72.5 140.0,73.3 142.8,74.1 145.5,74.8 148.2,75.4 151.0,75.9 153.8,76.3 156.5,76.7 159.2,76.8 162.0,76.9 164.8,76.8 167.5,76.6 170.2,76.3 173.0,75.9 175.8,75.3 178.5,74.6 181.2,73.7 184.0,72.7 186.8,71.7 189.5,70.5 192.2,69.1 195.0,67.7 197.8,66.2 200.5,64.6 203.2,63.0 206.0,61.3 208.8,59.5 211.5,57.6 214.2,55.7 217.0,53.8 219.8,51.9 222.5,50.0 225.2,48.1 228.0,46.2 230.8,44.3 233.5,42.5 236.2,40.7 239.0,39.0 241.8,37.4 244.5,35.8 247.2,34.4 250.0,33.1 252.8,31.9 255.5,30.8 258.2,29.8 261.0,29.1 263.8,28.4 266.5,28.0 269.2,27.7 272.0,27.6 274.8,27.7 277.5,28.0 280.2,28.5 283.0,29.2 285.8,30.1 288.5,31.2 291.2,32.6 294.0,34.1 296.8,35.9 299.5,37.9 302.2,40.1 305.0,42.5 307.8,45.1 310.5,47.9 313.2,50.9 316.0,54.1 318.8,57.4 321.5,60.9 324.2,64.5 327.0,68.3 329.8,72.2 332.5,76.1 335.2,80.2 338.0,84.3 340.8,88.4 343.5,92.5 346.2,96.6 349.0,100.7 351.8,104.6 354.5,108.5 357.2,112.1 360.0,115.6 362.8,118.9 365.5,121.9 368.2,124.5 371.0,126.8 373.8,128.7 376.5,130.1 379.2,131.0 382.0,131.3 384.8,131.0 387.5,129.9 390.2,128.1 393.0,125.5" class="cv"/><circle cx="107.0" cy="64.9" r="4"/><text x="111.0" y="55.9" class="m">local max, x = 5</text><circle cx="272.0" cy="27.6" r="4"/><text x="272.0" y="18.6" class="m">global max, x = 20</text><text x="408.0" y="181.2">x</text></svg></div>
-<p class="cap">Figure 1. \(f(x) = 12x^5 - 975x^4 + 28{,}000x^3 - 345{,}000x^2 + 1{,}800{,}000x\) on <span class="nw">\(0 \le x \le 31\).</span> A search that only climbs uphill from \(x = 5\) is stuck at the local maximum.</p>
-<p><b>Encoding.</b> Write \(x\) in base 2 with 5 genes, since \(2^5 = 32\) covers every value: <span class="nw">\(20 = 16 + 4 = 10100\),</span> <span class="nw">\(6 = 00110\),</span> <span class="nw">\(17 = 10001\),</span> <span class="nw">\(29 = 11101\).</span> Every 5-bit string is a valid <span class="nw">\(x\),</span> so crossover and mutation always produce feasible children.</p>
+<p><b>Example.</b> Find the integer \(x \in \{0, 1, \ldots, 31\}\) that maximizes the function below. Suppose we start at 5 and can only move one unit left or right. What happens if we insist that every move improve the objective?</p>
+<figure class="lesson-figure fig">
+<svg width="420" height="210" viewBox="0 0 420 210" class="plot" role="img" aria-label="The objective reaches a local peak of 3.30 million at 5, dips at 10, then reaches the global peak of 4.40 million at 20."><line x1="52.0" y1="177.2" x2="404.0" y2="177.2" class="ax"/><line x1="52.0" y1="177.2" x2="52.0" y2="14.0" class="ax"/><line x1="52.0" y1="143.2" x2="393.0" y2="143.2" class="gr"/><text x="47.0" y="147.2" class="e">1M</text><line x1="52.0" y1="109.19999999999999" x2="393.0" y2="109.19999999999999" class="gr"/><text x="47.0" y="113.19999999999999" class="e">2M</text><line x1="52.0" y1="75.19999999999999" x2="393.0" y2="75.19999999999999" class="gr"/><text x="47.0" y="79.19999999999999" class="e">3M</text><line x1="52.0" y1="41.199999999999996" x2="393.0" y2="41.199999999999996" class="gr"/><text x="47.0" y="45.199999999999996" class="e">4M</text><text x="52.0" y="192.2" class="m">0</text><text x="107.0" y="192.2" class="m">5</text><text x="162.0" y="192.2" class="m">10</text><text x="217.0" y="192.2" class="m">15</text><text x="272.0" y="192.2" class="m">20</text><text x="327.0" y="192.2" class="m">25</text><text x="382.0" y="192.2" class="m">30</text><polyline points="52.0,177.2 54.8,162.6 57.5,149.4 60.2,137.5 63.0,126.8 65.8,117.2 68.5,108.7 71.2,101.2 74.0,94.6 76.8,88.9 79.5,83.9 82.2,79.6 85.0,76.1 87.8,73.1 90.5,70.6 93.2,68.7 96.0,67.2 98.8,66.1 101.5,65.4 104.2,65.0 107.0,64.9 109.8,65.0 112.5,65.3 115.2,65.8 118.0,66.4 120.8,67.2 123.5,68.0 126.2,68.9 129.0,69.8 131.8,70.7 134.5,71.6 137.2,72.5 140.0,73.3 142.8,74.1 145.5,74.8 148.2,75.4 151.0,75.9 153.8,76.3 156.5,76.7 159.2,76.8 162.0,76.9 164.8,76.8 167.5,76.6 170.2,76.3 173.0,75.9 175.8,75.3 178.5,74.6 181.2,73.7 184.0,72.7 186.8,71.7 189.5,70.5 192.2,69.1 195.0,67.7 197.8,66.2 200.5,64.6 203.2,63.0 206.0,61.3 208.8,59.5 211.5,57.6 214.2,55.7 217.0,53.8 219.8,51.9 222.5,50.0 225.2,48.1 228.0,46.2 230.8,44.3 233.5,42.5 236.2,40.7 239.0,39.0 241.8,37.4 244.5,35.8 247.2,34.4 250.0,33.1 252.8,31.9 255.5,30.8 258.2,29.8 261.0,29.1 263.8,28.4 266.5,28.0 269.2,27.7 272.0,27.6 274.8,27.7 277.5,28.0 280.2,28.5 283.0,29.2 285.8,30.1 288.5,31.2 291.2,32.6 294.0,34.1 296.8,35.9 299.5,37.9 302.2,40.1 305.0,42.5 307.8,45.1 310.5,47.9 313.2,50.9 316.0,54.1 318.8,57.4 321.5,60.9 324.2,64.5 327.0,68.3 329.8,72.2 332.5,76.1 335.2,80.2 338.0,84.3 340.8,88.4 343.5,92.5 346.2,96.6 349.0,100.7 351.8,104.6 354.5,108.5 357.2,112.1 360.0,115.6 362.8,118.9 365.5,121.9 368.2,124.5 371.0,126.8 373.8,128.7 376.5,130.1 379.2,131.0 382.0,131.3 384.8,131.0 387.5,129.9 390.2,128.1 393.0,125.5" class="cv"/><circle cx="107.0" cy="64.9" r="4"/><text x="111.0" y="55.9" class="m">local max, x = 5</text><circle cx="272.0" cy="27.6" r="4"/><text x="272.0" y="18.6" class="m">global max, x = 20</text><text x="408.0" y="181.2">x</text></svg>
+<figcaption>\(f(x) = 12x^5 - 975x^4\) \({}+28{,}000x^3 - 345{,}000x^2\) \({}+1{,}800{,}000x\). Only integer values of \(x\) are feasible.</figcaption>
+</figure>
+<p>Both neighbors score lower, so the search stops at \(f(5)\approx 3.30\) million. The global maximum is \(f(20)=4.40\) million. Can two parents produce 20 in a single crossover?</p>
+<p><b>Encoding.</b> We need five bits because \(2^5=32\). The place values are 16, 8, 4, 2 and 1. For example, \(20=16+4=(10100)_2\). Every five-bit string gives a feasible integer.</p>
+<p><b>Uniform crossover.</b> For each column, copy the bit if the parents agree. If they differ, choose either parent&rsquo;s bit with equal probability, independently across columns. Try this with 6 and 17. Can you make 20? What about 29?</p>
+<style>
+#mh-genes { border:0; margin:0 auto; width:100%; max-width:380px; color:#243446; font-size:1em; }
+#mh-genes th, #mh-genes td { text-align:center; border:0; padding:4px 1px; }
+#mh-genes th:first-child { text-align:left; font-weight:normal; }
+#mh-genes thead { color:#224b8d; border-bottom:1px solid #a6b6ca; }
+#mh-genes tbody tr:last-child { border-top:1px solid #a6b6ca; font-weight:bold; }
+#mh-genes tr > :nth-child(3) { background:#edf1f5; }
+#mh-genes button { border:1px solid #7695bc; border-radius:4px; width:100%; max-width:42px; min-width:30px; min-height:38px; font:inherit; background:#fff; color:#224b8d; cursor:pointer; }
+#mh-genes button[aria-pressed="true"] { color:white; background:#224b8d; }
+#mh-genes button:focus-visible { outline:2px solid #b44326; outline-offset:1px; }
+#mh-score { display:block; margin:.6em auto .3em; text-align:center; font-variant-numeric:tabular-nums; }
+</style>
+<figure class="lesson-figure fig">
+<table id="mh-genes" aria-label="Crossover of 6 and 17 by binary place value">
+<thead><tr><th scope="col">Place value</th><th scope="col">16</th><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Parent 6</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Parent 17</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Child</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+<output id="mh-score" aria-live="polite">x = 4 + 1 = 5 &nbsp; &middot; &nbsp; f(5) = 3,303,125</output>
+<figcaption><span id="mh-hint" hidden>Choose a bit in the child row to switch parents. </span>The 8 column stays at 0 because both parents agree.</figcaption>
+</figure>
+<script>
+(function () {
+  var table = document.getElementById('mh-genes');
+  var child = table.rows[3].cells;
+  var weights = [16, 8, 4, 2, 1];
+  function evaluate() {
+    var terms = weights.filter(function (w, i) { return child[i + 1].textContent === '1'; });
+    var x = terms.reduce(function (a, b) { return a + b; }, 0);
+    var f = ((((12*x - 975)*x + 28000)*x - 345000)*x + 1800000)*x;
+    var sum = terms.length > 1 ? terms.join(' + ') + ' = ' : '';
+    document.getElementById('mh-score').textContent =
+      'x = ' + sum + x + '  ·  f(' + x + ') = ' + f.toLocaleString('en-US');
+  }
+  weights.forEach(function (w, i) {
+    var col = i + 1;
+    if (table.rows[1].cells[col].textContent === table.rows[2].cells[col].textContent) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Include ' + w + ' in the child');
+    function setBit(bit) {
+      button.textContent = bit;
+      button.setAttribute('aria-pressed', String(bit === '1'));
+    }
+    setBit(child[col].textContent);
+    button.addEventListener('click', function () {
+      setBit(button.textContent === '0' ? '1' : '0');
+      evaluate();
+    });
+    child[col].replaceChildren(button);
+  });
+  document.getElementById('mh-hint').hidden = false;
+})();
+</script>
+<details><summary>Which children are possible before mutation?</summary>
+<p>To get \(20=(10100)_2\), take the 16 bit from 17 and the 4 bit from 6. Choose zeros elsewhere. But \(29=(11101)_2\) needs an 8, so these two parents cannot produce it by crossover alone. A mutation could flip that shared bit. Four bits are free, so there are \(2^4=16\) equally likely children.</p>
+</details>
+<details><summary>Would one-point crossover also produce 20?</summary>
+<p>No. One-point crossover takes a prefix from one parent and the suffix from the other. Try cutting after the third bit. The parents \(001\,|\,10\) and \(100\,|\,01\) give \(001\,|\,01\) and \(100\,|\,10\), or 5 and 18. To make 20, we would have to take the first bit from 17, the third from 6, and the fourth from 17 again. That already requires two switches, and one cut allows only one.</p>
+</details>
+<p><b>One possible GA.</b> Here are the rules for a full run. Selection, crossover and mutation are separate decisions.</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Component</th><th class="l">Rule in the example</th><th class="l">Purpose</th></tr>
 <tr><td class="l">Population</td><td class="l">10 chromosomes, each gene 0 or 1 at random</td><td class="l">Enough variety, cheap to evaluate</td></tr>
 <tr><td class="l">Parents</td><td class="l">4 of the best 5 and 2 of the worst 5, chosen with random numbers</td><td class="l">Pass on good genes and keep diversity</td></tr>
-<tr><td class="l">Crossover</td><td class="l">A gene shared by both parents is copied; a gene where they differ is drawn at random</td><td class="l">Keep what the parents agree on, explore the rest</td></tr>
+<tr><td class="l">Crossover</td><td class="l">Randomly pair the 6 parents and generate 2 children per pair by uniform crossover</td><td class="l">Keep what the parents agree on, explore the rest</td></tr>
 <tr><td class="l">Mutation</td><td class="l">Flip each gene of each child with probability 0.1</td><td class="l">Create values that no parent had</td></tr>
 <tr><td class="l">Survivors</td><td class="l">The 6 children plus the 4 fittest current members</td><td class="l">Never lose the best solution found</td></tr>
 <tr><td class="l">Stopping rule</td><td class="l">5 generations in a row without improvement</td><td class="l">Limit the run time (no optimality guarantee)</td></tr>
 </table></div>
-<p><b>Why several runs matter.</b> Random numbers drive every step, so different runs give different answers. In one run the best member was \(x = 19\) (10011) from the start, and no generation improved on it: reaching \(20 = 10100\) would need three genes to change at once, so the GA stopped 1% below the optimum. In another run, \(x = 21\) (10101) appeared, one gene away from 20, and the GA found the global maximum in the second generation. If one run finds the optimum with probability <span class="nw">\(p\),</span> then \(k\) independent runs find it with probability <span class="nw">\(1 - (1 - p)^k\);</span> with \(p = 0.5\) and <span class="nw">\(k = 5\),</span> that is about 97%. In practice, run a GA several times with different random seeds and keep the best solution.</p>
+<p><b>Why several runs matter.</b> In one run the best member was \(x=19\) (10011) from the start, and the GA stopped about 1% below the optimum. Although 19 and 20 are consecutive integers, changing 10011 directly into 10100 by mutation takes three bit flips. In another run, \(x=21\) (10101) appeared, just one bit away from 20, and the GA found the global maximum in the second generation.</p>
+<p>If one run finds the optimum with probability \(p\), the probability that all \(k\) independent runs miss it is \((1-p)^k\). Thus the chance of finding it at least once is \(1-(1-p)^k\), about 97% if \(p=0.5\) and \(k=5\). In practice, run a GA several times with different random seeds and keep the best solution.</p>
 ~~~
 
 == Permutation Encoding: Sequencing Jobs
 ~~~
 {}{raw}
-<p>When a solution is an order, flipping bits could repeat or lose an element, so the chromosome is the order itself. Five jobs wait for one machine, which starts at hour 0 and runs one job at a time; the goal is to minimize the total delay, where the delay of a job is how many hours it finishes after its due time (0 if on time).</p>
+<p>Five jobs wait for one machine. It starts at hour 0 and processes one job at a time. We want to minimize the total delay. A job with completion time \(C_j\) and due time \(d_j\) contributes \(\max\{0,C_j-d_j\}\) hours. Finishing early earns no credit toward another job&rsquo;s delay.</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Job</th><th>Processing time (h)</th><th>Due at (h)</th></tr>
 <tr><td class="l">1</td><td>4</td><td>6</td></tr>
@@ -104,51 +223,85 @@ IE 425: Industrial Systems Optimization
 <dt>Chromosome and fitness</dt>
 <dd>An order such as 2&ndash;1&ndash;5&ndash;4&ndash;3. Its jobs finish at hours 2, 6, 11, 14, 20, so jobs 4 and 3 are 5 and 2 hours late: total delay 7 hours. Lower is better. There are \(5! = 120\) orders; with 20 jobs there would be more than <span class="nw">\(10^{18}\).</span></dd>
 <dt>Crossover that keeps a block</dt>
-<dd>Copy a block of positions from one parent, then fill the empty positions with the remaining jobs in the order they appear in the other parent. From parents 2&ndash;1&ndash;5&ndash;4&ndash;3 (7 h) and 4&ndash;1&ndash;2&ndash;3&ndash;5 (14 h), with the block in positions 1&ndash;2, the children are 2&ndash;1&ndash;4&ndash;3&ndash;5 (8 h) and 4&ndash;1&ndash;2&ndash;5&ndash;3 (10 h). No job is repeated or lost.</dd>
+<dd>Take parents 2&ndash;1&ndash;5&ndash;4&ndash;3 (7 h) and 4&ndash;1&ndash;2&ndash;3&ndash;5 (14 h). A simple cut after position 2 would give 2&ndash;1&ndash;2&ndash;3&ndash;5. Can you spot the problem? Job 2 appears twice and job 4 disappears.</dd>
+<dd>Instead, copy <b>2&ndash;1</b> from the first parent. Read the second parent from left to right, skipping jobs 2 and 1. The remaining jobs are 4, 3 and 5, so the child is <b>2&ndash;1</b>&ndash;4&ndash;3&ndash;5 (8 h). Switching the parents gives <b>4&ndash;1</b>&ndash;2&ndash;5&ndash;3 (10 h). Each job appears exactly once.</dd>
 <dt>Swap mutation</dt>
-<dd>With some probability, exchange the jobs in two random positions. Swapping positions 4 and 5 of 2&ndash;1&ndash;4&ndash;3&ndash;5 gives 2&ndash;1&ndash;4&ndash;5&ndash;3, with a total delay of only 4 hours.</dd>
+<dd>With some probability, exchange the jobs in two random positions. Suppose we swap the last two jobs in the first child. Jobs 2, 1 and 4 still finish on time by hour 9. The machine still runs until hour 20. So how can this swap help?</dd>
 </dl>
-<p>Checking all 120 orders shows that 4 hours is the minimum, reached only by 2&ndash;1&ndash;4&ndash;5&ndash;3, which is simply the jobs sorted by due time. With five jobs a simple rule works; a GA helps when there are many jobs or many machines.</p>
-~~~
+<figure class="lesson-figure fig">
+<div class="mh-pair">
+<svg width="280" height="144" viewBox="0 0 280 144" role="img" aria-label="Before the swap, job 3 runs from hour 9 to 15 and job 5 from 15 to 20. Job 5 is due at hour 12 and is 8 hours late.">
+<text x="140" y="17" font-weight="bold">Before the swap</text>
+<rect x="19" y="32" width="132" height="34" fill="#e5eef8" stroke="#224b8d"/>
+<rect x="151" y="32" width="110" height="34" fill="#fff" stroke="#224b8d"/>
+<text x="85" y="54">Job 3</text><text x="206" y="54">Job 5</text>
+<text x="19" y="86">9</text><text x="151" y="86">15</text><text x="261" y="86">20</text>
+<path d="M85 66V107 M261 90V107" stroke="#b44326" stroke-dasharray="3 3"/>
+<path d="M85 100V112 M85 106H261 M261 100V112" stroke="#b44326" stroke-width="2" fill="none"/>
+<text x="85" y="132">12</text><text x="173" y="132" fill="#b44326">8 h late</text>
+</svg>
+<svg width="280" height="144" viewBox="0 0 280 144" role="img" aria-label="After the swap, job 5 runs from hour 9 to 14 and job 3 from 14 to 20. Their due times are 12 and 18. Each job finishes 2 hours late.">
+<text x="140" y="17" font-weight="bold">After the swap</text>
+<rect x="19" y="32" width="110" height="34" fill="#fff" stroke="#224b8d"/>
+<rect x="129" y="32" width="132" height="34" fill="#e5eef8" stroke="#224b8d"/>
+<text x="74" y="54">Job 5</text><text x="195" y="54">Job 3</text>
+<text x="19" y="86">9</text><text x="129" y="86">14</text><text x="261" y="86">20</text>
+<path d="M85 66V107 M129 90V107 M217 66V107 M261 90V107" stroke="#b44326" stroke-dasharray="3 3"/>
+<path d="M85 100V112 M85 106H129 M129 100V112 M217 100V112 M217 106H261 M261 100V112" stroke="#b44326" stroke-width="2" fill="none"/>
+<text x="85" y="132">12</text><text x="129" y="132" fill="#b44326">2 h</text><text x="217" y="132">18</text><text x="261" y="132" fill="#b44326">2 h</text>
+</svg>
+</div>
+<figcaption>Each bracket runs from the due time to the completion time of a late job. Job 5 is due at hour 12, even if it hasn&rsquo;t started yet.</figcaption>
+</figure>
+<details><summary>How much did total delay change?</summary>
+<p>Before the swap, only job 5 was late, by \(20-12=8\) hours. After the swap, job 5 is \(14-12=2\) hours late and job 3 is \(20-18=2\) hours late. Total delay falls from 8 to 4 hours even though more jobs finish late.</p>
+<p>Checking all 120 orders confirms that 2&ndash;1&ndash;4&ndash;5&ndash;3 is the unique optimum. Sorting by due time happens to work here, but it does not generally minimize total delay.</p>
+</details>
 
-== Practice Problems
-~~~
-{}{raw}
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
-<p class="prob"><b>Problem 1.</b> A van must visit five cities and return to the start; the distances are symmetric.<div class="tw"><table class="cp">
+<p class="prob"><b>Problem 1.</b> A van must visit five cities and return to the start. The distances are symmetric.</p>
+<div class="tw"><table class="cp">
 <tr><th>City</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
 <tr><td>1</td><td>&ndash;</td><td>12</td><td>10</td><td>19</td><td>8</td></tr>
 <tr><td>2</td><td>12</td><td>&ndash;</td><td>3</td><td>7</td><td>2</td></tr>
 <tr><td>3</td><td>10</td><td>3</td><td>&ndash;</td><td>6</td><td>20</td></tr>
 <tr><td>4</td><td>19</td><td>7</td><td>6</td><td>&ndash;</td><td>4</td></tr>
 <tr><td>5</td><td>8</td><td>2</td><td>20</td><td>4</td><td>&ndash;</td></tr>
-</table></div></p>
+</table></div>
 <p class="part">(a)&nbsp; Apply the nearest neighbor heuristic starting at city 1. What is the tour length?</p>
-<p class="part">(b)&nbsp; Find the best 2-opt move for that tour and the new length.</p>
+<p class="part">(b)&nbsp; Find a best 2-opt move for that tour and the new length. Is there a tie?</p>
 <p class="part">(c)&nbsp; Apply 2-opt again. Can the tour be improved further?</p>
 <p class="part">(d)&nbsp; How many distinct tours are there? Is your final tour optimal?</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; 1 &rarr; 5 (8) &rarr; 2 (2) &rarr; 3 (3) &rarr; 4 (6) &rarr; 1 (19): 38.</p><p class="part"><b>(b)</b>&nbsp; Remove edges 5&ndash;2 (2) and 4&ndash;1 (19), reverse 2&ndash;3&ndash;4, and add 5&ndash;4 (4) and 2&ndash;1 (12): the tour 1&ndash;5&ndash;4&ndash;3&ndash;2&ndash;1 has length <span class="nw">\(38 - 21 + 16 = 33\).</span></p><p class="part"><b>(c)</b>&nbsp; Yes. Remove 4&ndash;3 (6) and 2&ndash;1 (12), add 4&ndash;2 (7) and 3&ndash;1 (10): the tour 1&ndash;5&ndash;4&ndash;2&ndash;3&ndash;1 has length <span class="nw">\(33 - 18 + 17 = 32\).</span> No further 2-opt move shortens it, so it is a local optimum.</p><p class="part"><b>(d)</b>&nbsp; \((5 - 1)!/2 = 12\) tours. Checking all of them shows that 32 is the minimum, so this tour is optimal; the heuristics alone could not have proved it.</p>
+<p class="part"><b>(a)</b>&nbsp; 1 &rarr; 5 (8) &rarr; 2 (2) &rarr; 3 (3) &rarr; 4 (6) &rarr; 1 (19), for a length of 38.</p>
+<p class="part"><b>(b)</b>&nbsp; The five possible moves give lengths 33, 33, 38, 57 and 59. Two moves tie for best.</p>
+<ul>
+<li>Remove 5&ndash;2 and 4&ndash;1. The tour 1&ndash;5&ndash;4&ndash;3&ndash;2&ndash;1 has length \(38-(2+19)+(4+12)=33\).</li>
+<li>Remove 2&ndash;3 and 4&ndash;1. The tour 1&ndash;5&ndash;2&ndash;4&ndash;3&ndash;1 has length \(38-(3+19)+(7+10)=33\).</li>
+</ul>
+<p class="part"><b>(c)</b>&nbsp; In the first tour, remove 4&ndash;3 and 2&ndash;1. In the second, remove 5&ndash;2 and 4&ndash;3. Both moves give 1&ndash;5&ndash;4&ndash;2&ndash;3&ndash;1, of length \(8+4+7+3+10=32\). No further 2-opt move shortens it.</p>
+<p class="part"><b>(d)</b>&nbsp; There are \((5-1)!/2=12\) tours. Checking all of them shows that 32 is the minimum. The heuristics alone could not have proved it.</p>
 </details>
 </div>
 <div class="pp-col">
 <p class="prob"><b>Problem 2.</b> A GA minimizes \(f(x) = (x - 11)^2\) over the integers <span class="nw">\(0 \le x \le 15\),</span> with 4 genes per chromosome. Two parents are \(x = 9\) and <span class="nw">\(x = 14\).</span> Crossover copies shared genes and sets a differing gene to 0 if the random number (RN) is below 0.5, and to 1 otherwise; mutation flips a gene if its RN is below 0.1.</p>
 <p class="part">(a)&nbsp; Encode both parents and compute their fitness.</p>
-<p class="part">(b)&nbsp; Create two children. The RNs for the differing genes are 0.62, 0.31, 0.85 (child 1) and 0.12, 0.77, 0.58 (child 2).</p>
+<p class="part">(b)&nbsp; Create two children. Read the differing genes from left to right. Use RNs 0.62, 0.31, 0.85 (child 1) and 0.12, 0.77, 0.58 (child 2).</p>
 <p class="part">(c)&nbsp; Apply mutation with RNs 0.45, 0.08, 0.66, 0.91 (child 1) and 0.52, 0.37, 0.19, 0.74 (child 2).</p>
-<p class="part">(d)&nbsp; Keep the best 2 of parents and children. What is the new population, and does the GA know it has found the optimum?</p>
+<p class="part">(d)&nbsp; Keep the best two of the parents and children. What is the new population? Can you prove optimality using the formula for \(f\)?</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; \(9 = 1001\) with <span class="nw">\(f = 4\),</span> and \(14 = 1110\) with <span class="nw">\(f = 9\).</span></p><p class="part"><b>(b)</b>&nbsp; Only gene 1 is shared (1). Genes 2, 3, 4 differ. Child 1: 0.62 &rarr; 1, 0.31 &rarr; 0, 0.85 &rarr; 1, so <span class="nw">\(1101 = 13\),</span> <span class="nw">\(f = 4\).</span> Child 2: 0.12 &rarr; 0, 0.77 &rarr; 1, 0.58 &rarr; 1, so <span class="nw">\(1011 = 11\),</span> <span class="nw">\(f = 0\).</span></p><p class="part"><b>(c)</b>&nbsp; Child 1: gene 2 has RN 0.08 &lt; 0.1, so it flips: <span class="nw">\(1101 \to 1001 = 9\),</span> <span class="nw">\(f = 4\).</span> Child 2: no RN is below 0.1, so it stays <span class="nw">\(1011 = 11\).</span></p><p class="part"><b>(d)</b>&nbsp; The candidates are 9 (\(f = 4\)), 14 (9), 9 (4), and 11 (0); the best two are 11 and 9. The population now contains <span class="nw">\(x = 11\),</span> the true minimum with <span class="nw">\(f = 0\),</span> but the GA cannot tell that it is optimal: it keeps running until its stopping rule is met.</p>
+<p class="part"><b>(a)</b>&nbsp; \(9=(1001)_2\) with \(f=4\), and \(14=(1110)_2\) with \(f=9\).</p>
+<p class="part"><b>(b)</b>&nbsp; Both parents start with 1. The last three bits differ. For child 1, the draws give 1, 0, 1, so \((1101)_2=13\) and \(f=4\). For child 2, they give 0, 1, 1, so \((1011)_2=11\) and \(f=0\).</p>
+<p class="part"><b>(c)</b>&nbsp; Only the second bit of child 1 flips because \(0.08&lt;0.1\). This gives \((1001)_2=9\) and \(f=4\). Child 2 stays at 11.</p>
+<p class="part"><b>(d)</b>&nbsp; Keep 11 and either copy of 9. We can prove that 11 is optimal because \((x-11)^2\ge 0\) for every \(x\) and \(f(11)=0\). The GA found the solution. The lower bound gives the proof and could serve as a stopping rule.</p>
 </details>
 </div>
 </div>
-~~~
 
-== Quick Check
-~~~
-{}{raw}
+<h2 id="check">Quick Check</h2>
 <details><summary>Does a heuristic ever obtain the global optimum of a hard problem?</summary>
 <p>Sometimes. It may find an optimal solution, but in general it cannot certify that the solution is optimal.</p>
 </details>
@@ -164,4 +317,9 @@ IE 425: Industrial Systems Optimization
 <details><summary>What does good metaheuristic performance usually require?</summary>
 <p>Careful tuning of parameters, such as the population size, mutation rate, and stopping rule, and comparing several runs.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../networks/index.html">&larr; Network optimization</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../index.html#lessons">All lessons &rarr;</a>
+</nav>
 ~~~
