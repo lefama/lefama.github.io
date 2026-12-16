@@ -1,0 +1,350 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Final review in C++</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Final review in C++</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/review/index.html">View in Python</a>
+</nav>
+<p>At 8 AM, 10 AM, noon, and 2 PM, a thermometer reads 55, 60, 68, and 73 °F. We want the mean of the readings <b>at or above 68 °F</b>. Will the noon reading count? Predict the count, total, and mean before you run the program.</p>
+<div class="cell" data-lang="cpp" data-title="Which temperatures count?">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; readings = {55, 60, 68, 73};
+    int limit = 68;
+    int count = 0, total = 0;
+    for (int temp : readings) {
+        if (temp &gt;= limit) {
+            count++;
+            total += temp;
+        }
+    }
+    cout &lt;&lt; count &lt;&lt; " " &lt;&lt; total &lt;&lt; "\n";
+    if (count &gt; 0)
+        cout &lt;&lt; static_cast&lt;double&gt;(total) / count;
+    else
+        cout &lt;&lt; "No readings";
+    cout &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 141
+70.5
+</pre></div>
+</div>
+<p>Suppose your program reports 35.25 °F. Can that be right? Every reading you kept is at least 68 °F, so their mean must also be at least 68 °F. You can catch this error before you look at the code.</p>
+<h2 id="plan">Understand the problem and plan a test</h2>
+<p>The four measurements are the input. The cutoff tells us which ones to keep. The output is a mean in °F or a message if the selection is empty. Each measurement counts once. We have no information about what happened between readings.</p>
+<div class="order" data-seed="17"><p class="wtitle">Arrange the steps for a single pass through the readings.</p><ol>
+<li>Set count and total to zero.</li>
+<li>Visit each reading and update both variables when it qualifies.</li>
+<li>After the loop, check whether count is zero.</li>
+<li>Use that test to report either a message or total divided by count.</li>
+</ol></div>
+<h2 id="trace-day">Trace one day by hand</h2>
+<p>Try 68 °F, then 69 °F. Which row changes the final answer? Finally try 74 °F and decide what the program should do before it attempts a division.</p>
+<style>
+#temp-review input { width: 4.4em }
+#temp-review table { width: 100% }
+#temp-review .current > * { background: #fff1dc; color: #793c10; font-weight: bold }
+#temp-review .current th { box-shadow: inset 3px 0 #a15117 }
+</style>
+<div class="study-example lab" id="temp-review" role="group" aria-labelledby="temp-review-title">
+<p id="temp-review-title" class="wtitle">Predict the next two values</p>
+<div class="lab-row">
+<label>Cutoff in °F <select aria-label="Cutoff in degrees Fahrenheit">
+<option>55</option><option>60</option><option selected>68</option><option>69</option><option>73</option><option>74</option>
+</select></label>
+<button type="button" data-reset>Start over</button>
+</div>
+<table aria-label="Running count and total after each reading">
+<thead><tr><th>Time</th><th>°F</th><th>Count</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">8 AM</th><td>55</td><td>?</td><td>?</td></tr>
+<tr><th scope="row">10 AM</th><td>60</td><td>?</td><td>?</td></tr>
+<tr><th scope="row">12 PM</th><td>68</td><td>?</td><td>?</td></tr>
+<tr><th scope="row">2 PM</th><td>73</td><td>?</td><td>?</td></tr>
+</tbody></table>
+<p class="prompt" aria-live="polite">Both variables start at zero. What will they store after 8 AM?</p>
+<div class="lab-row" data-controls>
+<label>Count <input inputmode="numeric" type="number" min="0" max="4" step="1" /></label>
+<label>Total <input inputmode="numeric" type="number" min="0" max="500" step="1" /></label>
+<button type="button" data-check>Check row</button>
+<button type="button" data-show>Show this step</button>
+</div>
+<button type="button" data-next hidden>Try another cutoff</button>
+<div class="lab-result" role="status" aria-atomic="true">Include a reading if it equals or exceeds the cutoff.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const rows = Array.from(root.querySelectorAll('tbody tr'));
+const cutoff = root.querySelector('select');
+const [countBox, totalBox] = root.querySelectorAll('input');
+const prompt = root.querySelector('.prompt');
+const result = root.querySelector('.lab-result');
+const controls = root.querySelector('[data-controls]');
+const next = root.querySelector('[data-next]');
+let count, total, index;
+function render() {
+  countBox.value = totalBox.value = '';
+  const done = index === rows.length;
+  controls.hidden = done;
+  next.hidden = !done;
+  rows.forEach((row,i) => row.classList.toggle('current',i === index));
+  if (done) {
+    prompt.textContent = count ? 'Mean of the selected readings = ' + total + ' / ' + count + ' = ' +
+      Number((total/count).toFixed(2)) + ' °F (rounded if needed).' : 'No readings qualify. The mean is undefined.';
+
+  } else {
+    prompt.textContent = 'Count is ' + count + ' and total is ' + total + '. What will they be after ' +
+      rows[index].cells[0].textContent + '?';
+  }
+}
+function reset() {
+  count = 0; total = 0; index = 0;
+  rows.forEach(r => { r.cells[2].textContent = r.cells[3].textContent = '?'; });
+  result.textContent = 'Include each reading of at least ' + cutoff.value + ' °F.';
+  render();
+}
+function step(show) {
+  if (index === rows.length) return;
+  const row = rows[index];
+  const t = Number(row.cells[1].textContent);
+  const keep = t >= Number(cutoff.value);
+  const nc = count + (keep ? 1 : 0);
+  const nt = total + (keep ? t : 0);
+  if (!show) {
+    if (!countBox.value || !totalBox.value) {
+      result.textContent = 'Enter both values. Zero is a valid answer.'; return;
+    }
+    if (Number(countBox.value) !== nc) {
+      result.textContent = keep ? 'This reading qualifies, even at equality. Increase the old count by one.' :
+        'This reading is below the cutoff. Carry the previous count forward.';
+      countBox.select(); return;
+    }
+    if (Number(totalBox.value) !== nt) {
+      result.textContent = keep ? 'The count is right. Add ' + t + ' to ' + total + '.' :
+        'The count is right. A skipped reading adds nothing to the total.';
+      totalBox.select(); return;
+    }
+  }
+  count = nc; total = nt;
+  row.cells[2].textContent = count; row.cells[3].textContent = total;
+  result.textContent = (show ? 'Worked step. ' : 'Correct. ') + t +
+    (keep ? ' ≥ ' : ' < ') + cutoff.value + (keep ? ', so include it.' : ', so skip it.');
+  index++; render();
+  (index === rows.length ? next : countBox).focus({preventScroll:true});
+}
+root.querySelector('[data-check]').addEventListener('click',() => step(false));
+root.querySelector('[data-show]').addEventListener('click',() => step(true));
+root.querySelector('[data-reset]').addEventListener('click',reset);
+next.addEventListener('click',() => {
+  cutoff.selectedIndex = (cutoff.selectedIndex + 1) % cutoff.options.length;
+  reset(); countBox.focus({preventScroll:true});
+});
+controls.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && event.target.tagName === 'INPUT') {
+    event.preventDefault(); step(false);
+  }
+});
+cutoff.addEventListener('change',reset);
+reset();
+})();
+</script>
+<details class="more"><summary>Where did 35.25 come from?</summary>
+<p>The selected readings add up to 141. Dividing by all four readings gives 35.25. Only two readings contributed to that total, so the mean is 141 / 2 = 70.5 °F. With a cutoff of 69, only the last reading qualifies.</p>
+<p>In C++, dividing two integers gives an integer. Convert the numerator to <code>double</code> before dividing. Converting the result afterward cannot recover the lost fraction.</p>
+</details>
+<h2 id="tests">Use one function to test four cases</h2>
+<p>Change one input at a time. A cutoff of 55 keeps everything. A cutoff of 68 tests equality, 69 leaves one value, and 74 leaves none. Which of those tests would catch a change from <code>&gt;=</code> to <code>&gt;</code>?</p>
+<div class="cell" data-lang="cpp" data-title="Compare four cutoffs">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+void report(const vector&lt;int&gt;&amp; readings, int limit) {
+    int total = 0, count = 0;
+    for (int temp : readings) {
+        if (temp &gt;= limit) {
+            total += temp;
+            count++;
+        }
+    }
+    if (count == 0) {
+        cout &lt;&lt; "No readings\n";
+        return;
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2)
+         &lt;&lt; static_cast&lt;double&gt;(total) / count &lt;&lt; " F\n";
+}
+
+int main() {
+    vector&lt;int&gt; day = {55, 60, 68, 73};
+    for (int cutoff : {55, 68, 69, 74}) {
+        cout &lt;&lt; cutoff &lt;&lt; " ";
+        report(day, cutoff);
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">55 64.00 F
+68 70.50 F
+69 73.00 F
+74 No readings
+</pre></div>
+</div>
+<p>Both 55 and 68 catch it. At 55 the smallest reading would disappear, and at 68 the noon reading would disappear. At 69 and 74 no reading equals the cutoff. The two versions agree on those tests.</p>
+<p>In <code>report(day, cutoff)</code>, <code>day</code> and <code>cutoff</code> supply the arguments. The parameters are <code>readings</code> and <code>limit</code>. Each call starts a fresh count and total. This version prints a line itself. The early return ends the call before a possible division by zero.</p>
+<h2 id="practice">Practice</h2>
+<h3>1. A second day</h3>
+<p>The next day the readings are 57, 61, 65, and 64 °F. Store both days in one table. Print the number of readings at or above 68 °F for each day. Predict what will go wrong if you initialize the counter only once.</p>
+<details class="more"><summary>Hint for 1</summary>
+<p>The outer loop selects a day. Set its count to zero before the inner loop starts.</p>
+</details>
+<details class="more"><summary>Solution to 1</summary>
+<div class="cell" data-lang="cpp" data-title="Reset the counter for each day">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt; days = {
+        {55, 60, 68, 73}, {57, 61, 65, 64}
+    };
+    for (const auto&amp; day : days) {
+        int count = 0;
+        for (int temp : day) {
+            if (temp &gt;= 68) count++;
+        }
+        cout &lt;&lt; count &lt;&lt; "\n";
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2
+0
+</pre></div>
+</div>
+<p>You should see 2 and 0. If you get 2 and 2, the second day inherited the first day’s count. Change 64 to 68 and check that the second count becomes 1.</p>
+</details>
+<h3>2. A missing measurement</h3>
+<p>A CSV file has two columns, Time and Temp. The 10 AM sensor value is missing. The other three rows are <code>8 AM,55</code>, <code>12 PM,68</code>, and <code>2 PM,73</code>. Keep only complete time–temperature pairs and print the three points you would plot. Assume two unquoted fields per row, a valid time label, and integer temperatures.</p>
+<details class="more"><summary>Hint for 2</summary>
+<p>Skip the header. Convert the temperature before you store either field. If conversion fails, skip the entire record.</p>
+</details>
+<details class="more"><summary>Solution to 2</summary>
+<p>Here the CSV text lives in memory so you can edit the missing field and run the example again.</p>
+<div class="cell" data-lang="cpp" data-title="Keep times and readings together">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    istringstream data("Time,Temp\n8 AM,55\n10 AM,\n"
+                       "12 PM,68\n2 PM,73\n");
+    string row, label;
+    vector&lt;string&gt; times;
+    vector&lt;int&gt; temps;
+    getline(data, row);
+    while (getline(data, row)) {
+        istringstream fields(row);
+        int value;
+        if (!getline(fields, label, ',')) continue;
+        if (!(fields &gt;&gt; value)) continue;
+        fields &gt;&gt; ws;
+        if (!fields.eof()) continue;
+        times.push_back(label);
+        temps.push_back(value);
+    }
+    for (size_t i = 0; i &lt; times.size(); i++)
+        cout &lt;&lt; times[i] &lt;&lt; " " &lt;&lt; temps[i] &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">8 AM 55
+12 PM 68
+2 PM 73
+</pre></div>
+</div>
+<p>The second valid point is noon at 68 °F. Try entering 0 in the blank field. The program should keep zero as a measurement. For a time plot, use elapsed hours 0, 4, and 6 for the original three points to show the missing interval in the spacing.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">A sensor sends one line at a time until the user enters a valid integer. What belongs inside the retry loop?</p><ol class="qo">
+<li>Only the first read</li>
+<li data-ok>A new read and a validity check</li>
+<li>Only a message asking for another value</li>
+</ol>
+<div class="qe"><p>The program needs a fresh value on every retry. Otherwise the same invalid input keeps the loop going.</p></div></div>
+<div class="qc"><p class="qq">A record label is <code>"12 PM"</code>. Which expression selects just <code>"PM"</code>?</p><ol class="qo">
+<li><code>label.substr(2, 2)</code></li>
+<li><code>label.substr(4)</code></li>
+<li data-ok><code>label.substr(3)</code></li>
+</ol>
+<div class="qe"><p>Indices 0 and 1 store the digits, index 2 stores the space, and index 3 is the first letter.</p></div></div>
+<div class="qc"><p class="qq">Suppose <code>data[station][day][time]</code> stores the same four times in order. Where is noon on day two at the first station?</p><ol class="qo">
+<li data-ok><code>data[0][1][2]</code></li>
+<li><code>data[1][2][3]</code></li>
+<li><code>data[0][2][1]</code></li>
+</ol>
+<div class="qe"><p>Each dimension starts at zero. Noon is the third reading, so its index is 2.</p></div></div>
+<div class="qc"><p class="qq">Which check catches a program that divides the selected total by the number of all readings?</p><ol class="qo">
+<li>Keep every reading and compare the mean.</li>
+<li data-ok>Keep only 68 and 73 and check for 70.5.</li>
+<li>Check only the total.</li>
+</ol>
+<div class="qe"><p>The denominators differ when some readings are skipped. A correct sum alone does not test the division.</p></div></div>
+<h2 id="revisit">What would you change next?</h2>
+<p>If the cutoff surprised you, revisit <a href="/teaching/engr103/cpp/branching/index.html">conditionals</a> and <a href="/teaching/engr103/cpp/loops/index.html">loop tracing</a>. For an unexpected value in a table, revisit <a href="/teaching/engr103/cpp/lists/index.html">indexing</a> and <a href="/teaching/engr103/cpp/grids/index.html">nested loops</a>. Then take the sample from <a href="/teaching/engr103/cpp/files/index.html">CSV files</a> and decide which two columns you would use to <a href="/teaching/engr103/cpp/plotting/index.html">draw a plot</a>.</p>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/cpp/plotting/index.html">&larr; Preparing data for plots</a>
+<a href="/teaching/engr103/index.html#topics">All topics &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:15 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>

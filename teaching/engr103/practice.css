@@ -1,0 +1,28 @@
+/* Hands-on activities in ENGR 103. Keep controls usable in the narrow book column. */
+.pn .lab {
+  margin: 1em 0; padding: .75em .9em; max-width: 100%; box-sizing: border-box;
+  border: 1px solid #cbd6e0; border-radius: 5px; background: #f8fafc;
+  color: #23394f; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lab .wtitle { margin: 0 0 .55em; font-weight: bold; color: #26496b; }
+.lab .lab-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45em .85em; margin: .6em 0; }
+.lab .lab-row > * { min-width: 0; max-width: 100%; }
+.lab :is(button, select, input, textarea) {
+  box-sizing: border-box; font: inherit; max-width: 100%; color: #173655;
+  border: 1px solid #9aaebe; border-radius: 4px; background: white; padding: .22em .48em;
+}
+.lab :is(button,select,input[type="range"],input[type="checkbox"]) { cursor: pointer; }
+.lab button { min-height: 2em; font-size: .95em; }
+.lab button:hover:not(:disabled) { border-color: #42678e; background: #e5eff7; }
+.lab button:disabled { opacity: .57; cursor: default; }
+.lab :focus-visible { outline: 2px solid #18528a; outline-offset: 2px; }
+.lab .lab-result { background: #eaf2f9; border-left: 3px solid #42678e; padding: .5em .7em; margin: .6em 0 0; }
+.lab svg { display: block; max-width: 100%; height: auto; margin: .55em auto; }
+.lab table { max-width: 100%; margin: .6em auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lab th, .lab td { border: 1px solid #c2d0dd; padding: .22em .38em; text-align: center; }
+.lab th { background: #e7edf4; }
+.lab [hidden] { display: none !important; }
+@media (max-width: 480px) {
+  .pn .lab { padding: .65em .48em; }
+  .lab th, .lab td { padding: .17em .25em; }
+}

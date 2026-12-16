@@ -1,0 +1,386 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Plotting data in Python</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Plotting data in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/plotting/index.html">View in C++</a>
+</nav>
+<p>A thermometer records the temperature every two hours. <b>When was it warmest? When did it warm up the fastest?</b> Would you pick the same time for both?</p>
+<p>Start with one reading. Which time and temperature will the program print for <code>i = 3</code>?</p>
+<div class="cell" data-lang="py" data-title="Read one point">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+i = 3
+print(time[i], temp[i])
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 PM 73
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Read one point">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+i = 3
+print(time[i], temp[i])
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"]]]],"o":0},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"]]]],"o":0},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","3"]]]],"o":0},{"l":0,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","3"]]]],"o":8}],"out":"2 PM 73\n"}</script>
+<noscript><pre class="out">2 PM 73
+</pre></noscript>
+</div>
+<p>The first index is zero, so the fourth pair is 2 PM and 73 °F. Try changing <code>i</code> to <code>2</code>. The same index keeps the time and temperature together.</p>
+<h2 id="measurements">What changes if one reading is wrong?</h2>
+<p>Suppose the 10 AM reading was 65 °F instead of 60 °F. Predict how the two segments that meet at 10 AM will change. Then move the slider. Select another time to edit a different reading.</p>
+<style>
+#day-plot .dp-chart {display:block;width:100%;height:auto;max-width:530px;margin:.3em auto;background:white;text-anchor:middle;font:14px Georgia,serif;fill:#24364c;}
+#day-plot .dp-time.selected {font-weight:700;text-decoration:underline;}
+#day-plot .dp-value {font-weight:600;stroke:white;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;}
+#day-plot .dp-bar {display:flex;align-items:center;flex-wrap:wrap;gap:.35em .65em;margin:.35em 0;}
+#day-plot .dp-bar label {display:inline-flex;align-items:center;gap:.26em;}
+#day-plot .dp-bar select {font-size:.92em;padding:.2em;}
+#day-plot .dp-bar input[type="range"] {flex:1 1 6em;min-width:5em;margin:0;}
+#day-plot .dp-bar output {min-width:3.6em;font-variant-numeric:tabular-nums;}
+#day-plot .dp-bar button {margin-left:auto;}
+#day-plot .dp-summary {display:block;font-size:.94em;line-height:1.4;margin:.3em 0 .55em;}
+#day-plot .dp-style {font-size:.92em;}
+#day-plot .dp-script {font:13px/1.46 Menlo,Consolas,monospace;background:#f6f8fa;box-sizing:border-box;overflow:auto;max-width:100%;padding:.6em;margin:.4em 0;white-space:pre;}
+#day-plot .dp-style + details {margin:.4em 0;}
+#day-plot .dp-links {display:flex;gap:.8em;align-items:center;flex-wrap:wrap;}
+#day-plot .dp-links a {text-decoration:underline;}
+#day-plot .dp-bar select:focus-visible {outline:2px solid #24578e;outline-offset:2px;}
+@media (max-width:480px) {
+  #day-plot .dp-chart {font-size:16px;}
+  #day-plot .dp-bar {gap:.3em;}
+  #day-plot .dp-bar input[type="range"] {min-width:4em;}
+}
+@media print { #day-plot .dp-bar, #day-plot .dp-links {display:none;} }
+</style>
+<div class="study-example lab" id="day-plot" role="group" aria-labelledby="day-plot-title">
+<p id="day-plot-title" class="wtitle">Six thermometer readings</p>
+<svg class="dp-chart" viewBox="0 0 480 235" width="480" height="235" role="img" aria-label="Temperature in degrees Fahrenheit. 8 AM 55, 10 AM 60, noon 68, 2 PM 73, 4 PM 70, 6 PM 64.">
+<text x="252" y="19" font-weight="bold" font-size="17">A day of temperatures</text>
+<g class="dp-grid" stroke="#d9e1e9"><line x1="52" x2="453" y1="188" y2="188"/><line x1="52" x2="453" y1="158" y2="158"/><line x1="52" x2="453" y1="128" y2="128"/><line x1="52" x2="453" y1="98" y2="98"/><line x1="52" x2="453" y1="68" y2="68"/><line x1="52" x2="453" y1="38" y2="38"/><line x1="65" x2="65" y1="38" y2="188"/><line x1="140" x2="140" y1="38" y2="188"/><line x1="215" x2="215" y1="38" y2="188"/><line x1="290" x2="290" y1="38" y2="188"/><line x1="365" x2="365" y1="38" y2="188"/><line x1="440" x2="440" y1="38" y2="188"/></g>
+<path d="M52 38V188H453" fill="none" stroke="#556575"/>
+<text x="44" y="192" text-anchor="end">40</text><text x="44" y="162" text-anchor="end">50</text><text x="44" y="132" text-anchor="end">60</text><text x="44" y="102" text-anchor="end">70</text><text x="44" y="72" text-anchor="end">80</text><text x="44" y="42" text-anchor="end">90</text><text x="65" y="207" class="dp-time">8 AM</text><text x="140" y="207" class="dp-time">10 AM</text><text x="215" y="207" class="dp-time">12 PM</text><text x="290" y="207" class="dp-time">2 PM</text><text x="365" y="207" class="dp-time">4 PM</text><text x="440" y="207" class="dp-time">6 PM</text>
+<text x="252" y="229">Time of day</text>
+<text transform="translate(15 113) rotate(-90)">Temperature (°F)</text>
+<polyline class="dp-line" points="65,143 140,128 215,104 290,89 365,98 440,116" fill="none" stroke="#24578e" stroke-width="2"/>
+<g class="dp-markers" fill="#24578e"><g class="dp-dot" transform="translate(65 143)"><circle r="4.5"/></g><g class="dp-dot" transform="translate(140 128)"><circle r="4.5"/></g><g class="dp-dot" transform="translate(215 104)"><circle r="4.5"/></g><g class="dp-dot" transform="translate(290 89)"><circle r="4.5"/></g><g class="dp-dot" transform="translate(365 98)"><circle r="4.5"/></g><g class="dp-dot" transform="translate(440 116)"><circle r="4.5"/></g></g>
+<text class="dp-value" x="65" y="133">55</text><text class="dp-value" x="140" y="118">60</text><text class="dp-value" x="215" y="94">68</text><text class="dp-value" x="290" y="79">73</text><text class="dp-value" x="365" y="88">70</text><text class="dp-value" x="440" y="106">64</text>
+</svg>
+<div class="dp-bar">
+<label>Time <select class="dp-hour"><option value="0">8 AM</option><option value="1" selected>10 AM</option><option value="2">12 PM</option><option value="3">2 PM</option><option value="4">4 PM</option><option value="5">6 PM</option></select></label>
+<input type="range" min="45" max="85" step="1" value="60" aria-label="Temperature at 10 AM in degrees Fahrenheit" class="dp-temp" id="dp-temp">
+<output class="dp-now" for="dp-temp">60 °F</output>
+<button type="button" class="dp-reset">Reset</button>
+</div>
+<output class="dp-summary" aria-live="polite">High of 73 °F at 2 PM. Largest two-hour rise of 8 °F from 10 AM to 12 PM.</output>
+<div class="dp-bar dp-style">
+<label>Marker <select class="dp-marker"><option value="o">Circle</option><option value="s">Square</option><option value="^">Triangle</option><option value="*">Star</option><option value=".">Point</option><option value="None">None</option></select></label>
+<label>Line <select class="dp-style-line"><option value="-">Solid</option><option value="--">Dashed</option><option value=":">Dotted</option><option value="-.">Dash-dot</option></select></label>
+<label>Color <select class="dp-color"><option value="#24578e">Navy</option><option value="r">Red</option><option value="k">Black</option><option value="g">Green</option><option value="b">Blue</option><option value="#00859B">Teal</option></select></label>
+<label>Width <select class="dp-width"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label><input type="checkbox" class="dp-show-grid" checked> Grid</label>
+</div>
+<details class="more">
+<summary>See the matching Matplotlib script</summary>
+<pre class="dp-script" tabindex="0" aria-label="Python code for the current chart">Enable JavaScript to see your changes here. The example below uses the original readings.</pre>
+<div class="dp-links"><a class="dp-csv" download="day.csv">Download these readings as day.csv</a></div>
+</details>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const one = s => root.querySelector(s);
+const many = s => Array.from(root.querySelectorAll(s));
+const time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"];
+const start = [55,60,68,73,70,64];
+let data = start.slice();
+const hour = one('.dp-hour'), slider = one('.dp-temp');
+const line = one('.dp-line'), dots = many('.dp-dot'), values = many('.dp-value');
+const axis = many('.dp-time');
+const colors = {'#24578e':'#24578e','r':'#ff0000','k':'#000000','g':'#008000','b':'#0000ff','#00859B':'#00859B'};
+const marks = {
+  o:'M-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0',
+  s:'M-4 -4H4V4H-4Z', '^':'M0 -5.5L5 4H-5Z',
+  '*':'M0 -6L1.5 -2L6 -2L2.5 .9L3.7 5.1L0 2.5L-3.7 5.1L-2.5 .9L-6 -2L-1.5 -2Z',
+  '.':'M-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'None':''
+};
+const dashes = {'-':'none','--':'8 5',':':'2 4','-.':'8 4 2 4'};
+function draw() {
+  const i = Number(hour.value);
+  const color = one('.dp-color').value, marker = one('.dp-marker').value;
+  const style = one('.dp-style-line').value, width = one('.dp-width').value;
+  const grid = one('.dp-show-grid').checked;
+  slider.value = data[i];
+  slider.setAttribute('aria-label','Temperature at '+time[i]+' in degrees Fahrenheit');
+  one('.dp-now').textContent = data[i]+' °F';
+  const y = t => 188 - 3*(t-40);
+  line.setAttribute('points',data.map((t,j)=>(65+75*j)+','+y(t)).join(' '));
+  line.setAttribute('stroke', colors[color]);
+  line.setAttribute('stroke-width', width);
+  line.setAttribute('stroke-dasharray', dashes[style]);
+  one('.dp-grid').setAttribute('visibility',grid?'visible':'hidden');
+  one('.dp-markers').setAttribute('fill', colors[color]);
+  data.forEach((t,j)=>{
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',marks[marker]);
+    dots[j].replaceChildren(path);
+    dots[j].setAttribute('transform','translate('+(65+75*j)+' '+y(t)+')');
+    values[j].setAttribute('y',y(t)-10);
+    values[j].textContent = t;
+    axis[j].classList.toggle('selected',i===j);
+  });
+  one('.dp-chart').setAttribute('aria-label','Temperature in degrees Fahrenheit. '+
+     data.map((t,j)=>time[j]+' '+t).join(', ')+'.');
+  const max = Math.max(...data);
+  const changes = data.slice(1).map((t,j)=>t-data[j]);
+  const rise = Math.max(...changes);
+  const high = time.filter((_,j)=>data[j]===max);
+  const intervals = changes.map((v,j)=> v===rise ? time[j]+' to '+time[j+1] : '').filter(Boolean);
+  one('.dp-summary').textContent = 'High of '+max+' °F at '+high.join(', ')+'. '+
+    (rise>0?'Largest two-hour rise of '+rise+' °F from '+intervals.join(', ')+'.':'No two-hour interval shows a rise.');
+  const script = [
+    'import matplotlib.pyplot as plt','',
+    'time = ['+time.map(t=>'"'+t+'"').join(', ')+']',
+    'temp = ['+data.join(', ')+']','',
+    'plt.figure(figsize=(8, 4))',
+    'plt.plot(time, temp, marker="'+marker+'", color="'+color+'",',
+    '         linestyle="'+style+'", linewidth='+width+')',
+    'plt.ylim(40, 90)',
+    'plt.xlabel("Time of day")',
+    'plt.ylabel("Temperature (°F)")',
+    'plt.title("A day of temperatures")',
+    'plt.grid('+(grid?'True':'False')+')',
+    'for i, value in enumerate(temp):',
+    '    plt.annotate(str(value), (i, value),',
+    '                 xytext=(0, 7),',
+    '                 textcoords="offset points",',
+    '                 ha="center")',
+    'plt.tight_layout()',
+    'plt.show()'
+  ].join('\n');
+  one('.dp-script').textContent = script;
+  const csv = ['time,temp_f',...data.map((t,j)=>time[j]+','+t)].join('\r\n')+'\r\n';
+  one('.dp-csv').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+}
+root.addEventListener('input', e=>{
+  if (e.target===slider) data[Number(hour.value)] = Number(slider.value);
+  draw();
+});
+root.addEventListener('change', e=>{ if(e.target!==slider) draw(); });
+one('.dp-reset').addEventListener('click', ()=>{
+  data = start.slice();
+  many('select').forEach(s=>s.selectedIndex=0);
+  hour.value='1';
+  one('.dp-width').value='2';
+  one('.dp-show-grid').checked=true;
+  draw();
+});
+draw();
+})();
+</script>
+<p>At 10 AM, moving the point up by 5 °F makes the first segment steeper and the next one flatter. The largest rise moves from the second interval to the first. The 2 PM high stays put.</p>
+<details class="more"><summary>Did the thermometer read 64 °F at 11 AM?</summary>
+<p>With the original readings, the line halfway between 60 °F and 68 °F gives 64 °F. That is an <i>estimate</i>. We never measured the temperature at 11 AM. The markers show which values we actually recorded.</p>
+</details>
+<h2 id="change">How do we check the slopes?</h2>
+<p>Reset the chart. Every interval lasts two hours, so the largest increase also gives the fastest average warming. Six readings give five differences. Why does this loop start at index 1?</p>
+<div class="cell" data-lang="py" data-title="Check consecutive readings">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+for i in range(1, len(temp)):
+    change = temp[i] - temp[i - 1]
+    print(time[i - 1], "to", time[i], change)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">8 AM to 10 AM 5
+10 AM to 12 PM 8
+12 PM to 2 PM 5
+2 PM to 4 PM -3
+4 PM to 6 PM -6
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Check consecutive readings">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+for i in range(1, len(temp)):
+    change = temp[i] - temp[i - 1]
+    print(time[i - 1], "to", time[i], change)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"]]]],"o":0},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"]]]],"o":0},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","1"]]]],"o":0},{"l":5,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","1"],["change","5"]]]],"o":0},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","1"],["change","5"]]]],"o":16},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","2"],["change","5"]]]],"o":16},{"l":5,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","2"],["change","8"]]]],"o":16},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","2"],["change","8"]]]],"o":33},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","3"],["change","8"]]]],"o":33},{"l":5,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","3"],["change","5"]]]],"o":33},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","3"],["change","5"]]]],"o":49},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","4"],["change","5"]]]],"o":49},{"l":5,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","4"],["change","-3"]]]],"o":49},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","4"],["change","-3"]]]],"o":65},{"l":4,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","5"],["change","-3"]]]],"o":65},{"l":5,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","5"],["change","-6"]]]],"o":65},{"l":3,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","5"],["change","-6"]]]],"o":81},{"l":0,"f":[["Global frame",[["time","['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']"],["temp","[55, 60, 68, 73, 70, 64]"],["i","5"],["change","-6"]]]],"o":81}],"out":"8 AM to 10 AM 5\n10 AM to 12 PM 8\n12 PM to 2 PM 5\n2 PM to 4 PM -3\n4 PM to 6 PM -6\n"}</script>
+<noscript><pre class="out">8 AM to 10 AM 5
+10 AM to 12 PM 8
+12 PM to 2 PM 5
+2 PM to 4 PM -3
+4 PM to 6 PM -6
+</pre></noscript>
+</div>
+<p>At index 1 we have a previous reading to subtract. The changes are +5, +8, +5, −3 and −6 °F. From 10 AM to noon the average rate was 8 ÷ 2 = 4 °F per hour.</p>
+<details class="more"><summary>What if the measurements are unevenly spaced?</summary>
+<p>A rise of 6 °F in one hour beats a rise of 8 °F in two hours. Divide each change by its own elapsed time. For a plot, supply numeric hours such as <code>[8, 9, 11]</code> so the two-hour gap is twice as wide as the one-hour gap. Matplotlib gives distinct text labels equal spacing.</p>
+</details>
+<h2 id="draw">From two lists to a line plot</h2>
+<p>Matplotlib is a separate Python library. The chart above runs directly on this page. To create your own figure, run the following script in a Python environment with Matplotlib installed, such as a configured Spyder session.</p>
+<pre class="code" data-lang="py">import matplotlib.pyplot as plt
+
+time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+
+plt.plot(time, temp, marker="o")
+plt.xlabel("Time of day")
+plt.ylabel("Temperature (°F)")
+plt.title("A day of temperatures")
+plt.grid(True)
+plt.show()
+</pre>
+<p>The import gives the plotting module the short name <code>plt</code>. The call <code>plt.plot(time, temp, marker="o")</code> pairs each horizontal position with the temperature at the same index. It draws one line with a circle at each measurement.</p>
+<p>Use <code>xlabel</code> for the horizontal axis, <code>ylabel</code> for the vertical axis and <code>title</code> to identify the figure. The grid helps you read off values. Finish with <code>plt.show()</code> to display the result.</p>
+<details class="more"><summary>My program says <code>NameError</code>. Which name should I check?</summary>
+<p>If you stored the readings in <code>temp</code> but wrote <code>plt.plot(time, temperature)</code>, Python looks for a different variable. Use the same name in both places. Even if the library is installed, the script still needs its import.</p>
+</details>
+<h2 id="style">Which part of the code changes the line?</h2>
+<p>Can you make the line red and dashed, with squares at the six measurement times? Use the controls above and set the width to 3. Then compare your script with this call.</p>
+<pre class="code" data-lang="py">plt.plot(time, temp, marker="s", color="r",
+         linestyle="--", linewidth=3)
+</pre>
+<p>Replace the original <code>plt.plot</code> call. If you leave both calls in the script, both lines will be drawn. The second one may cover the first.</p>
+<details class="more"><summary>Look up a marker, color or line style</summary>
+<p><b>Markers.</b> Use <code>"o"</code> for circles, <code>"s"</code> for squares, <code>"^"</code> for triangles, <code>"*"</code> for stars or <code>"."</code> for small points.</p>
+<p><b>Colors.</b> Try <code>"r"</code> for red, <code>"b"</code> for blue, <code>"g"</code> for green, <code>"k"</code> for black or a hexadecimal color such as <code>"#00859B"</code> for teal.</p>
+<p><b>Lines.</b> Use <code>"-"</code> for solid, <code>"--"</code> for dashed, <code>":"</code> for dotted or <code>"-."</code> for dash-dot. <code>linewidth</code> sets thickness in points.</p>
+</details>
+<p>The shorthand <code>plt.plot(time, temp, "ro--")</code> gives red circles and a dashed line. If you print two series in black and white, different markers or line styles can still distinguish them.</p>
+<h2 id="practice">Practice</h2>
+<p><b>1.</b> Using the original data, print every time with a reading of <i>at least</i> 70 °F. Then change the test so it counts only readings <i>above</i> 70 °F. Which time disappears?</p>
+<details class="more"><summary>Hint for 1</summary>
+<p>Check the reading that falls exactly on the boundary.</p>
+</details>
+<details class="more"><summary>Solution to 1</summary>
+<div class="cell" data-lang="py" data-title="Find the warm readings">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+for i in range(len(temp)):
+    if temp[i] &gt;= 70:
+        print(time[i], temp[i])
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 PM 73
+4 PM 70
+</pre></div>
+</div>
+<p>The inclusive test keeps 2 PM and 4 PM. Change <code>&gt;=</code> to <code>&gt;</code> and the 70 °F reading at 4 PM drops out.</p>
+</details>
+<p><b>2.</b> Report the same data in Celsius. What happens to the time of the highest point? Which plot label should change?</p>
+<details class="more"><summary>Hint for 2</summary>
+<p>Subtract 32 from each Fahrenheit value and multiply by 5/9.</p>
+</details>
+<details class="more"><summary>Solution to 2</summary>
+<div class="cell" data-lang="py" data-title="Convert the readings">
+<pre class="src">time = ["8 AM", "10 AM", "12 PM", "2 PM", "4 PM", "6 PM"]
+temp = [55, 60, 68, 73, 70, 64]
+celsius = []
+for t in temp:
+    celsius.append((t - 32) * 5 / 9)
+for i in range(len(time)):
+    print(f"{time[i]}  {celsius[i]:.1f} C")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">8 AM  12.8 C
+10 AM  15.6 C
+12 PM  20.0 C
+2 PM  22.8 C
+4 PM  21.1 C
+6 PM  17.8 C
+</pre></div>
+</div>
+<p>In the desktop script, plot <code>celsius</code> in place of <code>temp</code>. Use <code>plt.ylabel("Temperature (°C)")</code> and let Matplotlib rescale the axis. The 2 PM high becomes about 22.8 °C. Multiplying by a positive number after subtracting 32 preserves the order.</p>
+</details>
+<p><b>3.</b> A sensor failed at noon. A teammate deleted 68 from the readings and kept all six time labels. What should you do before plotting?</p>
+<details class="more"><summary>Hint for 3</summary>
+<p>Write down the coordinate pairs you can still justify. Where does 73 °F belong?</p>
+</details>
+<details class="more"><summary>Solution to 3</summary>
+<p>Keep 73 °F at 2 PM. Remove noon and its missing reading together. Use numeric hours to preserve the four-hour gap from 10 AM to 2 PM. Here is the desktop Python plot with markers at the measured times.</p>
+<pre class="code" data-lang="py">import matplotlib.pyplot as plt
+
+hours = [8, 10, 14, 16, 18]
+temp = [55, 60, 73, 70, 64]
+plt.plot(hours, temp, marker="o", linestyle="None")
+plt.xlabel("Hour of day (24-hour clock)")
+plt.ylabel("Temperature (°F)")
+plt.title("Recorded temperatures")
+plt.grid(True)
+plt.show()
+</pre>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">Which pair comes from index 2 in the original data?</p><ol class="qo">
+<li>10 AM and 60 °F</li>
+<li data-ok>12 PM and 68 °F</li>
+<li>2 PM and 73 °F</li>
+</ol>
+<div class="qe"><p>Start at zero. Index 2 refers to the third entry in each collection.</p></div></div>
+<div class="qc"><p class="qq">What does <code>"rs--"</code> specify in a Matplotlib plot?</p><ol class="qo">
+<li data-ok>Red squares and a dashed line</li>
+<li>Red stars and a solid line</li>
+<li>Red circles and a dashed line</li>
+</ol>
+<div class="qe"><p><code>r</code> selects red, <code>s</code> selects squares and <code>--</code> selects dashes. None of these changes the readings.</p></div></div>
+<div class="qc"><p class="qq">A line connects the 4 PM and 6 PM readings. What can we say about 5 PM?</p><ol class="qo">
+<li>The temperature was exactly 67 °F.</li>
+<li>The sensor recorded 64 °F.</li>
+<li data-ok>The line estimates 67 °F.</li>
+</ol>
+<div class="qe"><p>The midpoint between 70 and 64 is 67. The thermometer recorded neither a time nor a temperature at 5 PM.</p></div></div>
+<div class="qc"><p class="qq">Both collections have six entries. Is it safe to sort the temperatures from low to high and leave the times in their original order?</p><ol class="qo">
+<li>Yes, the lengths match.</li>
+<li data-ok>No, that could assign a value to the wrong time.</li>
+</ol>
+<div class="qe"><p>Equal lengths are necessary. Keep each pair together if you rearrange the data.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/python/files/index.html">&larr; Reading and writing CSV files</a>
+<a rel="next" href="/teaching/engr103/python/review/index.html">Final review &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>

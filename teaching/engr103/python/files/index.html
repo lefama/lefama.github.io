@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Reading and writing CSV files in Python</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Reading and writing CSV files in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/files/index.html">View in C++</a>
+</nav>
+<p>Our spreadsheet has four rows. We add the scores and divide by four. <b>Why does the result come out too low?</b> Read the sample below. Which two lines will the program read first?</p>
+<div class="cell" data-lang="py" data-title="Read the first record">
+<pre class="src">import csv
+from io import StringIO
+
+text = """Name,Score,Major
+Alice,91,Industrial Engineering
+Bob,85,Mechanical Engineering
+Carlos,88,Computer Science"""
+
+reader = csv.reader(StringIO(text))
+header = next(reader)
+first = next(reader)
+print(header)
+print(first)
+print(first[1], type(first[1]))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">['Name', 'Score', 'Major']
+['Alice', '91', 'Industrial Engineering']
+91 &lt;class 'str'&gt;
+</pre></div>
+</div>
+<h2 id="records">What did we read?</h2>
+<p>A CSV file stores <b>comma-separated values</b> as plain text. Here, the first line is a <b>header</b> that names the columns. Each of the next three lines describes one record. The spaces in <code>Industrial Engineering</code> belong to the same field.</p>
+<p><code>StringIO</code> lets us read the sample text as if it were a file. Each call to <code>next(reader)</code> takes one row from the CSV reader and returns a list. The first call gives us the labels. The second gives us Alice’s record.</p>
+<p>Look closely at the quotes in the printed list. The score at index 1 is the string <code>"91"</code>. What happens if you add <code>"1"</code>? Now try <code>int(first[1]) + 1</code>.</p>
+<h2 id="count">Which rows belong in the average?</h2>
+<p>Keep just the name and score for each record. Before you run the loop, predict the total and count after Bob’s row.</p>
+<div class="cell" data-lang="py" data-title="Accumulate the three scores">
+<pre class="src">rows = [["Alice", "91"], ["Bob", "85"], ["Carlos", "88"]]
+total = 0
+count = 0
+for row in rows:
+    total += int(row[1])
+    count += 1
+if count:
+    print(total / count)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">88.0
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Accumulate the three scores">
+<pre class="src">rows = [["Alice", "91"], ["Bob", "85"], ["Carlos", "88"]]
+total = 0
+count = 0
+for row in rows:
+    total += int(row[1])
+    count += 1
+if count:
+    print(total / count)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"]]]],"o":0},{"l":3,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","0"]]]],"o":0},{"l":4,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","0"],["count","0"]]]],"o":0},{"l":5,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","0"],["count","0"],["row","['Alice', '91']"]]]],"o":0},{"l":6,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","91"],["count","0"],["row","['Alice', '91']"]]]],"o":0},{"l":4,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","91"],["count","1"],["row","['Alice', '91']"]]]],"o":0},{"l":5,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","91"],["count","1"],["row","['Bob', '85']"]]]],"o":0},{"l":6,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","176"],["count","1"],["row","['Bob', '85']"]]]],"o":0},{"l":4,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","176"],["count","2"],["row","['Bob', '85']"]]]],"o":0},{"l":5,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","176"],["count","2"],["row","['Carlos', '88']"]]]],"o":0},{"l":6,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","264"],["count","2"],["row","['Carlos', '88']"]]]],"o":0},{"l":4,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","264"],["count","3"],["row","['Carlos', '88']"]]]],"o":0},{"l":7,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","264"],["count","3"],["row","['Carlos', '88']"]]]],"o":0},{"l":8,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","264"],["count","3"],["row","['Carlos', '88']"]]]],"o":0},{"l":0,"f":[["Global frame",[["rows","[['Alice', '91'], ['Bob', '85'], ['Carlos', '88']]"],["total","264"],["count","3"],["row","['Carlos', '88']"]]]],"o":5}],"out":"88.0\n"}</script>
+<noscript><pre class="out">88.0
+</pre></noscript>
+</div>
+<details class="more"><summary>Check the calculation</summary>
+<p>After Bob’s record we have 91 + 85 = 176 points and two scores. Carlos brings the total to 264. The mean is 264 ÷ 3 = 88. Dividing by four would give 66, as if the header had earned zero points.</p>
+</details>
+<h2 id="test-data">What if a score is missing?</h2>
+<p>First select <b>Read next row</b> three times. Then select <b>Try a missing score</b>. Before reading again, decide whether Bob should add one to the count. Repeat with a score of zero.</p>
+<p>For this experiment, a record needs three fields. A valid score has one to three digits and lies between 0 and 100. Editing the text restarts the calculation. Use sample data only.</p>
+<style>
+#csv-lab textarea { margin:.32em 0; display:block; width:100%; max-width:100%; box-sizing:border-box; font:13px/1.45 Menlo,Consolas,monospace; resize:vertical; }
+#csv-lab table.cp { width:100%; margin:.6em 0; table-layout:fixed; font-size:.91em; }
+#csv-lab table.cp :is(th,td) { padding:.28em .35em; overflow-wrap:anywhere; line-height:1.3; }
+#csv-lab table.cp th:nth-child(1) { width:18%; }
+#csv-lab table.cp th:nth-child(2) { width:16%; }
+#csv-lab table.cp th:nth-child(4) { width:26%; }
+#csv-lab .sc-now { background:#e7f0fa; font-weight:bold; }
+#csv-lab .sc-bad td:last-child { color:#973a21; }
+#csv-lab .lab-result { font-variant-numeric:tabular-nums; }
+</style>
+<div class="study-example lab" id="csv-lab" role="group" aria-labelledby="csv-lab-title">
+<p id="csv-lab-title" class="wtitle">Read the file one record at a time</p>
+<label for="csv-source">Edit the sample CSV. Keep the header and use up to six records, one per line.</label>
+<textarea id="csv-source" spellcheck="false" rows="4" wrap="off" maxlength="1200">Name,Score,Major
+Alice,91,Industrial Engineering
+Bob,85,Mechanical Engineering
+Carlos,88,Computer Science</textarea>
+<div class="lab-row">
+<button type="button" data-do="back">Back</button>
+<button type="button" data-do="next">Read next row</button>
+<button type="button" data-do="all">Read all</button>
+<button type="button" data-do="bad">Try a missing score</button>
+<button type="button" data-do="reset">Reset</button>
+</div>
+<table class="cp" aria-label="Records and decisions">
+<thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Major</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><td>Alice</td><td>91</td><td>Industrial Engineering</td><td>Waiting</td></tr>
+<tr><td>Bob</td><td>85</td><td>Mechanical Engineering</td><td>Waiting</td></tr>
+<tr><td>Carlos</td><td>88</td><td>Computer Science</td><td>Waiting</td></tr>
+</tbody>
+</table>
+<div class="lab-result" role="status" aria-atomic="true">The header supplies the column names. Predict the first total.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const input = root.querySelector('textarea');
+const original = input.value;
+const body = root.querySelector('tbody');
+const feedback = root.querySelector('[role="status"]');
+const back = root.querySelector('[data-do="back"]');
+const next = root.querySelector('[data-do="next"]');
+const all = root.querySelector('[data-do="all"]');
+let count = 0;
+
+// This exercise uses one record per line, including quoted commas.
+function parse(line) {
+  const values = [];
+  let field = '', mode = 'start';
+  for (const ch of line) {
+    if (mode === 'quoted') {
+      if (ch === '"') mode = 'end';
+      else field += ch;
+    } else if (ch === ',') {
+      values.push(field); field = ''; mode = 'start';
+    } else if (ch === '"') {
+      if (mode === 'end') field += '"';
+      else if (mode !== 'start') return null;
+      mode = 'quoted';
+    } else {
+      if (mode === 'end') return null;
+      field += ch; mode = 'plain';
+    }
+  }
+  if (mode === 'quoted') return null;
+  return values.concat(field);
+}
+function draw() {
+  const lines = input.value.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
+  const header = parse(lines.shift());
+  body.replaceChildren();
+  const error = !header || JSON.stringify(header)!=='["Name","Score","Major"]'
+    ? 'Use Name,Score,Major as the first line. The header identifies the columns.'
+    : lines.length > 6 ? 'Keep up to six records below the header.' : '';
+  if (error) lines.length=0;
+  count = Math.max(0, Math.min(count, lines.length));
+  let sum=0, accepted=0;
+  lines.forEach((line,i) => {
+    const tr = document.createElement('tr');
+    const fields = parse(line);
+    const row = fields && fields.length === 3 ? fields : null;
+    const value = row ? row[1] : '';
+    const reason = !fields ? 'Check quotes' : !row ? 'Need 3 fields'
+        : value === '' ? 'Missing score'
+        : !/^[0-9]{1,3}$/.test(value) || Number(value)>100 ? 'Need 0–100' : '';
+    const seen = i<count;
+    if (seen && !reason) { sum += Number(value); accepted++; }
+    if (i===count-1) tr.className = 'sc-now';
+    if (seen && reason) tr.classList.add('sc-bad');
+    const values = row || [line || '(blank line)'];
+    for (const field of values) {
+      const cell = document.createElement('td');
+      if (!row) cell.colSpan=3;
+      cell.textContent = field || '—';
+      tr.append(cell);
+    }
+    const outcome = document.createElement('td');
+    outcome.textContent = !seen ? 'Waiting' : reason || 'Add '+Number(value);
+    tr.append(outcome);
+    body.append(tr);
+  });
+  back.disabled = count===0;
+  next.disabled = all.disabled = count===lines.length;
+  feedback.textContent = error || (!lines.length ?
+      'The header has no scores. Add a data row before computing a mean.' :
+      count===0 ? 'Header read. Predict the first total, then read a row.' :
+      'Read '+count+' of '+lines.length+'. Counted '+accepted+'. '+
+      (accepted ? 'Mean = '+sum+' ÷ '+accepted+' = '+(sum/accepted).toFixed(2)+'.'
+                : 'No valid score yet. Leave the mean undefined.'));
+}
+input.addEventListener('input',()=>{ count=0; draw(); });
+root.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-do]');
+  if (!button) return;
+  switch (button.dataset.do) {
+    case 'back': count--; break;
+    case 'next': count++; break;
+    case 'all': count=6; break;
+    case 'bad': input.value=original.replace(',85,',',,'); count=0; break;
+    case 'reset': input.value=original; count=0; break;
+  }
+  draw();
+});
+draw();
+})();
+</script>
+<details class="more"><summary>Why are the two answers different?</summary>
+<p>With a missing score we have two observations, so the mean is 179 ÷ 2 = 89.50. A recorded zero counts as an observation. The sum stays at 179 but we divide by three, giving about 59.67. Flag a missing observation so someone can investigate.</p>
+</details>
+<h2 id="validation">Check the record before counting it</h2>
+<p>Try changing Bob’s empty field to <code>85</code>, then <code>105</code>, then <code>absent</code>. Which changes affect the result?</p>
+<div class="cell" data-lang="py" data-title="Report and skip bad records">
+<pre class="src">import csv
+from io import StringIO
+
+file = StringIO("Name,Score,Major\n"
+                "Alice,91,Industrial Engineering\n"
+                "Bob,,Mechanical Engineering\n"
+                "Carlos,88,Computer Science\n")
+reader = csv.reader(file)
+header = next(reader, None)
+scores = []
+if header != ["Name", "Score", "Major"]:
+    print("Check the header")
+else:
+    for row in reader:
+        if len(row) != 3:
+            print("Wrong field count", row)
+            continue
+        text = row[1]
+        if not (text.isascii() and text.isdigit()
+                and len(text) &lt;= 3):
+            print("Check score for", row[0])
+            continue
+        score = int(text)
+        if 0 &lt;= score &lt;= 100:
+            scores.append(score)
+        else:
+            print("Out of range for", row[0])
+    if scores:
+        print("Mean:", sum(scores) / len(scores))
+    else:
+        print("No valid scores")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Check score for Bob
+Mean: 89.5
+</pre></div>
+</div>
+<p>We check the number of fields before indexing the row. The next test requires one to three digits from 0 to 9. An empty string fails <code>isdigit()</code>, and <code>continue</code> skips the rest of this iteration. Only then do we convert to an integer. A score of 105 passes conversion but fails the range check.</p>
+<p>The loop reads only after the header matches. On an empty file, <code>next(reader, None)</code> returns <code>None</code>, so we can report the missing header. The last test protects us from dividing by zero.</p>
+<h2 id="writing">Write a smaller table</h2>
+<p>Suppose a teammate needs only the first two columns. How many times should the program write the header?</p>
+<div class="cell" data-lang="py" data-title="Build the output in memory">
+<pre class="src">import csv
+from io import StringIO
+
+results = [["Alice", 91], ["Bob", 85], ["Carlos", 88]]
+output = StringIO(newline="")
+writer = csv.writer(output, lineterminator="\n")
+writer.writerow(["Name", "Score"])
+writer.writerows(results)
+print(output.getvalue(), end="")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Name,Score
+Alice,91
+Bob,85
+Carlos,88
+</pre></div>
+</div>
+<p>Use <code>writerow</code> for a single row, such as the header. Use <code>writerows</code> for a collection of rows. The output lives in memory, so <code>getvalue()</code> lets us inspect the text.</p>
+<details class="more"><summary>What if the name contains a comma?</summary>
+<p>Change <code>"Alice"</code> to <code>"Lee, Alice"</code> in the example above. Look at the quotation marks in the output. Can you predict the lengths of the two lists below?</p>
+<div class="cell" data-lang="py" data-title="A comma inside a field">
+<pre class="src">import csv
+
+line = '"Lee, Alice",91'
+print(line.split(","))
+print(next(csv.reader([line])))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">['"Lee', ' Alice"', '91']
+['Lee, Alice', '91']
+</pre></div>
+</div>
+<p>The first list has three items. The CSV reader recognizes that the first comma is inside the name, so it returns two fields.</p>
+</details>
+<h2 id="desktop">Read and write files on your computer</h2>
+<p>Download <a download="students.csv" href="data:text/csv;charset=utf-8,Name%2CScore%2CMajor%0AAlice%2C91%2CIndustrial%20Engineering%0ABob%2C85%2CMechanical%20Engineering%0ACarlos%2C88%2CComputer%20Science%0A">students.csv</a> and place it in an empty working directory. Run the following program there using your own computer. The examples on this page work with text in memory, so they cannot open a file in your Downloads folder.</p>
+<p>This version assumes the original, clean sample. <b>It replaces any existing <code>output.csv</code> in the working directory.</b> Keep the input and output filenames different.</p>
+<pre class="code" data-lang="py">import csv
+
+results = []
+with open("students.csv", "r", newline="",
+          encoding="utf-8") as file:
+    reader = csv.reader(file)
+    next(reader, None)
+    for row in reader:
+        results.append([row[0], int(row[1])])
+
+with open("output.csv", "w", newline="",
+          encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Name", "Score"])
+    writer.writerows(results)
+</pre>
+<p>Opening in <code>"r"</code> mode reads an existing file. Opening in <code>"w"</code> mode creates a file or clears its contents. To add rows at the end, use <code>"a"</code> and avoid repeating the header.</p>
+<p>Each <code>with</code> block closes its file automatically, even if an exception occurs. Use <code>newline=""</code> so the CSV module handles line endings. The encoding tells Python how characters are stored as bytes.</p>
+<details class="more"><summary>Why can’t my program find the file?</summary>
+<p>A relative filename starts in the program’s working directory. This can differ from the folder containing your code. Check the directory and spelling before changing your loop.</p>
+<pre class="code" data-lang="py">import os
+print(os.getcwd())
+</pre>
+</details>
+<p>Open the result in a text editor. You should see four lines, each with two fields. If you run the program again on the same input, how many lines will there be?</p>
+<h2 id="practice">Practice</h2>
+<p><b>1.</b> Add one record for Dana with a score of 96 in Civil Engineering. Predict the new mean, then test it in the interactive table.</p>
+<details class="more"><summary>Hint for 1</summary>
+<p>Start with 264 points and three observations. Add one line below Carlos.</p>
+</details>
+<details class="more"><summary>Solution to 1</summary>
+<p>Add <code>Dana,96,Civil Engineering</code>. The total becomes 360. Four valid observations give a mean of 90. The header still contributes nothing.</p>
+</details>
+<p><b>2.</b> A sensor recorded 55 °F at 8 AM, 60 °F at 10 AM, 68 °F at noon and 73 °F at 2 PM. Export the times when the temperature reached <b>at least</b> 68 °F. Keep the column names so a teammate can plot the result.</p>
+<details class="more"><summary>Hint for 2</summary>
+<p>Write the header before the loop. Compare each temperature numerically and keep the time from that same row.</p>
+</details>
+<details class="more"><summary>Solution to 2</summary>
+<div class="cell" data-lang="py" data-title="Filter the measurements">
+<pre class="src">import csv
+from io import StringIO
+
+source = StringIO("Time,TempF\n8 AM,55\n10 AM,60\n"
+                  "12 PM,68\n2 PM,73\n")
+reader = csv.reader(source)
+target = StringIO(newline="")
+writer = csv.writer(target, lineterminator="\n")
+writer.writerow(next(reader))
+for row in reader:
+    if int(row[1]) &gt;= 68:
+        writer.writerow(row)
+print(target.getvalue(), end="")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Time,TempF
+12 PM,68
+2 PM,73
+</pre></div>
+</div>
+<p>Noon qualifies because the comparison includes equality. Replace <code>&gt;=</code> with <code>&gt;</code> and watch what happens to that record.</p>
+</details>
+<p><b>3.</b> Test the validation program with only the header, then with one missing score, then one score of 0. Which cases should report a mean?</p>
+<details class="more"><summary>Hint for 3</summary>
+<p>Count observations that actually reached the sum.</p>
+</details>
+<details class="more"><summary>Solution to 3</summary>
+<p>The first two cases have no valid observations. Only the last has a mean, namely 0. A header-only file still has a valid header. Removing the header too triggers a different message.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">Which field in <code>Alice,91,Industrial Engineering</code> contains the score?</p><ol class="qo">
+<li>Index 0</li>
+<li data-ok>Index 1</li>
+<li>Index 2</li>
+</ol>
+<div class="qe"><p>The name comes first at index 0. The second field contains the score.</p></div></div>
+<div class="qc"><p class="qq">A row contains <code>"Lee, Alice",91</code>. How many fields will a CSV reader that recognizes quotes return?</p><ol class="qo">
+<li>One</li>
+<li data-ok>Two</li>
+<li>Three</li>
+</ol>
+<div class="qe"><p>The name contains the first comma. Only the comma after the closing quote separates fields.</p></div></div>
+<div class="qc"><p class="qq">The output already has a header and three records. How do you add one more record without losing the first three?</p><ol class="qo">
+<li>Open for writing and write a new header.</li>
+<li>Open for reading and skip the header.</li>
+<li data-ok>Open for appending and write just the new record.</li>
+</ol>
+<div class="qe"><p>Append mode leaves existing contents in place. The sample already ends with a line break.</p></div></div>
+<div class="qc"><p class="qq">A file contains scores 0, 95 and one missing value. What is the mean of the recorded scores?</p><ol class="qo">
+<li data-ok>47.5</li>
+<li>95</li>
+<li>About 31.67</li>
+</ol>
+<div class="qe"><p>The zero is a recorded score. Count both observations and divide 95 by 2.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/python/grids/index.html">&larr; Two- and three-dimensional lists</a>
+<a rel="next" href="/teaching/engr103/python/plotting/index.html">Plotting data &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>

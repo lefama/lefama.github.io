@@ -328,8 +328,12 @@
     var status = el('div', 'cell-status');
     status.setAttribute('aria-live', 'polite');
 
+    // The visible output belongs to the last completed run, even if the editor
+    // has since changed or a newer run has failed.
+    var shownCode = code0, shownInput = stdin0, runId = 0;
     function markEdited() {
-      outEl.classList.toggle('stale', !!changed());
+      if (run.disabled) return;
+      outEl.classList.toggle('stale', changed());
       status.textContent = changed() ? 'Run to update the output.' : '';
     }
     var ed = makeEditor(code0, lang, markEdited);
@@ -357,11 +361,23 @@
       if (outLabel) outLabel.textContent = 'Output';
     }
     function changed() {
-      return ed.get() !== code0 || (inEl && inEl.value !== stdin0);
+      return ed.get() !== shownCode || (inEl ? inEl.value : '') !== shownInput;
     }
     function doRun() {
       if (run.disabled) return;
-      var code = ed.get(), stdin = inEl ? inEl.value : '';
+      var id = ++runId, code = ed.get(), input = inEl ? inEl.value : '', stdin = input;
+      function completed() {
+        shownCode = code;
+        shownInput = input;
+        run.disabled = false;
+        markEdited();
+      }
+      function failed(msg) {
+        if (id !== runId) return;
+        run.disabled = false;
+        outEl.classList.toggle('stale', changed());
+        status.textContent = msg;
+      }
       if (stdin && !/\n$/.test(stdin)) stdin += '\n';
       if (lang === 'py') {
         run.disabled = true;
@@ -369,22 +385,20 @@
         outEl.classList.add('stale');
         pyRun({
           src: code, stdin: stdin,
-          started: function () { status.textContent = 'Running\u2026'; },
+          started: function () { if (id === runId) status.textContent = 'Running\u2026'; },
           done: function (o, e) {
-            run.disabled = false; outEl.classList.remove('stale');
+            if (id !== runId) return;
             show(o, e);
-            status.textContent = 'Ran in your browser with Python ' + CFG.pyVersion + '.';
+            completed();
+            if (!changed()) status.textContent = 'Ran in your browser with Python ' + CFG.pyVersion + '.';
           },
-          fail: function (msg) {
-            run.disabled = false; outEl.classList.remove('stale');
-            status.textContent = msg;
-          }
+          fail: failed
         });
         return;
       }
       var key = norm(inEl ? inEl.value : '');
       if (ed.get() === code0 && alts[key] != null) {
-        outEl.classList.remove('stale');
+        completed();
         outEl.innerHTML = alts[key];
         if (outLabel) outLabel.textContent = 'Output';
         status.textContent = 'Saved output for this example' + (inEl ? ' and input' : '') + '.' +
@@ -396,13 +410,16 @@
         status.textContent = 'Compiling and running on Compiler Explorer (godbolt.org)\u2026';
         outEl.classList.add('stale');
         cppRemote(code, stdin).then(function (r) {
+          if (id !== runId) return;
           show(r.out, r.err, r.compile);
           if (r.warn) outEl.innerHTML += '\n<span class="warn">Compiler warnings:\n' + esc(r.warn) + '</span>';
+          completed();
+          if (changed()) return;
           status.textContent = r.compile ? 'Compiled with g++ (C++20) on Compiler Explorer (godbolt.org): the compiler found errors, so the program did not run.'
             : 'Compiled with g++ (C++20) and run on Compiler Explorer (godbolt.org).';
         }, function (e) {
-          status.textContent = 'Could not reach Compiler Explorer (' + e.message + '). Try again in a moment, or copy the code into your own C++ compiler.';
-        }).then(function () { run.disabled = false; outEl.classList.remove('stale'); });
+          failed('Could not reach Compiler Explorer (' + e.message + '). Try again in a moment, or copy the code into your own C++ compiler.');
+        });
         return;
       }
       if (ed.get() === code0) {
@@ -416,6 +433,10 @@
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doRun(); }
     });
     reset.addEventListener('click', function () {
+      ++runId;
+      run.disabled = false;
+      shownCode = code0;
+      shownInput = stdin0;
       ed.set(code0);
       if (inEl) inEl.value = stdin0;
       outEl.innerHTML = out0;
@@ -646,6 +667,7 @@
           src: code, stdin: stdin, mode: 'trace',
           started: function () { st.textContent = 'Running…'; },
           done: function (o, e, t) {
+            if (!body.contains(go)) return;
             go.disabled = false;
             var data;
             if (t) data = JSON.parse(t);
@@ -662,34 +684,53 @@
 
   /* ---------- quick checks ---------- */
   function initQuiz(q) {
-    var items = q.querySelectorAll('ol.qo > li');
+    var items = Array.prototype.slice.call(q.querySelectorAll('ol.qo > li'));
     var ex = q.querySelector('.qe');
     var fb = el('p', 'qfb');
+    var show = btn('Show the answer', 'qshow');
+    var retry = btn('Try again', 'qretry');
+    retry.hidden = true;
     fb.setAttribute('aria-live', 'polite');
     q.insertBefore(fb, ex);
-    Array.prototype.forEach.call(items, function (li) {
+    function finish(correct) {
+      fb.textContent = correct ? 'Correct.' : 'The correct answer is marked above.';
+      fb.className = correct ? 'qfb right' : 'qfb';
+      q.classList.add('done');
+      retry.hidden = false;
+      items.forEach(function (li) {
+        if (li.hasAttribute('data-ok')) li.classList.add('right');
+        li.querySelector('.qopt').disabled = true;
+      });
+      retry.focus({ preventScroll: true });
+    }
+    items.forEach(function (li) {
       var b = btn(li.innerHTML, 'qopt');
       li.innerHTML = '';
       li.appendChild(b);
       b.addEventListener('click', function () {
-        var ok = li.hasAttribute('data-ok');
-        li.classList.add(ok ? 'right' : 'wrong');
-        if (ok) {
-          fb.innerHTML = '<b>Correct.</b>';
-          fb.className = 'qfb right';
-          q.classList.add('done');
+        if (li.hasAttribute('data-ok')) {
+          finish(true);
         } else {
+          li.classList.add('wrong');
           fb.innerHTML = '<b>Not quite.</b> Try another answer.';
           fb.className = 'qfb wrong';
         }
       });
     });
-    var show = btn('Show the answer', 'qshow');
-    show.addEventListener('click', function () {
-      Array.prototype.forEach.call(items, function (li) { if (li.hasAttribute('data-ok')) li.classList.add('right'); });
-      q.classList.add('done');
+    show.addEventListener('click', function () { finish(false); });
+    retry.addEventListener('click', function () {
+      q.classList.remove('done');
+      items.forEach(function (li) {
+        li.classList.remove('right', 'wrong');
+        li.querySelector('.qopt').disabled = false;
+      });
+      fb.textContent = '';
+      fb.className = 'qfb';
+      retry.hidden = true;
+      items[0].querySelector('.qopt').focus();
     });
     q.appendChild(show);
+    q.appendChild(retry);
     q.classList.add('live');
   }
 
@@ -711,14 +752,20 @@
     items.forEach(function (li, i) { li.setAttribute('data-i', i); });
     var seed = +(box.getAttribute('data-seed') || 7);
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    var order = items.slice();
-    do {
+    function shuffle() {
+      var order = items.slice();
+      if (order.length < 2) return order;
       for (var i = order.length - 1; i > 0; i--) {
         var j = Math.floor(rnd() * (i + 1));
         var t = order[i]; order[i] = order[j]; order[j] = t;
       }
-    } while (order.every(function (li, i) { return +li.getAttribute('data-i') === i; }));
-    var initial = order.slice();
+      // Rotate past the current arrangement and, if possible, the solution.
+      while (order.every(function (li, i) { return li === ol.children[i]; }) ||
+             (order.length > 2 && order.every(function (li, i) { return li === items[i]; }))) {
+        order.push(order.shift());
+      }
+      return order;
+    }
     function build(list) {
       ol.innerHTML = '';
       list.forEach(function (li) {
@@ -743,7 +790,7 @@
       li.querySelector(d < 0 ? '.up' : '.dn').focus();
       res.textContent = '';
     }
-    build(order);
+    build(shuffle());
     var row = el('p', 'ord-ctl');
     var check = btn('Check the order', 'chk'), again = btn('Shuffle again', 'shf');
     var res = el('span', 'ord-res');
@@ -759,7 +806,7 @@
       });
       res.textContent = good === list.length ? 'All steps are in the right order.' : good + ' of ' + list.length + ' steps are in the right place.';
     });
-    again.addEventListener('click', function () { build(initial); res.textContent = ''; });
+    again.addEventListener('click', function () { build(shuffle()); res.textContent = ''; });
     box.classList.add('live');
   }
 
