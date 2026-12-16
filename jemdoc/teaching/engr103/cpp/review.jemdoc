@@ -91,7 +91,7 @@ int main() {
 (() => {
 "use strict";
 const root=document.currentScript.previousElementSibling;
-const rows = Array.from(root.querySelectorAll('tbody tr'));
+const rows = Array.from(root.querySelector('tbody').rows);
 const cutoff = root.querySelector('select');
 const [countBox, totalBox] = root.querySelectorAll('input');
 const prompt = root.querySelector('.prompt');
