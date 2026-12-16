@@ -16,18 +16,24 @@ In this course, we'll turn real decisions into mathematical problems, solve them
 - *Fall 2027* --- upcoming
 - [/teaching/ie425/fall2026/index.html *Fall 2026*] --- schedule, grading, project, and exams
 
-== Topics and Study Guides
-Each study guide includes worked examples and practice problems.
-- [/teaching/ie425/intro/index.html Introduction to operations research]
-- Mathematical programming formulations: [/teaching/ie425/lp-formulations/index.html linear programming] and [/teaching/ie425/ip-nlp-formulations/index.html integer and nonlinear programming]
-- [/teaching/ie425/computer/index.html Computer solution of mathematical programs]
-- [/teaching/ie425/graphical/index.html Graphical solution method for linear programs]
-- [/teaching/ie425/simplex/index.html The simplex method]
-- [/teaching/ie425/sensitivity/index.html Sensitivity analysis and linear programming under uncertainty]
-- [/teaching/ie425/networks/index.html Network optimization algorithms]
-- [/teaching/ie425/metaheuristics/index.html Metaheuristics]
-
-If you spot an error or have a suggestion, shoot me an email at leandro dot maia at oregonstate dot edu.
+~~~
+{}{raw}
+<h2 id="lessons">Study guides</h2>
+<p class="course-reader"><a href="intro/index.html?view=book">Open in Book View</a> Use the arrow keys to turn pages. Choose <b>Contents</b> to jump to another lesson.</p>
+<p>Try each question before opening the worked answer. Follow the two-product example from the first LP formulation through Solver, the graphical method, simplex and sensitivity analysis.</p>
+<ol class="lesson-list">
+<li><a href="intro/index.html">Introduction to operations research</a><span>How do you know you found the shortest delivery route?</span></li>
+<li><a href="lp-formulations/index.html">Linear programming formulations</a><span>How do you write a constraint for two products that share a plant?</span></li>
+<li><a href="ip-nlp-formulations/index.html">Integer and nonlinear programming</a><span>Why can rounding an LP solution give an infeasible plan?</span></li>
+<li><a href="computer/index.html">Solving models with Excel and Python</a><span>Which cells tell you whether you can make one more batch?</span></li>
+<li><a href="graphical/index.html">The graphical method</a><span>How can you tell from a drawing that $36,000 is the most you can earn?</span></li>
+<li><a href="simplex/index.html">The simplex method</a><span>Which plant stops you from making a seventh batch?</span></li>
+<li><a href="sensitivity/index.html">Sensitivity analysis and uncertainty</a><span>How many hours of overtime are worth buying?</span></li>
+<li><a href="networks/index.html">Network optimization</a><span>When should you use a more expensive route?</span></li>
+<li><a href="metaheuristics/index.html">Metaheuristics</a><span>Can you shorten a tour by replacing just two edges?</span></li>
+</ol>
+<p>If you spot a mistake or have a question, email me at leandro dot maia at oregonstate dot edu.</p>
+~~~
 
 == Course Information
 - *Instructor:* Dr. Leandro F. Maia
