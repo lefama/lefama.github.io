@@ -2,7 +2,7 @@
 # jemdoc: menu{MENU}{teaching.html}
 # jemdoc: addcss{../../../jemdoc.css}
 # jemdoc: addcss{../course.css}
-# jemdoc: addcss{../topic.css}
+# jemdoc: addcss{../topic.css?v=2}
 = Graphical Solution Method
 IE 425: Industrial Systems Optimization
 
