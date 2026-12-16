@@ -1,3 +1,4 @@
+# jemdoc: addjs{../course}
 # jemdoc: menu{MENU}{teaching.html}
 # jemdoc: addcss{../../../jemdoc.css}
 # jemdoc: addcss{../course.css}
@@ -9,8 +10,20 @@ IE 425: Industrial Systems Optimization
 
 ~~~
 {}{raw}
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 1 of 9</span>
+<a href="#example">Delivery routes</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>How many optimization problems have you solved today without realizing it?</em></p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>You have three deliveries to make. Which stop should you visit first? We&rsquo;ll use that question to distinguish a <b>feasible</b> plan from an <b>optimal</b> one. Then we&rsquo;ll see how the problem changes when you have 50 deliveries and a limit on what each truck can carry.</p>
+</div>
+</div>
 ~~~
 
 == What Is Operations Research?
@@ -21,12 +34,41 @@ IE 425: Industrial Systems Optimization
 <p>The field started during World War II, when the Allies brought together scientists from many disciplines to decide how to use scarce military resources. Early projects included coordinating radar with antiaircraft batteries during the Battle of Britain, planning aircraft maintenance and inspection, and designing efficient search patterns for submarines. After the war, the same ideas spread to industry and government.</p>
 <p>Linear programming, the main model of this course, has a history of its own, from Fourier&rsquo;s work on linear inequalities in the 1820s to Dantzig&rsquo;s simplex method in 1947 and the interior-point methods of the 1980s. The graduate course IE 521 tells it in a <a href="/teaching/ie521/intro-lp/index.html#history">short timeline</a>.</p>
 <p>The name of this course reflects the two halves of the field: <i>industrial systems</i> are the application area, and <i>optimization</i> is the family of methods, one of the main sub-areas of OR.</p>
-~~~
 
-== Where OR Is Used
-~~~
-{}{raw}
-<p>We all make decisions all the time: personal, operational, corporate, and public-policy decisions. Some are easy and some are hard, and for many of them there is a big difference between a plan that merely works (a <i>feasible</i> plan) and the best possible plan (an <i>optimal</i> plan). OR is used wherever that difference is worth money, time, or lives.</p>
+<h2 id="example">Where OR Is Used</h2>
+<p id="warehouse">Start at the warehouse W, visit retailers A, B and C once each, and return to W. Assume everything fits in one truck and you want to drive as few miles as possible. <b>Which route would you take?</b></p>
+<figure class="lesson-figure fig">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1em 2em">
+<svg width="224" viewBox="0 0 224 194" role="img" aria-label="Route 1. From W to A, 3 miles. A to C, 5 miles. C to B, 3 miles. B to W, 5 miles." font-family="Georgia, serif" font-size="16" fill="#243446" text-anchor="middle">
+<text x="112" y="17" font-weight="bold">W &#8594; A &#8594; C &#8594; B &#8594; W</text>
+<path d="M36 160 V46 L188 160 V46 Z" fill="none" stroke="#224b8d" stroke-width="2.5"/>
+<path d="M31 102 L36 91 L41 102 Z M183 102 L188 91 L193 102 Z M136 115 L143 126 L130 123 Z M94 110 L88 121 L100 118 Z" fill="#224b8d"/>
+<g fill="#fff" stroke="#224b8d" stroke-width="1.6">
+<circle cx="36" cy="46" r="15"/><circle cx="188" cy="46" r="15"/><circle cx="188" cy="160" r="15"/>
+<rect x="20" y="144" width="32" height="32" fill="#e5eef8"/>
+</g>
+<text x="36" y="51">A</text><text x="188" y="51">B</text><text x="188" y="165">C</text><text x="36" y="165">W</text>
+<text x="18" y="109">3</text><text x="206" y="109">3</text><text x="85" y="71">5</text><text x="139" y="71">5</text>
+</svg>
+<svg width="224" viewBox="0 0 224 194" role="img" aria-label="Route 2. From W to A, 3 miles. A to B, 4 miles. B to C, 3 miles. C to W, 4 miles." font-family="Georgia, serif" font-size="16" fill="#243446" text-anchor="middle">
+<text x="112" y="17" font-weight="bold">W &#8594; A &#8594; B &#8594; C &#8594; W</text>
+<path d="M36 160 V46 H188 V160 Z" fill="none" stroke="#224b8d" stroke-width="2.5"/>
+<path d="M31 102 L36 91 L41 102 Z M107 41 L118 46 L107 51 Z M183 104 L188 115 L193 104 Z M117 155 L106 160 L117 165 Z" fill="#224b8d"/>
+<g fill="#fff" stroke="#224b8d" stroke-width="1.6">
+<circle cx="36" cy="46" r="15"/><circle cx="188" cy="46" r="15"/><circle cx="188" cy="160" r="15"/>
+<rect x="20" y="144" width="32" height="32" fill="#e5eef8"/>
+</g>
+<text x="36" y="51">A</text><text x="188" y="51">B</text><text x="188" y="165">C</text><text x="36" y="165">W</text>
+<text x="18" y="109">3</text><text x="206" y="109">3</text><text x="112" y="72">4</text><text x="112" y="146">4</text>
+</svg>
+</div>
+<figcaption>Each number is the distance in miles, the same in both directions. The crossing in the first route is not a stop.</figcaption>
+</figure>
+<details><summary>Which route is shorter? How do we know it&rsquo;s the best one?</summary>
+<p>Both routes are <b>feasible</b>. They make all three deliveries and return to W. The first takes \(3+5+3+5=16\) miles. The second takes \(3+4+3+4=14\) miles.</p>
+<p>We still have one route to check. W &rarr; B &rarr; A &rarr; C &rarr; W takes \(5+4+5+4=18\) miles. The remaining orders just reverse these three routes. Now we know that 14 miles is <b>optimal</b>. We can start with A or run the same loop in reverse and start with C.</p>
+</details>
+<p>In transportation we might want to save miles. What would you want to improve in each of these other settings?</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Area</th><th class="l">Typical decisions</th></tr>
 <tr><td class="l">Production</td><td class="l">Production line design, scheduling, inventory, facility layout and location, supply chain design</td></tr>
@@ -37,7 +79,6 @@ IE 425: Industrial Systems Optimization
 <tr><td class="l">Revenue management</td><td class="l">Prices of plane tickets, hotel rooms, rental cars, event tickets</td></tr>
 <tr><td class="l">Finance and telecommunications</td><td class="l">Risk management, portfolio models, network design</td></tr>
 </table></div>
-<p>Large organizations report savings of tens or hundreds of millions of dollars per year from single OR projects, for example from re-assigning airline crews after disruptions, redesigning production and distribution systems, and optimizing delivery routes.</p>
 ~~~
 
 == OR in Practice
@@ -59,7 +100,7 @@ IE 425: Industrial Systems Optimization
 == Types of OR Models
 ~~~
 {}{raw}
-<p>OR models are classified in two ways.</p>
+<p>Here are two useful ways to classify an OR model.</p>
 <dl class="terms">
 <dt>By what the model does</dt>
 <dd><i>Prescriptive</i> models recommend a decision; optimization models are prescriptive, and they are the subject of this course. <i>Descriptive</i> models describe how an existing system performs so that we can draw conclusions about it; simulation and probability models (for example, waiting-line models) are descriptive. Both kinds can answer &ldquo;what if?&rdquo; questions.</dd>
@@ -79,47 +120,43 @@ IE 425: Industrial Systems Optimization
 <tr><td class="l">Rules the decisions must follow</td><td class="l">Constraints</td><td class="l">A machine must be serviced every 350 operating hours</td></tr>
 <tr><td class="l">A quantifiable goal to compare decisions</td><td class="l">Objective function</td><td class="l">Maximize the profit earned this month</td></tr>
 </table></div>
-<p>Optimization methods find values of the decision variables that</p>
-<ul>
-<li>satisfy all of the constraints (<b>feasibility</b>), and</li>
-<li>give the best value of the objective (<b>optimality</b>),</li>
-</ul>
-<p>without listing every possible combination of values. A solution that satisfies all of the constraints is a <b>feasible solution</b>; a feasible solution with the best objective value is an <b>optimal solution</b>.</p>
+<p>First ask, &ldquo;Does the plan satisfy every constraint?&rdquo; If it does, we have a <b>feasible solution</b>. Then ask, &ldquo;Can any other feasible plan improve the objective?&rdquo; If the answer is no, we have an <b>optimal solution</b>. For our truck, a route that skips B fails the first test even if it saves several miles.</p>
 <p><b>Mathematical programming</b> is an optimization approach in which the decision problem is written as a mathematical model, called a <i>mathematical program</i>. Here &ldquo;programming&rdquo; means <i>planning</i>, not computer programming. Mathematical programs come in different types, depending on the type of the decision variables (continuous or integer) and on the relationships among them (linear or nonlinear), and each type has its own solution methods. The next two topics cover <a href="/teaching/ie425/lp-formulations/index.html">linear programs</a> and <a href="/teaching/ie425/ip-nlp-formulations/index.html">integer and nonlinear programs</a>.</p>
 ~~~
 
 == Large Problems and Heuristics
 ~~~
 {}{raw}
-<p>For many optimization problems, we can compute a guaranteed optimal solution only when the problem is small. A classic example is the <b>traveling salesman problem</b> (TSP): find the shortest route that visits each city on a list exactly once and returns to the starting city. With \(n\) cities and distances that are the same in both directions, there are</p>
+<p>Our delivery example is a small <b>traveling salesman problem</b> (TSP). We want the shortest tour that visits every city once and returns to the start. Can we always list the tours and pick the shortest?</p>
+<p>Count the warehouse as one of the \(n\) cities. Once we fix the start, we can visit the remaining \(n-1\) cities in \((n-1)!\) orders. When distances are symmetric and \(n\ge 3\), reversing a tour gives the same legs and length. Counting each such pair once gives</p>
 \[
 \frac{(n-1)!}{2}
 \]
-<p>different tours. That is 12 tours for 5 cities, 181,440 for 10 cities, and about \(6 \times 10^{16}\) for 20 cities, so trying every tour quickly becomes hopeless.</p>
+<p>distinct tours. Our four stops gave \(3!/2=3\) tours. With 5 cities we get 12, with 10 we get 181,440, and with 20 we get about \(6 \times 10^{16}\). Checking every tour quickly becomes impractical. An exact algorithm can sometimes rule out many tours at once.</p>
 <p>A <b>heuristic</b> is a method that finds a good solution quickly for a problem that is hard to solve exactly, but without a guarantee that the solution is optimal. Whether a heuristic is acceptable depends on a practical question: how important is it to have the optimal solution, rather than a very good one found in time? Heuristics and metaheuristics are the last topic of the course (<a href="/teaching/ie425/metaheuristics/index.html">Metaheuristics</a>).</p>
 ~~~
 
 == Worked Example: Framing a Decision
 ~~~
 {}{raw}
-<p>Before writing any mathematics, describe the problem in words. Consider this situation.</p>
-<div class="key"><p>You are an industrial engineer at a warehouse that delivers goods to 50 retailers. Each retailer receives one delivery per week, always on the same day of the week, and the amount delivered varies from week to week. Trucks of several sizes are available, each with its own fixed and per-mile cost.</p></div>
+<p>Return to the <a href="#warehouse">three deliveries</a>. Suppose A needs 4 crates, B needs 3, and C needs 5. Your truck can carry 10 crates. <b>Can you still use the 14-mile tour?</b></p>
+<details><summary>Check the load and find a feasible plan</summary>
+<p>One trip would require \(4+3+5=12\) crates. Instead, take 4 crates to A and return to W for the other 8. The first trip takes \(3+3=6\) miles. The second, W &rarr; B &rarr; C &rarr; W, takes \(5+3+4=12\) miles. That gives a feasible 18-mile plan. If you served B alone instead, the two trips would take 22 miles. Serving C alone would take 20 miles in total.</p>
+</details>
+<div class="key"><p>Now you are an industrial engineer at a warehouse that delivers goods to 50 retailers. You can choose a regular delivery day for each retailer. Each receives one delivery per week on that day, and the amount varies from week to week. Trucks of several sizes are available, each with its own fixed and per-mile cost.</p></div>
 <dl class="terms">
 <dt>Decisions (variables)</dt>
 <dd>Which day of the week each retailer is served; which trucks to use; which retailers each truck visits on each day, and in what order.</dd>
 <dt>Information needed (data)</dt>
-<dd>Weekly demand of each retailer; capacity, fixed cost, and cost per mile of each truck size; distances or travel times between the warehouse and the retailers; driver working-hour limits.</dd>
+<dd>Weekly demand at each retailer, available trucks of each size and their capacities and costs, distances and travel times between every pair of stops (including the warehouse), unloading times, and driver shift lengths.</dd>
 <dt>Rules (constraints)</dt>
 <dd>Every retailer is served exactly once per week, on its assigned day; a truck cannot carry more than its capacity; each route must fit within a driver&rsquo;s shift.</dd>
 <dt>Goal (objective)</dt>
 <dd>Minimize the total weekly cost of the trucks and routes.</dd>
 </dl>
-<p>Two remarks. First, the demand varies, so a deterministic model would use an estimate (for example, a high percentile of weekly demand), while a stochastic model would use its distribution. Second, deciding routes means solving many traveling salesman problems, so for 50 retailers a heuristic may be the practical choice.</p>
-~~~
+<p>A deterministic model could use a demand estimate for each retailer. A stochastic model could represent several possible demand levels and their probabilities. Once we assign stops to a truck, choosing their order is a TSP if our only concern is distance. Choosing the trucks and grouping the stops adds another decision, just as it did when our 12 crates didn&rsquo;t fit.</p>
 
-== Practice Problems
-~~~
-{}{raw}
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
@@ -129,24 +166,21 @@ IE 425: Industrial Systems Optimization
 <p class="part">(c)&nbsp; What are the rules?</p>
 <p class="part">(d)&nbsp; What is the objective? Is a deterministic model reasonable here?</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; For each nurse and each shift in the two weeks: does the nurse work that shift (yes or no)? These yes/no decisions will become binary variables.</p><p class="part"><b>(b)</b>&nbsp; The list of nurses and shifts; the minimum number of nurses required in each shift; the maximum number of shifts per week (5); which pairs of shifts are consecutive; each nurse&rsquo;s preference for each shift (for example, a score).</p><p class="part"><b>(c)</b>&nbsp; Each shift has at least its required number of nurses; each nurse works at most 5 shifts in each week; no nurse works two consecutive shifts; every decision is yes or no.</p><p class="part"><b>(d)</b>&nbsp; Maximize the total preference score of the assignments (equivalently, minimize the number of unmet preferences). A deterministic model is reasonable if the staffing requirements are known in advance; if patient demand is uncertain, the requirements could be set from a high percentile of demand, or a stochastic model could be used.</p>
+<p class="part"><b>(a)</b>&nbsp; For each nurse and each shift in the two weeks: does the nurse work that shift (yes or no)? These yes/no decisions will become binary variables.</p><p class="part"><b>(b)</b>&nbsp; The list of nurses and shifts; the minimum number of nurses required in each shift; the maximum number of shifts per week (5); which pairs of shifts are consecutive; which shifts each nurse prefers.</p><p class="part"><b>(c)</b>&nbsp; Each shift has at least its required number of nurses; each nurse works at most 5 shifts in each week; no nurse works two consecutive shifts; every decision is yes or no.</p><p class="part"><b>(d)</b>&nbsp; Give each preferred assignment one point and each other assignment zero. Maximize the total points. A deterministic model is reasonable if the staffing requirements are known in advance; if patient demand is uncertain, the requirements could be set from a high percentile of demand, or a stochastic model could be used.</p>
 </details>
 </div>
 <div class="pp-col">
 <p class="prob"><b>Problem 2.</b> Answer these questions about types of models and problem size.</p>
 <p class="part">(a)&nbsp; Classify each model as prescriptive or descriptive, and as deterministic or stochastic: (i) a linear program that chooses a product mix using estimated profits; (ii) a simulation of a call center with random call arrivals; (iii) a model that chooses how much to order when demand follows a known probability distribution.</p>
-<p class="part">(b)&nbsp; How many different tours does a traveling salesman problem with 6 cities have? With 12 cities?</p>
-<p class="part">(c)&nbsp; A computer evaluates one billion tours per second. Roughly how long would it take to try every tour of a 20-city problem?</p>
+<p class="part">(b)&nbsp; Assume symmetric distances. How many distinct tours are there with 6 cities? With 12 cities?</p>
+<p class="part">(c)&nbsp; A computer evaluates one billion tours per second. Assume distances are symmetric. Roughly how long would it take to try every tour of a 20-city problem?</p>
 <details><summary>Show answer</summary>
 <p class="part"><b>(a)</b>&nbsp; (i) Prescriptive and deterministic: it recommends a decision and treats the data as fixed. (ii) Descriptive and stochastic: it describes how the system performs under random arrivals. (iii) Prescriptive and stochastic: it recommends a decision and uses the probability distribution of demand.</p><p class="part"><b>(b)</b>&nbsp; With \(n\) cities there are \((n-1)!/2\) tours: \(5!/2 = 60\) tours for 6 cities and \(11!/2 = 19{,}958{,}400\) tours for 12 cities.</p><p class="part"><b>(c)</b>&nbsp; There are \(19!/2 \approx 6.08 \times 10^{16}\) tours. At \(10^9\) tours per second this takes about \(6.08 \times 10^{7}\) seconds, roughly 1.9 years, which is why we need smarter methods than enumeration.</p>
 </details>
 </div>
 </div>
-~~~
 
-== Quick Check
-~~~
-{}{raw}
+<h2 id="check">Quick Check</h2>
 <details><summary>When the data are assumed to be known with certainty, is the model deterministic or stochastic?</summary>
 <p>Deterministic. Stochastic models represent uncertainty with probability distributions.</p>
 </details>
@@ -162,4 +196,9 @@ IE 425: Industrial Systems Optimization
 <details><summary>What does &ldquo;programming&rdquo; mean in &ldquo;mathematical programming&rdquo;?</summary>
 <p>Planning. A mathematical program is a mathematical description of a planning or decision problem.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../index.html#lessons">&larr; All lessons</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../lp-formulations/index.html">Linear programming formulations &rarr;</a>
+</nav>
 ~~~
