@@ -94,6 +94,11 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 .geo-fig line.iw-obj { stroke: #c8462b; stroke-width: 1.6; stroke-dasharray: 7 4; }
 .geo-fig line.iw-seg { stroke: #c8462b; stroke-width: 4.5; }
 .geo-fig line.iw-gh { stroke: #c8462b; stroke-opacity: 0.35; stroke-width: 1.1; stroke-dasharray: 4 4; }
+#layout-content .ie-film { margin: .85em auto 1.1em; max-width: 800px; break-inside: avoid; page-break-inside: avoid; }
+#layout-content .ie-film iframe { display: block; width: 100%; aspect-ratio: 16/9; height: auto; min-height: 200px; border: 0; background: #0c1729; border-radius: 4px; }
+#layout-content .ie-film figcaption { text-align: center; margin: .46em 0 0; color: #46596b; font-size: 92%; line-height: 1.4; }
+.book-open #layout-content .ie-film { max-width: min(100%, calc((var(--page-height) - 8em) * 1.77778)); }
+@media print { #layout-content .ie-film { display: none; } }
 </style>
 <p><em>Sometimes all you need is a pencil, a ruler, and two decision variables.</em></p>
 ~~~
@@ -125,6 +130,25 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 == The Method, Step by Step
 ~~~
 {}{raw}
+<figure class="ie-film" id="profit-line-video">
+<iframe title="IE 425 | How far can we slide the profit line?" width="640" height="360" data-src="https://www.youtube-nocookie.com/embed/fil12mHofTY?playsinline=1&amp;rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+<script>
+(() => {
+  const frame = document.currentScript.previousElementSibling;
+  function load() {
+    if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  // Stop the narration when a page turn hides the player.
+  new IntersectionObserver(entries => {
+    if (entries[entries.length-1].isIntersecting) load();
+    else if (document.body.classList.contains('book-open') && !document.fullscreenElement)
+      frame.removeAttribute('src');
+  }).observe(frame);
+})();
+</script>
+<figcaption>How far can we slide the profit line? &nbsp;(1:19)</figcaption>
+</figure>
 <div class="iw" id="iw">
 <div class="iw-left"><div class="iw-scroll"><div class="geo-fig" style="width:436px;height:426px"><svg width="436" height="426" viewBox="0 0 436 426" role="img" aria-label="Interactive graph of the running example"><defs><marker id="iw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="iw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="80" y1="417.6" x2="80" y2="36" class="iw-grid"/><line x1="8" y1="345.6" x2="389.6" y2="345.6" class="iw-grid"/><line x1="116" y1="417.6" x2="116" y2="36" class="iw-grid"/><line x1="8" y1="309.6" x2="389.6" y2="309.6" class="iw-grid"/><line x1="152" y1="417.6" x2="152" y2="36" class="iw-grid"/><line x1="8" y1="273.6" x2="389.6" y2="273.6" class="iw-grid"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-grid"/><line x1="8" y1="237.6" x2="389.6" y2="237.6" class="iw-grid"/><line x1="224" y1="417.6" x2="224" y2="36" class="iw-grid"/><line x1="8" y1="201.6" x2="389.6" y2="201.6" class="iw-grid"/><line x1="260" y1="417.6" x2="260" y2="36" class="iw-grid"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-grid"/><line x1="296" y1="417.6" x2="296" y2="36" class="iw-grid"/><line x1="8" y1="129.6" x2="389.6" y2="129.6" class="iw-grid"/><line x1="332" y1="417.6" x2="332" y2="36" class="iw-grid"/><line x1="8" y1="93.6" x2="389.6" y2="93.6" class="iw-grid"/><line x1="368" y1="417.6" x2="368" y2="36" class="iw-grid"/><line x1="8" y1="57.6" x2="389.6" y2="57.6" class="iw-grid"/><polygon points="44,381.6 389.6,381.6 389.6,36 44,36" class="iw-sh iw-off" data-k="sh-nn"/><polygon points="8,417.6 188,417.6 188,36 8,36" class="iw-sh iw-off" data-k="sh-c1"/><polygon points="8,417.6 389.6,417.6 389.6,165.6 8,165.6" class="iw-sh iw-off" data-k="sh-c2"/><polygon points="8,417.6 284,417.6 29.6,36 8,36" class="iw-sh iw-off" data-k="sh-c3"/><polygon points="44,381.6 188,381.6 188,273.6 116,165.6 44,165.6" class="iw-reg iw-off" data-k="reg"/><line x1="8" y1="381.6" x2="400.4" y2="381.6" class="ax" marker-end="url(#iw-ah)"/><line x1="44" y1="417.6" x2="44" y2="25.2" class="ax" marker-end="url(#iw-ah)"/><line x1="80" y1="381.6" x2="80" y2="385.6" class="tick"/><line x1="40" y1="345.6" x2="44" y2="345.6" class="tick"/><line x1="116" y1="381.6" x2="116" y2="385.6" class="tick"/><line x1="40" y1="309.6" x2="44" y2="309.6" class="tick"/><text x="116" y="396.6" text-anchor="middle" class="tk">2</text><text x="37" y="313.6" text-anchor="end" class="tk">2</text><line x1="152" y1="381.6" x2="152" y2="385.6" class="tick"/><line x1="40" y1="273.6" x2="44" y2="273.6" class="tick"/><line x1="188" y1="381.6" x2="188" y2="385.6" class="tick"/><line x1="40" y1="237.6" x2="44" y2="237.6" class="tick"/><text x="188" y="396.6" text-anchor="middle" class="tk">4</text><text x="37" y="241.6" text-anchor="end" class="tk">4</text><line x1="224" y1="381.6" x2="224" y2="385.6" class="tick"/><line x1="40" y1="201.6" x2="44" y2="201.6" class="tick"/><line x1="260" y1="381.6" x2="260" y2="385.6" class="tick"/><line x1="40" y1="165.6" x2="44" y2="165.6" class="tick"/><text x="260" y="396.6" text-anchor="middle" class="tk">6</text><text x="37" y="169.6" text-anchor="end" class="tk">6</text><line x1="296" y1="381.6" x2="296" y2="385.6" class="tick"/><line x1="40" y1="129.6" x2="44" y2="129.6" class="tick"/><line x1="332" y1="381.6" x2="332" y2="385.6" class="tick"/><line x1="40" y1="93.6" x2="44" y2="93.6" class="tick"/><text x="332" y="396.6" text-anchor="middle" class="tk">8</text><text x="37" y="97.6" text-anchor="end" class="tk">8</text><line x1="368" y1="381.6" x2="368" y2="385.6" class="tick"/><line x1="40" y1="57.6" x2="44" y2="57.6" class="tick"/><text x="38" y="395.6" text-anchor="end" class="tk">0</text><line x1="44" y1="417.6" x2="44" y2="36" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="8" y1="381.6" x2="389.6" y2="381.6" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-bd iw-off" data-k="c1"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-bd iw-off" data-k="c2"/><line x1="29.6" y1="36" x2="284" y2="417.6" class="iw-bd iw-off" data-k="c3"/><g id="iw-ghost"></g><line id="iw-obj" class="iw-obj iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0"/><line id="iw-seg" class="iw-seg iw-off" x1="0" y1="0" x2="0" y2="0"/><line id="iw-arr" class="arr r iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0" marker-end="url(#iw-ar)"/><circle cx="44" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="273.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="57.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="188" cy="165.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="260" cy="381.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="5.5" class="opt iw-off" data-k="opt"/></svg>
 <span class="gl s" style="left:418.4px;top:381.6px">\(x_1\)</span>
