@@ -1,3 +1,4 @@
+# jemdoc: addjs{../course}
 # jemdoc: menu{MENU}{teaching.html}
 # jemdoc: addcss{../../../jemdoc.css}
 # jemdoc: addcss{../course.css}
@@ -9,15 +10,26 @@ IE 425: Industrial Systems Optimization
 
 ~~~
 {}{raw}
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 4 of 9</span>
+<a href="#trial-sheet">Try the spreadsheet</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>A computer can solve the wrong problem incredibly fast.</em></p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>How can we check that the computer solved the problem we meant to give it? We will build the same production model in <b>Excel Solver</b> and <b>Python with Gurobi</b>, test a plan by hand, and compare the profit, unused hours and shadow prices from the two tools.</p>
+</div>
+</div>
 ~~~
 
 == The Same Model, Two Tools
 ~~~
 {}{raw}
-<p>We&rsquo;ll solve the same production problem in <b>Excel Solver</b> and in <b>Python</b> with <b>Gurobi</b>. Before running either solver, check where each variable, profit coefficient, and plant capacity appears in your model.</p>
-<p>Our goal is to maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week.</p>
+<p>Return to the <a href="../lp-formulations/index.html#example">two-product model</a>. We want to maximize \(Z = 3x_1 + 5x_2\) (weekly profit in $1,000s) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> \(3x_1 + 2x_2 \le 18\) (hours in Plants 1, 2, 3), and <span class="nw">\(x_1, x_2 \ge 0\),</span> where \(x_1\) and \(x_2\) are the batches of products 1 and 2 made per week. Each part of the model has a home in each tool:</p>
 <div class="tw ctr"><table class="cp">
 <tr><th class="l">Model part</th><th class="l">Excel Solver</th><th class="l">Python and Gurobi</th></tr>
 <tr><td class="l">Data (coefficients, right-hand sides)</td><td class="l">Data cells</td><td class="l">Numbers or Python lists</td></tr>
@@ -27,30 +39,110 @@ IE 425: Industrial Systems Optimization
 <tr><td class="l">Solve</td><td class="l">Solve button, method Simplex LP</td><td class="l"><code>m.optimize()</code></td></tr>
 <tr><td class="l">Results</td><td class="l">Variable cells, Answer and Sensitivity reports</td><td class="l"><code>x.X</code>, <code>m.ObjVal</code>, <code>c.Slack</code>, <code>c.Pi</code></td></tr>
 </table></div>
-~~~
 
-== Excel Solver: Building the Spreadsheet
-~~~
-{}{raw}
-<p><b>Setup.</b> Use the desktop version of Excel and turn on the Solver add-in once: on Windows, <i>File &rarr; Options &rarr; Add-ins &rarr; Manage: Excel Add-ins &rarr; Go</i>, then check <i>Solver Add-in</i>; on a Mac, <i>Tools &rarr; Excel Add-ins</i>. Solver then appears at the right end of the <i>Data</i> tab.</p>
+<h2 id="example">Excel Solver: Building the Spreadsheet</h2>
+<p><b>Setup.</b> In desktop Excel, turn on the <a href="https://support.microsoft.com/en-us/excel/define-and-solve-a-problem-by-using-solver">Solver add-in</a>. On Windows, go to <i>File &rarr; Options &rarr; Add-ins &rarr; Manage: Excel Add-ins &rarr; Go</i>. On a Mac, use <i>Tools &rarr; Excel Add-ins</i>. Check <i>Solver Add-in</i> and look for Solver on the <i>Data</i> tab.</p>
 <ol class="steps">
 <li><b>Enter the data.</b> Type each number of the model in its own cell, with labels, so the sheet reads like the model: objective coefficients in B4:C4, constraint coefficients in B7:C9, right-hand sides in F7:F9.</li>
 <li><b>Reserve the variable cells.</b> One empty cell per decision variable, under the matching coefficients: B11 for \(x_1\) and C11 for <span class="nw">\(x_2\).</span> Enter 0 as a starting value; Solver will overwrite them.</li>
 <li><b>Write the objective formula.</b> In B12 enter <code>=SUMPRODUCT(B4:C4,B11:C11)</code>, which multiplies the two ranges pair by pair and adds the products: <span class="nw">\(3x_1 + 5x_2\).</span></li>
 <li><b>Write the constraint formulas.</b> In D7 enter <code>=SUMPRODUCT(B7:C7,$B$11:$C$11)</code> and copy it down to D9. The dollar signs lock the variable range. Column E (<code>&lt;=</code>) is only a label; Solver gets the direction of each constraint in the next step.</li>
-</ol><div class="tw ctr"><table class="xl">
-<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+</ol>
+<p><b>Try a plan before you solve.</b> Start with 2 batches of product 1 and 6 of product 2. Plant 1 still has time available. If you increase product 1 to 3 batches, can the company earn the extra $3,000? Predict which cells will change.</p>
+<style>
+#trial-sheet { max-width: 38rem; margin: 1em auto; color: #243446; }
+#trial-sheet .trial-controls:not([hidden]) { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.4em 1em; }
+#trial-sheet label { display:flex; align-items:center; gap:.45em; }
+#trial-sheet input { width:7em; margin:0; accent-color:#224b8d; height:2em; }
+#trial-sheet button { font:inherit; color:#224b8d; border:1px solid #aec1dc; border-radius:3px; background:#fff; padding:.3em .65em; cursor:pointer; }
+#trial-sheet button:hover { background:#e5eef8; }
+#trial-sheet .tw { width:0; min-width:100%; }
+#trial-sheet table { margin:.7em auto; width:100%; }
+#trial-sheet th, #trial-sheet td { padding:4px; min-width:0; }
+#trial-sheet td:first-of-type { text-align:left; }
+#trial-sheet td.v, #trial-sheet td.f, #trial-sheet td.o { font-weight:bold; }
+#trial-sheet td.f { background:linear-gradient(to right,#d6e6f6 var(--used,100%),#f5f8fc var(--used,100%)); }
+#trial-sheet td.over { background:#fbece6; color:#963415; outline:1px solid #b44326; outline-offset:-1px; }
+#trial-sheet .trial-report { text-align:center; line-height:1.5; }
+#trial-sheet .trial-report strong { display:block; }
+#trial-sheet .trial-report strong.over { color:#963415; }
+#trial-sheet figcaption { margin-top:.5em; }
+@media (max-width:540px) {
+  #trial-sheet th, #trial-sheet td { padding:4px 2px; font-size:12px; }
+  #trial-sheet .trial-controls:not([hidden]) { flex-direction:column; }
+  #trial-sheet input { width:9em; }
+}
+</style>
+<figure class="lesson-figure fig" id="trial-sheet">
+<div class="trial-controls" hidden>
+<label for="trial-x1">B11 &middot; Product 1 <input type="range" min="0" max="6" step="0.5" value="2" id="trial-x1"></label>
+<label for="trial-x2">C11 &middot; Product 2 <input type="range" min="0" max="8" step="0.5" value="6" id="trial-x2"></label>
+<button type="button">Reset</button>
+</div>
+<div class="tw"><table class="xl" aria-label="Production plan spreadsheet. Hours used in D7 through D9 are compared with available hours in F7 through F9.">
+<tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr>
 <tr><th>1</th><td colspan="6"><b>Production plan</b></td></tr>
 <tr><th>3</th><td></td><td>Product 1</td><td>Product 2</td><td></td><td></td><td></td></tr>
 <tr><th>4</th><td>Profit ($K per batch)</td><td>3</td><td>5</td><td></td><td></td><td></td></tr>
 <tr><th>6</th><td></td><td colspan="2">Hours per batch</td><td>Used</td><td></td><td>Available</td></tr>
-<tr><th>7</th><td>Plant 1</td><td>1</td><td>0</td><td class="f">2</td><td>&lt;=</td><td>4</td></tr>
+<tr><th>7</th><td>Plant 1</td><td>1</td><td>0</td><td class="f" style="--used:50%">2</td><td>&lt;=</td><td>4</td></tr>
 <tr><th>8</th><td>Plant 2</td><td>0</td><td>2</td><td class="f">12</td><td>&lt;=</td><td>12</td></tr>
 <tr><th>9</th><td>Plant 3</td><td>3</td><td>2</td><td class="f">18</td><td>&lt;=</td><td>18</td></tr>
 <tr><th>11</th><td>Batches produced</td><td class="v">2</td><td class="v">6</td><td></td><td></td><td></td></tr>
 <tr><th>12</th><td>Total profit ($K)</td><td class="o">36</td><td></td><td></td><td></td><td></td></tr>
 </table></div>
-<p class="cap">The spreadsheet after solving. Yellow: variable cells. Blue: constraint formulas. Green: objective cell. Rows 2, 5, and 10 are blank.</p>
+<div class="trial-report" role="status" aria-atomic="true">
+<span>D9 = 3 &times; 2 + 2 &times; 6 = 18 hours. B12 = 3 &times; 2 + 5 &times; 6 = 36 ($K).</span>
+<strong>Feasible. Plants 2 and 3 are at capacity.</strong>
+</div>
+<figcaption>B11 and C11 are the decisions. The bars in D7:D9 show the share of each plant&rsquo;s hours used. B12 reports weekly profit in thousands of dollars. Rows 2, 5 and 10 are blank.</figcaption>
+</figure>
+<script>
+(function () {
+  const sheet = document.getElementById('trial-sheet');
+  const inputs = sheet.querySelectorAll('input');
+  const cells = sheet.querySelectorAll('td.v');
+  const hours = sheet.querySelectorAll('td.f');
+  const profit = sheet.querySelector('td.o');
+  const calculation = sheet.querySelector('.trial-report span');
+  const result = sheet.querySelector('.trial-report strong');
+  function update() {
+    const x = Number(inputs[0].value), y = Number(inputs[1].value);
+    cells[0].textContent = x;
+    cells[1].textContent = y;
+    const used = [x, 2*y, 3*x + 2*y];
+    const limits = [4,12,18];
+    const excess = [], full = [];
+    hours.forEach(function (cell, i) {
+      const diff = used[i] - limits[i];
+      cell.textContent = used[i];
+      cell.style.setProperty('--used', Math.min(100, 100 * used[i] / limits[i]) + '%');
+      cell.classList.toggle('over', diff > 0);
+      if (diff > 0) excess.push('Plant ' + (i+1) + ' needs ' + diff + ' more ' + (diff === 1 ? 'hour.' : 'hours.'));
+      if (diff === 0) full.push(i+1);
+    });
+    const total = 3*x + 5*y;
+    profit.textContent = total;
+    calculation.textContent = 'D9 = 3 × ' + x + ' + 2 × ' + y + ' = ' + used[2] + (used[2] === 1 ? ' hour. ' : ' hours. ') +
+        'B12 = 3 × ' + x + ' + 5 × ' + y + ' = ' + total + ' ($K).';
+    let message = 'All plants have time left.';
+    if (full.length === 1) message = 'Plant ' + full[0] + ' is at capacity.';
+    if (full.length === 2) message = 'Plants ' + full.join(' and ') + ' are at capacity.';
+    result.classList.toggle('over', excess.length > 0);
+    result.textContent = excess.length ? 'Infeasible. ' + excess.join(' ') : 'Feasible. ' + message;
+  }
+  inputs.forEach(function (input) { input.addEventListener('input', update); });
+  sheet.querySelector('button').addEventListener('click', function () {
+    inputs.forEach(function (input) { input.value = input.defaultValue; });
+    update();
+  });
+  update();
+  sheet.querySelector('.trial-controls').hidden = false;
+})();
+</script>
+<details><summary>Why can&rsquo;t we just use the spare time at Plant 1?</summary>
+<p>At \((3,6)\), D7 rises to 3 and D8 stays at 12. But D9 becomes \(3(3)+2(6)=21\) hours, three more than Plant 3 has. B12 shows 39 because the formula computes profit for any plan. Solver must check all three inequalities before accepting the plan.</p>
+</details>
 ~~~
 
 == Excel Solver: Solving and Reading the Results
@@ -73,8 +165,8 @@ IE 425: Industrial Systems Optimization
 == Python and Gurobi
 ~~~
 {}{raw}
-<p><b>Setup.</b> Have your preferred Python IDE installed, and make sure it works before you start.</p>
-<p>The whole model fits in a few lines, and each line reads like the model on paper:</p>
+<p><b>Setup.</b> Use a Python environment with <code>gurobipy</code> installed and a working Gurobi license. Run <code>import gurobipy as gp</code> in that environment first.</p>
+<p>Look for the spreadsheet&rsquo;s row 9 in the code below. Which line supplies the comparison that Excel Solver needed us to enter separately?</p>
 <pre class="code">import gurobipy as gp
 from gurobipy import GRB
 
@@ -90,6 +182,8 @@ m.addConstr(2*x2 &lt;= 12, name=&quot;Plant2&quot;)
 m.addConstr(3*x1 + 2*x2 &lt;= 18, name=&quot;Plant3&quot;)
 
 m.optimize()
+if m.Status != GRB.OPTIMAL:
+    raise RuntimeError(f&quot;Check solver status {m.Status} before reading results.&quot;)
 
 print(&quot;x1 =&quot;, x1.X, &quot; x2 =&quot;, x2.X)
 print(&quot;Profit ($K) =&quot;, m.ObjVal)
@@ -104,9 +198,9 @@ Plant2 slack: 0.0  dual: 1.5
 Plant3 slack: 0.0  dual: 1.0</pre><ul>
 <li><code>gp.Model()</code> creates an empty model; <code>m.addVar(lb=0)</code> adds a variable with lower bound 0 (also Gurobi&rsquo;s default).</li>
 <li><code>m.setObjective(expr, GRB.MAXIMIZE)</code> sets the objective. Gurobi <b>minimizes by default</b>, so always state the sense.</li>
-<li><code>m.addConstr()</code> takes <code>&lt;=</code>, <code>&gt;=</code>, or <code>==</code> (a single <code>=</code> is a Python error).</li>
-<li>After <code>m.optimize()</code>: <code>x.X</code> is a variable&rsquo;s optimal value, <code>m.ObjVal</code> is <span class="nw">\(Z\),</span> <code>c.Slack</code> is the right-hand side minus the left-hand side, and <code>c.Pi</code> is the shadow price (dual value) of the constraint: one more hour in Plant 2 adds $1,500.</li>
-<li>Other final messages are <i>Infeasible model</i> and <i>Unbounded model</i>.</li>
+<li><code>m.addConstr(3*x1 + 2*x2 &lt;= 18, ...)</code> combines D9, the relation and F9 in one line. For equality use <code>==</code>.</li>
+<li>After <code>m.optimize()</code>, check the <a href="https://docs.gurobi.com/projects/optimizer/en/current/reference/numericcodes/statuscodes.html">solver status</a>. If the model is infeasible or the objective is unbounded, there is no optimal plan to read.</li>
+<li>At an optimum, <code>x.X</code> gives the variable value and <code>m.ObjVal</code> gives \(Z\). For Plant 1, <code>c.Slack</code> is F7 minus D7, or \(4-2=2\) hours. The shadow price <code>c.Pi</code> for Plant 2 is 1.5. With the other data fixed, one more hour in Plant 2 would raise weekly profit by $1,500.</li>
 </ul>
 ~~~
 
@@ -118,7 +212,7 @@ Plant3 slack: 0.0  dual: 1.0</pre><ul>
 <li>In Excel Solver, add a constraint on the variable cells with the relation <code>int</code> (integer) or <code>bin</code> (binary). Solver then runs a series of LPs (branch and bound) behind the scenes.</li>
 <li>In Gurobi, declare the type when the variable is created: <code>m.addVar(vtype=GRB.INTEGER)</code> or <code>m.addVar(vtype=GRB.BINARY)</code>.</li>
 </ul>
-<p>The shadow prices and allowable ranges of the sensitivity report apply only to continuous LPs; do not interpret them for integer or binary models.</p>
+<p>For an integer or binary model, omit <a href="https://docs.gurobi.com/projects/optimizer/en/current/reference/attributes/constraintlinear.html#pi"><code>c.Pi</code></a> from the print statement. To find the value of one extra hour, change the capacity, solve the integer model again, and compare the two profits.</p>
 ~~~
 
 == Common Mistakes
@@ -132,14 +226,11 @@ Plant3 slack: 0.0  dual: 1.0</pre><ul>
 <tr><td class="l">Method left on GRG Nonlinear</td><td class="l">No LP sensitivity report and no guarantee of a global optimum</td><td class="l">Select Simplex LP</td></tr>
 <tr><td class="l"><code>3x1</code> instead of <code>3*x1</code></td><td class="l">SyntaxError</td><td class="l">Put <code>*</code> between coefficient and variable</td></tr>
 <tr><td class="l">No sense in <code>setObjective</code></td><td class="l">Gurobi minimizes; a profit model returns \(Z = 0\)</td><td class="l">Pass <code>GRB.MAXIMIZE</code> or <code>GRB.MINIMIZE</code></td></tr>
-<tr><td class="l">Reading <code>x1.X</code> before <code>m.optimize()</code></td><td class="l">AttributeError</td><td class="l">Optimize first, then read the values</td></tr>
+<tr><td class="l">Reading <code>x1.X</code> before solving</td><td class="l">No solution value is available</td><td class="l">Optimize first and check the solver status</td></tr>
 <tr><td class="l">Running a constraint cell twice</td><td class="l">The model has duplicate constraints</td><td class="l">Restart the kernel and run all cells</td></tr>
 </table></div>
-~~~
 
-== Practice Problems
-~~~
-{}{raw}
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
@@ -170,19 +261,18 @@ m.addConstr(x1 + x2 &gt;= 8, name=&quot;Energy&quot;)
 m.addConstr(x1 + 3*x2 &gt;= 12, name=&quot;Protein&quot;)
 m.addConstr(x1 &lt;= 10, name=&quot;Supply&quot;)
 m.optimize()
+if m.Status != GRB.OPTIMAL:
+    raise RuntimeError(f&quot;Check solver status {m.Status}.&quot;)
 print(x1.X, x2.X, m.ObjVal)
 for c in m.getConstrs():
-    print(c.ConstrName, c.Slack, c.Pi)</pre><p class="part"><b>(b)</b>&nbsp; The optimum is at the intersection of the energy and protein constraints: <span class="nw">\(x_1 = 6\),</span> <span class="nw">\(x_2 = 2\),</span> cost <span class="nw">\(Z = 2(6) + 3(2) = 18\).</span> Slacks (right-hand side minus left-hand side): Energy <span class="nw">\(8 - 8 = 0\),</span> Protein <span class="nw">\(12 - 12 = 0\),</span> Supply <span class="nw">\(10 - 6 = 4\).</span> Shadow prices: Energy 1.5 and Protein 0.5 (requiring one more unit raises the cost by $1.50 or $0.50), Supply 0 (it is not binding). They solve \(y_1 + y_2 = 2\) and <span class="nw">\(y_1 + 3y_2 = 3\).</span> For a \(\ge\) constraint with extra units, Gurobi&rsquo;s slack would be negative.</p><p class="part"><b>(c)</b>&nbsp; Maximizing cost over a region that extends without limit (more of either ingredient is always allowed) gives <i>Unbounded model</i>.</p><p class="part"><b>(d)</b>&nbsp; Create the variables with <code>vtype=GRB.INTEGER</code>. The LP optimum \((6, 2)\) is already integer, so the answer stays the same.</p>
+    print(c.ConstrName, c.Slack, c.Pi)</pre><p class="part"><b>(b)</b>&nbsp; The optimum is at the intersection of the energy and protein constraints: <span class="nw">\(x_1 = 6\),</span> <span class="nw">\(x_2 = 2\),</span> cost <span class="nw">\(Z = 2(6) + 3(2) = 18\).</span> Slacks (right-hand side minus left-hand side): Energy <span class="nw">\(8 - 8 = 0\),</span> Protein <span class="nw">\(12 - 12 = 0\),</span> Supply <span class="nw">\(10 - 6 = 4\).</span> Shadow prices: Energy 1.5 and Protein 0.5 (requiring one more unit raises the cost by $1.50 or $0.50), Supply 0 (it is not binding). They solve \(y_1 + y_2 = 2\) and <span class="nw">\(y_1 + 3y_2 = 3\).</span> For a \(\ge\) constraint with extra units, Gurobi&rsquo;s slack would be negative.</p><p class="part"><b>(c)</b>&nbsp; The maximum cost is unbounded. Ingredient 1 has a 10 kg limit. Ingredient 2 has no upper bound. Starting at \((6,2)\), each additional kilogram of ingredient 2 keeps both requirements satisfied and adds $3 to the cost.</p><p class="part"><b>(d)</b>&nbsp; Create the variables with <code>vtype=GRB.INTEGER</code>. Remove <code>c.Pi</code> from the last line. The LP optimum \((6, 2)\) is already integer, so the plan and cost stay the same.</p>
 </details>
 </div>
 </div>
-~~~
 
-== Quick Check
-~~~
-{}{raw}
+<h2 id="check">Quick Check</h2>
 <details><summary>Which Solver method should you choose for a linear program?</summary>
-<p>Simplex LP. It guarantees a global optimum for an LP and produces the LP Sensitivity report; GRG Nonlinear does not.</p>
+<p>Choose Simplex LP. For a continuous LP with an optimal solution, we can also request the LP Sensitivity report.</p>
 </details>
 <details><summary>Why does the formula in D7 use $B$11:$C$11?</summary>
 <p>The dollar signs lock the variable cells, so the formula still points at them after it is copied to D8 and D9.</p>
@@ -196,4 +286,9 @@ for c in m.getConstrs():
 <details><summary>Can the shadow prices of an integer program be read the same way as for an LP?</summary>
 <p>No. The shadow prices and allowable ranges of the standard sensitivity report are valid only for continuous LPs.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../ip-nlp-formulations/index.html">&larr; Integer and nonlinear programming</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../graphical/index.html">The graphical method &rarr;</a>
+</nav>
 ~~~
