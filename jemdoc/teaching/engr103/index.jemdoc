@@ -13,15 +13,19 @@ Oregon State University, College of Engineering
 {}{raw}
 <h2 id="topics">Topics and Study Guides</h2>
 <p>We use Python in class. Select a topic for the Python notes, or follow the C++ link to study the same topic in C++.</p>
+<p>Predict the output before you run an example. Choose <b>Edit and run</b> to test a change. In selected Python examples, choose <b>Step through</b> to follow the program one line at a time.</p>
 <ol class="study-list">
 <li><a href="/teaching/engr103/python/algorithms/index.html">Algorithms and problem solving</a> <a class="alt" href="/teaching/engr103/cpp/algorithms/index.html" aria-label="Algorithms and problem solving in C++">[C++]</a></li>
 <li><a href="/teaching/engr103/python/basics/index.html">Input, output, variables, and operators</a> <a class="alt" href="/teaching/engr103/cpp/basics/index.html" aria-label="Input, output, variables, and operators in C++">[C++]</a></li>
 <li><a href="/teaching/engr103/python/strings/index.html">Strings, escape sequences, and math functions</a> <a class="alt" href="/teaching/engr103/cpp/strings/index.html" aria-label="Strings, escape sequences, and math functions in C++">[C++]</a></li>
 <li><a href="/teaching/engr103/python/functions/index.html">Functions</a> <a class="alt" href="/teaching/engr103/cpp/functions/index.html" aria-label="Functions in C++">[C++]</a></li>
-<li>Conditionals and logical operators</li>
-<li>Loops</li>
-<li>One- and two-dimensional lists</li>
-<li>Reading and writing files, and plotting data</li>
+<li><a href="/teaching/engr103/python/branching/index.html">Conditionals and logical operators</a> <a class="alt" href="/teaching/engr103/cpp/branching/index.html" aria-label="Conditionals and logical operators in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/loops/index.html">While and for loops</a> <a class="alt" href="/teaching/engr103/cpp/loops/index.html" aria-label="While and for loops in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/lists/index.html">Lists, strings, and formatting</a> <a class="alt" href="/teaching/engr103/cpp/lists/index.html" aria-label="Vectors, strings, and formatting in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/grids/index.html">Two- and three-dimensional lists</a> <a class="alt" href="/teaching/engr103/cpp/grids/index.html" aria-label="Two- and three-dimensional vectors in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/files/index.html">Reading and writing CSV files</a> <a class="alt" href="/teaching/engr103/cpp/files/index.html" aria-label="Reading and writing CSV files in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/plotting/index.html">Plotting data</a> <a class="alt" href="/teaching/engr103/cpp/plotting/index.html" aria-label="Preparing data for plots in C++">[C++]</a></li>
+<li><a href="/teaching/engr103/python/review/index.html">Final review</a> <a class="alt" href="/teaching/engr103/cpp/review/index.html" aria-label="Final review in C++">[C++]</a></li>
 </ol>
 <p class="contact-note">If you spot an error or have a suggestion, please email me at leandro dot maia at oregonstate dot edu.</p>
 ~~~
