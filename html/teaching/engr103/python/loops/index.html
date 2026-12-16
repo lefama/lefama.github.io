@@ -1,0 +1,444 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>While and for loops in Python</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>While and for loops in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/loops/index.html">View in C++</a>
+</nav>
+<p>A countdown prints <b>3, 2, 1</b>. How many times does the computer check whether to keep counting? Make a guess before you run the code.</p>
+<div class="cell" data-lang="py" data-title="Countdown">
+<pre class="src">n = 3
+while n &gt;= 1:
+    print(n)
+    n -= 1
+print("Done")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">3
+2
+1
+Done
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Countdown">
+<pre class="src">n = 3
+while n &gt;= 1:
+    print(n)
+    n -= 1
+print("Done")
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["n","3"]]]],"o":0},{"l":3,"f":[["Global frame",[["n","3"]]]],"o":0},{"l":4,"f":[["Global frame",[["n","3"]]]],"o":2},{"l":2,"f":[["Global frame",[["n","2"]]]],"o":2},{"l":3,"f":[["Global frame",[["n","2"]]]],"o":2},{"l":4,"f":[["Global frame",[["n","2"]]]],"o":4},{"l":2,"f":[["Global frame",[["n","1"]]]],"o":4},{"l":3,"f":[["Global frame",[["n","1"]]]],"o":4},{"l":4,"f":[["Global frame",[["n","1"]]]],"o":6},{"l":2,"f":[["Global frame",[["n","0"]]]],"o":6},{"l":5,"f":[["Global frame",[["n","0"]]]],"o":6},{"l":0,"f":[["Global frame",[["n","0"]]]],"o":11}],"out":"3\n2\n1\nDone\n"}</script>
+<noscript><pre class="out">3
+2
+1
+Done
+</pre></noscript>
+</div>
+<h2 id="while">When does a loop stop?</h2>
+<p>The computer checks <code>n &gt;= 1</code> <b>four times</b>. It checks at 3, 2 and 1, then once more at 0. That last check takes us to the line that prints <code>Done</code>.</p>
+<p>Each pass through the body is an <b>iteration</b>. The line <code>while n &gt;= 1:</code> tests the condition before each pass. Indent the lines that belong to the loop. Here, <code>n -= 1</code> subtracts one from the counter on every pass.</p>
+<p>Try starting at 0. Which lines run? Now start at 3 again and change <code>&gt;=</code> to <code>&gt;</code>. Predict the last number you will see.</p>
+<details class="more"><summary>Check both predictions</summary>
+<p>Starting at 0 skips the body entirely, so you see only <code>Done</code>. Starting at 3 with <code>n &gt; 1</code> prints 3 and 2. The test fails at 1.</p>
+</details>
+<details class="more"><summary>What if we forget the update?</summary>
+<p>Trace just two passes on paper. Each starts with <code>n = 3</code> and leaves it at 3. The condition stays true forever. This is an <b>infinite loop</b>. Before running a loop, point to the line that can change the result of its next test.</p>
+</details>
+<h2 id="validation">How many attempts will we need?</h2>
+<p>We want a number from 0 through 100, including both endpoints. One person might type 82 right away. Another might enter <code>-3</code>, <code>oops</code> and then <code>100</code>. A <code>while</code> loop lets us decide after each attempt whether to ask again.</p>
+<div class="order" data-seed="17"><p class="wtitle">Put the steps of the number checker in order.</p><ol>
+<li>Start with no accepted number.</li>
+<li>While we still need a number, read the next line.</li>
+<li>Try to convert that line to a number.</li>
+<li>Report a conversion or range error, or mark the value as accepted.</li>
+<li>After acceptance, confirm the value and stop.</li>
+</ol></div>
+<p>The input box supplies one attempt per line. We added a fourth line, <code>42</code>. Will the program read it?</p>
+<div class="cell" data-lang="py" data-title="Check a number from 0 through 100">
+<pre class="src">accepted = False
+while not accepted:
+    try:
+        number = float(input())
+        if 0 &lt;= number &lt;= 100:
+            accepted = True
+        else:
+            print("Outside the range")
+    except ValueError:
+        print("Enter a number")
+    except EOFError:
+        print("No more input")
+        break
+
+if accepted:
+    print("Accepted", number)
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line)</div><textarea class="stdin" spellcheck="false" rows="4" aria-label="Program input for Check a number from 0 through 100">-3
+oops
+100
+42</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="echo">-3</span>
+Outside the range
+<span class="echo">oops</span>
+Enter a number
+<span class="echo">100</span>
+Accepted 100.0
+</pre></div>
+</div>
+<p>The first line is a number outside the range. The second cannot be read as a number. On the third attempt, <code>0 &lt;= number &lt;= 100</code> is true. Setting <code>accepted</code> to <code>True</code> stops the next attempt. The fourth line is never read.</p>
+<details class="more"><summary>How does the program handle a bad line?</summary>
+<p><code>float("oops")</code> raises <code>ValueError</code>. After printing the message, we reach the next loop test. If the input box runs out of lines, <code>input()</code> raises <code>EOFError</code>. The <code>break</code> statement exits the loop so we can stop without claiming success.</p>
+</details>
+<p>Try 0 as the first line. Then try only invalid entries. What evidence would tell you that the program handled the two cases correctly?</p>
+<h2 id="for">Which values will we visit?</h2>
+<p>A <code>for</code> loop takes one value at a time from an iterable. With <code>range(start, stop, step)</code>, we start at <code>start</code> and move by <code>step</code>. A positive step visits values below <code>stop</code>, and a negative step visits values above it. The stop value itself is excluded.</p>
+<p>Start at 2 and move forward by 3. Before you run the loop, list the numbers that will be added. What is their sum?</p>
+<div class="cell" data-lang="py" data-title="A sum with a step of three">
+<pre class="src">total = 0
+for i in range(2, 11, 3):
+    total += i
+print(total)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">15
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: A sum with a step of three">
+<pre class="src">total = 0
+for i in range(2, 11, 3):
+    total += i
+print(total)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["total","0"]]]],"o":0},{"l":3,"f":[["Global frame",[["total","0"],["i","2"]]]],"o":0},{"l":2,"f":[["Global frame",[["total","2"],["i","2"]]]],"o":0},{"l":3,"f":[["Global frame",[["total","2"],["i","5"]]]],"o":0},{"l":2,"f":[["Global frame",[["total","7"],["i","5"]]]],"o":0},{"l":3,"f":[["Global frame",[["total","7"],["i","8"]]]],"o":0},{"l":2,"f":[["Global frame",[["total","15"],["i","8"]]]],"o":0},{"l":4,"f":[["Global frame",[["total","15"],["i","8"]]]],"o":0},{"l":0,"f":[["Global frame",[["total","15"],["i","8"]]]],"o":3}],"out":"15\n"}</script>
+<noscript><pre class="out">15
+</pre></noscript>
+</div>
+<p>The variable <code>i</code> gives us the current value. The <b>accumulator</b> <code>total</code> remembers the sum so far. If you reset it to zero just before each addition, which earlier additions will survive?</p>
+<p>Choose <b>Next step</b> to add one value at a time. Then change the stop from 11 to 12. How many extra values do you expect? </p>
+<style>
+#loop-range .lp-code { white-space:pre-wrap; margin:.65em 0 0; padding:.5em .7em; background:#f6f8fa; color:#223e59; font: .86rem/1.45 Menlo,Consolas,monospace; }
+#loop-range svg { display:block; width:100%; max-width:29rem; height:auto; margin:.3em auto; font:16px Georgia,serif; }
+#loop-range .lab-result { min-height:3em; }
+#loop-range #lp-stepper { font-weight:bold; }
+#loop-range button:disabled { opacity:.55; cursor:default; }
+</style>
+<div class="study-example lab" id="loop-range" role="group" aria-labelledby="loop-range-title">
+<p id="loop-range-title" class="wtitle">Step through a running total</p>
+<div class="lab-row"><label for="lp-start">Start <select id="lp-start"><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option></select></label><label for="lp-stop">Stop <select id="lp-stop"><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option selected>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option></select></label><label for="lp-step">Step <select id="lp-step"><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div><pre class="lp-code" data-track="py">total = 0
+for i in range(2, 11, 3):
+    total += i</pre><svg viewBox="0 0 436 94" role="img" aria-label="Counting line from 2 to 11 with a step of 3"></svg>
+<div class="lab-row">
+<button type="button" id="lp-back">Back</button>
+<button type="button" id="lp-stepper">Next step</button>
+<button type="button" id="lp-finish">Finish</button>
+<button type="button" id="lp-reset">Restart</button>
+</div>
+<div class="lab-result" role="status" aria-live="polite" aria-atomic="true">Start at 2. Predict which values will be added before reaching 11.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const find = s => root.querySelector(s);
+const code = find('.lp-code');
+const py = code.dataset.track === 'py';
+const graph = find('svg');
+const info = find('.lab-result');
+const fields = [find('#lp-start'),find('#lp-stop'),find('#lp-step')];
+const back = find('#lp-back'), next = find('#lp-stepper');
+const finish = find('#lp-finish'), reset = find('#lp-reset');
+const blue = '#244e7a', rust = '#a33c25';
+let frame = 0, a, b, d, terms;
+function mark(type,attrs,text) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',type);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (text !== undefined) el.textContent=text;
+    graph.appendChild(el);
+}
+function draw() {
+    const seen = terms.slice(0,frame);
+    const total = seen.reduce((s,i)=>s+i,0);
+    const ended = frame > terms.length;
+    const test = d < 0 ? '>' : '<';
+    const x = v => (a===b ? 218 : 30 + (v-Math.min(a,b))*376/Math.abs(b-a));
+    const dot = (v,color,size) => mark('circle',{cx:x(v),cy:42,r:size,fill:color});
+    const label = (v,y,value,color) => mark('text',{x:x(v),y,fill:color,'text-anchor':'middle'},value);
+    graph.replaceChildren();
+    mark('line',{x1:18,x2:418,y1:42,y2:42,stroke:'#8192a6'});
+    for(let v=Math.min(a,b);v<=Math.max(a,b);v++){
+        mark('line',{x1:x(v),x2:x(v),y1:37,y2:47,stroke:'#8192a6'});
+    }
+    const stride = Math.ceil(Math.abs(b-a)/11) || 1;
+    for(let v=Math.min(a,b);v<=Math.max(a,b);v+=stride){
+        if(v!==Math.max(a,b) && Math.max(a,b)-v<stride) continue;
+        label(v,66,v,blue);
+    }
+    if(Math.abs(b-a)%stride) label(Math.max(a,b),66,Math.max(a,b),blue);
+    mark('line',{x1:x(b),x2:x(b),y1:29,y2:51,stroke:rust,'stroke-width':2});
+    label(b,88,'stop',rust);
+    for (const v of seen) dot(v,blue,5);
+    const last = seen[seen.length-1];
+    if (seen.length) {
+        mark('circle',{cx:x(last),cy:42,r:8,stroke:blue,fill:'none','stroke-width':1.5});
+        label(last,21,'i = '+last,blue);
+    } else label(a,21,'start',blue);
+    graph.setAttribute('aria-label','Start '+a+', stop '+b+', step '+d+'. Values added: '+(seen.join(', ')||'none')+'.');
+    const candidate = a + terms.length*d;
+    if(!d) {
+        info.textContent = py ? 'A zero step raises ValueError before the loop starts. Choose a nonzero step.'
+                              : 'A zero step leaves i unchanged. If the first test passes, this loop would keep adding the same value. Choose a nonzero step.';
+    } else if(ended) {
+        info.textContent = candidate+' '+test+' '+b+' is false. '+(terms.length ? 'The loop ends.' : 'The body never runs.')+
+          ' After '+terms.length+(terms.length===1?' iteration':' iterations')+', the total is '+total+'.';
+    } else if(!frame) {
+        info.textContent = 'Total starts at 0. Does the first value pass the test '+a+' '+test+' '+b+'?';
+    } else {
+        info.textContent = 'Iteration '+frame+'. Add '+(last<0?'('+last+')':last)+' to '+(total-last)+' to get '+total+'. Will '+(last+d)+' pass the test?';
+    }
+    next.disabled = finish.disabled = ended || !d;
+    back.disabled = reset.disabled = !frame;
+}
+function start(){
+    [a,b,d]=fields.map(e=>Number(e.value));
+    frame=0;
+    terms=[];
+    if(d) for(let i=a; d>0 ? i<b : i>b; i+=d) terms.push(i);
+    const update = d<0 ? '-= '+(-d) : '+= '+d;
+    code.textContent=py ? 'total = 0\nfor i in range('+a+', '+b+', '+d+'):\n    total += i'
+        : 'int total = 0;\nfor (int i = '+a+'; i '+(d<0?'>':'<')+' '+b+'; i '+update+') {\n    total += i;\n}';
+    draw();
+}
+fields.forEach(el=>el.addEventListener('change',start));
+back.addEventListener('click',()=>{frame--;draw();});
+next.addEventListener('click',()=>{frame++;draw();});
+reset.addEventListener('click',()=>{frame=0;draw();});
+finish.addEventListener('click',()=>{frame=terms.length+1;draw();});
+start();
+})();
+</script>
+<p>With a stop of 11 we add 2, 5 and 8, giving 15. Moving the stop to 12 lets us add 11 too, giving 26. Try a start of 5, a stop of 0 and a step of &minus;1.</p>
+<h3>Five loops to compare</h3>
+<p>With one argument, <code>range(5)</code> starts at 0. With one or two arguments the step defaults to 1. A step of 0 raises <code>ValueError</code>.</p>
+<div class="tw"><table class="cp"><thead><tr><th scope="col">Range</th><th scope="col">Values of <i>i</i> in the body</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr><tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr><tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr><tr><td><code>range(2, 21, 2)</code></td><td>2, 4, 6, …, 20</td></tr><tr><td><code>range(5, 0)</code></td><td>No values</td></tr></tbody></table></div><details class="more"><summary>Can we change the counter inside the body?</summary>
+<p>You can assign to <code>i</code>, but the next pass takes the next value from the range. For example, assigning <code>i = 99</code> at the bottom of the loop still gives us 2, 5 and 8 at the top of its three passes.</p>
+</details>
+<h2 id="control">Skip one station or stop the survey?</h2>
+<p>We inspect stations 1 through 6. Station 2 is offline, so we skip it. Station 5 marks the end of our route, so we stop before inspecting it. Which numbers will appear?</p>
+<div class="cell" data-lang="py" data-title="Two ways to leave the current pass">
+<pre class="src">for station in range(1, 7):
+    if station == 2:
+        continue
+    if station == 5:
+        break
+    print(station)
+print("Survey complete")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1
+3
+4
+Survey complete
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Two ways to leave the current pass">
+<pre class="src">for station in range(1, 7):
+    if station == 2:
+        continue
+    if station == 5:
+        break
+    print(station)
+print("Survey complete")
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["station","1"]]]],"o":0},{"l":4,"f":[["Global frame",[["station","1"]]]],"o":0},{"l":6,"f":[["Global frame",[["station","1"]]]],"o":0},{"l":1,"f":[["Global frame",[["station","1"]]]],"o":2},{"l":2,"f":[["Global frame",[["station","2"]]]],"o":2},{"l":3,"f":[["Global frame",[["station","2"]]]],"o":2},{"l":1,"f":[["Global frame",[["station","2"]]]],"o":2},{"l":2,"f":[["Global frame",[["station","3"]]]],"o":2},{"l":4,"f":[["Global frame",[["station","3"]]]],"o":2},{"l":6,"f":[["Global frame",[["station","3"]]]],"o":2},{"l":1,"f":[["Global frame",[["station","3"]]]],"o":4},{"l":2,"f":[["Global frame",[["station","4"]]]],"o":4},{"l":4,"f":[["Global frame",[["station","4"]]]],"o":4},{"l":6,"f":[["Global frame",[["station","4"]]]],"o":4},{"l":1,"f":[["Global frame",[["station","4"]]]],"o":6},{"l":2,"f":[["Global frame",[["station","5"]]]],"o":6},{"l":4,"f":[["Global frame",[["station","5"]]]],"o":6},{"l":5,"f":[["Global frame",[["station","5"]]]],"o":6},{"l":7,"f":[["Global frame",[["station","5"]]]],"o":6},{"l":0,"f":[["Global frame",[["station","5"]]]],"o":22}],"out":"1\n3\n4\nSurvey complete\n"}</script>
+<noscript><pre class="out">1
+3
+4
+Survey complete
+</pre></noscript>
+</div>
+<p>You see 1, 3 and 4, then <code>Survey complete</code>. At station 2, <code>continue</code> skips the rest of this pass. The loop takes the next station from the range. At station 5, <code>break</code> ends the loop. Change that <code>break</code> to <code>continue</code> and predict which new station appears.</p>
+<details class="more"><summary>Watch the counter in a while loop</summary>
+<p>A <code>continue</code> in a <code>while</code> loop goes directly to the condition. If it skips the only line that advances the counter, you can get stuck at station 2. Trace the skipped path before running the code.</p>
+</details>
+<details class="more"><summary>What if a loop sits inside another loop?</summary>
+<p>Two teams inspect the same route. A <code>break</code> exits only the innermost loop. Will the second team still start at station 1?</p>
+<div class="cell" data-lang="py" data-title="A separate route for each team">
+<pre class="src">for team in range(1, 3):
+    for station in range(1, 7):
+        if station == 5:
+            break
+        print(team, station)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1 1
+1 2
+1 3
+1 4
+2 1
+2 2
+2 3
+2 4
+</pre></div>
+</div>
+<p>Both teams visit stations 1 through 4 in this version. Add the rule that skips station 2. How many lines remain?</p>
+</details>
+<details class="more"><summary>How can I stop the entire program?</summary>
+<p><code>break</code> exits a loop. <code>return</code> exits a function. In a script, an uncaught <code>raise SystemExit(1)</code> ends the program with a failure status. Use <code>raise SystemExit(0)</code> for success. In the browser examples the runner catches <code>SystemExit</code> and ends that run.</p>
+</details>
+<h2 id="practice">Practice</h2>
+<p><b>1.</b> Print 6, 4, 2 and 0, one per line. Use a <code>for</code> loop. Which stopping condition keeps the zero?</p>
+<details class="more"><summary>Hint</summary>
+<p>Choose a stop just below the last value you need.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="py" data-title="Count down by twos">
+<pre class="src">for i in range(6, -1, -2):
+    print(i)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">6
+4
+2
+0
+</pre></div>
+</div>
+<p>After zero the next candidate is &minus;2, so the loop stops.</p>
+</details>
+<p><b>2.</b> Track a savings goal in whole dollars. Read the goal first and then one deposit per week. Assume positive whole numbers and enough deposits to reach the goal. Show the running total each week and stop as soon as you reach or exceed the goal.</p>
+<details class="more"><summary>Hint</summary>
+<p>Start the total at zero. Can you know in advance how many deposits you will need?</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="py" data-title="Savings goal tracker">
+<pre class="src">goal = int(input())
+total = 0
+while total &lt; goal:
+    deposit = int(input())
+    total += deposit
+    print("Saved", total)
+print("Savings goal reached!")
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line)</div><textarea class="stdin" spellcheck="false" rows="5" aria-label="Program input for Savings goal tracker">100
+30
+40
+30
+15</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="echo">100</span>
+<span class="echo">30</span>
+Saved 30
+<span class="echo">40</span>
+Saved 70
+<span class="echo">30</span>
+Saved 100
+Savings goal reached!
+</pre></div>
+</div>
+<p>The first three deposits reach exactly $100. Why does the program ignore the $15? Change the goal to $105 and run it again.</p>
+</details>
+<p><b>3.</b> A student records study hours for five days. Read five nonnegative numbers. The two goals are at least 10 hours in total and at least three days with two hours or more. Report whether the student met both goals, one goal or neither.</p>
+<details class="more"><summary>Hint</summary>
+<p>Use an accumulator for the hours and a counter for qualifying days. Test for both goals first.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="py" data-title="Five-day study plan">
+<pre class="src">total = 0
+days = 0
+for day in range(1, 6):
+    hours = float(input())
+    total += hours
+    if hours &gt;= 2:
+        days += 1
+
+print("Hours", total, "Days", days)
+if total &gt;= 10 and days &gt;= 3:
+    print("Both goals")
+elif total &gt;= 10 or days &gt;= 3:
+    print("One goal")
+else:
+    print("Neither goal")
+</pre>
+<div class="io-in"><div class="io-label">Input (one value per line)</div><textarea class="stdin" spellcheck="false" rows="5" aria-label="Program input for Five-day study plan">1
+2
+4
+1
+2</textarea></div>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"><span class="echo">1</span>
+<span class="echo">2</span>
+<span class="echo">4</span>
+<span class="echo">1</span>
+<span class="echo">2</span>
+Hours 10.0 Days 3
+Both goals
+</pre></div>
+</div>
+<p>The example meets both goals exactly. Redistribute the same 10 hours as 1, 1, 6, 1 and 1. Only one day now qualifies. Which line changes the message?</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">With <code>n = 1</code>, how often does the countdown test <code>n &gt;= 1</code>?</p><ol class="qo">
+<li>Once</li>
+<li data-ok>Twice</li>
+<li>It keeps testing forever</li>
+</ol>
+<div class="qe"><p>The test succeeds at 1, then fails at 0. The body runs once.</p></div></div>
+<div class="qc"><p class="qq">Which values reach the body of <code>for i in range(7, 1, -2):</code>?</p><ol class="qo">
+<li>7, 5, 3, 1</li>
+<li data-ok>7, 5, 3</li>
+<li>1, 3, 5, 7</li>
+</ol>
+<div class="qe"><p>The next candidate after 3 is 1, which fails the strict comparison.</p></div></div>
+<div class="qc"><p class="qq">A loop visits 2, 5 and 8. You reset <code>total</code> to 0 just before adding each value. What does <code>total</code> hold after the loop?</p><ol class="qo">
+<li>0</li>
+<li>15</li>
+<li data-ok>8</li>
+</ol>
+<div class="qe"><p>Only the final addition survives. Move the initialization above the loop to keep all three additions.</p></div></div>
+<div class="qc"><p class="qq">Which instruction skips a single offline station and lets the survey continue?</p><ol class="qo">
+<li data-ok><code>continue</code></li>
+<li><code>break</code></li>
+<li><code>return</code></li>
+</ol>
+<div class="qe"><p><code>continue</code> skips the remaining work in the current pass. The next pass can still run.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/python/branching/index.html">&larr; Conditionals and logical operators</a>
+<a rel="next" href="/teaching/engr103/python/lists/index.html">Lists, strings, and formatting &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>

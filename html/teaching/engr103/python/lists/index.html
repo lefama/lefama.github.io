@@ -1,0 +1,473 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Lists, strings, and formatting in Python</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Lists, strings, and formatting in Python</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/cpp/lists/index.html">View in C++</a>
+</nav>
+<p>A load cell records five trials, A through E, in newtons. Trial C was a calibration test. We need to discard its reading before we analyze the data. <b>Three trials measured 5 N. Which one will this program discard?</b></p>
+<div class="cell" data-lang="py" data-title="The first matching load">
+<pre class="src">load = [5, 10, 5, 20, 5]
+load.remove(5)
+print(load)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">[10, 5, 20, 5]
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: The first matching load">
+<pre class="src">load = [5, 10, 5, 20, 5]
+load.remove(5)
+print(load)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["load","[5, 10, 5, 20, 5]"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[10, 5, 20, 5]"]]]],"o":0},{"l":0,"f":[["Global frame",[["load","[10, 5, 20, 5]"]]]],"o":15}],"out":"[10, 5, 20, 5]\n"}</script>
+<noscript><pre class="out">[10, 5, 20, 5]
+</pre></noscript>
+</div>
+<h2 id="position">Which reading did we lose?</h2>
+<p>A <b>list</b> stores its elements in order. The square brackets create the list. The first reading has index 0, so the third reading is <code>load[2]</code>. The program searched for the first 5 and discarded A. You can tell because the remaining readings start with 10.</p>
+<p>Use <code>load.remove(5)</code> to remove the first matching <i>value</i>. Use <code>removed = load.pop(2)</code> to remove the reading at <i>index</i> 2 and save it. With no index, <code>pop()</code> takes the last element.</p>
+<style>
+#trial-lab .series, #word-lab .series { display:grid; gap:.2em; max-width:26em; margin:.35em auto .55em; }
+#trial-lab .series { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#trial-lab .tile, #word-lab .tile { display:grid; grid-template-rows:auto auto; justify-items:center; align-content:center; padding:.3em .04em; border:1px solid #b9c6d8; background:white; color:#223e59; border-radius:3px; }
+#trial-lab .tile small, #word-lab .tile small { font:12px Menlo,Consolas,monospace; color:#526276; }
+#trial-lab .tile strong, #word-lab .tile strong { font:600 16px/1.45 Menlo,Consolas,monospace; }
+#trial-lab .tile[aria-pressed=true], #word-lab .tile.selected { border-color:#315d92; background:#e3edf9; box-shadow:inset 0 -3px #315d92; }
+#trial-lab .tile.moved, #word-lab .tile.match { border-color:#a84c28; background:#fff1d2; }
+#trial-lab .series:empty { display:none; }
+#word-lab .series { grid-template-columns:repeat(8,minmax(0,1fr)); gap:.12em; }
+</style>
+<div class="study-example lab" id="trial-lab" role="group" aria-labelledby="trial-lab-title">
+<p id="trial-lab-title" class="wtitle">Which trial will disappear?</p>
+<p>Each box shows a trial letter and its index above the load in newtons. Select the trial to discard. Each operation starts with all five trials.</p>
+<div class="series original" role="group" aria-label="Original measurements">A [0] = 5, B [1] = 10, C [2] = 5, D [3] = 20, E [4] = 5</div>
+<div class="lab-row">
+<button type="button" data-operation="value">Remove first 5</button>
+<button type="button" data-operation="index">Remove at index 2</button>
+<button type="button" data-operation="reset">Reset</button>
+</div>
+<div class="lab-result" aria-live="polite" aria-atomic="true">
+<p class="selection">We want to discard C. Will both buttons remove it?</p>
+<div class="series after" aria-label="Remaining measurements"></div>
+<p class="explain"></p>
+</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const cpp = false;
+const values = [5,10,5,20,5];
+const labels = 'ABCDE';
+const original = root.querySelector('.original');
+const after = root.querySelector('.after');
+const selection = root.querySelector('.selection');
+const explain = root.querySelector('.explain');
+let chosen = 2;
+function tile(i, idx, clickable) {
+  const box = document.createElement(clickable ? 'button' : 'div');
+  box.className = 'tile' + (idx !== i ? ' moved' : '');
+  const tag = document.createElement('small');
+  tag.textContent = labels[i] + ' [' + idx + ']';
+  const val = document.createElement('strong');
+  val.textContent = values[i];
+  box.append(tag, val);
+  if (clickable) {
+    box.type = 'button';
+    box.setAttribute('aria-label','Trial ' + labels[i] + ', index ' + idx + ', ' + values[i] + ' newtons');
+    box.addEventListener('click', () => select(i));
+  }
+  return box;
+}
+function select(i) {
+  chosen = i;
+  Array.from(original.children).forEach((item,j) => item.setAttribute('aria-pressed',String(j===i)));
+  root.querySelector('[data-operation=value]').textContent = 'Remove first ' + values[i];
+  root.querySelector('[data-operation=index]').textContent = 'Remove at index ' + i;
+  after.replaceChildren();
+  selection.textContent = 'Discard trial ' + labels[i] + '. Will both buttons remove it?';
+  explain.textContent = '';
+}
+function compare(byValue) {
+  const value = values[chosen];
+  const removed = byValue ? values.indexOf(value) : chosen;
+  const command = document.createElement('code');
+  command.textContent = cpp
+    ? (byValue ? 'load.erase(find(load.begin(), load.end(), ' + value + '));' : 'load.erase(load.begin() + ' + chosen + ');')
+    : (byValue ? 'load.remove(' + value + ')' : 'load.pop(' + chosen + ')');
+  selection.replaceChildren(command);
+  after.replaceChildren();
+  values.forEach((v,i) => {
+    if (i !== removed) after.append(tile(i, i > removed ? i-1 : i, false));
+  });
+  const changed = removed === values.length-1 ? 'The other indices stay the same.' : 'Every later trial moves one position left.';
+  const why = removed === chosen ? 'Trial ' + labels[removed] + ' was removed as requested.' : 'Trial ' + labels[removed] + ' was the first match. Your target, ' + labels[chosen] + ', is still present.';
+  explain.textContent = why + ' ' + changed;
+}
+original.replaceChildren();
+values.forEach((v,i) => original.append(tile(i,i,true)));
+root.querySelector('[data-operation=value]').addEventListener('click', () => compare(true));
+root.querySelector('[data-operation=index]').addEventListener('click', () => compare(false));
+root.querySelector('[data-operation=reset]').addEventListener('click', () => select(2));
+select(2);
+})();
+</script>
+<details class="more"><summary>Could we detect the mistake by checking the total?</summary>
+<p>Both choices leave four readings totaling 40 N. Even the mean is 10 N either way. To distinguish the two results we need to check the order or keep the trial letters with the measurements.</p>
+</details>
+<h2 id="modify">Adding a trial and correcting a reading</h2>
+<p>Start again with all five trials. Discard C, record 12 N for a new trial, then correct B from 10 to 11. <b>Which index holds the new trial?</b></p>
+<div class="cell" data-lang="py" data-title="Correcting the record">
+<pre class="src">load = [5, 10, 5, 20, 5]
+removed = load.pop(2)
+load.append(12)
+load[1] = 11
+print(removed, load)
+print(len(load), load[-1])
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5 [5, 11, 20, 5, 12]
+5 12
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Correcting the record">
+<pre class="src">load = [5, 10, 5, 20, 5]
+removed = load.pop(2)
+load.append(12)
+load[1] = 11
+print(removed, load)
+print(len(load), load[-1])
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["load","[5, 10, 5, 20, 5]"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 10, 20, 5]"],["removed","5"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 10, 20, 5, 12]"],["removed","5"]]]],"o":0},{"l":5,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["removed","5"]]]],"o":0},{"l":6,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["removed","5"]]]],"o":21},{"l":0,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["removed","5"]]]],"o":26}],"out":"5 [5, 11, 20, 5, 12]\n5 12\n"}</script>
+<noscript><pre class="out">5 [5, 11, 20, 5, 12]
+5 12
+</pre></noscript>
+</div>
+<p><code>append</code> adds one element at the end. The list now contains five elements, so the last one is at index 4. We can also read it with <code>load[-1]</code>. A list is <b>mutable</b>. Assigning to <code>load[1]</code> changes an existing element.</p>
+<details class="more"><summary>What if the position or the value is missing?</summary>
+<p>For these five readings, <code>load[5]</code> and <code>load.pop(5)</code> raise <code>IndexError</code>. Both <code>load.remove(99)</code> and <code>load.index(99)</code> raise <code>ValueError</code> because 99 is absent. Test <code>if 99 in load:</code> before searching for its position.</p>
+</details>
+<details class="more"><summary>Does the original change when we edit a copy?</summary>
+<div class="cell" data-lang="py" data-title="Two names and a copy">
+<pre class="src">original = [5, 10, 5]
+alias = original
+copy = original[:]
+alias[0] = 7
+print(original, copy)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">[7, 10, 5] [5, 10, 5]
+</pre></div>
+</div>
+<p>After <code>alias = original</code>, both names refer to the same list. The slice <code>original[:]</code> makes a new outer list. That is why the first reading in the copy stays at 5.</p>
+</details>
+<h2 id="collect">One result per iteration</h2>
+<p>The test rig can apply up to 10 N in this test. Which trial indices exceed that limit? Start with an empty collection. Each time you find an overload, store its position.</p>
+<div class="cell" data-lang="py" data-title="Finding overloads">
+<pre class="src">load = [5, 11, 20, 5, 12]
+over = []
+for i in range(len(load)):
+    if load[i] &gt; 10:
+        over.append(i)
+print(over)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">[1, 2, 4]
+</pre></div>
+</div>
+<div class="trace" data-lang="py" data-stdin="" data-title="Step through: Finding overloads">
+<pre class="src">load = [5, 11, 20, 5, 12]
+over = []
+for i in range(len(load)):
+    if load[i] &gt; 10:
+        over.append(i)
+print(over)
+</pre>
+<script type="application/json">{"steps":[{"l":1,"f":[["Global frame",[]]],"o":0},{"l":2,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[]"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[]"],["i","0"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[]"],["i","0"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[]"],["i","1"]]]],"o":0},{"l":5,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[]"],["i","1"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1]"],["i","1"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1]"],["i","2"]]]],"o":0},{"l":5,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1]"],["i","2"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2]"],["i","2"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2]"],["i","3"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2]"],["i","3"]]]],"o":0},{"l":4,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2]"],["i","4"]]]],"o":0},{"l":5,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2]"],["i","4"]]]],"o":0},{"l":3,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2, 4]"],["i","4"]]]],"o":0},{"l":6,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2, 4]"],["i","4"]]]],"o":0},{"l":0,"f":[["Global frame",[["load","[5, 11, 20, 5, 12]"],["over","[1, 2, 4]"],["i","4"]]]],"o":10}],"out":"[1, 2, 4]\n"}</script>
+<noscript><pre class="out">[1, 2, 4]
+</pre></noscript>
+</div>
+<p>We kept the indices 1, 2 and 4. Change the limit to 12. Does the final reading qualify? Now store the loads themselves instead of their positions. Which line has to change?</p>
+<details class="more"><summary>How can we summarize all five readings?</summary>
+<div class="cell" data-lang="py" data-title="Finding extremes and repeats">
+<pre class="src">load = [5, 11, 20, 5, 12]
+print(min(load), max(load))
+print(sum(load), sum(load) / len(load))
+print(load.index(5), load.count(5))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5 20
+53 10.6
+0 2
+</pre></div>
+</div>
+<p>The first 5 is at index 0 and appears twice. For an empty list, <code>sum([])</code> gives 0. Check that the list is nonempty before finding its extremes or dividing by its length.</p>
+</details>
+<details class="more"><summary>How do we combine two batches?</summary>
+<div class="cell" data-lang="py" data-title="Adding a batch">
+<pre class="src">first = [1, 2, 3]
+second = [4, 5]
+combined = first + second
+first.append(second)
+print(combined, len(combined))
+print(first, len(first))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">[1, 2, 3, 4, 5] 5
+[1, 2, 3, [4, 5]] 4
+</pre></div>
+</div>
+<p><code>+</code> creates a new list containing five numbers. The call to <code>append</code> adds the entire second list as one element, so <code>first</code> has four elements. Use <code>first.extend(second)</code> to append the two numbers individually.</p>
+</details>
+<h2 id="slice">Where does the second match start?</h2>
+<p>The same idea of an index works for text. In <code>"Boo Hoo!"</code>, the first <code>o</code> is at index 1. The space has an index, too. A slice <code>s[start:stop]</code> includes the start and leaves out the stop. A missing start means the beginning. A missing stop means the end. The same rule works on lists.</p>
+<div class="study-example lab" id="word-lab" role="group" aria-labelledby="word-lab-title">
+<p id="word-lab-title" class="wtitle">Can you isolate the second pair of letters?</p>
+<p>Choose a range that includes the second <code>oo</code> and excludes the first. The open box marks a space.</p>
+<div class="series" aria-hidden="true">Boo Hoo!</div>
+<div class="lab-row">
+<label>Start <select class="start"></select></label>
+<label>Stop before <select class="stop"></select></label>
+<button type="button">Reset</button>
+</div>
+<div class="lab-result" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const cpp = false;
+const str = 'Boo Hoo!';
+const grid = root.querySelector('.series');
+const start = root.querySelector('.start');
+const stop = root.querySelector('.stop');
+const result = root.querySelector('.lab-result');
+grid.replaceChildren();
+Array.from(str).forEach((v,i) => {
+  const box = document.createElement('div');
+  box.className='tile';
+  const index = document.createElement('small');
+  index.textContent = i;
+  const ch = document.createElement('strong');
+  ch.textContent = v===' ' ? '␣' : v;
+  box.append(index,ch);
+  grid.append(box);
+});
+[start,stop].forEach(el=>{
+  for(let i=0;i<=str.length;i++) el.add(new Option(String(i),String(i)));
+});
+function draw() {
+  const a=+start.value,b=+stop.value;
+  const segment=str.slice(a,b);
+  const pos=segment.indexOf('oo');
+  Array.from(grid.children).forEach((box,i)=>{
+    box.classList.toggle('selected',i>=a && i<b);
+    box.classList.toggle('match',pos>=0 && (i===a+pos || i===a+pos+1));
+  });
+  const source=document.createElement('code');
+  source.textContent=(cpp ? 's.substr('+a+', '+(b-a)+')' : 's['+a+':'+b+']')+' = "'+segment+'"';
+  const answer=pos<0 ? 'No complete pair fits here.' :
+      'The first pair in this range begins at index '+(a+pos)+' of the original text.'+(a+pos===5 ? ' You found the second pair.' : '');
+  result.replaceChildren(source,document.createTextNode(' '+answer));
+}
+function reset(){start.value='0';stop.value='8';draw();}
+start.addEventListener('change',()=>{if(+start.value>+stop.value)stop.value=start.value;draw();});
+stop.addEventListener('change',()=>{if(+stop.value<+start.value)start.value=stop.value;draw();});
+root.querySelector('button').addEventListener('click',reset);
+reset();
+})();
+</script>
+<p>Try starting the search at 2. One <code>o</code> from the first pair is still present. Can <code>find</code> use it? What happens if you also stop before index 4?</p>
+<div class="cell" data-lang="py" data-title="Searching for a whole pair">
+<pre class="src">s = "Boo Hoo!"
+print(s.find("oo"), s.rfind("oo"))
+print(s.find("oo", 2), s.find("oo", 2, 4))
+print(s.count("oo"))
+print(s.replace("oo", "ee", 1))
+print(s)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1 5
+5 -1
+2
+Bee Hoo!
+Boo Hoo!
+</pre></div>
+</div>
+<p><code>find</code> gives the first matching index and <code>rfind</code> gives the last. Both return <code>-1</code> when the search fails. Check for that value before using the result as an index. In Python, <code>s[-1]</code> would quietly read the last character.</p>
+<p>Strings are <b>immutable</b>. The call to <code>replace</code> produces a new string. Remove the final argument <code>1</code> to replace both occurrences. How would you save the result? Try <code>s = s.replace("oo", "ee")</code>.</p>
+<details class="more"><summary>How many pairs are in "oooo"?</summary>
+<p>Count from left to right. After finding a pair, advance two positions to avoid using any character twice.</p>
+<div class="cell" data-lang="py" data-title="Counting pairs">
+<pre class="src">s = "oooo"
+print(s.count("oo"))
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2
+</pre></div>
+</div>
+<p>There are two nonoverlapping pairs. If overlapping pairs counted, the starting indices would be 0, 1 and 2.</p>
+</details>
+<h2 id="compare">How are names compared?</h2>
+<p>Read two strings from the left until they differ. In <code>"Yankee Sierra"</code> and <code>"Yankee Zulu"</code> the first difference is S versus Z. Python compares the Unicode code points at that position. Use <code>ord</code> to see the number for a single character.</p>
+<div class="cell" data-lang="py" data-title="What comes first?">
+<pre class="src">print("Yankee Sierra" &lt; "Yankee Zulu")
+print(ord("Z"), ord("a"))
+print("Z" &lt; "a")
+print("seph" in "Joseph", "jo" in "Joseph")
+print("Joseph".lower() == "joseph")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">True
+90 97
+True
+True False
+True
+</pre></div>
+</div>
+<p>Uppercase Z has value 90 and lowercase a has value 97. A search also distinguishes uppercase and lowercase letters. Use <code>==</code> for equal text. The operator <code>is</code> tests whether two names refer to the very same object.</p>
+<details class="more"><summary>How can we check a sample label?</summary>
+<p>Suppose a sample label should begin with <code>AB</code> and end with two digits. Try <code>AB04</code>, <code>AB4</code> and <code>AB4X</code>.</p>
+<div class="cell" data-lang="py" data-title="Checking a label">
+<pre class="src">label = " ab04 ".strip().upper()
+print(label, label.isalnum())
+print(label.startswith("AB"), label.endswith("04"))
+valid = (len(label) == 4 and label.startswith("AB")
+         and label[2:].isdigit())
+print(valid)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">AB04 True
+True True
+True
+</pre></div>
+</div>
+<p>The call to <code>strip()</code> removes surrounding whitespace. <code>isalnum()</code> accepts letters and numbers, so it also accepts AB4X. The last test is stricter. Try <code>islower()</code>, <code>isupper()</code> and <code>isspace()</code> on the original input.</p>
+</details>
+<h2 id="format">What keeps the numbers in a column?</h2>
+<p>Set aside 16 spaces for each player’s name and 8 for the goal count. Line up names on the left and numbers on the right. Change 16 to 10 and run the table again. What happens to a name longer than its column?</p>
+<div class="cell" data-lang="py" data-title="A small score table">
+<pre class="src">names = ["Sadio Mane", "Gabriel Jesus"]
+goals = [22, 7]
+print(f"{'Player Name':&lt;16}{'Goals':&gt;8}")
+for i in range(len(names)):
+    print(f"{names[i]:&lt;16}{goals[i]:&gt;8}")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Player Name        Goals
+Sadio Mane            22
+Gabriel Jesus          7
+</pre></div>
+</div>
+<p>In an f-string, <code>&lt;16</code> aligns text to the left and <code>&gt;8</code> aligns the value to the right. Try <code>^16</code> to center the names. To give a measurement two decimal places in a field of width 8, use <code>f"{value:&gt;8.2f}"</code>. Each width is a minimum. A long name pushes the next column over.</p>
+<h2 id="practice">Practice</h2>
+<h3>1. A report for the test rig</h3>
+<p>Start with the readings 5, 11, 20, 5 and 12 N. Keep the loads that exceed 10 N. Print their mean to two decimal places. Then change the limit to 20 N. Have your program print <code>No overloads</code> when no values qualify.</p>
+<details class="more"><summary>Hint</summary>
+<p>Build a new collection of loads. Before dividing by its length, check that at least one load qualified.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="py" data-title="Mean overload">
+<pre class="src">load = [5, 11, 20, 5, 12]
+limit = 10
+over = []
+for x in load:
+    if x &gt; limit:
+        over.append(x)
+if over:
+    mean = sum(over) / len(over)
+    print(f"{mean:.2f} N")
+else:
+    print("No overloads")
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">14.33 N
+</pre></div>
+</div>
+<p>The three loads sum to 43 N. The answer should be 14.33 N. With a limit of 12 N, the only qualifying load is 20 N.</p>
+</details>
+<h3>2. A username for Benny</h3>
+<p>Start with <code>"   benny the beaver   "</code>. Remove the extra spaces at the ends and print <code>Benny The Beaver</code>. Combine the first three letters of the first and last names in lowercase to get <code>benbea</code>. Test with <code>"Ada Lovelace"</code>. Assume at least two words separated by single spaces.</p>
+<details class="more"><summary>Hint</summary>
+<p>Find the first and last spaces in the cleaned name. The last name begins one position after the last space. With two words the two searches find the same space.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="py" data-title="Extracting a username">
+<pre class="src">name = "   benny the beaver   "
+clean = name.strip().title()
+first = clean[:clean.find(" ")]
+last = clean[clean.rfind(" ") + 1:]
+username = first[:3].lower() + last[:3].lower()
+print(clean)
+print(username)
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Benny The Beaver
+benbea
+</pre></div>
+</div>
+<p>Compare <code>title()</code> with <code>capitalize()</code>. The latter would give <code>Benny the beaver</code>, with only the initial B capitalized. The second example gives <code>adalov</code>. Try a two-letter last name. The program takes the letters that are available.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">With readings 5, 10, 5, 20, 5, which operation discards the third reading even though its value is repeated?</p><ol class="qo">
+<li><code>load.remove(5)</code></li>
+<li data-ok><code>load.pop(2)</code></li>
+<li><code>load.pop(3)</code></li>
+</ol>
+<div class="qe"><p>Counting begins at 0. The third reading has index 2. The old fourth reading moves into that position.</p></div></div>
+<div class="qc"><p class="qq">If <code>s = "Boo Hoo!"</code>, what text does <code>s[4:7]</code> give?</p><ol class="qo">
+<li><code>"Hoo!"</code></li>
+<li><code>"oo!"</code></li>
+<li data-ok><code>"Hoo"</code></li>
+</ol>
+<div class="qe"><p>The characters at indices 4, 5 and 6 are H, o and o. The exclamation point is at index 7.</p></div></div>
+<div class="qc"><p class="qq">What does <code>"Boo Hoo!".find("oo", 2)</code> return?</p><ol class="qo">
+<li data-ok><code>5</code></li>
+<li><code>2</code></li>
+<li><code>-1</code></li>
+</ol>
+<div class="qe"><p>The first pair begins before the starting position. The next complete pair starts at index 5.</p></div></div>
+<div class="qc"><p class="qq">What happens when an eight-letter name is printed in a field of width 5?</p><ol class="qo">
+<li>Only five letters appear.</li>
+<li data-ok>All eight letters appear.</li>
+<li>The program stops with an error.</li>
+</ol>
+<div class="qe"><p>A field width reserves a minimum amount of space. It pads short values and leaves longer values intact.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/python/loops/index.html">&larr; While and for loops</a>
+<a rel="next" href="/teaching/engr103/python/grids/index.html">Two- and three-dimensional lists &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:14 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>

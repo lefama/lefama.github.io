@@ -1,0 +1,573 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="../../../../jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="../../topic.css" type="text/css" />
+<link rel="stylesheet" href="../../practice.css" type="text/css" />
+<script src="../../viewport.js" type="text/javascript"></script>
+<title>Vectors, strings, and formatting in C++</title>
+<link rel="stylesheet" href="/site.css?v=4" type="text/css" />
+<link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/engr-book.css?v=2" type="text/css" />
+</head>
+<body class="ie-notes engr-book">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-item"><a href="/index.html">Home</a></div>
+<div class="menu-item"><a href="/research.html">Research</a></div>
+<div class="menu-item"><a href="/publications.html">Publications</a></div>
+<div class="menu-item"><a href="/teaching.html" class="current">Teaching</a></div>
+<div class="menu-item"><a href="/news.html">News</a></div>
+<div class="menu-item"><a href="/talks.html">Talks</a></div>
+<div class="menu-item"><a href="/service.html">Service</a></div>
+<div class="menu-item"><a href="/matholympiad.html">Math&nbsp;Olympiad</a></div>
+</td>
+<td id="layout-content">
+<div id="toptitle">
+<h1>Vectors, strings, and formatting in C++</h1>
+<div id="subtitle">ENGR 103: Engineering Computation and Algorithmic Thinking</div>
+</div>
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/lists/index.html">View in Python</a>
+</nav>
+<p>A load cell records five trials, A through E, in newtons. Trial C was a calibration test. We need to discard its reading before we analyze the data. <b>Three trials measured 5 N. Which one will this program discard?</b></p>
+<div class="cell" data-lang="cpp" data-title="The first matching load">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; load = {5, 10, 5, 20, 5};
+    auto it = find(load.begin(), load.end(), 5);
+    if (it != load.end()) {
+        load.erase(it);
+    }
+    for (int x : load) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">10 5 20 5&#32;
+</pre></div>
+</div>
+<h2 id="position">Which reading did we lose?</h2>
+<p>A <b>vector</b> stores its elements in order. The declaration <code>vector&lt;int&gt;</code> tells C++ that each element is an integer. The first reading has index 0, so the third reading is <code>load[2]</code>. The program searched for the first 5 and discarded A. You can tell because the remaining readings start with 10.</p>
+<p><code>find</code> returns an <b>iterator</b>, a marker for the first matching element. If no element matches, it returns <code>load.end()</code>, a position just past the last element. Check for that case before calling <code>erase</code>. For trial C we already know the index, so we can use <code>load.erase(load.begin() + 2)</code>.</p>
+<style>
+#trial-lab .series, #word-lab .series { display:grid; gap:.2em; max-width:26em; margin:.35em auto .55em; }
+#trial-lab .series { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#trial-lab .tile, #word-lab .tile { display:grid; grid-template-rows:auto auto; justify-items:center; align-content:center; padding:.3em .04em; border:1px solid #b9c6d8; background:white; color:#223e59; border-radius:3px; }
+#trial-lab .tile small, #word-lab .tile small { font:12px Menlo,Consolas,monospace; color:#526276; }
+#trial-lab .tile strong, #word-lab .tile strong { font:600 16px/1.45 Menlo,Consolas,monospace; }
+#trial-lab .tile[aria-pressed=true], #word-lab .tile.selected { border-color:#315d92; background:#e3edf9; box-shadow:inset 0 -3px #315d92; }
+#trial-lab .tile.moved, #word-lab .tile.match { border-color:#a84c28; background:#fff1d2; }
+#trial-lab .series:empty { display:none; }
+#word-lab .series { grid-template-columns:repeat(8,minmax(0,1fr)); gap:.12em; }
+</style>
+<div class="study-example lab" id="trial-lab" role="group" aria-labelledby="trial-lab-title">
+<p id="trial-lab-title" class="wtitle">Which trial will disappear?</p>
+<p>Each box shows a trial letter and its index above the load in newtons. Select the trial to discard. Each operation starts with all five trials.</p>
+<div class="series original" role="group" aria-label="Original measurements">A [0] = 5, B [1] = 10, C [2] = 5, D [3] = 20, E [4] = 5</div>
+<div class="lab-row">
+<button type="button" data-operation="value">Remove first 5</button>
+<button type="button" data-operation="index">Remove at index 2</button>
+<button type="button" data-operation="reset">Reset</button>
+</div>
+<div class="lab-result" aria-live="polite" aria-atomic="true">
+<p class="selection">We want to discard C. Will both buttons remove it?</p>
+<div class="series after" aria-label="Remaining measurements"></div>
+<p class="explain"></p>
+</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const cpp = true;
+const values = [5,10,5,20,5];
+const labels = 'ABCDE';
+const original = root.querySelector('.original');
+const after = root.querySelector('.after');
+const selection = root.querySelector('.selection');
+const explain = root.querySelector('.explain');
+let chosen = 2;
+function tile(i, idx, clickable) {
+  const box = document.createElement(clickable ? 'button' : 'div');
+  box.className = 'tile' + (idx !== i ? ' moved' : '');
+  const tag = document.createElement('small');
+  tag.textContent = labels[i] + ' [' + idx + ']';
+  const val = document.createElement('strong');
+  val.textContent = values[i];
+  box.append(tag, val);
+  if (clickable) {
+    box.type = 'button';
+    box.setAttribute('aria-label','Trial ' + labels[i] + ', index ' + idx + ', ' + values[i] + ' newtons');
+    box.addEventListener('click', () => select(i));
+  }
+  return box;
+}
+function select(i) {
+  chosen = i;
+  Array.from(original.children).forEach((item,j) => item.setAttribute('aria-pressed',String(j===i)));
+  root.querySelector('[data-operation=value]').textContent = 'Remove first ' + values[i];
+  root.querySelector('[data-operation=index]').textContent = 'Remove at index ' + i;
+  after.replaceChildren();
+  selection.textContent = 'Discard trial ' + labels[i] + '. Will both buttons remove it?';
+  explain.textContent = '';
+}
+function compare(byValue) {
+  const value = values[chosen];
+  const removed = byValue ? values.indexOf(value) : chosen;
+  const command = document.createElement('code');
+  command.textContent = cpp
+    ? (byValue ? 'load.erase(find(load.begin(), load.end(), ' + value + '));' : 'load.erase(load.begin() + ' + chosen + ');')
+    : (byValue ? 'load.remove(' + value + ')' : 'load.pop(' + chosen + ')');
+  selection.replaceChildren(command);
+  after.replaceChildren();
+  values.forEach((v,i) => {
+    if (i !== removed) after.append(tile(i, i > removed ? i-1 : i, false));
+  });
+  const changed = removed === values.length-1 ? 'The other indices stay the same.' : 'Every later trial moves one position left.';
+  const why = removed === chosen ? 'Trial ' + labels[removed] + ' was removed as requested.' : 'Trial ' + labels[removed] + ' was the first match. Your target, ' + labels[chosen] + ', is still present.';
+  explain.textContent = why + ' ' + changed;
+}
+original.replaceChildren();
+values.forEach((v,i) => original.append(tile(i,i,true)));
+root.querySelector('[data-operation=value]').addEventListener('click', () => compare(true));
+root.querySelector('[data-operation=index]').addEventListener('click', () => compare(false));
+root.querySelector('[data-operation=reset]').addEventListener('click', () => select(2));
+select(2);
+})();
+</script>
+<details class="more"><summary>Could we detect the mistake by checking the total?</summary>
+<p>Both choices leave four readings totaling 40 N. Even the mean is 10 N either way. To distinguish the two results we need to check the order or keep the trial letters with the measurements.</p>
+</details>
+<h2 id="modify">Adding a trial and correcting a reading</h2>
+<p>Start again with all five trials. Discard C, record 12 N for a new trial, then correct B from 10 to 11. <b>Which index holds the new trial?</b></p>
+<div class="cell" data-lang="cpp" data-title="Correcting the record">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; load = {5, 10, 5, 20, 5};
+    int removed = load.at(2);
+    load.erase(load.begin() + 2);
+    load.push_back(12);
+    load.at(1) = 11;
+    cout &lt;&lt; removed &lt;&lt; '\n';
+    for (int x : load) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; '\n' &lt;&lt; load.size() &lt;&lt; " " &lt;&lt; load.back() &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5
+5 11 20 5 12&#32;
+5 12
+</pre></div>
+</div>
+<p><code>push_back</code> adds one element. The vector now has five elements, so <code>load.at(4)</code> and <code>load.back()</code> both give 12. The assignment to <code>load.at(1)</code> changes an existing element. To remove the last element, call <code>pop_back()</code> on a nonempty vector. Save the value first if you need it.</p>
+<details class="more"><summary>What if the position or the value is missing?</summary>
+<p>With five readings, <code>load.at(5)</code> throws <code>std::out_of_range</code>. The expression <code>load[5]</code> has undefined behavior. Use <code>at</code> for checked access. For a missing value, <code>find</code> returns <code>load.end()</code>.</p>
+</details>
+<details class="more"><summary>Does the original change when we edit a copy?</summary>
+<div class="cell" data-lang="cpp" data-title="Two names and a copy">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; original = {5, 10, 5};
+    auto&amp; alias = original;
+    auto copy = original;
+    alias[0] = 7;
+    cout &lt;&lt; original[0] &lt;&lt; " " &lt;&lt; copy[0] &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">7 5
+</pre></div>
+</div>
+<p>The <code>&amp;</code> makes <code>alias</code> a reference to the original vector. The plain assignment to <code>copy</code> creates a separate vector. That is why the first reading in the copy stays at 5.</p>
+</details>
+<h2 id="collect">One result per iteration</h2>
+<p>The test rig can apply up to 10 N in this test. Which trial indices exceed that limit? Start with an empty collection. Each time you find an overload, store its position.</p>
+<div class="cell" data-lang="cpp" data-title="Finding overloads">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; load = {5, 11, 20, 5, 12};
+    vector&lt;size_t&gt; over;
+    for (size_t i = 0; i &lt; load.size(); ++i) {
+        if (load[i] &gt; 10) over.push_back(i);
+    }
+    for (auto i : over) cout &lt;&lt; i &lt;&lt; " ";
+    cout &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1 2 4&#32;
+</pre></div>
+</div>
+<p>We kept the indices 1, 2 and 4. Change the limit to 12. Does the final reading qualify? Now store the loads themselves instead of their positions. Which line has to change?</p>
+<details class="more"><summary>How can we summarize all five readings?</summary>
+<div class="cell" data-lang="cpp" data-title="Finding extremes and repeats">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; load = {5, 11, 20, 5, 12};
+    if (load.empty()) return 0;
+    auto a = load.begin(), b = load.end();
+    cout &lt;&lt; *min_element(a,b) &lt;&lt; " " &lt;&lt; *max_element(a,b) &lt;&lt; '\n';
+    double total = accumulate(a,b,0.0);
+    cout &lt;&lt; total &lt;&lt; " " &lt;&lt; total/load.size() &lt;&lt; '\n';
+    auto it = find(a,b,5);
+    if (it != b) cout &lt;&lt; it-a &lt;&lt; " " &lt;&lt; count(a,b,5) &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5 20
+53 10.6
+0 2
+</pre></div>
+</div>
+<p>Here <code>a</code> marks the first item and <code>b</code> marks the end. The <code>*</code> reads the value at an iterator. Subtracting the beginning iterator from the first match gives index 0. The initial <code>0.0</code> makes the sum a floating-point number.</p>
+</details>
+<details class="more"><summary>How do we combine two batches?</summary>
+<div class="cell" data-lang="cpp" data-title="Adding a batch">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; first = {1, 2, 3}, second = {4, 5};
+    auto combined = first;
+    combined.insert(combined.end(), second.begin(), second.end());
+    vector&lt;vector&lt;int&gt;&gt; batches = {first, second};
+    cout &lt;&lt; combined.size() &lt;&lt; " " &lt;&lt; batches.size() &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">5 2
+</pre></div>
+</div>
+<p><code>insert</code> copies the two values to the end of the first batch’s copy, giving five numbers. A vector of vectors keeps the two batches separate.</p>
+</details>
+<h2 id="slice">Where does the second match start?</h2>
+<p>The same idea of an index works for text. In <code>"Boo Hoo!"</code>, the first <code>o</code> is at index 1. The space has an index, too. <code>s.substr(start, count)</code> takes up to <code>count</code> characters starting at <code>start</code>. To stop just before index 7, subtract the starting index from 7 to get the count. Omit the count to take the rest of the string.</p>
+<div class="study-example lab" id="word-lab" role="group" aria-labelledby="word-lab-title">
+<p id="word-lab-title" class="wtitle">Can you isolate the second pair of letters?</p>
+<p>Choose a range that includes the second <code>oo</code> and excludes the first. The open box marks a space.</p>
+<div class="series" aria-hidden="true">Boo Hoo!</div>
+<div class="lab-row">
+<label>Start <select class="start"></select></label>
+<label>Stop before <select class="stop"></select></label>
+<button type="button">Reset</button>
+</div>
+<div class="lab-result" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const cpp = true;
+const str = 'Boo Hoo!';
+const grid = root.querySelector('.series');
+const start = root.querySelector('.start');
+const stop = root.querySelector('.stop');
+const result = root.querySelector('.lab-result');
+grid.replaceChildren();
+Array.from(str).forEach((v,i) => {
+  const box = document.createElement('div');
+  box.className='tile';
+  const index = document.createElement('small');
+  index.textContent = i;
+  const ch = document.createElement('strong');
+  ch.textContent = v===' ' ? '␣' : v;
+  box.append(index,ch);
+  grid.append(box);
+});
+[start,stop].forEach(el=>{
+  for(let i=0;i<=str.length;i++) el.add(new Option(String(i),String(i)));
+});
+function draw() {
+  const a=+start.value,b=+stop.value;
+  const segment=str.slice(a,b);
+  const pos=segment.indexOf('oo');
+  Array.from(grid.children).forEach((box,i)=>{
+    box.classList.toggle('selected',i>=a && i<b);
+    box.classList.toggle('match',pos>=0 && (i===a+pos || i===a+pos+1));
+  });
+  const source=document.createElement('code');
+  source.textContent=(cpp ? 's.substr('+a+', '+(b-a)+')' : 's['+a+':'+b+']')+' = "'+segment+'"';
+  const answer=pos<0 ? 'No complete pair fits here.' :
+      'The first pair in this range begins at index '+(a+pos)+' of the original text.'+(a+pos===5 ? ' You found the second pair.' : '');
+  result.replaceChildren(source,document.createTextNode(' '+answer));
+}
+function reset(){start.value='0';stop.value='8';draw();}
+start.addEventListener('change',()=>{if(+start.value>+stop.value)stop.value=start.value;draw();});
+stop.addEventListener('change',()=>{if(+stop.value<+start.value)start.value=stop.value;draw();});
+root.querySelector('button').addEventListener('click',reset);
+reset();
+})();
+</script>
+<p>Try starting the search at 2. Can <code>find</code> use the remaining <code>o</code> from the first pair? When you search a substring, its indices start again at 0.</p>
+<div class="cell" data-lang="cpp" data-title="Searching for a whole pair">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s = "Boo Hoo!";
+    cout &lt;&lt; s.find("oo") &lt;&lt; " " &lt;&lt; s.rfind("oo") &lt;&lt; '\n';
+    cout &lt;&lt; s.find("oo", 2) &lt;&lt; '\n';
+    string part = s.substr(2, 2);
+    if (part.find("oo") == string::npos) {
+        cout &lt;&lt; "No pair in " &lt;&lt; part &lt;&lt; '\n';
+    }
+    auto first = s.find("oo");
+    if (first != string::npos) s.replace(first, 2, "ee");
+    cout &lt;&lt; s &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1 5
+5
+No pair in o&#32;
+Bee Hoo!
+</pre></div>
+</div>
+<p><code>find</code> gives the first matching index and <code>rfind</code> gives the last. Compare either result with <code>string::npos</code> before using the position. The substring starting at 2 with length 2 holds a single <code>o</code> and a space.</p>
+<p>C++ strings are <b>mutable</b>. Here <code>replace</code> changes two characters in <code>s</code>, starting at the first match. To keep the original, make a copy and call <code>replace</code> on the copy.</p>
+<details class="more"><summary>How many pairs are in "oooo"?</summary>
+<p>Count from left to right. After finding a pair, advance two positions to avoid using any character twice.</p>
+<div class="cell" data-lang="cpp" data-title="Counting pairs">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s = "oooo";
+    size_t hits = 0;
+    auto pos = s.find("oo");
+    while (pos != string::npos) {
+        ++hits;
+        pos = s.find("oo", pos + 2);
+    }
+    cout &lt;&lt; hits &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2
+</pre></div>
+</div>
+<p>There are two nonoverlapping pairs. If overlapping pairs counted, the starting indices would be 0, 1 and 2.</p>
+</details>
+<h2 id="compare">How are names compared?</h2>
+<p>Read two strings from the left until they differ. In <code>"Yankee Sierra"</code> and <code>"Yankee Zulu"</code> the first difference is S versus Z. C++ compares ordinary <code>std::string</code> values by their character units. Here we use ASCII text, where the byte values agree with the Unicode code points. For UTF-8 text, a single character can take several bytes.</p>
+<div class="cell" data-lang="cpp" data-title="What comes first?">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string a = "Yankee Sierra", b = "Yankee Zulu";
+    string name = "Joseph";
+    cout &lt;&lt; boolalpha &lt;&lt; (a &lt; b) &lt;&lt; '\n';
+    cout &lt;&lt; int('Z') &lt;&lt; " " &lt;&lt; int('a') &lt;&lt; '\n';
+    cout &lt;&lt; ('Z' &lt; 'a') &lt;&lt; '\n';
+    cout &lt;&lt; (name.find("seph") != string::npos) &lt;&lt; " ";
+    cout &lt;&lt; (name.find("jo") != string::npos) &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">true
+90 97
+true
+true false
+</pre></div>
+</div>
+<p>Uppercase Z has value 90 and lowercase a has value 97. A search also distinguishes uppercase and lowercase letters. Use <code>==</code> to compare the contents of two <code>std::string</code> values. A character literal uses single quotes, as in <code>&#39;Z&#39;</code>.</p>
+<details class="more"><summary>How can we check a sample label?</summary>
+<p>Suppose a sample label should begin with <code>AB</code> and end with two digits. Try <code>AB04</code>, <code>AB4</code> and <code>AB4X</code>.</p>
+<div class="cell" data-lang="cpp" data-title="Checking a label">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    string label = "ab04";
+    for (char&amp; ch : label) {
+        ch = toupper(static_cast&lt;unsigned char&gt;(ch));
+    }
+    bool valid = label.size() == 4 &amp;&amp; label.substr(0,2) == "AB"
+        &amp;&amp; isdigit(static_cast&lt;unsigned char&gt;(label[2]))
+        &amp;&amp; isdigit(static_cast&lt;unsigned char&gt;(label[3]));
+    cout &lt;&lt; label &lt;&lt; " " &lt;&lt; boolalpha &lt;&lt; valid &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">AB04 true
+</pre></div>
+</div>
+<p>We check the length first. If that test fails, <code>&amp;&amp;</code> skips the remaining tests. Convert a plain <code>char</code> to <code>unsigned char</code> before calling a character function such as <code>isdigit</code>.</p>
+</details>
+<h2 id="format">What keeps the numbers in a column?</h2>
+<p>Set aside 16 spaces for each player’s name and 8 for the goal count. Line up names on the left and numbers on the right. Change 16 to 10 and run the table again. What happens to a name longer than its column?</p>
+<div class="cell" data-lang="cpp" data-title="A small score table">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    vector&lt;string&gt; names = {"Sadio Mane", "Gabriel Jesus"};
+    vector&lt;int&gt; goals = {22, 7};
+    cout &lt;&lt; left &lt;&lt; setw(16) &lt;&lt; "Player Name"
+         &lt;&lt; right &lt;&lt; setw(8) &lt;&lt; "Goals" &lt;&lt; '\n';
+    for (size_t i = 0; i &lt; names.size(); ++i) {
+        cout &lt;&lt; left &lt;&lt; setw(16) &lt;&lt; names[i]
+             &lt;&lt; right &lt;&lt; setw(8) &lt;&lt; goals[i] &lt;&lt; '\n';
+    }
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Player Name        Goals
+Sadio Mane            22
+Gabriel Jesus          7
+</pre></div>
+</div>
+<p><code>setw</code> sets the width for the next field. Use it again for each column. The <code>left</code> and <code>right</code> settings stay in effect until changed. To show two decimal places, use <code>fixed &lt;&lt; setprecision(2)</code>. Each width is a minimum. A long name pushes the next column over.</p>
+<h2 id="practice">Practice</h2>
+<h3>1. A report for the test rig</h3>
+<p>Start with the readings 5, 11, 20, 5 and 12 N. Keep the loads that exceed 10 N. Print their mean to two decimal places. Then change the limit to 20 N. Have your program print <code>No overloads</code> when no values qualify.</p>
+<details class="more"><summary>Hint</summary>
+<p>Build a new collection of loads. Before dividing by its length, check that at least one load qualified.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="cpp" data-title="Mean overload">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; load = {5, 11, 20, 5, 12};
+    int limit = 10;
+    vector&lt;int&gt; over;
+    for (int x : load) {
+        if (x &gt; limit) over.push_back(x);
+    }
+    if (!over.empty()) {
+        double sum = accumulate(over.begin(), over.end(), 0.0);
+        cout &lt;&lt; fixed &lt;&lt; setprecision(2)
+             &lt;&lt; sum / over.size() &lt;&lt; " N\n";
+    } else {
+        cout &lt;&lt; "No overloads\n";
+    }
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">14.33 N
+</pre></div>
+</div>
+<p>The three loads sum to 43 N. The answer should be 14.33 N. With a limit of 12 N, the only qualifying load is 20 N.</p>
+</details>
+<h3>2. A username for Benny</h3>
+<p>Start with <code>"   benny the beaver   "</code>. Remove the extra spaces at the ends and print <code>Benny The Beaver</code>. Combine the first three letters of the first and last names in lowercase to get <code>benbea</code>. Test with <code>"Ada Lovelace"</code>. Assume at least two words separated by single spaces.</p>
+<details class="more"><summary>Hint</summary>
+<p>Find the first and last spaces in the cleaned name. The last name begins one position after the last space. With two words the two searches find the same space.</p>
+</details>
+<details class="more"><summary>Show solution</summary>
+<div class="cell" data-lang="cpp" data-title="Extracting a username">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    string name = "   benny the beaver   ";
+    auto a = name.find_first_not_of(' ');
+    auto b = name.find_last_not_of(' ');
+    string clean = name.substr(a, b - a + 1);
+    for (size_t i = 0; i &lt; clean.size(); ++i) {
+        unsigned char ch = clean[i];
+        bool start = (i == 0 || clean[i-1] == ' ');
+        clean[i] = start ? toupper(ch) : tolower(ch);
+    }
+    string first = clean.substr(0, clean.find(' '));
+    string last = clean.substr(clean.rfind(' ') + 1);
+    string user = first.substr(0, 3) + last.substr(0, 3);
+    for (char&amp; ch : user) {
+        ch = tolower(static_cast&lt;unsigned char&gt;(ch));
+    }
+    cout &lt;&lt; clean &lt;&lt; '\n' &lt;&lt; user &lt;&lt; '\n';
+    return 0;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Benny The Beaver
+benbea
+</pre></div>
+</div>
+<p>The first and last non-space indices are inclusive, so the substring length is <code>b - a + 1</code>. The second example gives <code>adalov</code>. Try a two-letter last name. The program takes the letters that are available.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">With readings 5, 10, 5, 20, 5, which operation discards the third reading even though its value is repeated?</p><ol class="qo">
+<li><code>load.erase(load.begin())</code></li>
+<li data-ok><code>load.erase(load.begin() + 2)</code></li>
+<li><code>load.erase(load.begin() + 3)</code></li>
+</ol>
+<div class="qe"><p>Counting begins at 0. The third reading has index 2. The old fourth reading moves into that position.</p></div></div>
+<div class="qc"><p class="qq">If <code>s = "Boo Hoo!"</code>, what text does <code>s.substr(4, 3)</code> give?</p><ol class="qo">
+<li><code>"Hoo!"</code></li>
+<li><code>"oo!"</code></li>
+<li data-ok><code>"Hoo"</code></li>
+</ol>
+<div class="qe"><p>The characters at indices 4, 5 and 6 are H, o and o. The exclamation point is at index 7.</p></div></div>
+<div class="qc"><p class="qq">What does <code>string("Boo Hoo!").find("oo", 2)</code> return?</p><ol class="qo">
+<li data-ok><code>5</code></li>
+<li><code>2</code></li>
+<li><code>string::npos</code></li>
+</ol>
+<div class="qe"><p>The first pair begins before the starting position. The next complete pair starts at index 5.</p></div></div>
+<div class="qc"><p class="qq">What happens when an eight-letter name is printed in a field of width 5?</p><ol class="qo">
+<li>Only five letters appear.</li>
+<li data-ok>All eight letters appear.</li>
+<li>The program stops with an error.</li>
+</ol>
+<div class="qe"><p>A field width reserves a minimum amount of space. It pads short values and leaves longer values intact.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/cpp/loops/index.html">&larr; While and for loops</a>
+<a rel="next" href="/teaching/engr103/cpp/grids/index.html">Two- and three-dimensional vectors &rarr;</a>
+</nav>
+</div></div>
+<div id="footer">
+<div id="footer-text">
+Page generated 2026-12-15 21:08:15 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<script defer="defer" src="/teaching/ie-reader.js?v=7"></script>
+</body>
+</html>
