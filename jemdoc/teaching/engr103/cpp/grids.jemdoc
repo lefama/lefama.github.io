@@ -1,0 +1,442 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: nodefaultcss
+# jemdoc: addjs{../../viewport}
+# jemdoc: addcss{../../../../jemdoc.css}
+# jemdoc: addcss{../../topic.css}
+# jemdoc: addcss{../../practice.css}
+= Two- and three-dimensional vectors in C{{++}}
+ENGR 103: Engineering Computation and Algorithmic Thinking
+
+~~~
+{}{raw}
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/grids/index.html">View in Python</a>
+</nav>
+<p>Three sensors report once a day. Each row holds one day of readings. <b>Which reading will change?</b> Predict the last line before you run the program.</p>
+<div class="cell" data-lang="cpp" data-title="Correct one reading">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::vector&lt;int&gt;&gt; grid = {
+        {68, 70, 72}, {75, 77, 74}
+    };
+    for (int value : grid[1])
+        std::cout &lt;&lt; value &lt;&lt; " ";
+    std::cout &lt;&lt; "\n";
+    grid[1][2] = 76;
+    for (int value : grid[1])
+        std::cout &lt;&lt; value &lt;&lt; " ";
+    std::cout &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">75 77 74&#32;
+75 77 76&#32;
+</pre></div>
+</div>
+<h2 id="rows">Which index comes first?</h2>
+<p>In <code>std::vector&lt;std::vector&lt;int&gt;&gt;</code>, the outer vector holds rows. Each row is a vector of integers. Read <code>grid[1][2]</code> from left to right. <code>grid[1]</code> selects the second row. Then <code>[2]</code> selects the third reading in that row. Both counts start at zero.</p>
+<p>In the assignment to <code>grid[1][2]</code>, change just the first index to <code>0</code>. Which row will the program print now? Add a line to print the value you actually changed.</p>
+<details class="more"><summary>Why did the printed values stay the same?</summary>
+<p>The assignment changed 72 in row 0. Both output statements still show row 1. To see the change, add <code>std::cout &lt;&lt; grid[0][2] &lt;&lt; "\n";</code> at the end.</p>
+</details>
+<h2 id="traverse">One loop per index</h2>
+<p>Suppose the last sensor missed a reading on day 1. To find the hottest reading, visit each row and use <b>that row’s length</b> for the inner loop. Keep the position of the hottest value so far.</p>
+<p>The shorter row has no <code>grid[1][2]</code>. An out-of-range <code>[]</code> access has undefined behavior in C++. For a checked lookup, <code>grid.at(1).at(2)</code> would throw an exception here.</p>
+<div class="cell" data-lang="cpp" data-title="Find the hottest sensor">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::vector&lt;int&gt;&gt; grid = {
+        {68, 70, 72}, {75, 77}, {80, 82, 81}
+    };
+    std::size_t hot_r = 0, hot_c = 0;
+    for (std::size_t r = 0; r &lt; grid.size(); ++r) {
+        for (std::size_t j = 0; j &lt; grid[r].size(); ++j) {
+            if (grid[r][j] &gt; grid[hot_r][hot_c]) {
+                hot_r = r;
+                hot_c = j;
+            }
+        }
+    }
+    std::cout &lt;&lt; hot_r &lt;&lt; " " &lt;&lt; hot_c &lt;&lt; " "
+              &lt;&lt; grid[hot_r][hot_c] &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 1 82
+</pre></div>
+</div>
+<p>We started at <code>grid[0][0]</code>, so the first row must contain a reading. This works even if all readings are below zero. Change 77 to 82. Which position wins the tie? Try <code>&gt;=</code> in place of <code>&gt;</code>.</p>
+<details class="more"><summary>What if I only need the values?</summary>
+<p>Loop directly over rows and readings. The overall mean gives every reading the same weight. Averaging the three daily means would give the short day just as much weight as either full day.</p>
+<div class="cell" data-lang="cpp" data-title="Average all eight readings">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::vector&lt;int&gt;&gt; grid = {
+        {68, 70, 72}, {75, 77}, {80, 82, 81}
+    };
+    double total = 0;
+    int count = 0;
+    for (const auto&amp; row : grid) {
+        for (int reading : row) {
+            total += reading;
+            ++count;
+        }
+    }
+    if (count &gt; 0)
+        std::cout &lt;&lt; total / count &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">75.625
+</pre></div>
+</div>
+</details>
+<h2 id="sites">Where should a city put one emergency station?</h2>
+<p>Each square shows the expected number of calls from one neighborhood. Count one block per horizontal or vertical move. From <code>[0][0]</code> to <code>[2][1]</code> takes three blocks, so nine calls there contribute 9 × 3 = 27 to the total.</p>
+<p>Select a square to place the station. Try to minimize the sum of <b>calls × blocks</b> over all neighborhoods. Switch the display to see how each neighborhood contributes, then compare all 16 sites.</p>
+<style>
+#station .blocks{display:grid;grid-template-columns:1.3em repeat(4,minmax(0,1fr));gap:4px;max-width:21em;margin:0.6em auto;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+#station .blocks span{font-size:.86em}
+#station .blocks button{padding:.32em 0;min-height:2.45em;width:100%;min-width:0;font-weight:600}
+#station .blocks .best{box-shadow:inset 0 0 0 3px #ad552f}
+#station .blocks button[aria-pressed="true"]{color:white;background:#21577d;border-color:#21577d}
+</style>
+<div class="study-example lab" id="station" role="group" aria-labelledby="station-title">
+<p id="station-title" class="wtitle">Where would you put the station?</p>
+<div class="lab-row"><label>Show
+<select class="mode"><option>Calls</option><option>Blocks to station</option>
+<option>Calls × blocks</option><option>Score at each site</option></select></label>
+<label>Calls at [3][3]
+<select class="corner"><option>1</option><option>21</option></select></label></div>
+<div class="blocks"><span></span><span>0</span><span>1</span><span>2</span><span>3</span><span>0</span><button type="button" data-square="0" aria-pressed="true" aria-label="Row 0, column 0, 3 calls">3</button><button type="button" data-square="1" aria-pressed="false" aria-label="Row 0, column 1, 4 calls">4</button><button type="button" data-square="2" aria-pressed="false" aria-label="Row 0, column 2, 2 calls">2</button><button type="button" data-square="3" aria-pressed="false" aria-label="Row 0, column 3, 1 calls">1</button><span>1</span><button type="button" data-square="4" aria-pressed="false" aria-label="Row 1, column 0, 5 calls">5</button><button type="button" data-square="5" aria-pressed="false" aria-label="Row 1, column 1, 8 calls">8</button><button type="button" data-square="6" aria-pressed="false" aria-label="Row 1, column 2, 7 calls">7</button><button type="button" data-square="7" aria-pressed="false" aria-label="Row 1, column 3, 2 calls">2</button><span>2</span><button type="button" data-square="8" aria-pressed="false" aria-label="Row 2, column 0, 4 calls">4</button><button type="button" data-square="9" aria-pressed="false" aria-label="Row 2, column 1, 9 calls">9</button><button type="button" data-square="10" aria-pressed="false" aria-label="Row 2, column 2, 6 calls">6</button><button type="button" data-square="11" aria-pressed="false" aria-label="Row 2, column 3, 3 calls">3</button><span>3</span><button type="button" data-square="12" aria-pressed="false" aria-label="Row 3, column 0, 2 calls">2</button><button type="button" data-square="13" aria-pressed="false" aria-label="Row 3, column 1, 3 calls">3</button><button type="button" data-square="14" aria-pressed="false" aria-label="Row 3, column 2, 4 calls">4</button><button type="button" data-square="15" aria-pressed="false" aria-label="Row 3, column 3, 1 calls">1</button></div>
+<div class="lab-result" aria-live="polite"><strong class="total">Station [0][0] · 179 call-blocks</strong>
+<div class="example">[2][1] contributes 9 × 3 = 27.</div>
+<div class="compare">Select a square to move the station.</div></div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const buttons = Array.from(root.querySelectorAll('[data-square]'));
+const demand = buttons.map(b => Number(b.textContent));
+const mode = root.querySelector('.mode'), corner = root.querySelector('.corner');
+const row = i => Math.floor(i/4), col = i => i%4;
+const tag = i => '[' + row(i) + '][' + col(i) + ']';
+const dist = (i,k) => Math.abs(row(i)-row(k)) + Math.abs(col(i)-col(k));
+const score = k => demand.reduce((s,n,i) => s + n*dist(i,k), 0);
+let site = 0;
+function draw() {
+  demand[15] = Number(corner.value);
+  const scores = demand.map((_,i) => score(i)), low = Math.min(...scores);
+  const view = mode.selectedIndex;
+  buttons.forEach((b,i) => {
+    const d = dist(i,site), value = [demand[i],d,demand[i]*d,scores[i]][view];
+    b.textContent = String(value);
+    b.setAttribute('aria-pressed',String(site===i));
+    b.setAttribute('aria-label','Row '+row(i)+', column '+col(i)+', '+mode.value+' '+value);
+    b.classList.toggle('best',view===3 && scores[i]===low);
+  });
+  root.querySelector('.total').textContent = 'Station '+tag(site)+' · '+scores[site]+' call-blocks';
+  const d = dist(site,9);
+  root.querySelector('.example').textContent = '[2][1] contributes 9 × '+d+' = '+(9*d)+'.';
+  const winners = scores.map((s,i) => s===low ? tag(i) : '').filter(Boolean);
+  root.querySelector('.compare').textContent = view===3 ?
+      'Lowest score of '+low+' at '+winners.join(' and ')+'.' :
+      scores[site]===low ? (winners.length>1 ? 'Minimum reached. Can you find the other site that ties?' : 'You found the unique minimum.') :
+      'Try another site. Can you reduce this total by '+(scores[site]-low)+'?';
+}
+buttons.forEach((b,i) => b.addEventListener('click',() => {site = i; draw();}));
+root.addEventListener('change',draw);
+draw();
+})();
+</script>
+<p>Start at [2][1]. Suppose calls in the lower right corner increase from 1 to 21. Would you move one block or all the way to the corner? Change the call count on the map and check.</p>
+<h3>Use a function to score one site</h3>
+<p>Hold the station fixed at <code>(a, b)</code>. For a neighborhood at <code>(r, j)</code>, the distance is <code>abs(r - a) + abs(j - b)</code>. The absolute values keep steps in opposite directions from canceling.</p>
+<div class="cell" data-lang="cpp" data-title="Score every possible station">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iomanip&gt;
+
+using Grid = std::vector&lt;std::vector&lt;int&gt;&gt;;
+
+int score(const Grid&amp; calls, int a, int b) {
+    int total = 0;
+    for (int r = 0; r &lt; 4; ++r) {
+        for (int j = 0; j &lt; 4; ++j) {
+            int d = std::abs(r - a) + std::abs(j - b);
+            total += calls[r][j] * d;
+        }
+    }
+    return total;
+}
+
+int main() {
+    Grid calls = {{3, 4, 2, 1}, {5, 8, 7, 2},
+                  {4, 9, 6, 3}, {2, 3, 4, 1}};
+    for (int a = 0; a &lt; 4; ++a) {
+        for (int b = 0; b &lt; 4; ++b)
+            std::cout &lt;&lt; std::setw(4)
+                      &lt;&lt; score(calls, a, b);
+        std::cout &lt;&lt; "\n";
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out"> 179 143 155 205
+ 135  99 111 161
+ 135  99 111 161
+ 179 143 155 205
+</pre></div>
+</div>
+<p><code>Grid</code> is a short name for the nested vector type. The loops assume a 4 × 4 city. The inner pair of loops visits neighborhoods. The outer pair tries station sites. Change the last entry to 21 in the code and compare the output to the map.</p>
+<details class="more"><summary>Why do two sites tie in the original city?</summary>
+<p>The top two rows account for 32 calls and the bottom two account for 32. Moving from [1][1] to [2][1] adds one block to each call above the dividing line and saves one block for each call below. Both sites score 99.</p>
+</details>
+<h2 id="constraint">What if some choices are off limits?</h2>
+<p>Find the point nearest to (3, 4) with <i>x</i> ≥ 0, <i>y</i> ≥ 0 and <i>x</i> + <i>y</i> ≤ 5. The target itself is outside the allowed region. Compare points by their squared distance <b>(<i>x</i> − 3)² + (<i>y</i> − 4)²</b>. Squaring preserves the order of nonnegative distances.</p>
+<p>Start with integer coordinates. In row <i>x</i> we can use columns 0 through 5 − <i>x</i>. How many entries should row 4 have?</p>
+<div class="cell" data-lang="cpp" data-title="Build a triangular table of costs">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    int limit = 5;
+    std::vector&lt;std::vector&lt;int&gt;&gt; cost;
+    for (int x = 0; x &lt;= limit; ++x) {
+        std::vector&lt;int&gt; row;
+        for (int y = 0; y &lt;= limit - x; ++y) {
+            int dx = x - 3, dy = y - 4;
+            row.push_back(dx * dx + dy * dy);
+            std::cout &lt;&lt; row.back() &lt;&lt; " ";
+        }
+        cost.push_back(row);
+        std::cout &lt;&lt; "\n";
+    }
+
+    int a = 0, b = 0;
+    for (int x = 0; x &lt;= limit; ++x) {
+        for (int y = 0; y &lt;= limit - x; ++y) {
+            if (cost[x][y] &lt; cost[a][b]) {
+                a = x;
+                b = y;
+            }
+        }
+    }
+    std::cout &lt;&lt; "x, y, cost: " &lt;&lt; a &lt;&lt; " "
+              &lt;&lt; b &lt;&lt; " " &lt;&lt; cost[a][b] &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">25 18 13 10 9 10&#32;
+20 13 8 5 4&#32;
+17 10 5 2&#32;
+16 9 4&#32;
+17 10&#32;
+20&#32;
+x, y, cost: 2 3 2
+</pre></div>
+</div>
+<p>Row 4 has just two entries. The smallest cost is 2 at (2, 3). Raise the limit to 7. Which entry should now be zero?</p>
+<details class="more"><summary>Could a point between grid lines do better?</summary>
+<p>An integer search alone cannot rule that out. Here we can check with geometry. The shortest path from (3, 4) to the boundary <i>x</i> + <i>y</i> = 5 is perpendicular to it. Going down one unit and left one unit reaches (2, 3), so this point also solves the original problem with real coordinates.</p>
+</details>
+<h2 id="passes">Two loops can work on one vector</h2>
+<p>Start with <code>[5, 2, 8, 1]</code>. Compare adjacent values from left to right. If the left value is larger, swap them. After one pass, where must the 8 be?</p>
+<div class="cell" data-lang="cpp" data-title="Watch each pass of bubble sort">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+
+int main() {
+    std::vector&lt;int&gt; values = {5, 2, 8, 1};
+    for (auto end = values.size(); end &gt; 1; --end) {
+        for (std::size_t i = 0; i + 1 &lt; end; ++i) {
+            if (values[i] &gt; values[i + 1])
+                std::swap(values[i], values[i + 1]);
+        }
+        for (int n : values)
+            std::cout &lt;&lt; n &lt;&lt; " ";
+        std::cout &lt;&lt; "\n";
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">2 5 1 8&#32;
+2 1 5 8&#32;
+1 2 5 8&#32;
+</pre></div>
+</div>
+<p>The first pass swaps 5 with 2, leaves 5 and 8 alone, then swaps 8 with 1. The 8 is in its final position. Each new pass can skip one more value on the right. Move 8 to the front and predict how many swaps the first pass makes.</p>
+<details class="more"><summary>What changes with five values?</summary>
+<p>Add 3 at the end. The loop gets the length from <code>values.size()</code>, so the first pass makes four comparisons. After four passes, the last four values are in place and the smallest value is left at the front.</p>
+</details>
+<h2 id="layers">One more index for a stack of grids</h2>
+<p>Imagine a grid of four sensors on each of two floors. Read <code>cube[layer][row][column]</code> in that order. Which number would you get if you changed only the layer in <code>cube[1][0][1]</code> to 0? Select that number to check.</p>
+<style>
+#cube .lab-row{justify-content:center;column-gap:1.5em}
+#cube .slice{display:grid;grid-template-columns:repeat(2,minmax(2.3em,3.25em));gap:4px;text-align:center}
+#cube .slice b{grid-column:1/-1}
+#cube .slice button{padding:.45em .25em;min-height:2.4em}
+#cube .slice button[aria-pressed="true"]{color:white;background:#21577d;border-color:#21577d}
+</style>
+<div class="study-example lab" id="cube" role="group" aria-labelledby="cube-title">
+<p id="cube-title" class="wtitle">Find a value in two layers</p>
+<div class="lab-row"><div class="slice"><b>Layer 0</b><button type="button" aria-pressed="false" aria-label="Layer 0, row 0, column 0, value 1">1</button><button type="button" aria-pressed="false" aria-label="Layer 0, row 0, column 1, value 2">2</button><button type="button" aria-pressed="false" aria-label="Layer 0, row 1, column 0, value 3">3</button><button type="button" aria-pressed="false" aria-label="Layer 0, row 1, column 1, value 4">4</button></div><div class="slice"><b>Layer 1</b><button type="button" aria-pressed="false" aria-label="Layer 1, row 0, column 0, value 5">5</button><button type="button" aria-pressed="true" aria-label="Layer 1, row 0, column 1, value 6">6</button><button type="button" aria-pressed="false" aria-label="Layer 1, row 1, column 0, value 7">7</button><button type="button" aria-pressed="false" aria-label="Layer 1, row 1, column 1, value 8">8</button></div></div><div class="lab-result" aria-live="polite"><code>cube[1][0][1]</code> holds 6.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const cells = Array.from(root.querySelectorAll('button'));
+const out = root.querySelector('.lab-result');
+cells.forEach((b,n) => b.addEventListener('click',() => {
+  cells.forEach(cell => cell.setAttribute('aria-pressed', String(cell===b)));
+  const label = document.createElement('code');
+  label.textContent = 'cube['+Math.floor(n/4)+']['+Math.floor(n%4/2)+']['+(n%2)+']';
+  out.replaceChildren(label, ' holds '+(n+1)+'.');
+}));
+})();
+</script>
+<p>To build a larger stack, work from the inside out. First make a row of four zeros, then three rows per layer, then two layers. How many values will the loops change?</p>
+<div class="cell" data-lang="cpp" data-title="Update 24 sensor readings">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    using Row = std::vector&lt;int&gt;;
+    using Layer = std::vector&lt;Row&gt;;
+    int layers = 2, rows = 3, cols = 4;
+    std::vector&lt;Layer&gt; data(layers,
+                           Layer(rows, Row(cols, 0)));
+    data[0][1][1] = 99;
+    for (auto&amp; layer : data)
+        for (auto&amp; row : layer)
+            for (int&amp; value : row)
+                ++value;
+
+    for (const auto&amp; layer : data) {
+        for (int value : layer[1])
+            std::cout &lt;&lt; value &lt;&lt; " ";
+        std::cout &lt;&lt; "\n";
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">1 100 1 1&#32;
+1 1 1 1&#32;
+</pre></div>
+</div>
+<p>Only the middle row of layer 0 should contain 100. The <code>&amp;</code> in the three loops makes each name refer to the original object. Remove it from <code>int&amp; value</code> and predict what happens when the loop increments a copy.</p>
+<h2 id="practice">Practice</h2>
+<h3>1. Count hot readings</h3>
+<p>Each row is one day. Print each row, find the highest temperature across all three days, and count readings strictly above 75. Use the data below.</p>
+<pre class="code" data-lang="cpp">std::vector&lt;std::vector&lt;int&gt;&gt; temps = {
+    {68, 70, 72, 71}, {75, 77, 74, 76}, {80, 82, 81, 79}
+};
+</pre>
+<details class="more"><summary>Hint</summary>
+<p>Initialize the maximum and count once before the outer loop. Should 75 itself count?</p>
+</details>
+<details class="more"><summary>Check your result and try a different threshold</summary>
+<div class="cell" data-lang="cpp" data-title="Count readings above 75">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::vector&lt;int&gt;&gt; temps = {
+        {68, 70, 72, 71}, {75, 77, 74, 76},
+        {80, 82, 81, 79}
+    };
+    int highest = temps[0][0], count = 0;
+    for (const auto&amp; day : temps) {
+        for (int t : day) {
+            std::cout &lt;&lt; t &lt;&lt; " ";
+            if (t &gt; highest) highest = t;
+            if (t &gt; 75) ++count;
+        }
+        std::cout &lt;&lt; "\n";
+    }
+    std::cout &lt;&lt; highest &lt;&lt; " " &lt;&lt; count &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">68 70 72 71&#32;
+75 77 74 76&#32;
+80 82 81 79&#32;
+82 6
+</pre></div>
+</div>
+<p>The hottest reading is 82. Two readings on day 1 and four on day 2 exceed 75. Changing the test to include 75 should give seven.</p>
+</details>
+<h3>2. Count rows that meet a target</h3>
+<p>Four machines each run three trials. The measurements are (80, 90, 85), (70, 75, 78), (92, 88, 95) and (60, 70, 65). Print each machine’s mean and count how many machines average at least 80.</p>
+<details class="more"><summary>Hint</summary>
+<p>Start the total again for each machine. Keep a single count across all machines. Test the mean after the inner loop finishes.</p>
+</details>
+<details class="more"><summary>Check the means and the count</summary>
+<div class="cell" data-lang="cpp" data-title="Which machines meet the target?">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;std::vector&lt;int&gt;&gt; trials = {
+        {80, 90, 85}, {70, 75, 78},
+        {92, 88, 95}, {60, 70, 65}
+    };
+    int count = 0;
+    for (const auto&amp; row : trials) {
+        double total = 0;
+        for (int value : row)
+            total += value;
+        double mean = total / row.size();
+        std::cout &lt;&lt; mean &lt;&lt; "\n";
+        if (mean &gt;= 80) ++count;
+    }
+    std::cout &lt;&lt; "Machines: " &lt;&lt; count &lt;&lt; "\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">85
+74.3333
+91.6667
+65
+Machines: 2
+</pre></div>
+</div>
+<p>Two machines qualify. Replace the last row with 70, 80 and 90. The count should rise to three because a mean of exactly 80 qualifies.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">Rows contain 3, 2 and 4 values. Which expression gives the number of values in row <code>r</code>?</p><ol class="qo">
+<li><code>grid.size()</code></li>
+<li data-ok><code>grid[r].size()</code></li>
+<li><code>grid[0].size()</code></li>
+</ol>
+<div class="qe"><p>The first index selects the current row. Its length tells us how many columns we can visit.</p></div></div>
+<div class="qc"><p class="qq">A neighborhood at [2][1] has nine calls. How much does it contribute if the station is at [1][3]?</p><ol class="qo">
+<li>9</li>
+<li>18</li>
+<li data-ok>27</li>
+</ol>
+<div class="qe"><p>The route takes one vertical block and two horizontal blocks. Nine calls times three blocks gives 27.</p></div></div>
+<div class="qc"><p class="qq">After one left-to-right bubble sort pass on <code>[5, 2, 8, 1]</code>, which value is guaranteed to be in its final position?</p><ol class="qo">
+<li data-ok>8</li>
+<li>1</li>
+<li>2</li>
+</ol>
+<div class="qe"><p>The larger value of each pair moves to the right. By the end of a full pass the largest value has reached the last position.</p></div></div>
+<div class="qc"><p class="qq">Which expression selects the second layer, first row and second column?</p><ol class="qo">
+<li><code>cube[2][1][2]</code></li>
+<li data-ok><code>cube[1][0][1]</code></li>
+<li><code>cube[0][1][1]</code></li>
+</ol>
+<div class="qe"><p>Starting at zero gives 1 for the second layer, 0 for the first row and 1 for the second column.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/cpp/lists/index.html">&larr; Vectors, strings, and formatting</a>
+<a rel="next" href="/teaching/engr103/cpp/files/index.html">Reading and writing CSV files &rarr;</a>
+</nav>
+</div></div>
+~~~

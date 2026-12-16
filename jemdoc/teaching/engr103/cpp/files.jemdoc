@@ -1,0 +1,433 @@
+# jemdoc: menu{MENU}{teaching.html}
+# jemdoc: nodefaultcss
+# jemdoc: addjs{../../viewport}
+# jemdoc: addcss{../../../../jemdoc.css}
+# jemdoc: addcss{../../topic.css}
+# jemdoc: addcss{../../practice.css}
+= Reading and writing CSV files in C{{++}}
+ENGR 103: Engineering Computation and Algorithmic Thinking
+
+~~~
+{}{raw}
+<script src="../../code.js" defer></script>
+<div class="pnw"><div class="pn">
+<nav class="topic-nav" aria-label="Study guide">
+<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
+<a href="#practice">Practice</a>
+<a href="/teaching/engr103/python/files/index.html">View in Python</a>
+</nav>
+<p>Our spreadsheet has four rows. We add the scores and divide by four. <b>Why does the result come out too low?</b> Read the sample below. Which two lines will the program read first?</p>
+<div class="cell" data-lang="cpp" data-title="Read the first record">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    istringstream file(
+        "Name,Score,Major\n"
+        "Alice,91,Industrial Engineering\n"
+        "Bob,85,Mechanical Engineering\n"
+        "Carlos,88,Computer Science\n");
+
+    string header, first;
+    getline(file, header);
+    getline(file, first);
+    cout &lt;&lt; header &lt;&lt; '\n' &lt;&lt; first &lt;&lt; '\n';
+
+    istringstream row(first);
+    string name, score, major;
+    getline(row, name, ',');
+    getline(row, score, ',');
+    getline(row, major);
+    cout &lt;&lt; score + "1" &lt;&lt; '\n';
+    cout &lt;&lt; stoi(score) + 1 &lt;&lt; '\n';
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Name,Score,Major
+Alice,91,Industrial Engineering
+911
+92
+</pre></div>
+</div>
+<h2 id="records">What did we read?</h2>
+<p>A CSV file stores <b>comma-separated values</b> as plain text. Here, the first line is a <b>header</b> that names the columns. Each of the next three lines describes one record. The spaces in <code>Industrial Engineering</code> belong to the same field.</p>
+<p>An <code>istringstream</code> lets us read a string as if it were a file. The first two calls to <code>getline</code> read a line each. We put the second line in its own stream and use a comma as the delimiter to read the first two fields. The final call takes the rest of the line.</p>
+<p>The score is a string. Adding <code>"1"</code> joins the text to give <code>911</code>. Calling <code>stoi</code> converts the score to an integer, so adding 1 gives 92.</p>
+<h2 id="count">Which rows belong in the average?</h2>
+<p>Keep just the name and score for each record. Before you run the loop, predict the total and count after Bob’s row.</p>
+<div class="cell" data-lang="cpp" data-title="Accumulate the three scores">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;string&gt;&gt; rows = {
+        {"Alice", "91"}, {"Bob", "85"}, {"Carlos", "88"}
+    };
+    int total = 0;
+    int count = 0;
+    for (const auto&amp; row : rows) {
+        total += stoi(row[1]);
+        ++count;
+    }
+    if (count &gt; 0)
+        cout &lt;&lt; static_cast&lt;double&gt;(total) / count &lt;&lt; endl;
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">88
+</pre></div>
+</div>
+<details class="more"><summary>Check the calculation</summary>
+<p>After Bob’s record we have 91 + 85 = 176 points and two scores. Carlos brings the total to 264. The mean is 264 ÷ 3 = 88. Dividing by four would give 66, as if the header had earned zero points.</p>
+</details>
+<p>Try replacing 88 with 89. With two integer operands, division discards the fractional part. The conversion to <code>double</code> keeps it.</p>
+<h2 id="test-data">What if a score is missing?</h2>
+<p>First select <b>Read next row</b> three times. Then select <b>Try a missing score</b>. Before reading again, decide whether Bob should add one to the count. Repeat with a score of zero.</p>
+<p>For this experiment, a record needs three fields. A valid score has one to three digits and lies between 0 and 100. Editing the text restarts the calculation. Use sample data only.</p>
+<style>
+#csv-lab textarea { margin:.32em 0; display:block; width:100%; max-width:100%; box-sizing:border-box; font:13px/1.45 Menlo,Consolas,monospace; resize:vertical; }
+#csv-lab table.cp { width:100%; margin:.6em 0; table-layout:fixed; font-size:.91em; }
+#csv-lab table.cp :is(th,td) { padding:.28em .35em; overflow-wrap:anywhere; line-height:1.3; }
+#csv-lab table.cp th:nth-child(1) { width:18%; }
+#csv-lab table.cp th:nth-child(2) { width:16%; }
+#csv-lab table.cp th:nth-child(4) { width:26%; }
+#csv-lab .sc-now { background:#e7f0fa; font-weight:bold; }
+#csv-lab .sc-bad td:last-child { color:#973a21; }
+#csv-lab .lab-result { font-variant-numeric:tabular-nums; }
+</style>
+<div class="study-example lab" id="csv-lab" role="group" aria-labelledby="csv-lab-title">
+<p id="csv-lab-title" class="wtitle">Read the file one record at a time</p>
+<label for="csv-source">Edit the sample CSV. Keep the header and use up to six records, one per line.</label>
+<textarea id="csv-source" spellcheck="false" rows="4" wrap="off" maxlength="1200">Name,Score,Major
+Alice,91,Industrial Engineering
+Bob,85,Mechanical Engineering
+Carlos,88,Computer Science</textarea>
+<div class="lab-row">
+<button type="button" data-do="back">Back</button>
+<button type="button" data-do="next">Read next row</button>
+<button type="button" data-do="all">Read all</button>
+<button type="button" data-do="bad">Try a missing score</button>
+<button type="button" data-do="reset">Reset</button>
+</div>
+<table class="cp" aria-label="Records and decisions">
+<thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Major</th><th scope="col">Decision</th></tr></thead>
+<tbody>
+<tr><td>Alice</td><td>91</td><td>Industrial Engineering</td><td>Waiting</td></tr>
+<tr><td>Bob</td><td>85</td><td>Mechanical Engineering</td><td>Waiting</td></tr>
+<tr><td>Carlos</td><td>88</td><td>Computer Science</td><td>Waiting</td></tr>
+</tbody>
+</table>
+<div class="lab-result" role="status" aria-atomic="true">The header supplies the column names. Predict the first total.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const input = root.querySelector('textarea');
+const original = input.value;
+const body = root.querySelector('tbody');
+const feedback = root.querySelector('[role="status"]');
+const back = root.querySelector('[data-do="back"]');
+const next = root.querySelector('[data-do="next"]');
+const all = root.querySelector('[data-do="all"]');
+let count = 0;
+
+// This exercise uses one record per line, including quoted commas.
+function parse(line) {
+  const values = [];
+  let field = '', mode = 'start';
+  for (const ch of line) {
+    if (mode === 'quoted') {
+      if (ch === '"') mode = 'end';
+      else field += ch;
+    } else if (ch === ',') {
+      values.push(field); field = ''; mode = 'start';
+    } else if (ch === '"') {
+      if (mode === 'end') field += '"';
+      else if (mode !== 'start') return null;
+      mode = 'quoted';
+    } else {
+      if (mode === 'end') return null;
+      field += ch; mode = 'plain';
+    }
+  }
+  if (mode === 'quoted') return null;
+  return values.concat(field);
+}
+function draw() {
+  const lines = input.value.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
+  const header = parse(lines.shift());
+  body.replaceChildren();
+  const error = !header || JSON.stringify(header)!=='["Name","Score","Major"]'
+    ? 'Use Name,Score,Major as the first line. The header identifies the columns.'
+    : lines.length > 6 ? 'Keep up to six records below the header.' : '';
+  if (error) lines.length=0;
+  count = Math.max(0, Math.min(count, lines.length));
+  let sum=0, accepted=0;
+  lines.forEach((line,i) => {
+    const tr = document.createElement('tr');
+    const fields = parse(line);
+    const row = fields && fields.length === 3 ? fields : null;
+    const value = row ? row[1] : '';
+    const reason = !fields ? 'Check quotes' : !row ? 'Need 3 fields'
+        : value === '' ? 'Missing score'
+        : !/^[0-9]{1,3}$/.test(value) || Number(value)>100 ? 'Need 0–100' : '';
+    const seen = i<count;
+    if (seen && !reason) { sum += Number(value); accepted++; }
+    if (i===count-1) tr.className = 'sc-now';
+    if (seen && reason) tr.classList.add('sc-bad');
+    const values = row || [line || '(blank line)'];
+    for (const field of values) {
+      const cell = document.createElement('td');
+      if (!row) cell.colSpan=3;
+      cell.textContent = field || '—';
+      tr.append(cell);
+    }
+    const outcome = document.createElement('td');
+    outcome.textContent = !seen ? 'Waiting' : reason || 'Add '+Number(value);
+    tr.append(outcome);
+    body.append(tr);
+  });
+  back.disabled = count===0;
+  next.disabled = all.disabled = count===lines.length;
+  feedback.textContent = error || (!lines.length ?
+      'The header has no scores. Add a data row before computing a mean.' :
+      count===0 ? 'Header read. Predict the first total, then read a row.' :
+      'Read '+count+' of '+lines.length+'. Counted '+accepted+'. '+
+      (accepted ? 'Mean = '+sum+' ÷ '+accepted+' = '+(sum/accepted).toFixed(2)+'.'
+                : 'No valid score yet. Leave the mean undefined.'));
+}
+input.addEventListener('input',()=>{ count=0; draw(); });
+root.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-do]');
+  if (!button) return;
+  switch (button.dataset.do) {
+    case 'back': count--; break;
+    case 'next': count++; break;
+    case 'all': count=6; break;
+    case 'bad': input.value=original.replace(',85,',',,'); count=0; break;
+    case 'reset': input.value=original; count=0; break;
+  }
+  draw();
+});
+draw();
+})();
+</script>
+<details class="more"><summary>Why are the two answers different?</summary>
+<p>With a missing score we have two observations, so the mean is 179 ÷ 2 = 89.50. A recorded zero counts as an observation. The sum stays at 179 but we divide by three, giving about 59.67. Flag a missing observation so someone can investigate.</p>
+</details>
+<h2 id="validation">Check the record before counting it</h2>
+<p>Try changing Bob’s empty field to <code>85</code>, then <code>105</code>, then <code>absent</code>. Which changes affect the result?</p>
+<div class="cell" data-lang="cpp" data-title="Report and skip bad records">
+<pre class="src">#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    istringstream file(
+        "Name,Score,Major\n"
+        "Alice,91,Industrial Engineering\n"
+        "Bob,,Mechanical Engineering\n"
+        "Carlos,88,Computer Science\n");
+
+    string line;
+    if (!getline(file, line) || line != "Name,Score,Major") {
+        cout &lt;&lt; "Check the header\n";
+        return 0;
+    }
+    int total = 0, used = 0;
+    while (getline(file, line)) {
+        if (count(line.begin(), line.end(), ',') != 2 ||
+            line.find('"') != string::npos) {
+            cout &lt;&lt; "Check the fields: " &lt;&lt; line &lt;&lt; '\n';
+            continue;
+        }
+        istringstream row(line);
+        string name, score;
+        getline(row, name, ',');
+        getline(row, score, ',');
+        if (score.empty() || score.size() &gt; 3 ||
+            score.find_first_not_of("0123456789") !=
+                string::npos || stoi(score) &gt; 100) {
+            cout &lt;&lt; "Check score for " &lt;&lt; name &lt;&lt; '\n';
+            continue;
+        }
+        total += stoi(score);
+        ++used;
+    }
+    if (used &gt; 0)
+        cout &lt;&lt; "Mean: " &lt;&lt; double(total) / used &lt;&lt; '\n';
+    else
+        cout &lt;&lt; "No valid scores\n";
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Check score for Bob
+Mean: 89.5
+</pre></div>
+</div>
+<p>The first check requires two separators and rejects quoted fields. Next we reject an empty score, more than three characters or a character outside the digits. With <code>||</code>, evaluation stops at the first true condition. That protects <code>stoi</code> from invalid input.</p>
+<p>A missing header stops the program. A bad data row skips just one iteration. If all records fail, <code>used</code> stays zero, so we cannot report a mean.</p>
+<h2 id="writing">Write a smaller table</h2>
+<p>Suppose a teammate needs only the first two columns. How many times should the program write the header?</p>
+<div class="cell" data-lang="cpp" data-title="Build the output in memory">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;string&gt; names = {"Alice", "Bob", "Carlos"};
+    vector&lt;int&gt; scores = {91, 85, 88};
+    ostringstream output;
+    output &lt;&lt; "Name,Score\n";
+    for (size_t i = 0; i &lt; names.size(); ++i)
+        output &lt;&lt; names[i] &lt;&lt; ',' &lt;&lt; scores[i] &lt;&lt; '\n';
+    cout &lt;&lt; output.str();
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Name,Score
+Alice,91
+Bob,85
+Carlos,88
+</pre></div>
+</div>
+<p>An <code>ostringstream</code> collects text in memory. Write the header once before the loop. Each pass writes two fields separated by a comma and ends the line. Use <code>output.str()</code> to see the result.</p>
+<details class="more"><summary>What if the name contains a comma?</summary>
+<p>Try changing <code>Alice</code> to <code>Lee, Alice</code>. The output now has an extra comma. A CSV writer would produce <code>"Lee, Alice",91</code>. The interactive table above understands quoted fields, but the simple C++ examples here assume unquoted fields without commas or line breaks. Use a CSV library for general files.</p>
+</details>
+<h2 id="desktop">Read and write files on your computer</h2>
+<p>Download <a download="students.csv" href="data:text/csv;charset=utf-8,Name%2CScore%2CMajor%0AAlice%2C91%2CIndustrial%20Engineering%0ABob%2C85%2CMechanical%20Engineering%0ACarlos%2C88%2CComputer%20Science%0A">students.csv</a> and place it in an empty working directory. Run the following program there using your own computer. The examples on this page work with text in memory, so they cannot open a file in your Downloads folder.</p>
+<p>This version assumes the original, clean sample. <b>It replaces any existing <code>output.csv</code> in the working directory.</b> Keep the input and output filenames different.</p>
+<pre class="code" data-lang="cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;sstream&gt;
+using namespace std;
+
+int main() {
+    ifstream file("students.csv");
+    if (!file) {
+        cerr &lt;&lt; "Could not open students.csv\n";
+        return 1;
+    }
+    ofstream output("output.csv");
+    if (!output) {
+        cerr &lt;&lt; "Could not open output.csv\n";
+        return 1;
+    }
+
+    string line;
+    getline(file, line);
+    output &lt;&lt; "Name,Score\n";
+    while (getline(file, line)) {
+        istringstream row(line);
+        string name, score;
+        getline(row, name, ',');
+        getline(row, score, ',');
+        output &lt;&lt; name &lt;&lt; ',' &lt;&lt; score &lt;&lt; '\n';
+    }
+    output.close();
+    if (!output) {
+        cerr &lt;&lt; "Could not save output.csv\n";
+        return 1;
+    }
+}
+</pre>
+<p>An <code>ifstream</code> reads the input. An <code>ofstream</code> normally creates or clears the output file when you open it. For appending, use <code>ofstream output("output.csv", ios::app);</code> and avoid repeating the header.</p>
+<p>File streams close automatically when they leave scope. We explicitly close the output stream here so we can check whether writing finished successfully.</p>
+<details class="more"><summary>Why can’t my program find the file?</summary>
+<p>A relative filename starts in the program’s working directory. This can differ from the folder containing your code. Check the directory and spelling before changing your loop.</p>
+<pre class="code" data-lang="cpp">#include &lt;filesystem&gt;
+#include &lt;iostream&gt;
+int main() {
+    std::cout &lt;&lt; std::filesystem::current_path();
+}
+</pre>
+</details>
+<p>Open the result in a text editor. You should see four lines, each with two fields. If you run the program again on the same input, how many lines will there be?</p>
+<h2 id="practice">Practice</h2>
+<p><b>1.</b> Add one record for Dana with a score of 96 in Civil Engineering. Predict the new mean, then test it in the interactive table.</p>
+<details class="more"><summary>Hint for 1</summary>
+<p>Start with 264 points and three observations. Add one line below Carlos.</p>
+</details>
+<details class="more"><summary>Solution to 1</summary>
+<p>Add <code>Dana,96,Civil Engineering</code>. The total becomes 360. Four valid observations give a mean of 90. The header still contributes nothing.</p>
+</details>
+<p><b>2.</b> A sensor recorded 55 °F at 8 AM, 60 °F at 10 AM, 68 °F at noon and 73 °F at 2 PM. Export the times when the temperature reached <b>at least</b> 68 °F. Keep the column names so a teammate can plot the result.</p>
+<details class="more"><summary>Hint for 2</summary>
+<p>Write the header before the loop. Compare each temperature numerically and keep the time from that same row.</p>
+</details>
+<details class="more"><summary>Solution to 2</summary>
+<div class="cell" data-lang="cpp" data-title="Filter the measurements">
+<pre class="src">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    istringstream source("Time,TempF\n8 AM,55\n10 AM,60\n"
+                         "12 PM,68\n2 PM,73\n");
+    string line;
+    getline(source, line);
+    cout &lt;&lt; line &lt;&lt; '\n';
+    while (getline(source, line)) {
+        istringstream row(line);
+        string time, temp;
+        getline(row, time, ',');
+        getline(row, temp);
+        if (stoi(temp) &gt;= 68)
+            cout &lt;&lt; line &lt;&lt; '\n';
+    }
+}
+</pre>
+<div class="io-out"><div class="io-label o">Output</div><pre class="out">Time,TempF
+12 PM,68
+2 PM,73
+</pre></div>
+</div>
+<p>Noon qualifies because the comparison includes equality. Replace <code>&gt;=</code> with <code>&gt;</code> and watch what happens to that record.</p>
+</details>
+<p><b>3.</b> Test the validation program with only the header, then with one missing score, then one score of 0. Which cases should report a mean?</p>
+<details class="more"><summary>Hint for 3</summary>
+<p>Count observations that actually reached the sum.</p>
+</details>
+<details class="more"><summary>Solution to 3</summary>
+<p>The first two cases have no valid observations. Only the last has a mean, namely 0. A header-only file still has a valid header. Removing the header too triggers a different message.</p>
+</details>
+<h2 id="check">Quick check</h2>
+<div class="qc"><p class="qq">Which field in <code>Alice,91,Industrial Engineering</code> contains the score?</p><ol class="qo">
+<li>Index 0</li>
+<li data-ok>Index 1</li>
+<li>Index 2</li>
+</ol>
+<div class="qe"><p>The name comes first at index 0. The second field contains the score.</p></div></div>
+<div class="qc"><p class="qq">A row contains <code>"Lee, Alice",91</code>. How many fields will a CSV reader that recognizes quotes return?</p><ol class="qo">
+<li>One</li>
+<li data-ok>Two</li>
+<li>Three</li>
+</ol>
+<div class="qe"><p>The name contains the first comma. Only the comma after the closing quote separates fields.</p></div></div>
+<div class="qc"><p class="qq">The output already has a header and three records. How do you add one more record without losing the first three?</p><ol class="qo">
+<li>Open for writing and write a new header.</li>
+<li>Open for reading and skip the header.</li>
+<li data-ok>Open for appending and write just the new record.</li>
+</ol>
+<div class="qe"><p>Append mode leaves existing contents in place. The sample already ends with a line break.</p></div></div>
+<div class="qc"><p class="qq">A file contains scores 0, 95 and one missing value. What is the mean of the recorded scores?</p><ol class="qo">
+<li data-ok>47.5</li>
+<li>95</li>
+<li>About 31.67</li>
+</ol>
+<div class="qe"><p>The zero is a recorded score. Count both observations and divide 95 by 2.</p></div></div>
+
+<nav class="pager bottom" aria-label="Previous and next topic">
+<a rel="prev" href="/teaching/engr103/cpp/grids/index.html">&larr; Two- and three-dimensional vectors</a>
+<a rel="next" href="/teaching/engr103/cpp/plotting/index.html">Preparing data for plots &rarr;</a>
+</nav>
+</div></div>
+~~~
