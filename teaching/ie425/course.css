@@ -32,3 +32,23 @@
 #SCHEDULE td.c1 {
 	text-align: center;
 }
+
+#layout-content > ol.lesson-list { margin: 1.1rem 0; padding: 0; list-style: none; counter-reset: lesson; }
+#layout-content > ol.lesson-list > li { margin:0; counter-increment: lesson; display: grid; align-items: baseline; grid-template-columns: 1.6rem minmax(14rem, 1fr) 1.45fr; gap: 0 12px; padding: .65rem 0; border-bottom: 1px solid #dbe1e9; }
+.lesson-list li:first-child { border-top: 1px solid #dbe1e9; }
+.lesson-list li::before { content: counter(lesson,decimal-leading-zero); color: #586a7f; font-variant-numeric: tabular-nums; font-size:.9em; }
+.lesson-list a { font-weight: bold; }
+.lesson-list span { color: #384757; }
+@media (max-width: 950px) {
+  #layout-content > ol.lesson-list > li { grid-template-columns: 1.6rem 1fr; }
+  .lesson-list span { grid-column: 2; }
+}
+
+#layout-content .course-reader { display:none; }
+@media screen and (min-width:740px) and (min-height:600px) {
+  @supports (column-fill:auto) and (height:100dvh) {
+    #layout-content .course-reader { display:block; color:#40546a; line-height:1.6; }
+    #layout-content .course-reader a { display:inline-block; font-weight:600; margin-right:.45em; padding:.23em .65em; border:1px solid #b2c5da; border-radius:.28em; }
+    #layout-content .course-reader a:hover { background:#edf4fb; }
+  }
+}

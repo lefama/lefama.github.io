@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../course.css" type="text/css" />
 <link rel="stylesheet" href="../topic.css" type="text/css" />
+<script src="../course.js" type="text/javascript"></script>
 <title>Integer and Nonlinear Programming Formulations</title>
 <link rel="stylesheet" href="/site.css?v=2" type="text/css" />
 <link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
@@ -32,10 +33,23 @@
 <div id="subtitle">IE 425: Industrial Systems Optimization</div>
 </div>
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 3 of 9</span>
+<a href="#example">Integer points</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Congratulations! Your optimal solution recommends hiring 3.7 employees. Now what?</em></p>
-<h2>Integer Programs</h2>
 <p>If 3.7 means full-time equivalents, the answer may be perfectly reasonable. If you need a head count, the model must require a whole number.</p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>In the <a href="../lp-formulations/index.html#example">production model</a>, can we produce half a batch? Does the next batch earn as much as the first one? The first question is about <b>divisibility</b>. If batches must be whole, we need integer variables. The second is about <b>linearity</b>. If the selling price falls as production rises, profit may be nonlinear. We will see how each change affects the model and where to look for an optimal solution.</p>
+</div>
+</div>
+
+<h2 id="example">Integer Programs</h2>
 <p>In an <b>integer program</b>, some or all decision variables must take integer values. We start with <i>integer linear programs</i>, where removing the integer requirements leaves an LP.</p>
 <dl class="terms">
 <dt>Pure integer program (IP)</dt>
@@ -43,15 +57,42 @@
 <dt>Mixed integer program (MIP)</dt>
 <dd>Some variables are integer and the others are continuous.</dd>
 <dt>Binary integer program (BIP)</dt>
-<dd>The integer variables are restricted to 0 or 1, typically to represent yes-or-no decisions: \(x_j = 1\) if decision \(j\) is yes, and 0 otherwise.</dd>
+<dd>All variables are restricted to 0 or 1. Typically, \(x_j = 1\) if decision \(j\) is yes, and 0 otherwise.</dd>
 <dt>LP relaxation</dt>
-<dd>The LP obtained by dropping the integer requirements.</dd>
+<dd>Drop the integer requirements and keep the bounds. For example, a binary variable becomes a continuous variable with \(0 \le x_j \le 1\).</dd>
 </dl>
-<p><b>Why not just round the LP solution?</b> Rounding can give an infeasible point, or a point far from the integer optimum. For example,</p>
+<p><b>Why not just round the LP solution?</b> Consider the following problem.</p>
 \[
 \max\; Z = x_2 \quad \text{s.t.} \quad -x_1 + x_2 \le \tfrac{1}{2}, \quad x_1 + x_2 \le \tfrac{7}{2}, \quad x_1, x_2 \ge 0 \text{ and integer}.
 \]
-<p>The LP relaxation is optimal at \((\tfrac{3}{2}, 2)\) with <span class="nw">\(Z = 2\),</span> but both roundings, \((1, 2)\) and <span class="nw">\((2, 2)\),</span> violate a constraint; the integer optimum has <span class="nw">\(Z = 1\),</span> for example at <span class="nw">\((1, 1)\).</span> One relation always holds: every feasible solution of the IP is feasible for its LP relaxation, so for a maximization problem the LP optimal value is an <b>upper bound</b> on the IP optimal value (a lower bound when minimizing).</p>
+<p>Add the two inequalities. We get \(2x_2 \le 4\), so no solution can have \(x_2 > 2\). The LP reaches that bound at \((1.5,2)\). Would you round \(x_1\) down to 1 or up to 2?</p>
+<figure class="lesson-figure fig">
+<svg width="390" height="271" viewBox="0 0 390 271" role="img" aria-label="The shaded LP region reaches height 2 only at (1.5, 2). Both rounded points (1, 2) and (2, 2) lie outside it. The highest feasible integer points are (1, 1) and (2, 1)." font-family="Georgia, serif" font-size="16" fill="#243446" text-anchor="middle">
+<path d="M42 232 V190 L168 64 L336 232 Z" fill="#e5eef8"/>
+<path d="M126 232 V64 M210 232 V64 M294 232 V64 M42 148 H336 M42 64 H336" fill="none" stroke="#bac9d9" stroke-dasharray="4 4"/>
+<path d="M42 35 V232 H360" fill="none" stroke="#243446" stroke-width="1.5"/>
+<path d="M42 190 L168 64 L336 232" fill="none" stroke="#224b8d" stroke-width="2"/>
+<g font-style="italic"><text x="42" y="23">x₂</text><text x="372" y="237">x₁</text></g>
+<text x="28" y="250">0</text><text x="126" y="255">1</text><text x="210" y="255">2</text><text x="294" y="255">3</text>
+<text x="25" y="153">1</text><text x="25" y="69">2</text>
+<g fill="#224b8d">
+<circle cx="42" cy="232" r="5"/><circle cx="126" cy="232" r="5"/><circle cx="210" cy="232" r="5"/><circle cx="294" cy="232" r="5"/>
+<circle cx="126" cy="148" r="5"/><circle cx="210" cy="148" r="5"/>
+<text x="168" y="180">IP optima</text>
+<path d="M144 165 L131 154 M192 165 L205 154" stroke="#224b8d" fill="none"/>
+</g>
+<path d="M120 58 l12 12 m0 -12 l-12 12 M204 58 l12 12 m0 -12 l-12 12" stroke="#b44326" stroke-width="3" fill="none"/>
+<path d="M168 56 L176 64 L168 72 L160 64 Z" fill="#b44326"/>
+<text x="168" y="22" font-weight="bold" fill="#b44326">LP optimum</text>
+<text x="168" y="43">(1.5, 2)</text>
+<text x="91" y="51">(1, 2)</text><text x="247" y="51">(2, 2)</text>
+</svg>
+<figcaption>The shaded region contains every feasible LP solution. Only the six dots are feasible for the integer program. Both crosses fall outside the region.</figcaption>
+</figure>
+<details><summary>Check the two roundings</summary>
+<p>At \((1,2)\), the first constraint fails because \(-1+2=1>1/2\). At \((2,2)\), the second fails because \(2+2=4>7/2\). In fact, setting \(x_2=2\) forces \(x_1\ge 1.5\) and \(x_1\le 1.5\) at the same time. The next row down contains two optimal integer solutions, \((1,1)\) and \((2,1)\), both with \(Z=1\).</p>
+</details>
+<p>Every feasible integer solution is also feasible for the LP relaxation. In a maximization problem, the LP optimal value is therefore an <b>upper bound</b> on the integer optimal value. In a minimization problem, it is a <b>lower bound</b>.</p>
 <h2>Binary Decisions: Capital Budgeting</h2>
 <div class="key"><p>A company is considering building a new factory in city A, city B, or both. It is also considering building at most one new warehouse, but only in a city where a new factory is built. The net present value (NPV) and the capital required by each option are below, and $10 million of capital is available. Which options maximize the total NPV?</p></div>
 <div class="tw"><table class="cp">
@@ -70,7 +111,8 @@
  & x_j \in \{0, 1\}, \; j = 1, \ldots, 4 &
 \end{array}
 \]
-<p>Writing the formulation follows the same steps as for an LP; the only change is the binary restriction in place of non-negativity. The optimal decision is to build both factories and no warehouse: <span class="nw">\(x_1 = x_2 = 1\),</span> <span class="nw">\(x_3 = x_4 = 0\),</span> with \(Z = \$14\) million, using $9 million of capital.</p>
+<p><b>Which way should the inequality point?</b> Suppose we skip the factory in A. Setting \(x_1=0\) in \(x_3\le x_1\) forces \(x_3=0\). If we build the factory, \(x_1=1\) leaves the warehouse optional. Reversing the inequality would force us to build a warehouse whenever we build the factory.</p>
+<p>A warehouse in A would require its factory, costing \(5+6=11\) million in total. That exceeds the budget. A warehouse in B with its factory costs $5 million and earns $9 million in NPV. The remaining $5 million cannot buy the factory in A. Building both factories and no warehouse costs $9 million and gives the largest NPV, \(Z=\$14\) million.</p>
 <p>Two patterns from this example appear everywhere: <b>mutually exclusive</b> alternatives (at most one of a group: \(\sum x_j \le 1\)) and <b>contingent</b> decisions (\(j\) only if <span class="nw">\(k\):</span> \(x_j \le x_k\)).</p>
 <h2>Common Binary Models</h2>
 <div class="tw"><table class="cp">
@@ -78,16 +120,16 @@
 <tr><td class="l">Assignment</td><td class="l">\(x_{ij} = 1\) if worker \(i\) does task \(j\)</td><td class="l">Each worker does one task: <span class="nw">\(\sum_j x_{ij} = 1\).</span> Each task gets one worker: <span class="nw">\(\sum_i x_{ij} = 1\).</span></td></tr>
 <tr><td class="l">Scheduling</td><td class="l">\(x_{jt} = 1\) if job \(j\) runs in time slot \(t\)</td><td class="l">Each job runs once: <span class="nw">\(\sum_t x_{jt} = 1\).</span> At most one job per slot: <span class="nw">\(\sum_j x_{jt} \le 1\).</span></td></tr>
 <tr><td class="l">Facility location (covering)</td><td class="l">\(y_i = 1\) if a facility opens at site \(i\)</td><td class="l">Every zone is served by an open site that can reach it: <span class="nw">\(\sum_{i \text{ serves } k} y_i \ge 1\).</span></td></tr>
-<tr><td class="l">Routing (traveling salesman)</td><td class="l">\(x_{ij} = 1\) if the route uses the road between \(i\) and \(j\)</td><td class="l">Each stop has one road in and one out: \(\sum_j x_{ij} = 2\) (plus constraints that rule out separate sub-tours).</td></tr>
+<tr><td class="l">Routing (traveling salesman)</td><td class="l">\(x_{ij} = 1\) if the tour uses the undirected road between \(i\) and \(j\), with \(x_{ij}=x_{ji}\)</td><td class="l">Exactly two chosen roads meet at each stop, \(\sum_{j\ne i}x_{ij}=2\). Additional constraints rule out separate tours.</td></tr>
 <tr><td class="l">Investment budgeting</td><td class="l">\(x_j = 1\) if we invest in option \(j\)</td><td class="l">Budget: <span class="nw">\(\sum_j c_j x_j \le B\);</span> limits on the number of investments: <span class="nw">\(\sum_j x_j \le K\).</span></td></tr>
 </table></div>
 <p><b>Example (assignment).</b> Three workers do three tasks, one each. The hours are: worker A 4, 6, 5; worker B 7, 3, 6; worker C 5, 8, 2 (tasks 1, 2, 3). Minimizing \(Z = \sum_i \sum_j h_{ij} x_{ij}\) subject to the assignment constraints gives A&rarr;1, B&rarr;2, C&rarr;3, for 9 hours.</p>
 <p><b>Example (covering).</b> Sites A, B, C cost $5M, $4M, $3M to open; site A serves zones 1 and 2, B serves 2 and 3, C serves 1 and 3. Minimize \(5y_A + 4y_B + 3y_C\) subject to \(y_A + y_C \ge 1\) (zone 1), \(y_A + y_B \ge 1\) (zone 2), \(y_B + y_C \ge 1\) (zone 3). Opening B and C covers every zone for $7M, the cheapest choice.</p>
 <h2>Modeling Logic with Binary Variables</h2>
-<p>Binary variables can switch constraints and costs on and off. In each pattern below, \(M\) is a number large enough to make a constraint redundant when it is switched off.</p>
+<p>Binary variables can switch constraints and costs on and off. Choose \(M\) just large enough to make a constraint redundant when it is switched off. For example, in our production model Plant 1 already limits \(x_1\) to 4, so \(x_1 \le 4y_1\) works. Why does \(x_2 \le 6y_2\) work for product 2?</p>
 <dl class="terms">
 <dt>Fixed charges</dt>
-<dd>An activity \(x_j\) costs \(k_j\) to set up plus \(c_j\) per unit. Add a binary \(y_j\) and write \(\min \sum_j (c_j x_j + k_j y_j)\) with <span class="nw">\(x_j \le M y_j\):</span> if <span class="nw">\(y_j = 0\),</span> then <span class="nw">\(x_j = 0\);</span> if <span class="nw">\(x_j > 0\),</span> the set-up cost must be paid.</dd>
+<dd>An activity \(x_j\ge 0\) costs \(k_j\) to set up plus \(c_j\) per unit. Add a binary \(y_j\) and write \(\min \sum_j (c_j x_j + k_j y_j)\) with \(x_j \le M y_j\). If \(y_j = 0\), then \(x_j = 0\). If \(x_j > 0\), the set-up cost must be paid.</dd>
 <dt>Either-or constraints</dt>
 <dd>At least one of \(f_1(x) \le b_1\) and \(f_2(x) \le b_2\) must hold: \(f_1(x) \le b_1 + My\) and <span class="nw">\(f_2(x) \le b_2 + M(1 - y)\),</span> with \(y\) binary. If <span class="nw">\(y = 0\),</span> the first must hold; if <span class="nw">\(y = 1\),</span> the second must hold.</dd>
 <dt>K out of N constraints</dt>
@@ -98,10 +140,10 @@
 <p>Applied to the <a href="/teaching/ie425/lp-formulations/index.html">running example</a> (\(\max 3x_1 + 5x_2\) with plant capacities 4, 12, 18):</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Variation</th><th class="l">Model change</th><th class="l">Result</th></tr>
-<tr><td class="l">Set-up costs of $2K (product 1) and $25K (product 2)</td><td class="l"><span class="nw">\(\max 3x_1 + 5x_2 - 2y_1 - 25y_2\),</span> with <span class="nw">\(x_1 \le My_1\),</span> \(x_2 \le My_2\)</td><td class="l">Make only product 1: <span class="nw">\(x_1 = 4\),</span> \(Z = 10\)</td></tr>
+<tr><td class="l">Set-up costs of $2K (product 1) and $25K (product 2)</td><td class="l"><span class="nw">\(\max 3x_1 + 5x_2 - 2y_1 - 25y_2\),</span> with <span class="nw">\(x_1 \le 4y_1\),</span> \(x_2 \le 6y_2\)</td><td class="l">Make only product 1: <span class="nw">\(x_1 = 4\),</span> \(Z = 10\)</td></tr>
 <tr><td class="l">A new Plant 4 can replace Plant 3: either \(3x_1 + 2x_2 \le 18\) or \(x_1 + 4x_2 \le 16\)</td><td class="l"><span class="nw">\(3x_1 + 2x_2 \le 18 + My\),</span> \(x_1 + 4x_2 \le 16 + M(1 - y)\)</td><td class="l">Keep Plant 3 (\(y = 0\)): <span class="nw">\((2, 6)\),</span> \(Z = 36\)</td></tr>
 <tr><td class="l">New limits <span class="nw">\(x_1 + x_2 \le 7\),</span> <span class="nw">\(2x_1 + 3x_2 \le 18\),</span> <span class="nw">\(4x_1 + x_2 \le 12\);</span> any one may be waived</td><td class="l">Each limit gets <span class="nw">\(+My_i\),</span> and \(y_1 + y_2 + y_3 = 1\)</td><td class="l">Waive the second limit: <span class="nw">\((1, 6)\),</span> \(Z = 33\)</td></tr>
-<tr><td class="l">Plant 3 runs 1, 2, or 3 shifts: 6, 12, or 18 hours, costing $1K, $3K, $10K</td><td class="l"><span class="nw">\(3x_1 + 2x_2 \le 6y_1 + 12y_2 + 18y_3\),</span> <span class="nw">\(\sum y_i = 1\),</span> objective \(- y_1 - 3y_2 - 10y_3\)</td><td class="l">Two shifts: <span class="nw">\((0, 6)\),</span> \(Z = 27\)</td></tr>
+<tr><td class="l">Plant 3 runs 1, 2, or 3 shifts: 6, 12, or 18 hours, costing $1K, $3K, $10K</td><td class="l"><span class="nw">\(3x_1 + 2x_2 \le 6y_1 + 12y_2 + 18y_3\),</span> <span class="nw">\(\sum y_i = 1\),</span> maximize \(3x_1+5x_2 - y_1 - 3y_2 - 10y_3\)</td><td class="l">Two shifts: <span class="nw">\((0, 6)\),</span> \(Z = 27\)</td></tr>
 </table></div>
 <h2>Nonlinear Programs</h2>
 <p>A <b>nonlinear program</b> (NLP) has the same form as an LP, but no assumption is made about the functions: with <span class="nw">\(x = (x_1, \ldots, x_n)\),</span></p>
@@ -115,27 +157,64 @@
 <li><b>Facility layout.</b> Assigning \(n\) departments to \(n\) locations, with \(x_{ih} = 1\) if department \(i\) goes to location <span class="nw">\(h\),</span> the material-handling cost is <span class="nw">\(\sum_{i,j,h,k} c_{ihjk}\, x_{ih} x_{jk}\),</span> where \(c_{ihjk}\) is flow &times; distance &times; unit cost. Products of variables make this an integer nonlinear program.</li>
 <li><b>Other nonlinear functions:</b> <span class="nw">\(\pi r^2\),</span> products such as <span class="nw">\(xy\),</span> absolute values <span class="nw">\(|x|\),</span> floors and ceilings. Some of them can be rewritten linearly, which usually makes the model much easier to solve.</li>
 </ul>
-<p><b>What changes geometrically.</b> In an LP the optimum is always at a corner point, which is what the simplex method exploits. In an NLP it need not be. For variations of the running example:</p>
-<ul>
-<li>Replacing two constraints by the curve <span class="nw">\(9x_1^2 + 5x_2^2 \le 216\),</span> the optimum \((2, 6)\) lies on the boundary, but not at a corner.</li>
-<li>With the objective <span class="nw">\(Z = 126x_1 - 9x_1^2 + 182x_2 - 13x_2^2\),</span> the optimum is \((\tfrac{8}{3}, 5)\) with <span class="nw">\(Z = 857\):</span> on the boundary, not at a corner.</li>
-<li>With <span class="nw">\(Z = 54x_1 - 9x_1^2 + 78x_2 - 13x_2^2\),</span> the optimum \((3, 3)\) with \(Z = 198\) is inside the feasible region: it is the unconstrained maximum, and it happens to be feasible.</li>
-<li>With a feasible region that is not convex, a point can be a <i>local</i> maximum (better than every nearby feasible point) without being the <i>global</i> maximum: in one such example \((4, 3)\) is a local maximum with <span class="nw">\(Z = 27\),</span> while \((0, 7)\) is the global maximum with <span class="nw">\(Z = 35\).</span></li>
-</ul>
-<p><b>Convexity.</b> A function is <i>convex</i> if every chord lies on or above its graph (for one variable, \(f''(x) \ge 0\)), and <i>concave</i> if every chord lies on or below it (\(f''(x) \le 0\)). In a <b>convex programming</b> problem we maximize a concave \(f\) subject to convex <span class="nw">\(g_i\);</span> then every local maximum is a global maximum. Without that structure, an algorithm may stop at a local optimum, and no single algorithm solves every NLP.</p>
+<h3>Can the best plan be between two corners?</h3>
+<p>In our production LP, checking the corners is enough to find an optimum. Keep the same plant capacities and change only the profit function. Where would you look now?</p>
+<figure class="lesson-figure fig">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px">
+<svg width="216" height="245" viewBox="0 0 216 245" role="img" aria-label="A constant-profit curve touches the sloping plant constraint at (8/3, 5), between two corners. The maximum profit is 857." font-family="Georgia, serif" font-size="15" text-anchor="middle" fill="#243446">
+<text x="108" y="18" font-weight="bold">On an edge</text>
+<path d="M42 213 V57 H94 L146 135 V213 Z" fill="#e5eef8" stroke="#224b8d" stroke-width="1.8"/>
+<path d="M42 36 V213 H182" stroke="#243446" stroke-width="1.4" fill="none"/>
+<path d="M42 83 H111.333 V213" fill="none" stroke="#607a96" stroke-dasharray="3 3"/>
+<text x="26" y="45" font-style="italic">x₂</text><text x="195" y="218" font-style="italic">x₁</text>
+<text x="30" y="88">5</text><text x="111.333" y="233">8/3</text><text x="146" y="233">4</text><text x="29" y="230">0</text>
+<defs><clipPath id="ip-level-clip"><rect x="42" y="35" width="140" height="178"/></clipPath></defs>
+<ellipse cx="224" cy="31" rx="128.840" ry="107.201" fill="none" stroke="#b44326" stroke-width="2" stroke-dasharray="5 4" clip-path="url(#ip-level-clip)"/>
+<circle cx="111.333" cy="83" r="5" fill="#b44326"/>
+<text x="77" y="121">Z = 857</text>
+</svg>
+<svg width="216" height="245" viewBox="0 0 216 245" role="img" aria-label="On the same feasible region, curves of increasing profit shrink toward the interior point (3, 3), the maximum with profit 198." font-family="Georgia, serif" font-size="15" text-anchor="middle" fill="#243446">
+<text x="108" y="18" font-weight="bold">In the interior</text>
+<path d="M42 213 V57 H94 L146 135 V213 Z" fill="#e5eef8" stroke="#224b8d" stroke-width="1.8"/>
+<path d="M42 36 V213 H182" stroke="#243446" stroke-width="1.4" fill="none"/>
+<path d="M42 135 H120 V213" fill="none" stroke="#607a96" stroke-dasharray="3 3"/>
+<text x="26" y="45" font-style="italic">x₂</text><text x="195" y="218" font-style="italic">x₁</text>
+<text x="30" y="140">3</text><text x="120" y="233">3</text><text x="146" y="233">4</text><text x="29" y="230">0</text>
+<g fill="none" stroke="#b44326" stroke-width="2" stroke-dasharray="5 4">
+<ellipse cx="120" cy="135" rx="44.191" ry="36.770"/><ellipse cx="120" cy="135" rx="22.096" ry="18.385"/>
+</g>
+<circle cx="120" cy="135" r="5" fill="#b44326"/>
+<text x="151" y="81">Z = 198</text>
+</svg>
+</div>
+<figcaption>The shaded region is the same in both plots. Each dashed curve joins plans with equal profit. The dot marks the best plan for that profit function.</figcaption>
+</figure>
+<p><b>On an edge.</b> With \(Z=126x_1-9x_1^2+182x_2-13x_2^2\), the highest attainable profit curve just touches \(3x_1+2x_2=18\) at \((8/3,5)\). Substitution gives \(Z=857\).</p>
+<p><b>In the interior.</b> With \(Z=54x_1-9x_1^2+78x_2-13x_2^2\), complete the squares to get</p>
+\[
+Z = 198 - 9(x_1-3)^2 - 13(x_2-3)^2.
+\]
+<p>Both squares vanish at \((3,3)\). The plan uses 3, 6, and 15 hours in the three plants. We have time left in <i>every</i> plant, but any change in production lowers profit.</p>
+<details><summary>Can a nonlinear constraint have a similar effect?</summary>
+<p>Keep \(Z=3x_1+5x_2\), \(x_1\le 4\), and nonnegativity. Replace the Plant 2 and 3 constraints by \(9x_1^2+5x_2^2\le216\). The line \(3x_1+5x_2=36\) now touches a smooth boundary at \((2,6)\). The optimal plan is the same as before, but this point is no longer a corner.</p>
+</details>
+<p><b>Convexity.</b> A function is <i>convex</i> if every chord lies on or above its graph, and <i>concave</i> if every chord lies on or below it. For a twice differentiable function of one variable on an interval, check \(f''(x)\ge 0\) for convexity or \(f''(x)\le 0\) for concavity throughout the interval. Maximizing a concave \(f\) subject to convex inequalities \(g_i(x)\le b_i\) is a <b>convex programming</b> problem. Every local maximum (at least as good as all nearby feasible points) is then a global maximum (at least as good as all feasible points).</p>
 <div class="fig"><svg width="560" height="150" viewBox="0 0 560 150" class="plot" role="img" aria-label="Convex, concave and nonconvex functions"><line x1="20" y1="112" x2="180" y2="112" class="ax"/><line x1="20" y1="12" x2="20" y2="112" class="ax"/><polyline points="20.0,23.0 24.0,30.9 28.0,38.4 32.0,45.5 36.0,52.2 40.0,58.4 44.0,64.3 48.0,69.8 52.0,74.8 56.0,79.5 60.0,83.8 64.0,87.6 68.0,91.0 72.0,94.1 76.0,96.7 80.0,98.9 84.0,100.8 88.0,102.2 92.0,103.2 96.0,103.8 100.0,104.0 104.0,103.8 108.0,103.2 112.0,102.2 116.0,100.8 120.0,98.9 124.0,96.7 128.0,94.1 132.0,91.0 136.0,87.6 140.0,83.8 144.0,79.5 148.0,74.8 152.0,69.8 156.0,64.3 160.0,58.4 164.0,52.2 168.0,45.5 172.0,38.4 176.0,30.9 180.0,23.0" class="cv"/><line x1="39.2" y1="57.2" x2="160.8" y2="57.2" class="ob"/><circle cx="39.2" cy="57.2" r="3"/><circle cx="160.8" cy="57.2" r="3"/><text x="100.0" y="138" class="m">Convex</text><line x1="205" y1="112" x2="365" y2="112" class="ax"/><line x1="205" y1="12" x2="205" y2="112" class="ax"/><polyline points="205.0,100.0 209.0,92.2 213.0,84.8 217.0,77.8 221.0,71.2 225.0,65.0 229.0,59.2 233.0,53.8 237.0,48.8 241.0,44.2 245.0,40.0 249.0,36.2 253.0,32.8 257.0,29.8 261.0,27.2 265.0,25.0 269.0,23.2 273.0,21.8 277.0,20.8 281.0,20.2 285.0,20.0 289.0,20.2 293.0,20.8 297.0,21.8 301.0,23.2 305.0,25.0 309.0,27.2 313.0,29.8 317.0,32.8 321.0,36.2 325.0,40.0 329.0,44.2 333.0,48.8 337.0,53.8 341.0,59.2 345.0,65.0 349.0,71.2 353.0,77.8 357.0,84.8 361.0,92.2 365.0,100.0" class="cv"/><line x1="224.2" y1="66.2" x2="345.8" y2="66.2" class="ob"/><circle cx="224.2" cy="66.2" r="3"/><circle cx="345.8" cy="66.2" r="3"/><text x="285.0" y="138" class="m">Concave</text><line x1="390" y1="112" x2="550" y2="112" class="ax"/><line x1="390" y1="12" x2="390" y2="112" class="ax"/><polyline points="390.0,49.5 394.0,43.0 398.0,37.5 402.0,33.4 406.0,30.8 410.0,30.0 414.0,30.9 418.0,33.6 422.0,37.8 426.0,43.4 430.0,50.0 434.0,57.2 438.0,64.7 442.0,72.1 446.0,78.9 450.0,84.8 454.0,89.4 458.0,92.5 462.0,93.9 466.0,93.6 470.0,91.5 474.0,87.8 478.0,82.6 482.0,76.3 486.0,69.2 490.0,61.8 494.0,54.3 498.0,47.3 502.0,41.0 506.0,36.0 510.0,32.3 514.0,30.4 518.0,30.1 522.0,31.6 526.0,34.8 530.0,39.5 534.0,45.5 538.0,52.3 542.0,59.7 546.0,67.2 550.0,74.5" class="cv"/><line x1="406.0" y1="30.8" x2="534.0" y2="45.5" class="ob"/><circle cx="406.0" cy="30.8" r="3"/><circle cx="534.0" cy="45.5" r="3"/><text x="470.0" y="138" class="m">Nonconvex</text></svg></div>
-<p class="cap">Figure 1. The dashed chord lies above a convex function, below a concave function, and crosses a nonconvex function.</p>
+<p class="cap">Compare the dashed chord with each graph. It lies above the first curve, below the second, and crosses the third. The third function is neither convex nor concave.</p>
+<details><summary>When can a local maximum fall short of the global maximum?</summary>
+<p>Maximize \(3x_1+5x_2\) over \(0\le x_1\le 4\) and \(0\le x_2\le 2.5+0.5(x_1-3)^2\). For each \(x_1\), choose the largest allowed \(x_2\). The resulting profit is \(35-12x_1+2.5x_1^2\). It decreases up to \(x_1=2.4\), then increases. Both endpoints are local maxima. The plan \((4,3)\) gives 27, but \((0,7)\) gives the global maximum of 35.</p>
+</details>
 <h2>Solving Nonlinear Programs</h2>
-<p>NLP algorithms use derivatives to find directions in which \(f\) improves. For a concave \(f\) without constraints, \(x^*\) is optimal when \(\partial f / \partial x_j = 0\) for all <span class="nw">\(j\).</span> These equations are usually nonlinear too, so the algorithms generate a sequence of trial solutions that approach <span class="nw">\(x^*\).</span> With <span class="nw">\(x_j \ge 0\),</span> the optimum can also sit at \(x_j = 0\) with <span class="nw">\(\partial f / \partial x_j \le 0\).</span></p>
+<p>Many NLP algorithms use derivatives to find directions in which \(f\) improves. For an unconstrained, differentiable concave function, a point \(x^*\) maximizes \(f\) exactly when all partial derivatives vanish there. If the only constraints are \(x_j\ge 0\), a variable at zero can instead have \(\partial f / \partial x_j\le 0\). The methods below use a tolerance \(\varepsilon>0\).</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Method</th><th class="l">Uses</th><th class="l">Next trial solution (maximizing)</th><th>Stop when</th></tr>
 <tr><td class="l">Bisection (one variable)</td><td class="l">\(f'(x)\) only; \(f\) concave</td><td class="l">Midpoint <span class="nw">\(x' = (\underline{x} + \overline{x})/2\).</span> If <span class="nw">\(f'(x') \ge 0\),</span> set <span class="nw">\(\underline{x} = x'\);</span> otherwise set <span class="nw">\(\overline{x} = x'\).</span></td><td>\(\overline{x} - \underline{x} \le 2\varepsilon\)</td></tr>
-<tr><td class="l">Newton&rsquo;s method (one variable)</td><td class="l">\(f'(x)\) and \(f''(x)\)</td><td class="l"><span class="nw">\(x_{i+1} = x_i - f'(x_i)/f''(x_i)\):</span> the maximum of the quadratic approximation at <span class="nw">\(x_i\).</span></td><td>\(|x_{i+1} - x_i| \le \varepsilon\)</td></tr>
+<tr><td class="l">Newton&rsquo;s method (one variable)</td><td class="l">\(f'(x_i)\) and \(f''(x_i)&lt;0\)</td><td class="l">The quadratic approximation at \(x_i\) is maximized at \(x_{i+1}=x_i-f'(x_i)/f''(x_i)\).</td><td>\(|x_{i+1} - x_i| \le \varepsilon\)</td></tr>
 <tr><td class="l">Gradient search (many variables)</td><td class="l"><span class="nw">\(\nabla f(x)\);</span> \(f\) concave</td><td class="l"><span class="nw">\(x' + t^* \nabla f(x')\),</span> where \(t^* \ge 0\) maximizes <span class="nw">\(f(x' + t \nabla f(x'))\).</span></td><td>\(|\partial f / \partial x_j| \le \varepsilon\) for all \(j\)</td></tr>
 </table></div>
-<p>Bisection halves the interval at every iteration, so it is reliable but slow: maximizing \(f(x) = 12x - 3x^4 - 2x^6\) from the bounds 0 and 2 with \(\varepsilon = 0.01\) takes seven iterations to reach <span class="nw">\(x^* \approx 0.836\).</span> Newton&rsquo;s method uses curvature as well and usually converges in a few iterations. To minimize, every method moves downhill instead.</p>
+<p><b>Which half should we keep?</b> Maximize \(f(x)=12x-3x^4-2x^6\) on \([0,2]\). At the midpoint \(x=1\), \(f'(1)=12-12-12=-12\). The function is concave and already falling at 1, so keep \([0,1]\). After seven halvings, the interval has width \(2/2^7=0.015625\). Its midpoint, approximately \(0.836\), is within \(0.01\) of a maximizer. Newton&rsquo;s method can converge faster near a solution, but its behavior depends on the starting point and curvature. To minimize \(f\), we can maximize \(-f\).</p>
 <h2>Tractability and Classification</h2>
-<p>A problem can be modeled in several correct ways, and all of them have the same optimal solution, but some are much easier to solve. <b>Tractability</b> (how easy a model is to solve) depends on the number of variables and constraints, on whether the variables are continuous or integer, and on whether the functions are linear. Solving an IP or MIP typically requires solving a whole series of LPs, and NLPs need gradient-type methods. So, whenever possible, <b>linearize</b> the objective and the constraints.</p>
+<p><b>Tractability</b> describes how difficult a problem is to solve. Two formulations representing the same decisions can take very different amounts of time. Size, integrality and convexity all matter. For instance, branch and bound can solve many LP relaxations to settle one integer program. When a nonlinear expression can be represented exactly by linear constraints, it is worth comparing the resulting formulations.</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Type</th><th class="l">Objective and constraints</th><th class="l">Variables</th></tr>
 <tr><td class="l">LP</td><td class="l">All linear</td><td class="l">All continuous</td></tr>
@@ -144,7 +223,8 @@
 <tr><td class="l">NLP</td><td class="l">At least one nonlinear function</td><td class="l">Continuous</td></tr>
 <tr><td class="l">INLP</td><td class="l">At least one nonlinear function</td><td class="l">Some or all integer</td></tr>
 </table></div>
-<h2>Practice Problems</h2>
+
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
@@ -154,7 +234,7 @@
 <p class="part">(c)&nbsp; Find the optimal selection by checking the candidates. What does the LP relaxation tell you?</p>
 <p class="part">(d)&nbsp; Add the rule &ldquo;if project 5 is funded, project 2 must be funded too.&rdquo;</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; \(x_j = 1\) if project \(j\) is funded and 0 otherwise, <span class="nw">\(j = 1, \ldots, 5\).</span> Maximize \(Z = 4x_1 + 6x_2 + 5x_3 + 3x_4 + 7x_5\) ($M).</p><p class="part"><b>(b)</b>&nbsp; Budget: <span class="nw">\(5x_1 + 8x_2 + 6x_3 + 3x_4 + 9x_5 \le 18\).</span> Mutually exclusive: <span class="nw">\(x_2 + x_3 \le 1\).</span> Contingent: <span class="nw">\(x_4 \le x_1\).</span> At least two: <span class="nw">\(x_1 + x_2 + x_3 + x_4 + x_5 \ge 2\).</span> Binary: <span class="nw">\(x_j \in \{0, 1\}\).</span></p><p class="part"><b>(c)</b>&nbsp; The best selection is projects 1, 4, and 5: capital <span class="nw">\(5 + 3 + 9 = 17 \le 18\),</span> \(Z = 4 + 3 + 7 = \$14\)M. The next best selections earn $13M (projects 1, 2, 4, or projects 2 and 5). The LP relaxation (each \(0 \le x_j \le 1\)) has optimal value about 15.1, so no selection can earn more than $15.1M; the integer optimum of $14M is below this bound, as it must be.</p><p class="part"><b>(d)</b>&nbsp; <span class="nw">\(x_5 \le x_2\).</span> With this rule, projects 1, 4, 5 are no longer allowed; the best selection becomes projects 2 and 5 (\(8 + 9 = 17\)), still $13M, tied with projects 1, 2, 4.</p>
+<p class="part"><b>(a)</b>&nbsp; \(x_j = 1\) if project \(j\) is funded and 0 otherwise, <span class="nw">\(j = 1, \ldots, 5\).</span> Maximize \(Z = 4x_1 + 6x_2 + 5x_3 + 3x_4 + 7x_5\) ($M).</p><p class="part"><b>(b)</b>&nbsp; Budget: <span class="nw">\(5x_1 + 8x_2 + 6x_3 + 3x_4 + 9x_5 \le 18\).</span> Mutually exclusive: <span class="nw">\(x_2 + x_3 \le 1\).</span> Contingent: <span class="nw">\(x_4 \le x_1\).</span> At least two: <span class="nw">\(x_1 + x_2 + x_3 + x_4 + x_5 \ge 2\).</span> Binary: <span class="nw">\(x_j \in \{0, 1\}\).</span></p><p class="part"><b>(c)</b>&nbsp; The best selection is projects 1, 4, and 5: capital <span class="nw">\(5 + 3 + 9 = 17 \le 18\),</span> \(Z = 4 + 3 + 7 = \$14\)M. The next best selections earn $13M (projects 1, 2, 4, or projects 2 and 5). In the LP relaxation we can fund fractions of projects. In decreasing order of NPV per dollar, fund 4, 3, and 1 in full, then spend the remaining $4M on \(4/9\) of project 5. This plan satisfies the other constraints too, so the relaxation has value \(12+7(4/9)=136/9\) million. An integer selection earns a whole number of millions, so its NPV is at most $15M. We still need to check the selections to show that $14M is best.</p><p class="part"><b>(d)</b>&nbsp; <span class="nw">\(x_5 \le x_2\).</span> With this rule, projects 1, 4, 5 are no longer allowed; the best selection becomes projects 2 and 5 (\(8 + 9 = 17\)), still $13M, tied with projects 1, 2, 4.</p>
 </details>
 </div>
 <div class="pp-col">
@@ -164,11 +244,12 @@
 <p class="part">(c)&nbsp; Starting from <span class="nw">\(x_0 = 1\),</span> carry out two iterations of Newton&rsquo;s method, and compare with the exact maximizer.</p>
 <p class="part">(d)&nbsp; Classify the model \(\max\, 3x_1 + 2x_2\) s.t. <span class="nw">\(x_1 x_2 \le 8\),</span> <span class="nw">\(x_1 + x_2 \le 6\),</span> \(x_1, x_2 \ge 0\) and integer.</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; \(f'(x) = 8 - 4x^3\) and <span class="nw">\(f''(x) = -12x^2 \le 0\),</span> so \(f\) is concave. A point with \(f'(x) = 0\) is therefore a global maximum: <span class="nw">\(x^* = 2^{1/3} \approx 1.2599\).</span></p><p class="part"><b>(b)</b>&nbsp; Iteration 1: <span class="nw">\(x' = 1\),</span> <span class="nw">\(f'(1) = 4 > 0\),</span> so <span class="nw">\(\underline{x} = 1\).</span> Iteration 2: <span class="nw">\(x' = 1.5\),</span> <span class="nw">\(f'(1.5) = 8 - 13.5 = -5.5 < 0\),</span> so <span class="nw">\(\overline{x} = 1.5\).</span> Iteration 3: <span class="nw">\(x' = 1.25\),</span> <span class="nw">\(f'(1.25) = 8 - 7.8125 = 0.1875 > 0\),</span> so <span class="nw">\(\underline{x} = 1.25\).</span> The maximizer is now known to lie in <span class="nw">\([1.25, 1.5]\).</span></p><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(x_1 = 1 - \frac{f'(1)}{f''(1)} = 1 - \frac{4}{-12} \approx 1.3333\).</span> Then \(f'(1.3333) \approx -1.4815\) and <span class="nw">\(f''(1.3333) \approx -21.333\),</span> so <span class="nw">\(x_2 \approx 1.3333 - 0.0694 = 1.2639\),</span> already within 0.004 of <span class="nw">\(x^* \approx 1.2599\).</span> Newton&rsquo;s method gets much closer than bisection with the same number of iterations.</p><p class="part"><b>(d)</b>&nbsp; The objective is linear, but the constraint \(x_1 x_2 \le 8\) is nonlinear and the variables are integer, so it is an integer nonlinear program (INLP).</p>
+<p class="part"><b>(a)</b>&nbsp; \(f'(x) = 8 - 4x^3\) and <span class="nw">\(f''(x) = -12x^2 \le 0\),</span> so \(f\) is concave. A point with \(f'(x) = 0\) is therefore a global maximum: <span class="nw">\(x^* = 2^{1/3} \approx 1.2599\).</span></p><p class="part"><b>(b)</b>&nbsp; Iteration 1: <span class="nw">\(x' = 1\),</span> <span class="nw">\(f'(1) = 4 > 0\),</span> so <span class="nw">\(\underline{x} = 1\).</span> Iteration 2: <span class="nw">\(x' = 1.5\),</span> <span class="nw">\(f'(1.5) = 8 - 13.5 = -5.5 < 0\),</span> so <span class="nw">\(\overline{x} = 1.5\).</span> Iteration 3: <span class="nw">\(x' = 1.25\),</span> <span class="nw">\(f'(1.25) = 8 - 7.8125 = 0.1875 > 0\),</span> so <span class="nw">\(\underline{x} = 1.25\).</span> The maximizer is now known to lie in <span class="nw">\([1.25, 1.5]\).</span></p><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(x_1 = 1 - \frac{f'(1)}{f''(1)} = 1 - \frac{4}{-12} \approx 1.3333\).</span> Then \(f'(1.3333) \approx -1.4815\) and <span class="nw">\(f''(1.3333) \approx -21.333\),</span> so <span class="nw">\(x_2 \approx 1.3333 - 0.0694 = 1.2639\),</span> already within 0.004 of <span class="nw">\(x^* \approx 1.2599\).</span> Here two Newton iterations are more accurate than two bisections.</p><p class="part"><b>(d)</b>&nbsp; The objective is linear, but the constraint \(x_1 x_2 \le 8\) is nonlinear and the variables are integer, so it is an integer nonlinear program (INLP).</p>
 </details>
 </div>
 </div>
-<h2>Quick Check</h2>
+
+<h2 id="check">Quick Check</h2>
 <details><summary>A mixed integer program mixes which two kinds of variables?</summary>
 <p>Integer and continuous variables.</p>
 </details>
@@ -184,9 +265,14 @@
 <details><summary>Must the optimal solution of an NLP be at a corner point?</summary>
 <p>No. It can be on the boundary between corners or even inside the feasible region, so methods that search only corner points, like the simplex method, do not apply.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../lp-formulations/index.html">&larr; Linear programming formulations</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../computer/index.html">Solving models with Excel and Python &rarr;</a>
+</nav>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-15 17:28:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-15 20:34:17 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../course.css" type="text/css" />
 <link rel="stylesheet" href="../topic.css" type="text/css" />
+<script src="../course.js" type="text/javascript"></script>
 <title>The Simplex Method</title>
 <link rel="stylesheet" href="/site.css?v=2" type="text/css" />
 <link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
@@ -32,18 +33,30 @@
 <div id="subtitle">IE 425: Industrial Systems Optimization</div>
 </div>
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 6 of 9</span>
+<a href="#ratio-plants">Ratio test</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>Our production model has infinitely many feasible solutions. How many do we actually need to visit?</em></p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>In the <a href="/teaching/ie425/graphical/index.html">graphical method</a>, we found the best production plan by drawing the feasible region. What if the company makes 100 products? The <b>simplex method</b>, developed by George Dantzig in 1947, lets us move from corner to corner using algebra. We&rsquo;ll follow the same production plan through two pivots, then see what changes when Plant 3 must run at full capacity.</p>
+</div>
+</div>
 <h2>The Idea</h2>
-<p>With the pivot rule we use here, just three, including the starting point. The <a href="/teaching/ie425/graphical/index.html">graphical method</a> gave us five corner-point feasible (CPF) solutions for our production model. At any one of them, if neither neighbor offers a higher profit, we have found an optimum.</p>
-<p>George Dantzig developed the <b>simplex method</b> in 1947. Here is how it works on our example.</p>
+<p>For an LP with non-negative decision variables, if an optimum exists, at least one <b>corner-point feasible (CPF) solution</b> is optimal. Here is how we look for one in a maximization problem.</p>
 <ol class="steps">
-<li><b>Initialization.</b> Start at a CPF solution, usually the origin.</li>
-<li><b>Optimality test.</b> If no edge leaving the current CPF solution improves <span class="nw">\(Z\),</span> stop: it is optimal.</li>
-<li><b>Iteration.</b> Otherwise, move along an improving edge to the adjacent CPF solution at its other end, and repeat the test.</li>
+<li><b>Initialization.</b> Start at a CPF solution. In our example the origin is feasible.</li>
+<li><b>Optimality test.</b> If no edge leaving this corner improves \(Z\), the corner is optimal.</li>
+<li><b>Iteration.</b> Follow an improving edge to the next corner and repeat the test. If the edge continues forever and \(Z\) keeps increasing, the objective is unbounded.</li>
 </ol>
-<p>For the running example (maximize \(Z = 3x_1 + 5x_2\) subject to <span class="nw">\(x_1 \le 4\),</span> <span class="nw">\(2x_2 \le 12\),</span> <span class="nw">\(3x_1 + 2x_2 \le 18\),</span> \(x \ge 0\)), the path is \((0, 0)\) with <span class="nw">\(Z = 0\),</span> then \((0, 6)\) with \(Z = 30\) (moving up the \(x_2\) axis, since \(x_2\) improves \(Z\) faster), then \((2, 6)\) with <span class="nw">\(Z = 36\).</span> Its two neighbors, \((0, 6)\) and <span class="nw">\((4, 3)\),</span> give 30 and 27, so \((2, 6)\) is optimal.</p>
-<p>With \(n\) decision variables, a CPF solution lies where \(n\) constraint boundaries meet, and each edge leaving it is obtained by relaxing one of those boundaries while keeping the other <span class="nw">\(n - 1\).</span> To do this in any dimension we need algebra: each corner point is the solution of a system of linear equations, solved by hand with Gaussian elimination (or, in software, with matrix computations).</p>
+<p>Recall that \(x_1\) and \(x_2\) count weekly batches of the two products. We maximize profit \(Z=3x_1+5x_2\) in thousands of dollars, subject to \(x_1\le 4\), \(2x_2\le 12\), \(3x_1+2x_2\le 18\), and \(x_1,x_2\ge 0\).</p>
+<p>With the pivot rule below, we visit just three corners, including our starting point. At \((0,0)\), which product would you try first? A batch of product 2 earns $5,000, compared with $3,000 for product 1. We first move up the \(x_2\) axis to \((0,6)\), then right to \((2,6)\). There \(Z=36\). Its two neighbors, \((0,6)\) and \((4,3)\), give 30 and 27, so neither move helps.</p>
+<p>How do we find those corners without a graph? In \(n\) dimensions, a corner is determined by \(n\) linearly independent constraint equations. For example, at \((2,6)\) the two binding equations are \(2x_2=12\) and \(3x_1+2x_2=18\). We need a way to keep track of which constraints are binding.</p>
 <h2>Augmented Form and Basic Solutions</h2>
 <p>To work with equations instead of inequalities, add a non-negative <b>slack variable</b> to each \(\le\) constraint; it measures the unused amount of that resource. The running example in <b>augmented form</b> is</p>
 \[
@@ -57,17 +70,17 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p>A slack of 0 means its constraint is binding; a negative slack would mean it is violated.</p>
 <dl class="terms">
 <dt>Basic and non-basic variables</dt>
-<dd>With \(m\) equations and \(n + m\) variables, a <i>basic solution</i> sets \(n\) variables, the <i>non-basic</i> ones, to zero and solves the \(m\) equations for the other <span class="nw">\(m\),</span> the <i>basic</i> variables (together, the <i>basis</i>). Each non-basic variable marks a constraint boundary on which the corner lies.</dd>
+<dd>With \(m\) equations and \(n+m\) variables, choose \(m\) <i>basic</i> variables whose columns are linearly independent. They form the <i>basis</i>. Set the other \(n\) variables (the <i>non-basic</i> ones) to zero and solve for the basic variables. The result is a <i>basic solution</i>.</dd>
 <dt>Basic feasible solution (BFS)</dt>
-<dd>A basic solution in which every variable is non-negative. Basic solutions are the corner points of the augmented problem; BFSs are its corner-point <i>feasible</i> solutions.</dd>
+<dd>A basic solution in which every variable is non-negative. Each BFS corresponds to a corner of the feasible region.</dd>
 <dt>Adjacent BFSs</dt>
-<dd>Two BFSs whose sets of non-basic variables differ in exactly one variable. Moving between them, one non-basic variable enters the basis and one basic variable leaves it.</dd>
+<dd>Two distinct BFSs joined by an edge. We can move between them by exchanging one variable in a suitable basis. A non-basic variable enters and a basic variable leaves.</dd>
 <dt>Degenerate BFS</dt>
 <dd>A BFS in which some basic variable equals 0 (more than \(n\) variables are zero).</dd>
 </dl>
 <p>Figure 1 shows every basic solution of the running example, and the table lists their values.</p>
 <div class="sbs"><div class="fig"><svg width="306" height="318" viewBox="0 0 306 318" class="plot" role="img" aria-label="Basic solutions of the running example"><polygon points="62.0,294.4 178.0,294.4 178.0,207.4 120.0,120.4 62.0,120.4" class="fr"/><line x1="178.0" y1="294.4" x2="178.0" y2="21.8" style="stroke:#9a9a9a"/><line x1="62.0" y1="120.4" x2="270.8" y2="120.4" style="stroke:#9a9a9a"/><line x1="62.0" y1="33.4" x2="236.0" y2="294.4" style="stroke:#9a9a9a"/><text x="178.0" y="16.8" class="m" style="fill:#666">x<tspan baseline-shift="sub" font-size="9">1</tspan> = 4</text><text x="270.8" y="114.4" class="e" style="fill:#666">2x<tspan baseline-shift="sub" font-size="9">2</tspan> = 12</text><text x="220.2" y="262.5" style="fill:#666">3x<tspan baseline-shift="sub" font-size="9">1</tspan> + 2x<tspan baseline-shift="sub" font-size="9">2</tspan> = 18</text><line x1="62.0" y1="294.4" x2="276.6" y2="294.4" class="ax"/><line x1="62.0" y1="294.4" x2="62.0" y2="16.0" class="ax"/><text x="120.0" y="308.4" class="m">2</text><text x="178.0" y="308.4" class="m">4</text><text x="236.0" y="308.4" class="m">6</text><text x="57.0" y="240.4" class="e">2</text><text x="57.0" y="182.4" class="e">4</text><text x="57.0" y="124.4" class="e">6</text><text x="57.0" y="66.4" class="e">8</text><text x="280.6" y="298.4">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="58.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="62.0" cy="294.4" r="3.6" style="fill:#c8462b"/><circle cx="62.0" cy="120.4" r="3.6" style="fill:#c8462b"/><circle cx="178.0" cy="207.4" r="3.6" style="fill:#c8462b"/><circle cx="178.0" cy="294.4" r="3.6" style="fill:#c8462b"/><circle cx="120.0" cy="120.4" r="5" style="fill:#c8462b"/><circle cx="62.0" cy="33.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><circle cx="178.0" cy="120.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><circle cx="236.0" cy="294.4" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><text x="54.0" y="298.4" class="e">(0, 0)</text><text x="45.0" y="124.4" class="e">(0, 6)</text><text x="185.0" y="211.4">(4, 3)</text><text x="172.0" y="287.4" class="e">(4, 0)</text><text x="54.0" y="37.4" class="e">(0, 9)</text><text x="184.0" y="113.4">(4, 6)</text><text x="243.0" y="288.4">(6, 0)</text><text x="106.0" y="98.4" class="e" style="fill:#c8462b;font-weight:bold">optimal</text><text x="106.0" y="112.4" class="e" style="fill:#c8462b;font-weight:bold">(2, 6)</text><circle cx="193.9" cy="27.6" r="3.6" style="fill:#c8462b"/><text x="202.9" y="31.6">BFS</text><circle cx="193.9" cy="44.6" r="3.6" style="fill:#fff;stroke:#c8462b;stroke-width:1.5"/><text x="202.9" y="48.6">basic, infeasible</text></svg></div><div class="tw"><table class="cp">
-<tr><th class="l">Corner \((x_1, x_2)\)</th><th>Non-basic</th><th>\((x_1, x_2, x_3, x_4, x_5)\)</th><th>Type</th></tr>
+<tr><th class="l">Point \((x_1, x_2)\)</th><th>Non-basic</th><th>\((x_1, x_2, x_3, x_4, x_5)\)</th><th>Type</th></tr>
 <tr><td class="l">\((0, 0)\)</td><td>\(x_1, x_2\)</td><td>\((0, 0, 4, 12, 18)\)</td><td>BFS</td></tr>
 <tr><td class="l">\((0, 6)\)</td><td>\(x_1, x_4\)</td><td>\((0, 6, 4, 0, 6)\)</td><td>BFS</td></tr>
 <tr class="best"><td class="l">\((2, 6)\)</td><td>\(x_4, x_5\)</td><td>\((2, 6, 2, 0, 0)\)</td><td>BFS, optimal</td></tr>
@@ -80,26 +93,91 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p class="cap">Figure 1. Basic solutions of the running example. The five filled points are the BFSs (the corners of the feasible region); the three hollow points are basic solutions that violate a constraint.</p>
 <p>Not every choice of non-basic variables gives a basic solution: with \(x_1\) and \(x_3\) non-basic, the first equation becomes <span class="nw">\(0 = 4\).</span> The BFSs \((0, 0, 4, 12, 18)\) and \((0, 6, 4, 0, 6)\) are adjacent: \(x_1\) stays non-basic, \(x_2\) enters the basis, and \(x_4\) leaves.</p>
 <p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/geometry/index.html#standard">The Geometry of Linear Programming</a> proves that the basic feasible solutions are exactly the corner points, in any number of dimensions, and has an interactive figure that matches each choice of non-basic variables with a point of the picture.</p>
-<h2>The Algebra of an Iteration</h2>
-<p>Write the objective as equation (0), <span class="nw">\(Z - 3x_1 - 5x_2 = 0\),</span> above the three constraint equations. At the origin, the slack variables are basic and the system is already solved for them: <span class="nw">\(x_3 = 4\),</span> <span class="nw">\(x_4 = 12\),</span> <span class="nw">\(x_5 = 18\),</span> <span class="nw">\(Z = 0\).</span></p>
+
+<h2 id="example">The Algebra of an Iteration</h2>
+<p>Write the objective as equation (0), <span class="nw">\(Z - 3x_1 - 5x_2 = 0\),</span> above the three constraint equations. At the origin, the slack variables are basic. Setting \(x_1=x_2=0\) gives <span class="nw">\(x_3 = 4\),</span> <span class="nw">\(x_4 = 12\),</span> <span class="nw">\(x_5 = 18\),</span> <span class="nw">\(Z = 0\).</span></p>
 <dl class="terms">
 <dt>Optimality test</dt>
-<dd>Look at the coefficients of the non-basic variables in equation (0). A negative coefficient means that increasing that variable increases <span class="nw">\(Z\),</span> so the BFS is not optimal. The BFS is optimal when all of them are <span class="nw">\(\ge 0\).</span></dd>
+<dd>If all non-basic coefficients in equation (0) are \(\ge 0\), the current BFS is optimal. A negative coefficient offers a possible improvement. To see the sign, solve for \(Z\). The term \(-5x_2\) on the left becomes \(+5x_2\) on the right. We still have to check how far we can move.</dd>
 <dt>Step 1: entering variable</dt>
 <dd>Choose the non-basic variable with the most negative coefficient in equation (0): here \(x_2\) (\(-5\)), which raises \(Z\) by 5 per unit.</dd>
 <dt>Step 2: leaving variable (minimum ratio test)</dt>
-<dd>Increase \(x_2\) while keeping the other non-basic variable at 0 and the basic variables non-negative: \(x_3 = 4\) (no limit), \(x_4 = 12 - 2x_2 \ge 0\) gives <span class="nw">\(x_2 \le 6\),</span> \(x_5 = 18 - 2x_2 \ge 0\) gives <span class="nw">\(x_2 \le 9\).</span> The smallest bound, 6, is reached when \(x_4\) hits zero, so \(x_4\) leaves the basis. In general, divide each right-hand side by the positive coefficient of the entering variable in its row and take the minimum.</dd>
+<dd>
+<p>Keep \(x_1=0\). Each batch of product 2 takes two hours in Plant 2 and two in Plant 3. Plant 1 stays idle. <b>Can we make a seventh batch?</b> Check both plants before you answer.</p>
+<style>
+#ratio-plants { max-width: 28rem; margin: 1em auto; }
+#ratio-plants svg { display: block; width: 100%; height: auto; }
+#ratio-plants .trial { margin: 0 5%; }
+#ratio-plants input { accent-color: #224b8d; display: block; margin: .25em 0; width: 100%; }
+#ratio-plants output { color: #224b8d; font-weight: bold; }
+#ratio-plants figcaption { min-height: 2.6em; }
+</style>
+<figure class="lesson-figure fig" id="ratio-plants">
+<div class="trial" hidden>
+<label for="ratio-batches">Batches of product 2, \(x_2\) = <output for="ratio-batches">6</output></label>
+<input type="range" id="ratio-batches" min="0" max="9" step="0.5" value="6">
+</div>
+<svg viewBox="0 0 432 140" role="img" aria-label="Six batches require 12 hours at each plant. Plant 2 has 12 hours available, Plant 3 has 18." font-family="Georgia, serif" font-size="16" fill="#243446">
+<text x="18" y="21">Plant 2</text><text x="414" y="21" text-anchor="end" id="ratio-p2">12 of 12 hours</text>
+<text x="18" y="82">Plant 3</text><text x="414" y="82" text-anchor="end" id="ratio-p3">12 of 18 hours</text>
+<g fill="#e5eef8">
+<rect x="18" y="30" width="264" height="17"/>
+<rect x="18" y="91" width="396" height="17"/>
+</g>
+<g fill="#224b8d">
+<rect id="ratio-used2" x="18" y="30" width="264" height="17"/>
+<rect id="ratio-used3" x="18" y="91" width="264" height="17"/>
+</g>
+<rect id="ratio-excess" x="282" y="30" width="0" height="17" fill="#b44326"/>
+<path d="M282 26v25 M414 87v25" stroke="#243446" stroke-width="2"/>
+<path d="M18 109v6 M150 109v6 M282 109v6" stroke="#657892"/>
+<g text-anchor="middle" font-size="15">
+<text x="18" y="132">0</text><text x="150" y="132">6</text><text x="282" y="132">12</text><text x="414" y="132">18</text>
+</g>
+</svg>
+<figcaption aria-live="polite">At 6 batches, Plant 2 is full. Plant 3 still has 6 hours left.</figcaption>
+</figure>
+<script>
+(function () {
+  var figure = document.getElementById("ratio-plants");
+  var slider = figure.querySelector("input");
+  function hours(n) { return n + (n === 1 ? " hour" : " hours"); }
+  function update() {
+    var batches = Number(slider.value), used = 2 * batches;
+    figure.querySelector("output").value = batches;
+    figure.querySelector("#ratio-used2").setAttribute("width", 22 * Math.min(12, used));
+    figure.querySelector("#ratio-used3").setAttribute("width", 22 * used);
+    figure.querySelector("#ratio-excess").setAttribute("width", 22 * Math.max(used - 12, 0));
+    figure.querySelector("#ratio-p2").textContent = used + " of 12 hours";
+    figure.querySelector("#ratio-p3").textContent = used + " of 18 hours";
+    figure.querySelector("svg").setAttribute("aria-label", "Hours required at each plant, " + used + ". Plant 2 has 12 hours available, Plant 3 has 18.");
+    var message = used === 12 ? "Plant 2 is full. Plant 3 still has 6 hours left."
+      : used > 12 ? "Infeasible. Plant 2 would need " + hours(used - 12) + " of overtime."
+      : "Feasible. Plant 2 has " + hours(12 - used) + " left and Plant 3 has " + hours(18 - used) + " left.";
+    figure.querySelector("figcaption").textContent = message;
+  }
+  slider.addEventListener("input", update);
+  figure.querySelector(".trial").hidden = false;
+  update();
+})();
+</script>
+<p>For Plant 2, \(x_4=12-2x_2\ge 0\) gives \(x_2\le 12/2=6\). For Plant 3, \(x_5=18-2x_2\ge 0\) gives \(x_2\le 18/2=9\). Both limits must hold, so we stop at 6. The slack \(x_4\) reaches zero first and leaves the basis.</p>
+<p>In general, divide the right-hand side (RHS) of each constraint row by its entering-column coefficient <b>only if that coefficient is positive</b>. Take the smallest ratio, including zero. A zero or negative coefficient means the basic variable stays constant or grows, so that row imposes no limit.</p>
+</dd>
 <dt>Step 3: pivot</dt>
-<dd>Use Gaussian elimination to make the entering variable&rsquo;s column a unit column with its 1 in the leaving variable&rsquo;s row: divide equation (2) by 2, then add 5 times the new equation (2) to equation (0) and subtract 2 times it from equation (3). The new system is solved for the new basis <span class="nw">\(\{x_2, x_3, x_5\}\).</span></dd>
+<dd>Make the entering column a unit column. Divide equation (2) by 2 to get \(x_2+\tfrac12x_4=6\). Add 5 times this new equation to row (0) and subtract 2 times it from row (3). Now \(x_2\) appears only in row (2), with coefficient 1. The new basis is \(\{x_2,x_3,x_5\}\).</dd>
 </dl>
-<p>After the pivot, equation (0) reads <span class="nw">\(Z - 3x_1 + \tfrac{5}{2}x_4 = 30\).</span> The coefficient of \(x_1\) is still negative, so the method continues. The coefficients in equation (0) are the rates at which \(Z\) would change if each non-basic variable were increased, and at the optimum they show why no move helps: <span class="nw">\(Z = 36 - \tfrac{3}{2}x_4 - x_5\).</span></p>
+<p>After the pivot, row (0) reads \(Z-3x_1+\tfrac52x_4=30\), or \(Z=30+3x_1-\tfrac52x_4\). Increasing \(x_1\) by one batch while keeping \(x_4=0\) earns another $3,000.</p>
+<details><summary>How many batches of product 1 can we add now?</summary>
+<p>Plant 1 has 4 hours left, enough for 4 batches. Plant 3 has only \(18-2(6)=6\) hours left, enough for \(6/3=2\) batches. Thus \(x_1\) enters, \(x_5\) leaves and we reach \((2,6)\). The final row gives \(Z=36-\tfrac32x_4-x_5\). Both slacks are non-negative, so no feasible plan earns more than $36,000.</p>
+</details>
 <p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-1/index.html#optimality">The Simplex Method I</a> writes row (0) with the <i>reduced costs</i> <span class="nw">\(\bar{c}_j = c_j - c_B^\mathsf{T} B^{-1} A_j\),</span> which are the negatives of the coefficients used here, and proves that the optimality test is right: when no move along an edge helps, no feasible point is better.</p>
 <h2>The Algorithm at a Glance</h2>
-<p>Figure 2 puts the steps together. Each pass through the loop is one iteration: one variable enters the basis, one leaves, and the method moves to an adjacent corner point with a larger \(Z\) (or the same \(Z\) at a degenerate corner). Figure 3 shows the two iterations on the running example.</p>
-<div class="sbs"><div class="fig"><svg width="456" height="498" viewBox="0 0 456 498" class="flow" role="img" aria-label="Flowchart of the simplex method"><defs><marker id="fla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#444;stroke:none"/></marker></defs><rect x="40" y="8" width="270" height="56" rx="6" class="bx"/><text x="175.0" y="21.0" class="h">Initialization</text><text x="175.0" y="36.0">write the LP in augmented form;</text><text x="175.0" y="51.0">slacks are basic: start at the origin</text><line x1="175.0" y1="64.0" x2="175.0" y2="91.0" marker-end="url(#fla)"/><polygon points="175.0,92.0 310.0,132.0 175.0,172.0 40.0,132.0" class="dm"/><text x="175.0" y="118.0" class="h">Optimality test:</text><text x="175.0" y="132.0">is any coefficient</text><text x="175.0" y="146.0">in row (0) negative?</text><rect x="340" y="105" width="112" height="54" rx="6" class="ok"/><text x="396.0" y="117.0" class="h">Stop:</text><text x="396.0" y="132.0">the BFS is</text><text x="396.0" y="147.0">optimal</text><line x1="310.0" y1="132.0" x2="339.0" y2="132.0" marker-end="url(#fla)"/><text x="325.0" y="123" class="y">No</text><line x1="175.0" y1="172.0" x2="175.0" y2="197.0" marker-end="url(#fla)"/><text x="183.0" y="185.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="198" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="214.5" class="h">Step 1: entering variable</text><text x="175.0" y="229.5">most negative coefficient in row (0)</text><line x1="175.0" y1="246.0" x2="175.0" y2="271.0" marker-end="url(#fla)"/><polygon points="175.0,272.0 310.0,312.0 175.0,352.0 40.0,312.0" class="dm"/><text x="175.0" y="298.0">Is any entry in the</text><text x="175.0" y="312.0">entering column</text><text x="175.0" y="326.0">positive?</text><rect x="340" y="285" width="112" height="54" rx="6" class="bad"/><text x="396.0" y="297.0" class="h">Stop:</text><text x="396.0" y="312.0">Z is</text><text x="396.0" y="327.0">unbounded</text><line x1="310.0" y1="312.0" x2="339.0" y2="312.0" marker-end="url(#fla)"/><text x="325.0" y="303" class="y">No</text><line x1="175.0" y1="352.0" x2="175.0" y2="377.0" marker-end="url(#fla)"/><text x="183.0" y="365.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="378" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="394.5" class="h">Step 2: leaving variable</text><text x="175.0" y="409.5">minimum ratio: RHS &#247; positive entry</text><line x1="175.0" y1="426.0" x2="175.0" y2="449.0" marker-end="url(#fla)"/><rect x="40" y="450" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="466.5" class="h">Step 3: pivot</text><text x="175.0" y="481.5">Gaussian elimination gives the new BFS</text><polyline points="40,474 18,474 18,132 39,132" marker-end="url(#fla)"/><text x="10" y="303.0" class="y" transform="rotate(-90 10 303.0)">next iteration</text></svg></div><div class="fig"><svg width="271" height="283" viewBox="0 0 271 283" class="plot" role="img" aria-label="Path of the simplex method"><defs><marker id="spa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="56.0,259.6 172.0,259.6 172.0,172.6 114.0,85.6 56.0,85.6" class="fr" style="stroke:#7f95b5;stroke-width:1"/><line x1="56.0" y1="259.6" x2="241.6" y2="259.6" class="ax"/><line x1="56.0" y1="259.6" x2="56.0" y2="16.0" class="ax"/><text x="114.0" y="273.6" class="m">2</text><text x="172.0" y="273.6" class="m">4</text><text x="230.0" y="273.6" class="m">6</text><text x="51.0" y="205.6" class="e">2</text><text x="51.0" y="147.6" class="e">4</text><text x="51.0" y="89.6" class="e">6</text><text x="51.0" y="31.6" class="e">8</text><text x="245.6" y="263.6">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="52.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="172.0" cy="172.6" r="3" style="fill:#9a9a9a"/><circle cx="172.0" cy="259.6" r="3" style="fill:#9a9a9a"/><line x1="56.0" y1="253.6" x2="56.0" y2="93.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><line x1="62.0" y1="85.6" x2="106.0" y2="85.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><circle cx="56.0" cy="259.6" r="3.6" style="fill:#c8462b"/><circle cx="56.0" cy="85.6" r="3.6" style="fill:#c8462b"/><circle cx="114.0" cy="85.6" r="5" style="fill:#c8462b"/><text x="63.0" y="252.6" style="fill:#c8462b">Z = 0</text><text x="39.0" y="76.6" class="e" style="fill:#c8462b">Z = 30</text><text x="122.0" y="79.6" style="fill:#c8462b;font-weight:bold">Z = 36</text><text x="122.0" y="94.6" style="fill:#c8462b;font-weight:bold">optimal</text><text x="65.0" y="161.0" style="font-weight:bold">Iteration 1:</text><text x="65.0" y="176.0">x<tspan baseline-shift="sub" font-size="9">2</tspan> enters,</text><text x="65.0" y="191.0">x<tspan baseline-shift="sub" font-size="9">4</tspan> leaves</text><text x="111.1" y="34.9" class="m" style="font-weight:bold">Iteration 2:</text><text x="111.1" y="49.9" class="m">x<tspan baseline-shift="sub" font-size="9">1</tspan> enters, x<tspan baseline-shift="sub" font-size="9">5</tspan> leaves</text><text x="119.8" y="213.2" class="m" style="fill:#5a6f8f">feasible</text><text x="119.8" y="227.2" class="m" style="fill:#5a6f8f">region</text></svg></div></div>
+<p>Each pass through the loop in Figure 2 exchanges one basic variable for another. A positive step takes us to a better corner. If the minimum ratio is zero, the basis changes but we stay at the same corner. Figure 3 shows the two positive steps in our example.</p>
+<div class="sbs"><div class="fig"><svg width="456" height="498" viewBox="0 0 456 498" class="flow" role="img" aria-label="Flowchart of the simplex method"><defs><marker id="fla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#444;stroke:none"/></marker></defs><rect x="40" y="8" width="270" height="56" rx="6" class="bx"/><text x="175.0" y="21.0" class="h">Initialization</text><text x="175.0" y="36.0">write the LP in augmented form;</text><text x="175.0" y="51.0">slacks are basic: start at the origin</text><line x1="175.0" y1="64.0" x2="175.0" y2="91.0" marker-end="url(#fla)"/><polygon points="175.0,92.0 310.0,132.0 175.0,172.0 40.0,132.0" class="dm"/><text x="175.0" y="118.0" class="h">Optimality test:</text><text x="175.0" y="132.0">any non-basic coefficient</text><text x="175.0" y="146.0">in row (0) negative?</text><rect x="340" y="105" width="112" height="54" rx="6" class="ok"/><text x="396.0" y="117.0" class="h">Stop:</text><text x="396.0" y="132.0">the BFS is</text><text x="396.0" y="147.0">optimal</text><line x1="310.0" y1="132.0" x2="339.0" y2="132.0" marker-end="url(#fla)"/><text x="325.0" y="123" class="y">No</text><line x1="175.0" y1="172.0" x2="175.0" y2="197.0" marker-end="url(#fla)"/><text x="183.0" y="185.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="198" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="214.5" class="h">Step 1: entering variable</text><text x="175.0" y="229.5">most negative coefficient in row (0)</text><line x1="175.0" y1="246.0" x2="175.0" y2="271.0" marker-end="url(#fla)"/><polygon points="175.0,272.0 310.0,312.0 175.0,352.0 40.0,312.0" class="dm"/><text x="175.0" y="298.0">Is any entry in the</text><text x="175.0" y="312.0">entering column</text><text x="175.0" y="326.0">positive?</text><rect x="340" y="285" width="112" height="54" rx="6" class="bad"/><text x="396.0" y="297.0" class="h">Stop:</text><text x="396.0" y="312.0">Z is</text><text x="396.0" y="327.0">unbounded</text><line x1="310.0" y1="312.0" x2="339.0" y2="312.0" marker-end="url(#fla)"/><text x="325.0" y="303" class="y">No</text><line x1="175.0" y1="352.0" x2="175.0" y2="377.0" marker-end="url(#fla)"/><text x="183.0" y="365.0" class="y" style="text-anchor:start">Yes</text><rect x="40" y="378" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="394.5" class="h">Step 2: leaving variable</text><text x="175.0" y="409.5">minimum ratio: RHS &#247; positive entry</text><line x1="175.0" y1="426.0" x2="175.0" y2="449.0" marker-end="url(#fla)"/><rect x="40" y="450" width="270" height="48" rx="6" class="bx"/><text x="175.0" y="466.5" class="h">Step 3: pivot</text><text x="175.0" y="481.5">Gaussian elimination gives the new BFS</text><polyline points="40,474 18,474 18,132 39,132" marker-end="url(#fla)"/><text x="10" y="303.0" class="y" transform="rotate(-90 10 303.0)">next iteration</text></svg></div><div class="fig"><svg width="271" height="283" viewBox="0 0 271 283" class="plot" role="img" aria-label="Path of the simplex method"><defs><marker id="spa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="56.0,259.6 172.0,259.6 172.0,172.6 114.0,85.6 56.0,85.6" class="fr" style="stroke:#7f95b5;stroke-width:1"/><line x1="56.0" y1="259.6" x2="241.6" y2="259.6" class="ax"/><line x1="56.0" y1="259.6" x2="56.0" y2="16.0" class="ax"/><text x="114.0" y="273.6" class="m">2</text><text x="172.0" y="273.6" class="m">4</text><text x="230.0" y="273.6" class="m">6</text><text x="51.0" y="205.6" class="e">2</text><text x="51.0" y="147.6" class="e">4</text><text x="51.0" y="89.6" class="e">6</text><text x="51.0" y="31.6" class="e">8</text><text x="245.6" y="263.6">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="52.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><circle cx="172.0" cy="172.6" r="3" style="fill:#9a9a9a"/><circle cx="172.0" cy="259.6" r="3" style="fill:#9a9a9a"/><line x1="56.0" y1="253.6" x2="56.0" y2="93.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><line x1="62.0" y1="85.6" x2="106.0" y2="85.6" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#spa)"/><circle cx="56.0" cy="259.6" r="3.6" style="fill:#c8462b"/><circle cx="56.0" cy="85.6" r="3.6" style="fill:#c8462b"/><circle cx="114.0" cy="85.6" r="5" style="fill:#c8462b"/><text x="63.0" y="252.6" style="fill:#c8462b">Z = 0</text><text x="39.0" y="76.6" class="e" style="fill:#c8462b">Z = 30</text><text x="122.0" y="79.6" style="fill:#c8462b;font-weight:bold">Z = 36</text><text x="122.0" y="94.6" style="fill:#c8462b;font-weight:bold">optimal</text><text x="65.0" y="161.0" style="font-weight:bold">Iteration 1:</text><text x="65.0" y="176.0">x<tspan baseline-shift="sub" font-size="9">2</tspan> enters,</text><text x="65.0" y="191.0">x<tspan baseline-shift="sub" font-size="9">4</tspan> leaves</text><text x="111.1" y="34.9" class="m" style="font-weight:bold">Iteration 2:</text><text x="111.1" y="49.9" class="m">x<tspan baseline-shift="sub" font-size="9">1</tspan> enters, x<tspan baseline-shift="sub" font-size="9">5</tspan> leaves</text><text x="119.8" y="213.2" class="m" style="fill:#5a6f8f">feasible</text><text x="119.8" y="227.2" class="m" style="fill:#5a6f8f">region</text></svg></div></div>
 <p class="cap">Figure 2. The simplex method for a maximization problem in standard form. Figure 3. Its path on the running example: from \((0, 0)\) up the \(x_2\) axis to <span class="nw">\((0, 6)\),</span> then along the Plant 2 boundary to the optimum <span class="nw">\((2, 6)\).</span></p>
 <h2>The Simplex Tableau</h2>
-<p>The <b>tableau</b> keeps only the coefficients, one row per equation. Each pivot in Step 3 gives a new tableau. In Figure 4, watch the highlighted entries and the graph change together as you move from one corner point to the next. Try each step yourself, then press the blue button or click the step&rsquo;s name to check it.</p>
+<p>The <b>tableau</b> records each equation as a row of coefficients and a right-hand side. Find the row labeled \(x_4\) in Figure 4. Can you read off the equation \(2x_2+x_4=12\)? Predict which variable enters, which leaves and where the point moves. Use the blue button to check one step at a time.</p>
 <style>
 .stw { margin: 0.9em 0 0.3em 0; }
 .stw-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin: 0 0 0.7em 0; }
@@ -107,6 +185,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 .stw button.b:hover { background: #f0f4fa; }
 .stw button.b:disabled { opacity: 0.45; cursor: default; background: #fff; }
 .stw button.go { background: #224b8d; border-color: #224b8d; color: #fff; min-width: 15.5em; }
+#stw-run { min-width: 10em; }
 .stw button.go:hover { background: #1b3d73; }
 .stw button.go:disabled { background: #224b8d; }
 .stw-grid { display: grid; gap: 12px 22px; justify-content: center; align-items: start;
@@ -114,7 +193,10 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 @media (min-width: 1220px) { .stw-grid { grid-template-columns: 498px minmax(0, 330px) 222px; grid-template-areas: "tab txt fig"; } }
 @media (max-width: 939px) { .stw-grid { grid-template-columns: minmax(0, 1fr) 222px; grid-template-areas: "tab tab" "txt fig"; } }
 @media (max-width: 640px) { .stw-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tab" "fig" "txt"; } }
-.stw-tab { grid-area: tab; display: grid; justify-content: center; overflow-x: auto; min-width: 0; }
+.stw-tab { grid-area: tab; display: grid; grid-template-columns: 498px; justify-content: safe center; overflow-x: auto; min-width: 0; }
+.duo .sbs.q { grid-template-columns: minmax(0,410px); }
+.bmx .sbs.q { grid-template-columns: minmax(0,507px); }
+.duo .sbs.q .tw, .bmx .sbs.q .tw { min-width: 0; }
 .stw-tab > .stw-t { grid-area: 1 / 1; visibility: hidden; }
 .stw-tab > .stw-t.on { visibility: visible; }
 .stw-txt { grid-area: txt; display: grid; min-width: 0; font-size: 93%; }
@@ -131,7 +213,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 .stw-p .st { margin: 0.2em 0 0 0; }
 .stw-p .sn { display: inline; font: inherit; font-weight: bold; color: #224b8d; background: none; border: none; padding: 0; cursor: pointer; text-align: left; }
 .stw-p .sn:hover { text-decoration: underline; }
-.stw-p .st:not(.on) .sn { color: #8494ad; font-weight: normal; }
+.stw-p .st:not(.on) .sn { color: #536886; font-weight: normal; }
 .stw-p.lv .st:not(.on) .sn::after { content: " \25B8"; }
 .stw-p .st.on .sn::after, .stw-p.sz .sn::after { content: "."; }
 .stw-p .sa { display: none; }
@@ -154,14 +236,14 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 .stw .plot line.tr { stroke: #c8462b; stroke-width: 2.6; }
 .stw .plot line.ed { stroke-width: 2.4; }
 .stw .plot g.ed.imp line { stroke: #2f8a2f; }
-.stw .plot g.ed.imp text { fill: #2f8a2f; font-weight: bold; }
+.stw .plot g.ed.imp text { fill: #246b24; font-weight: bold; }
 .stw .plot g.ed.non line { stroke: #9a9a9a; stroke-dasharray: 5 3; }
 .stw .plot g.ed.non text { fill: #777; }
 .stw .plot g.ed.ch line { stroke: #224b8d; stroke-dasharray: none; stroke-width: 3; }
 .stw .plot g.ed.ch text { fill: #224b8d; }
 .stw .plot line.ray { stroke: #224b8d; stroke-width: 1.4; stroke-dasharray: 3 3; }
 .stw .plot text.bl { fill: #777; font-size: 11.5px; }
-.stw .plot text.bl.hl { fill: #b8641a; font-weight: bold; }
+.stw .plot text.bl.hl { fill: #9b4812; font-weight: bold; }
 .stw .plot text.zb { fill: #c8462b; font-weight: bold; font-size: 13px; }
 .stw .plot text.zc { fill: #555; }
 .stw .plot .off, .stw .plot g.ed.nl text { display: none; }
@@ -169,7 +251,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <div class="stw" id="stw" data-k="h" data-it="0">
 <div class="stw-bar"><button type="button" class="b" id="stw-back">&#9664; Back</button><button type="button" class="b go" id="stw-next">Optimality test &#9654;</button><button type="button" class="b" id="stw-run">Run to the optimum</button><button type="button" class="b" id="stw-reset">Reset</button></div>
 <div class="stw-grid">
-<div class="stw-tab">
+<div class="stw-tab" role="region" tabindex="0" aria-label="Simplex tableau, scroll horizontally on small screens">
 <div class="stw-t on" data-it="0"><table class="tab fx" style="width:498px"><colgroup><col style="width:53px"><col style="width:41px"><col style="width:29px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:50px"><col style="width:125px"></colgroup>
 <tr><th class="b">Basic</th><th>Eq.</th><th>\(Z\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(x_4\)</th><th>\(x_5\)</th><th class="r">RHS</th><th>Ratio</th></tr>
 <tr class="z"><td class="b">\(Z\)</td><td>(0)</td><td>1</td><td class="nb ng">&minus;3</td><td class="ec nb ng">&minus;5</td><td>0</td><td>0</td><td>0</td><td class="r">0</td><td class="rt"></td></tr>
@@ -264,6 +346,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
       e.querySelector("p.hd").classList.toggle("cur", c.s === 0);
       Array.prototype.forEach.call(e.querySelectorAll(".st"), function (s) {
         var j = +s.getAttribute("data-j"); s.classList.toggle("on", j <= c.s); s.classList.toggle("cur", j === c.s);
+        s.querySelector("button").setAttribute("aria-expanded", String(j <= c.s));
       });
     });
     var chosen = k === "s1" || k === "s2" || k === "s3";
@@ -312,13 +395,19 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
     });
     render();
   }
-  function stopRun() { if (timer) { clearInterval(timer); timer = null; } }
+  var runB = document.getElementById("stw-run");
+  function stopRun() {
+    if (timer) { clearInterval(timer); timer = null; }
+    runB.textContent = "Run to the optimum";
+  }
   nextB.addEventListener("click", function () { stopRun(); go(p + 1); });
   backB.addEventListener("click", function () { stopRun(); go(p - 1); });
   document.getElementById("stw-reset").addEventListener("click", function () { stopRun(); go(0); });
-  document.getElementById("stw-run").addEventListener("click", function () {
-    stopRun(); if (p === LAST) go(0);
-    timer = setInterval(function () { if (p >= LAST) { stopRun(); return; } go(p + 1); }, 1500);
+  runB.addEventListener("click", function () {
+    if (timer) { stopRun(); return; }
+    if (p === LAST) go(0);
+    runB.textContent = "Pause";
+    timer = setInterval(function () { go(p + 1); if (p >= LAST) stopRun(); }, 3000);
   });
   each(".stw-p.lv .sn", function (b) {
     b.addEventListener("click", function () {
@@ -337,17 +426,17 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
   })();
 })();
 </script>
-<p class="cap">Figure 4. The simplex method on the running example. Each boundary of the feasible region is labeled by the slack variable that is zero on it. In the optimality test, each arrow is an edge leaving the current corner, labeled by the non-basic variable it increases and the change in \(Z\) per unit (green if \(Z\) improves). In Step 2, the dots mark where each basic variable reaches zero along the chosen edge (the ratios), and the boundary of the leaving variable turns orange.</p>
+<p class="cap">Figure 4. Arrows show the change in \(Z\) per unit of each non-basic variable. In Step 2, the dots mark the candidate ratios. The first dot identifies the constraint that stops us.</p>
 <h2>Special Cases</h2>
 <dl class="terms">
 <dt>Ties for the entering variable</dt>
-<dd>Break the tie arbitrarily.</dd>
+<dd>Either tied variable can enter. For consistency, we can choose the one with the smaller subscript.</dd>
 <dt>Ties for the leaving variable (degeneracy)</dt>
-<dd>Two or more basic variables reach zero at the same time. The ones that remain basic stay at zero, so the next BFS is degenerate. In theory the method could then cycle through the same bases forever; this is rare in practice, so choose arbitrarily (software uses anti-cycling rules).</dd>
+<dd>Two or more basic variables reach zero together. Choose one to leave. At least one other basic variable will be zero, so the next BFS is degenerate. A later pivot may have step length zero. Repeated zero steps can lead to cycling, which rules such as Bland&rsquo;s prevent.</dd>
 <dt>Multiple optimal solutions</dt>
-<dd>At the optimal tableau, some <i>non-basic</i> variable has coefficient 0 in row (0). Pivoting it in changes the BFS but not <span class="nw">\(Z\),</span> giving another optimal BFS; every point on the edge between them is optimal too. If the optimality test required strictly positive coefficients, the method would cycle between such solutions forever.</dd>
+<dd>If a non-basic variable has coefficient zero in the optimal row (0), try increasing it. Any <b>positive feasible step</b> gives another optimal solution with the same \(Z\). A zero step changes only the basis, so the zero coefficient alone does not prove there are multiple optima.</dd>
 <dt>Unbounded objective</dt>
-<dd>The entering variable&rsquo;s column has no positive coefficient, so the ratio test has no candidate: the entering variable can grow without limit while every basic variable stays non-negative, and <span class="nw">\(Z \to \infty\).</span></dd>
+<dd>If an improving variable has no positive entry in the constraint rows of its column, there is no upper bound on its step. All basic variables stay non-negative as \(Z\to\infty\).</dd>
 </dl>
 <div class="duo">
 <div style="grid-column:1;grid-row:1"><p><b>Example (multiple optima).</b> Solving this LP, the simplex method ends at the first tableau below.</p>
@@ -413,17 +502,18 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 </div>
 <p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-2/index.html#degeneracy">The Simplex Method II</a> shows a small problem on which the method, breaking ties in an unlucky way, returns to the same basis after six pivots and would cycle forever (with an interactive figure), and proves that Bland&rsquo;s smallest subscript rule prevents this.</p>
 <h2>Problems Not in Standard Form</h2>
-<p>The simplex method above assumes standard form (maximize, \(\le\) constraints with non-negative right-hand sides, non-negative variables), because then the origin is an obvious initial BFS. Other problems are first converted into an equivalent problem in a form the method can start from:</p>
+<p>In the <a href="../lp-formulations/index.html#forms">standard form used in IE 425</a>, we maximize with \(\le\) constraints and non-negative variables. To start with the slacks as our basis, we also need non-negative right-hand sides. Why? At the origin, the slacks equal those right-hand sides. A negative one would make that starting solution infeasible. The following conversions help us get started.</p>
 <div class="tw"><table class="cp">
 <tr><th class="l">Feature</th><th class="l">Conversion</th></tr>
 <tr><td class="l">Minimize \(Z\)</td><td class="l">Maximize <span class="nw">\(-Z\):</span> the solution with the smallest \(Z\) has the largest <span class="nw">\(-Z\).</span></td></tr>
 <tr><td class="l">Negative right-hand side</td><td class="l">Multiply the constraint by \(-1\) and reverse the inequality: \(x_1 - x_2 \le -1\) becomes <span class="nw">\(-x_1 + x_2 \ge 1\).</span></td></tr>
-<tr><td class="l">Variable bounded below, \(x_j \ge L_j\) with \(L_j < 0\)</td><td class="l">Substitute \(x_j = x_j' + L_j\) with <span class="nw">\(x_j' \ge 0\).</span></td></tr>
+<tr><td class="l">Variable bounded below, \(x_j \ge L_j\)</td><td class="l">Substitute \(x_j = x_j' + L_j\) with <span class="nw">\(x_j' \ge 0\).</span></td></tr>
 <tr><td class="l">Variable unrestricted in sign</td><td class="l">Substitute \(x_j = x_j^+ - x_j^-\) with <span class="nw">\(x_j^+, x_j^- \ge 0\).</span></td></tr>
-<tr><td class="l">\(\ge\) constraint</td><td class="l">Subtract a <b>surplus</b> variable: \(6x_1 + 4x_2 \ge 6\) becomes <span class="nw">\(6x_1 + 4x_2 - x_3 = 6\).</span> The surplus cannot start in the basis (it would equal \(-6\)), so also add an <b>artificial</b> variable.</td></tr>
-<tr><td class="l">Equality constraint</td><td class="l">Add an artificial variable, which serves as the constraint&rsquo;s initial basic variable.</td></tr>
+<tr><td class="l">\(\ge\) constraint</td><td class="l">Subtract a non-negative <b>surplus</b> variable. For example, \(6x_1+4x_2\ge 6\) becomes \(6x_1+4x_2-x_3=6\). At the origin this gives \(x_3=-6\), so we add a non-negative <b>artificial</b> variable to start.</td></tr>
+<tr><td class="l">Equality constraint</td><td class="l">If there is no obvious initial basic variable, add a non-negative artificial variable.</td></tr>
 </table></div>
-<p><b>The Big M method.</b> Artificial variables define a different, <i>artificial</i> problem whose origin is feasible. To force them back to zero, give each one a huge penalty in the objective: \(-M\bar{x}_i\) when maximizing, with \(M\) a very large positive number. Before starting, eliminate each artificial basic variable from row (0) by subtracting \(M\) times its row, so that the tableau is in <i>proper form</i>.</p>
+<p><b>The Big M method.</b> Artificial variables let us start with the decision variables at zero. To recover a feasible plan for the original problem, each artificial variable must eventually equal zero. In a maximization problem we subtract \(M\bar{x}_i\) from the objective for each artificial variable. In hand calculations treat \(M\) symbolically, comparing the coefficients of \(M\) first and the constant terms only in a tie.</p>
+<p>In a tableau in <i>proper form</i>, each basic variable has coefficient zero in row (0). Since each artificial variable starts with coefficient \(+M\) there, subtract \(M\) times its constraint row to cancel it.</p>
 <div class="bmx"><div class="bl"><p><b>Example.</b> Suppose Plant 3 in the running example must be used at full capacity: <span class="nw">\(3x_1 + 2x_2 = 18\).</span> Add an artificial variable \(\bar{x}_5\) to that equation and penalize it in the objective:</p>
 \[
 \begin{array}{l@{\quad}l}
@@ -434,7 +524,11 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
  & x_1, x_2, x_3, x_4, \bar{x}_5 \ge 0
 \end{array}
 \]
-<p>Row (0) starts as <span class="nw">\(Z - 3x_1 - 5x_2 + M\bar{x}_5 = 0\).</span> Subtracting \(M\) times equation (3) puts it in proper form: <span class="nw">\(Z - (3M + 3)x_1 - (2M + 5)x_2 = -18M\).</span></p>
+<p>Why can&rsquo;t we keep the old slack \(x_5\)? A positive slack was allowed when Plant 3 could run below capacity. Now every unused hour violates the equality, so \(\bar{x}_5\) must reach zero.</p>
+<p>Row (0) starts as \(Z-3x_1-5x_2+M\bar{x}_5=0\). Subtracting \(M\) times equation (3) gives</p>
+\[
+Z - (3M + 3)x_1 - (2M + 5)x_2 = -18M.
+\]
 <p>The method then visits <span class="nw">\((0, 0)\),</span> <span class="nw">\((4, 0)\),</span> <span class="nw">\((4, 3)\),</span> and \((2, 6)\) (Figure 5). The first two points are feasible only for the artificial problem, where <span class="nw">\(\bar{x}_5 > 0\);</span> from \((4, 3)\) on, \(\bar{x}_5 = 0\) and the path stays on the original feasible region, the segment of <span class="nw">\(3x_1 + 2x_2 = 18\).</span></p>
 <div class="fig"><svg width="290" height="269" viewBox="0 0 311 289" class="plot" role="img" aria-label="Path of the Big M method"><defs><marker id="bma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#c8462b;stroke:none"/></marker></defs><polygon points="50.0,265.4 166.0,265.4 166.0,178.4 108.0,91.4 50.0,91.4" class="fr" style="fill:#eceff3;stroke:#b5bcc6;stroke-width:1"/><line x1="108.0" y1="91.4" x2="166.0" y2="178.4" style="stroke:#224b8d;stroke-width:4.5;stroke-linecap:round"/><line x1="50.0" y1="265.4" x2="241.4" y2="265.4" class="ax"/><line x1="50.0" y1="265.4" x2="50.0" y2="16.0" class="ax"/><text x="108.0" y="279.4" class="m">2</text><text x="166.0" y="279.4" class="m">4</text><text x="224.0" y="279.4" class="m">6</text><text x="45.0" y="211.4" class="e">2</text><text x="45.0" y="153.4" class="e">4</text><text x="45.0" y="95.4" class="e">6</text><text x="45.0" y="37.4" class="e">8</text><text x="245.4" y="269.4">x<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="46.0" y="10.0">x<tspan baseline-shift="sub" font-size="9">2</tspan></text><line x1="56.0" y1="265.4" x2="158.0" y2="265.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="166.0" y1="259.4" x2="166.0" y2="186.4" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><line x1="162.7" y1="173.4" x2="112.4" y2="98.1" style="stroke:#c8462b;stroke-width:2.6" marker-end="url(#bma)"/><circle cx="50.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="265.4" r="3.6" style="fill:#c8462b"/><circle cx="166.0" cy="178.4" r="3.6" style="fill:#c8462b"/><circle cx="108.0" cy="91.4" r="5" style="fill:#c8462b"/><text x="108.0" y="257.4" class="m" style="fill:#c8462b;font-weight:bold">1</text><text x="156.0" y="225.9" class="m" style="fill:#c8462b;font-weight:bold">2</text><text x="148.0" y="128.9" class="m" style="fill:#c8462b;font-weight:bold">3</text><text x="57.0" y="258.4">(0, 0)</text><text x="173.0" y="258.4">(4, 0)</text><text x="175.0" y="182.4">(4, 3), Z = 27</text><text x="116.0" y="83.4" style="fill:#c8462b;font-weight:bold">(2, 6), Z = 36</text><rect x="139.7" y="21.6" width="14" height="11" style="fill:#eceff3;stroke:#b5bcc6"/><text x="158.7" y="31.6">artificial problem</text><line x1="139.7" y1="44.6" x2="153.7" y2="44.6" style="stroke:#224b8d;stroke-width:4.5"/><text x="158.7" y="48.6">original problem</text></svg></div>
 <p class="cap">Figure 5. The Big M path. The shaded region is feasible for the artificial problem; only the thick segment is feasible for the original problem.</p>
@@ -449,7 +543,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p>\(x_1\) and \(x_2\) have negative coefficients (\(M\) is huge), so the BFS is not optimal.</p>
 </details>
 <details class="s1"><summary>Step 1: entering variable</summary>
-<p>\(x_1\) enters: \(-3 - 3M\) is more negative than \(-5 - 2M\) because \(M\) is huge.</p>
+<p>\(x_1\) enters. Compare the \(M\) coefficients first. Since \(-3&lt;-2\), we choose \(-3-3M\) over \(-5-2M\). One batch of product 1 fills 3 of the required hours in Plant 3, while product 2 fills only 2.</p>
 </details>
 <details class="s2"><summary>Step 2: leaving variable</summary>
 <p>Ratios \(4/1 = 4\) and <span class="nw">\(18/3 = 6\),</span> so \(x_3\) leaves; the pivot element is 1.</p>
@@ -508,9 +602,10 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <details><summary>What did the requirement cost?</summary>
 <p>Nothing: Plant 3 was already fully used at the original optimum, so the optimal plan is the same.</p>
 </details></div></div></div></div>
-<p><b>Detecting infeasibility.</b> If the original problem has a feasible solution and \(M\) is large enough, all artificial variables are 0 at the optimum, and the artificial and original problems have the same optimal solution. If instead the optimality test passes while an artificial variable is still basic with a positive value, no point satisfies all the original constraints: the problem is <b>infeasible</b>. In practice, the right size of \(M\) is not known in advance, and very large values cause round-off errors in software, which is one reason solvers use other methods (such as the two-phase method) to start.</p>
+<p><b>Detecting infeasibility.</b> At an optimal tableau with symbolic \(M\), check the <i>values</i> of the artificial variables. If they are all zero, we have an optimum of the original problem. If even one is positive, the original problem is infeasible. An artificial variable can remain basic at zero in a degenerate solution. In software, a poorly chosen numerical \(M\) can distort this test or cause round-off errors. The two-phase method avoids choosing a numerical penalty.</p>
 <p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/simplex-2/index.html#phase1">The Simplex Method II</a> presents the two-phase method: Phase I first drives the artificial variables to zero, which avoids choosing <span class="nw">\(M\),</span> and either finds a basic feasible solution or proves that the problem is infeasible.</p>
-<h2>Practice Problems</h2>
+
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
@@ -548,7 +643,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <tr><td class="b">\(x_1\)</td><td>1</td><td>2</td><td>0</td><td>2</td><td>0</td><td>&minus;1</td><td class="r">2</td></tr>
 <tr><td class="b">\(x_5\)</td><td>0</td><td>&minus;5</td><td>0</td><td>&minus;2</td><td>1</td><td>0</td><td class="r">1</td></tr>
 <tr><td class="b">\(x_3\)</td><td>0</td><td>&minus;1</td><td>1</td><td>&minus;3</td><td>0</td><td>2</td><td class="r">1</td></tr>
-</table></div><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 0\),</span> <span class="nw">\(x_3 = 1\),</span> with \(Z = 13\) (and \(x_5 = 1\)). All coefficients in row (0) are <span class="nw">\(\ge 0\):</span> <span class="nw">\(Z = 13 - 3x_2 - x_4 - x_6\),</span> so increasing any non-basic variable can only lower <span class="nw">\(Z\).</span></p><p class="part"><b>(d)</b>&nbsp; The slacks \(x_4\) and \(x_6\) are 0, so the first and third constraints are binding; the second has slack <span class="nw">\(x_5 = 1\).</span></p>
+</table></div><p class="part"><b>(c)</b>&nbsp; <span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 0\),</span> <span class="nw">\(x_3 = 1\),</span> with \(Z = 13\) (and \(x_5 = 1\)). All coefficients in row (0) are <span class="nw">\(\ge 0\):</span> <span class="nw">\(Z = 13 - 3x_2 - x_4 - x_6\),</span> so increasing any non-basic variable can only lower <span class="nw">\(Z\).</span></p><p class="part"><b>(d)</b>&nbsp; The slacks \(x_4\) and \(x_6\) are 0, so the first and third constraints are binding; the second has slack \(x_5=1\). The non-negativity bound on \(x_2\) is also binding.</p>
 </details>
 </div>
 <div class="pp-col">
@@ -566,7 +661,7 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 <p class="part">(c)&nbsp; Solve with the simplex method.</p>
 <p class="part">(d)&nbsp; How would the final tableau look if the problem were infeasible?</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; Maximize \(W = -Z = -4x_1 - x_2 - M\bar{x}_4 - M\bar{x}_5\) subject to <span class="nw">\(3x_1 + x_2 + \bar{x}_4 = 3\),</span> <span class="nw">\(4x_1 + 3x_2 - x_3 + \bar{x}_5 = 6\),</span> <span class="nw">\(x_1 + 2x_2 + x_6 = 4\),</span> all variables <span class="nw">\(\ge 0\).</span> Here \(x_3\) is a surplus, \(x_6\) a slack, and \(\bar{x}_4, \bar{x}_5\) are artificial.</p><p class="part"><b>(b)</b>&nbsp; Start from \(W + 4x_1 + x_2 + M\bar{x}_4 + M\bar{x}_5 = 0\) and subtract \(M\) times the first two constraints: <span class="nw">\(W + (4 - 7M)x_1 + (1 - 4M)x_2 + Mx_3 = -9M\).</span> The initial basis is \(\{\bar{x}_4, \bar{x}_5, x_6\}\) with values 3, 6, 4.</p><p class="part"><b>(c)</b>&nbsp; Iteration 1: \(x_1\) enters, \(\bar{x}_4\) leaves (ratios 1, 1.5, 4). Iteration 2: \(x_2\) enters, \(\bar{x}_5\) leaves (ratios 3, 1.2, 1.8). Iteration 3: \(x_3\) enters, \(x_6\) leaves (ratios 3 in row 1 and 1 in row 3; row 2 has a negative coefficient). The tableaux:</p><div class="tw"><table class="tab">
+<p class="part"><b>(a)</b>&nbsp; Maximize \(W = -Z - M(\bar{x}_4 + \bar{x}_5)\) subject to <span class="nw">\(3x_1 + x_2 + \bar{x}_4 = 3\),</span> <span class="nw">\(4x_1 + 3x_2 - x_3 + \bar{x}_5 = 6\),</span> <span class="nw">\(x_1 + 2x_2 + x_6 = 4\),</span> all variables <span class="nw">\(\ge 0\).</span> Here \(x_3\) is a surplus, \(x_6\) a slack, and \(\bar{x}_4, \bar{x}_5\) are artificial.</p><p class="part"><b>(b)</b>&nbsp; Start from \(W + 4x_1 + x_2 + M\bar{x}_4 + M\bar{x}_5 = 0\) and subtract \(M\) times the first two constraints: <span class="nw">\(W + (4 - 7M)x_1 + (1 - 4M)x_2 + Mx_3 = -9M\).</span> The initial basis is \(\{\bar{x}_4, \bar{x}_5, x_6\}\) with values 3, 6, 4.</p><p class="part"><b>(c)</b>&nbsp; Iteration 1: \(x_1\) enters, \(\bar{x}_4\) leaves (ratios 1, 1.5, 4). Iteration 2: \(x_2\) enters, \(\bar{x}_5\) leaves (ratios 3, 1.2, 1.8). Iteration 3: \(x_3\) enters, \(x_6\) leaves (ratios 3 in row 1 and 1 in row 3; row 2 has a negative coefficient). The tableaux:</p><div class="tw"><table class="tab">
 <tr><th class="b">Basic</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th>\(\bar{x}_4\)</th><th>\(\bar{x}_5\)</th><th>\(x_6\)</th><th class="r">RHS</th></tr>
 <tr class="z"><td class="b">\(W\)</td><td class="ec">\(4 - 7M\)</td><td>\(1 - 4M\)</td><td>\(M\)</td><td>0</td><td>0</td><td>0</td><td class="r">\(-9M\)</td></tr>
 <tr><td class="b">\(\bar{x}_4\)</td><td class="pv">3</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">3</td></tr>
@@ -597,25 +692,31 @@ x_1 & & & + & x_3 & & & & & = & 4 \\
 </details>
 </div>
 </div>
-<h2>Quick Check</h2>
-<details><summary>At initialization, which variables are basic?</summary>
-<p>The slack variables. The decision variables start non-basic at zero, so the initial BFS is the origin.</p>
+
+<h2 id="check">Quick Check</h2>
+<details><summary>Which variables start in the basis in the original production problem?</summary>
+<p>The slacks \(x_3,x_4,x_5\), with values 4, 12 and 18. Both production quantities start at zero.</p>
 </details>
 <details><summary>A non-basic variable has a negative coefficient in row (0). What does that say about the current BFS?</summary>
-<p>It is not optimal: increasing that variable would increase <span class="nw">\(Z\).</span></p>
+<p>Increasing that variable would raise \(Z\) if we could take a positive step. Check the ratios. For example, maximize \(x_1\) subject to \(x_1\le 0\), \(x_1\ge 0\). Row (0) is \(Z-x_1=0\), but the ratio is \(0/1=0\). The origin is already optimal.</p>
 </details>
 <details><summary>Which variable does the minimum ratio test identify?</summary>
 <p>The leaving basic variable: the one that reaches zero first as the entering variable increases.</p>
 </details>
 <details><summary>At an optimal tableau, a non-basic variable has coefficient 0 in row (0). What does that mean?</summary>
-<p>There are multiple optimal solutions: pivoting that variable in gives another optimal BFS with the same <span class="nw">\(Z\).</span></p>
+<p>Increasing that variable keeps \(Z\) constant. Check whether a positive step is feasible. If it is, we have a second optimal solution. A zero step is inconclusive.</p>
 </details>
-<details><summary>What does a positive artificial variable at the optimum mean?</summary>
-<p>The original problem is infeasible.</p>
+<details><summary>At a Big M optimum, an artificial variable is basic. Is the original problem infeasible?</summary>
+<p>Check its value. A positive artificial variable at the optimum with symbolic \(M\) proves infeasibility. If all artificial variables are zero, the plan is feasible even if one of them is basic.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../graphical/index.html">&larr; The graphical method</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../sensitivity/index.html">Sensitivity analysis and uncertainty &rarr;</a>
+</nav>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-15 17:28:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-15 20:34:17 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../course.css" type="text/css" />
+<link rel="stylesheet" href="../topic.css" type="text/css" />
+<script src="../course.js" type="text/javascript"></script>
 <title>Graphical Solution Method</title>
 <link rel="stylesheet" href="/site.css?v=2" type="text/css" />
 <link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
@@ -31,6 +33,13 @@
 <div id="subtitle">IE 425: Industrial Systems Optimization</div>
 </div>
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 5 of 9</span>
+<a href="#profit-line-video">Video</a>
+<a href="#iw">Draw the graph</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <style>
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -89,7 +98,7 @@ ol.steps li { margin-bottom: 0.45em; }
 dl.terms dt { font-weight: bold; margin-top: 0.5em; }
 dl.terms dd { margin-left: 1.6em; }
 .iw { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.6em 28px; margin: 0.8em 0 0.4em 0; }
-.iw-left { flex: none; max-width: 100%; }
+.iw-left { flex: 0 1 436px; min-width:0; max-width: 100%; }
 @media (min-width: 1000px) { .iw-left { position: sticky; top: 6px; } }
 .iw-scroll { overflow-x: auto; max-width: 100%; }
 .iw-right { flex: 1 1 330px; max-width: 470px; min-width: 0; }
@@ -106,9 +115,6 @@ ol.iw-steps li { margin-bottom: 0.9em; }
 .iw-zv { font-family: Georgia, serif; color: #c8462b; min-width: 4.5em; }
 p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4em auto 0 auto; padding: 0.45em 0.7em; min-height: 4.4em; background: #f7f9fc; border: 1px solid #dde4ef; border-radius: 4px; font-size: 90%; }
 .iw svg .iw-off { display: none; }
-.iw .gl.iw-off { visibility: hidden; }
-.iw.iw-regon .gl.bg { background: rgba(255, 255, 255, 0.88); padding: 0 2px; border-radius: 2px; }
-.geo-fig .gl.iw-zl { font-family: Georgia, serif; font-size: 15px; background: rgba(255, 255, 255, 0.85); padding: 1px 3px; border-radius: 3px; }
 .geo-fig line.iw-grid { stroke: #ececec; stroke-width: 1; }
 .geo-fig polygon.iw-sh { fill: #527bbd; fill-opacity: 0.13; stroke: none; }
 .geo-fig polygon.iw-reg { fill: #c9d8ee; stroke: #527bbd; stroke-width: 1.5; }
@@ -117,6 +123,29 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 .geo-fig line.iw-obj { stroke: #c8462b; stroke-width: 1.6; stroke-dasharray: 7 4; }
 .geo-fig line.iw-seg { stroke: #c8462b; stroke-width: 4.5; }
 .geo-fig line.iw-gh { stroke: #c8462b; stroke-opacity: 0.35; stroke-width: 1.1; stroke-dasharray: 4 4; }
+.profit-plots { display:grid; grid-template-columns:repeat(3,minmax(0,192px)); justify-content:center; color:#243446; }
+.profit-plots svg { font:15px Georgia,serif; fill:currentColor; width:100%; }
+@media (max-width:645px) {
+  .profit-plots text { font-size:18px; }
+  .profit-plots text:last-of-type { font-size:20px; }
+}
+.iw .iw-btns button { min-height:34px; }
+#iw .geo-fig svg { position:static; width:100%; height:auto; display:block; }
+#iw .iw-label { font:14px Georgia,serif; text-anchor:middle; fill:#243446; paint-order:stroke; stroke:white; stroke-width:3px; stroke-linejoin:round; }
+#iw .iw-label.z { fill:#a3381e; font-weight:bold; }
+#iw .iw-label.c { fill:#224b8d; stroke:none; }
+#iw .iw-label.iw-zl { font-size:13px; }
+#iw .tk { font-size:13px; }
+@media(max-width:520px) {
+  .iw .iw-slide input { width:min(100%,12rem); }
+  .iw .iw-left { flex-basis:100%; }
+}
+.lp-panel .geo-fig { max-width:100%; }
+.lp-panel .geo-fig svg { width:100%; height:auto; }
+.lp-panel .geo-fig { container-type:inline-size; }
+.lp-panel .geo-fig .gl.s { font-size:clamp(10px,3.55cqi,13px); }
+.lp-panel .geo-fig .gl.t { font-size:11.5px; }
+.iw button:focus-visible { outline-offset:-3px; }
 #layout-content .ie-film { margin: .85em auto 1.1em; max-width: 800px; break-inside: avoid; page-break-inside: avoid; }
 #layout-content .ie-film iframe { display: block; width: 100%; aspect-ratio: 16/9; height: auto; min-height: 200px; border: 0; background: #0c1729; border-radius: 4px; }
 #layout-content .ie-film figcaption { text-align: center; margin: .46em 0 0; color: #46596b; font-size: 92%; line-height: 1.4; }
@@ -124,10 +153,15 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 @media print { #layout-content .ie-film { display: none; } }
 </style>
 <p><em>Sometimes all you need is a pencil, a ruler, and two decision variables.</em></p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>In the <a href="../computer/index.html">previous lesson</a>, Solver recommended 2 batches of product 1 and 6 of product 2. How could you convince the plant manager that no other plan earns more? With just two products, we can draw every feasible plan on one graph.</p>
+</div>
+</div>
 <h2>Running Example: Production Planning</h2>
-<p>A company makes two products using three plants. How many batches of each product should it make each week to maximize profit? With one axis for each product, we can draw every feasible production plan and see where profit is highest.</p>
-<p>The table gives the hours per batch at each plant, the total hours available per week, and the profit per batch.</p>
-<div class="geo-wrap tw"><table class="cp">
+<p>Here are the weekly plant capacities again. The product columns give hours per batch. As in the original LP, fractional batches are allowed.</p>
+<div class="tw"><table class="cp">
 <tr><th class="l">Plant</th><th>Product 1</th><th>Product 2</th><th>Hours available</th></tr>
 <tr><td class="l">Plant 1</td><td>1</td><td>0</td><td>4</td></tr>
 <tr><td class="l">Plant 2</td><td>0</td><td>2</td><td>12</td></tr>
@@ -144,7 +178,8 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
-<h2>The Method, Step by Step</h2>
+
+<h2 id="example">The Method, Step by Step</h2>
 <figure class="ie-film" id="profit-line-video">
 <iframe title="IE 425 | Linear programming with the graphical method, step by step" width="640" height="360" data-src="https://www.youtube-nocookie.com/embed/XlUnBczJ7EY?playsinline=1&amp;rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
 <script>
@@ -162,50 +197,53 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
   }).observe(frame);
 })();
 </script>
-<figcaption>Linear programming with the graphical method, step by step &nbsp;(4:28)</figcaption>
+<figcaption>Linear programming with the graphical method, step by step &nbsp;(4:28) &middot; <a href="https://youtu.be/XlUnBczJ7EY" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
 </figure>
+<p><b>Start with the shared resource.</b> If Plant 3 spent all 18 hours on product 1, how many batches could it make? What if it made only product 2?</p>
+<p>Set \(x_2=0\) to get \(x_1=18/3=6\). Now set \(x_1=0\) to get \(x_2=18/2=9\). Draw the line through \((6,0)\) and \((0,9)\). The origin uses zero hours, so shade the side containing the origin. We&rsquo;ve drawn this first line for you.</p>
 <div class="iw" id="iw">
-<div class="iw-left"><div class="iw-scroll"><div class="geo-fig" style="width:436px;height:426px"><svg width="436" height="426" viewBox="0 0 436 426" role="img" aria-label="Interactive graph of the running example"><defs><marker id="iw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="iw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="80" y1="417.6" x2="80" y2="36" class="iw-grid"/><line x1="8" y1="345.6" x2="389.6" y2="345.6" class="iw-grid"/><line x1="116" y1="417.6" x2="116" y2="36" class="iw-grid"/><line x1="8" y1="309.6" x2="389.6" y2="309.6" class="iw-grid"/><line x1="152" y1="417.6" x2="152" y2="36" class="iw-grid"/><line x1="8" y1="273.6" x2="389.6" y2="273.6" class="iw-grid"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-grid"/><line x1="8" y1="237.6" x2="389.6" y2="237.6" class="iw-grid"/><line x1="224" y1="417.6" x2="224" y2="36" class="iw-grid"/><line x1="8" y1="201.6" x2="389.6" y2="201.6" class="iw-grid"/><line x1="260" y1="417.6" x2="260" y2="36" class="iw-grid"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-grid"/><line x1="296" y1="417.6" x2="296" y2="36" class="iw-grid"/><line x1="8" y1="129.6" x2="389.6" y2="129.6" class="iw-grid"/><line x1="332" y1="417.6" x2="332" y2="36" class="iw-grid"/><line x1="8" y1="93.6" x2="389.6" y2="93.6" class="iw-grid"/><line x1="368" y1="417.6" x2="368" y2="36" class="iw-grid"/><line x1="8" y1="57.6" x2="389.6" y2="57.6" class="iw-grid"/><polygon points="44,381.6 389.6,381.6 389.6,36 44,36" class="iw-sh iw-off" data-k="sh-nn"/><polygon points="8,417.6 188,417.6 188,36 8,36" class="iw-sh iw-off" data-k="sh-c1"/><polygon points="8,417.6 389.6,417.6 389.6,165.6 8,165.6" class="iw-sh iw-off" data-k="sh-c2"/><polygon points="8,417.6 284,417.6 29.6,36 8,36" class="iw-sh iw-off" data-k="sh-c3"/><polygon points="44,381.6 188,381.6 188,273.6 116,165.6 44,165.6" class="iw-reg iw-off" data-k="reg"/><line x1="8" y1="381.6" x2="400.4" y2="381.6" class="ax" marker-end="url(#iw-ah)"/><line x1="44" y1="417.6" x2="44" y2="25.2" class="ax" marker-end="url(#iw-ah)"/><line x1="80" y1="381.6" x2="80" y2="385.6" class="tick"/><line x1="40" y1="345.6" x2="44" y2="345.6" class="tick"/><line x1="116" y1="381.6" x2="116" y2="385.6" class="tick"/><line x1="40" y1="309.6" x2="44" y2="309.6" class="tick"/><text x="116" y="396.6" text-anchor="middle" class="tk">2</text><text x="37" y="313.6" text-anchor="end" class="tk">2</text><line x1="152" y1="381.6" x2="152" y2="385.6" class="tick"/><line x1="40" y1="273.6" x2="44" y2="273.6" class="tick"/><line x1="188" y1="381.6" x2="188" y2="385.6" class="tick"/><line x1="40" y1="237.6" x2="44" y2="237.6" class="tick"/><text x="188" y="396.6" text-anchor="middle" class="tk">4</text><text x="37" y="241.6" text-anchor="end" class="tk">4</text><line x1="224" y1="381.6" x2="224" y2="385.6" class="tick"/><line x1="40" y1="201.6" x2="44" y2="201.6" class="tick"/><line x1="260" y1="381.6" x2="260" y2="385.6" class="tick"/><line x1="40" y1="165.6" x2="44" y2="165.6" class="tick"/><text x="260" y="396.6" text-anchor="middle" class="tk">6</text><text x="37" y="169.6" text-anchor="end" class="tk">6</text><line x1="296" y1="381.6" x2="296" y2="385.6" class="tick"/><line x1="40" y1="129.6" x2="44" y2="129.6" class="tick"/><line x1="332" y1="381.6" x2="332" y2="385.6" class="tick"/><line x1="40" y1="93.6" x2="44" y2="93.6" class="tick"/><text x="332" y="396.6" text-anchor="middle" class="tk">8</text><text x="37" y="97.6" text-anchor="end" class="tk">8</text><line x1="368" y1="381.6" x2="368" y2="385.6" class="tick"/><line x1="40" y1="57.6" x2="44" y2="57.6" class="tick"/><text x="38" y="395.6" text-anchor="end" class="tk">0</text><line x1="44" y1="417.6" x2="44" y2="36" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="8" y1="381.6" x2="389.6" y2="381.6" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-bd iw-off" data-k="c1"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-bd iw-off" data-k="c2"/><line x1="29.6" y1="36" x2="284" y2="417.6" class="iw-bd iw-off" data-k="c3"/><g id="iw-ghost"></g><line id="iw-obj" class="iw-obj iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0"/><line id="iw-seg" class="iw-seg iw-off" x1="0" y1="0" x2="0" y2="0"/><line id="iw-arr" class="arr r iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0" marker-end="url(#iw-ar)"/><circle cx="44" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="273.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="57.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="188" cy="165.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="260" cy="381.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="5.5" class="opt iw-off" data-k="opt"/></svg>
-<span class="gl s" style="left:418.4px;top:381.6px">\(x_1\)</span>
-<span class="gl s" style="left:44px;top:10.1px">\(x_2\)</span>
-<span class="gl s iw-off bg" data-k="c1" style="left:222.2px;top:50.4px">\(x_1 = 4\)</span>
-<span class="gl s iw-off bg" data-k="c2" style="left:351.8px;top:150.5px">\(2x_2 = 12\)</span>
-<span class="gl s iw-off bg" data-k="c3" style="left:296px;top:282.6px">\(3x_1 + 2x_2 = 18\)</span>
-<span class="gl c iw-off" data-k="reg" style="left:99.8px;top:289.8px">\(\text{feasible region}\)</span>
-<span class="gl s iw-off" data-k="cp" style="left:69.9px;top:368.6px">\((0, 0)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:213.9px;top:368.6px">\((4, 0)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:216.1px;top:265.7px">\((4, 3)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:140.5px;top:150.5px">\((2, 6)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:69.9px;top:150.5px">\((0, 6)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:71.4px;top:49.7px">\((0, 9)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:213.9px;top:150.5px">\((4, 6)\)</span>
-<span class="gl s iw-off bg" data-k="cp" style="left:285.9px;top:368.6px">\((6, 0)\)</span>
-<span class="gl s z iw-off bg" data-k="opt" style="left:143px;top:131.4px">\(\text{optimal}\)</span>
-<span class="gl s z iw-zl iw-off" id="iw-zl" data-k="obj" style="left:0px;top:0px"></span>
-</div></div>
-<p class="iw-status" id="iw-status" aria-live="polite">Start with Step 1: draw the constraints one at a time.</p></div>
-<div class="iw-right">
+<div class="iw-left"><div class="iw-scroll"><div class="geo-fig" style="width:100%"><svg width="436" height="426" viewBox="0 0 436 426" role="img" aria-label="Weekly production, with product 1 on the horizontal axis and product 2 on the vertical axis. The text below describes the selected constraints and profit."><defs><marker id="iw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="iw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><line x1="80" y1="417.6" x2="80" y2="36" class="iw-grid"/><line x1="8" y1="345.6" x2="389.6" y2="345.6" class="iw-grid"/><line x1="116" y1="417.6" x2="116" y2="36" class="iw-grid"/><line x1="8" y1="309.6" x2="389.6" y2="309.6" class="iw-grid"/><line x1="152" y1="417.6" x2="152" y2="36" class="iw-grid"/><line x1="8" y1="273.6" x2="389.6" y2="273.6" class="iw-grid"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-grid"/><line x1="8" y1="237.6" x2="389.6" y2="237.6" class="iw-grid"/><line x1="224" y1="417.6" x2="224" y2="36" class="iw-grid"/><line x1="8" y1="201.6" x2="389.6" y2="201.6" class="iw-grid"/><line x1="260" y1="417.6" x2="260" y2="36" class="iw-grid"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-grid"/><line x1="296" y1="417.6" x2="296" y2="36" class="iw-grid"/><line x1="8" y1="129.6" x2="389.6" y2="129.6" class="iw-grid"/><line x1="332" y1="417.6" x2="332" y2="36" class="iw-grid"/><line x1="8" y1="93.6" x2="389.6" y2="93.6" class="iw-grid"/><line x1="368" y1="417.6" x2="368" y2="36" class="iw-grid"/><line x1="8" y1="57.6" x2="389.6" y2="57.6" class="iw-grid"/><polygon points="44,381.6 389.6,381.6 389.6,36 44,36" class="iw-sh iw-off" data-k="sh-nn"/><polygon points="8,417.6 188,417.6 188,36 8,36" class="iw-sh iw-off" data-k="sh-c1"/><polygon points="8,417.6 389.6,417.6 389.6,165.6 8,165.6" class="iw-sh iw-off" data-k="sh-c2"/><polygon points="8,417.6 284,417.6 29.6,36 8,36" class="iw-sh" data-k="sh-c3"/><polygon points="44,381.6 188,381.6 188,273.6 116,165.6 44,165.6" class="iw-reg iw-off" data-k="reg"/><line x1="8" y1="381.6" x2="400.4" y2="381.6" class="ax" marker-end="url(#iw-ah)"/><line x1="44" y1="417.6" x2="44" y2="25.2" class="ax" marker-end="url(#iw-ah)"/><line x1="80" y1="381.6" x2="80" y2="385.6" class="tick"/><line x1="40" y1="345.6" x2="44" y2="345.6" class="tick"/><line x1="116" y1="381.6" x2="116" y2="385.6" class="tick"/><line x1="40" y1="309.6" x2="44" y2="309.6" class="tick"/><text x="116" y="396.6" text-anchor="middle" class="tk">2</text><text x="37" y="313.6" text-anchor="end" class="tk">2</text><line x1="152" y1="381.6" x2="152" y2="385.6" class="tick"/><line x1="40" y1="273.6" x2="44" y2="273.6" class="tick"/><line x1="188" y1="381.6" x2="188" y2="385.6" class="tick"/><line x1="40" y1="237.6" x2="44" y2="237.6" class="tick"/><text x="188" y="396.6" text-anchor="middle" class="tk">4</text><text x="37" y="241.6" text-anchor="end" class="tk">4</text><line x1="224" y1="381.6" x2="224" y2="385.6" class="tick"/><line x1="40" y1="201.6" x2="44" y2="201.6" class="tick"/><line x1="260" y1="381.6" x2="260" y2="385.6" class="tick"/><line x1="40" y1="165.6" x2="44" y2="165.6" class="tick"/><text x="260" y="396.6" text-anchor="middle" class="tk">6</text><text x="37" y="169.6" text-anchor="end" class="tk">6</text><line x1="296" y1="381.6" x2="296" y2="385.6" class="tick"/><line x1="40" y1="129.6" x2="44" y2="129.6" class="tick"/><line x1="332" y1="381.6" x2="332" y2="385.6" class="tick"/><line x1="40" y1="93.6" x2="44" y2="93.6" class="tick"/><text x="332" y="396.6" text-anchor="middle" class="tk">8</text><text x="37" y="97.6" text-anchor="end" class="tk">8</text><line x1="368" y1="381.6" x2="368" y2="385.6" class="tick"/><line x1="40" y1="57.6" x2="44" y2="57.6" class="tick"/><text x="38" y="395.6" text-anchor="end" class="tk">0</text><line x1="44" y1="417.6" x2="44" y2="36" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="8" y1="381.6" x2="389.6" y2="381.6" class="iw-bd iw-nn iw-off" data-k="nn"/><line x1="188" y1="417.6" x2="188" y2="36" class="iw-bd iw-off" data-k="c1"/><line x1="8" y1="165.6" x2="389.6" y2="165.6" class="iw-bd iw-off" data-k="c2"/><line x1="29.6" y1="36" x2="284" y2="417.6" class="iw-bd" data-k="c3"/><g data-k="intercepts"><circle cx="260" cy="381.6" r="4" fill="#224b8d"/><circle cx="44" cy="57.6" r="4" fill="#224b8d"/><text x="270" y="371" fill="#224b8d" font-size="14">(6, 0)</text><text x="55" y="48" fill="#224b8d" font-size="14">(0, 9)</text></g><g id="iw-ghost"></g><line id="iw-obj" class="iw-obj iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0"/><line id="iw-seg" class="iw-seg iw-off" x1="0" y1="0" x2="0" y2="0"/><line id="iw-arr" class="arr r iw-off" data-k="obj" x1="0" y1="0" x2="0" y2="0" marker-end="url(#iw-ar)"/><circle cx="44" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="381.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="188" cy="273.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="165.6" r="3.2" class="pt iw-off" data-k="cp"/><circle cx="44" cy="57.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="188" cy="165.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="260" cy="381.6" r="3.2" class="op iw-off" data-k="cp"/><circle cx="116" cy="165.6" r="5.5" class="opt iw-off" data-k="opt"/>
+
+<text class="iw-label s" x="418.4" y="386.1">x₁</text>
+<text class="iw-label s" x="44" y="14.6">x₂</text>
+<text class="iw-label s iw-off" data-k="c1" x="222.2" y="54.9">x₁ = 4</text>
+<text class="iw-label s iw-off" data-k="c2" x="351.8" y="155.0">2x₂ = 12</text>
+<text class="iw-label s" data-k="c3" x="260" y="301">3x₁ + 2x₂ = 18</text>
+<text class="iw-label c iw-off" data-k="reg" x="99.8" y="294.3">feasible region</text>
+<text class="iw-label s iw-off" data-k="cp" x="69.9" y="373.1">(0, 0)</text>
+<text class="iw-label s iw-off" data-k="cp" x="213.9" y="373.1">(4, 0)</text>
+<text class="iw-label s iw-off" data-k="cp" x="216.1" y="270.2">(4, 3)</text>
+<text class="iw-label s iw-off" data-k="cp" x="140.5" y="155.0">(2, 6)</text>
+<text class="iw-label s iw-off" data-k="cp" x="69.9" y="155.0">(0, 6)</text>
+<text class="iw-label s iw-off" data-k="cp" x="71.4" y="54.2">(0, 9)</text>
+<text class="iw-label s iw-off" data-k="cp" x="213.9" y="155.0">(4, 6)</text>
+<text class="iw-label s iw-off" data-k="cp" x="285.9" y="373.1">(6, 0)</text>
+<text class="iw-label s z iw-off" data-k="opt" x="143" y="135.9">optimal</text>
+<text class="iw-label s z iw-zl iw-off" id="iw-zl" data-k="obj" x="0" y="4.5"></text>
+</svg></div></div>
+<p class="iw-status" id="iw-status" aria-live="polite">Plant 3 is drawn. Which intercept does Plant 1 rule out? Add its boundary to check.</p></div>
+<div class="iw-right" tabindex="0" role="region" aria-label="Four steps for drawing the feasible region and moving the profit line">
 <ol class="steps iw-steps">
-<li><b>Draw each constraint boundary.</b> Replace the inequality by an equality and draw the resulting line; two points are enough, for example where the line meets the axes. Then test a point such as the origin to decide which side of the line satisfies the inequality.
+<li><b>Add the other boundaries.</b> Choose a constraint to show or hide it. Where would you draw \(x_1=4\)? What about \(2x_2=12\)? For each inequality, test a point <i>off</i> its boundary to choose the correct side.
 <div class="iw-btns">
 <button type="button" data-c="nn" aria-pressed="false">Nonnegativity: \(x_1, x_2 \ge 0\)</button>
 <button type="button" data-c="c1" aria-pressed="false">Plant 1: \(x_1 \le 4\)</button>
 <button type="button" data-c="c2" aria-pressed="false">Plant 2: \(2x_2 \le 12\)</button>
-<button type="button" data-c="c3" aria-pressed="false">Plant 3: \(3x_1 + 2x_2 \le 18\)</button>
+<button type="button" data-c="c3" aria-pressed="true">Plant 3: \(3x_1 + 2x_2 \le 18\)</button>
 </div></li>
-<li><b>Find the feasible region.</b> It is the set of points that lie on the correct side of every constraint: where all the shaded areas overlap.
+<li><b>Find the feasible region.</b> Keep only the overlap of all the shaded areas. Is \((4,6)\) in it? Check Plant 3 before you show the corners.
 <div class="iw-btns">
 <button type="button" data-a="reg" aria-pressed="false">Feasible region</button>
 <button type="button" data-a="cp" aria-pressed="false">Corner points</button>
 </div></li>
-<li><b>Draw the objective as a line.</b> Fix a value of \(Z\) and draw the line \(3x_1 + 5x_2 = Z\). Lines for different values of \(Z\) are parallel, and \(Z\) increases in the direction of the objective coefficients \((3, 5)\), shown by the arrow.
+<li><b>Draw a profit line.</b> For \(Z=10\), connect \((10/3,0)\) and \((0,2)\). Every point on that line earns $10,000. Try doubling the profit. Does the slope change?
 <div class="iw-btns">
 <button type="button" data-z="10" aria-pressed="false">\(Z = 10\)</button>
 <button type="button" data-z="20" aria-pressed="false">\(Z = 20\)</button>
 <button type="button" data-z="30" aria-pressed="false">\(Z = 30\)</button>
 </div>
-<div class="iw-slide"><label for="iw-z">Move the line:</label> <input type="range" id="iw-z" min="0" max="45" step="1" value="0"> <span class="iw-zv" id="iw-zv"></span></div></li>
-<li><b>Slide the objective line.</b> Move it parallel to itself in the improving direction for as long as it still touches the feasible region. The last feasible point it touches is an optimal solution.
+<div class="iw-slide"><label for="iw-z">Move the line:</label> <input type="range" id="iw-z" aria-label="Weekly profit in thousands of dollars" min="0" max="45" step="1" value="0"> <span class="iw-zv" id="iw-zv"></span></div></li>
+<li><b>Slide the line.</b> All profit lines have slope \(-3/5\). Follow the arrow toward larger profits. Can you move past \(Z=30\) and still touch the feasible region? Try the slider before revealing the answer.
 <div class="iw-btns">
 <button type="button" class="go" id="iw-go">&#9654; Slide to the optimum</button>
 <button type="button" id="iw-reset">Reset</button>
@@ -223,11 +261,11 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
   var NAMES = {nn: "Nonnegativity", c1: "Plant 1", c2: "Plant 2", c3: "Plant 3"};
   var MSG = {
     nn: "Nonnegativity: " + X1 + " &ge; 0 and " + X2 + " &ge; 0 keep only the first quadrant (shaded). Their boundaries are the two axes.",
-    c1: "Plant 1, " + X1 + " &le; 4: the boundary " + X1 + " = 4 is a vertical line. Test the origin: 0 &le; 4 is true, so the side containing (0, 0), to the left of the line, is shaded.",
+    c1: "Plant 1, " + X1 + " &le; 4: the boundary " + X1 + " = 4 is a vertical line. Test the origin: 0 &le; 4 is true, so shade to the left. The point (6, 0) needs 6 hours here. Plant 1 has only 4.",
     c2: "Plant 2, 2" + X2 + " &le; 12: the boundary 2" + X2 + " = 12 is the horizontal line " + X2 + " = 6. Test the origin: 0 &le; 12 is true, so the side below the line is shaded.",
     c3: "Plant 3, 3" + X1 + " + 2" + X2 + " &le; 18: the boundary passes through its axis points (6, 0) and (0, 9). Test the origin: 0 &le; 18 is true, so the side below the line is shaded."
   };
-  var st = {on: {nn: false, c1: false, c2: false, c3: false}, reg: false, cp: false, z: null};
+  var st = {on: {nn: false, c1: false, c2: false, c3: true}, reg: false, cp: false, z: null};
   var anim = null;
   var slider = document.getElementById("iw-z"), zv = document.getElementById("iw-zv"), status = document.getElementById("iw-status");
 
@@ -283,12 +321,13 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
       show(c, st.on[c]); show("sh-" + c, st.on[c] && !st.reg);
       root.querySelector('[data-c="' + c + '"]').setAttribute("aria-pressed", st.on[c]);
     });
-    show("reg", st.reg); show("cp", st.cp); root.classList.toggle("iw-regon", st.reg);
+    show("intercepts", st.on.c3 && !st.cp && !st.reg);
+    show("reg", st.reg); show("cp", st.cp);
     root.querySelector('[data-a="reg"]').setAttribute("aria-pressed", st.reg);
     root.querySelector('[data-a="cp"]').setAttribute("aria-pressed", st.cp);
     var z = st.z, ghost = document.getElementById("iw-ghost"), seg = document.getElementById("iw-seg");
     root.querySelectorAll("[data-z]").forEach(function (b) { b.setAttribute("aria-pressed", z !== null && Math.abs(z - b.getAttribute("data-z")) < 1e-9); });
-    if (z === null) { show("obj", false); show("opt", false); seg.classList.add("iw-off"); ghost.innerHTML = ""; zv.textContent = ""; return; }
+    if (z === null) { slider.value = 0; show("obj", false); show("opt", false); seg.classList.add("iw-off"); ghost.innerHTML = ""; zv.textContent = ""; return; }
     show("obj", true);
     zv.innerHTML = ZI + " = " + ((Math.abs(z - Math.round(z)) < 1e-9) ? Math.round(z) : z.toFixed(1));
     var L = clip(z, XMIN, XMAX, YMIN, YMAX);
@@ -302,12 +341,13 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
     if (R) { setLine(seg, R[0], R[1]); seg.classList.remove("iw-off"); } else seg.classList.add("iw-off");
     // arrow and label near the lower-right end of the line, just above the x1 axis
     var A = [(z - 5 * 0.55) / 3, 0.55];
+    if (A[0] < 0) A = [0, z / 5];
     if (A[0] > 8.2) A = [8.2, (z - 3 * 8.2) / 5];
     var T = [A[0] + 1.1 * DIR[0], A[1] + 1.1 * DIR[1]];
     setLine(document.getElementById("iw-arr"), A, T);
     var zl = document.getElementById("iw-zl");
-    zl.style.left = px(T[0] + 0.62) + "px"; zl.style.top = py(T[1] + 0.12) + "px";
-    zl.innerHTML = zv.innerHTML;
+    zl.setAttribute("x", px(T[0] + 0.53)); zl.setAttribute("y", py(T[1] + 0.12) + 4.5);
+    zl.textContent = zv.textContent;
     show("opt", Math.abs(z - 36) < 1e-9);
   }
   function say(html) { status.innerHTML = html; }
@@ -323,19 +363,19 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
       stop(); var c = b.getAttribute("data-c");
       st.on[c] = !st.on[c];
       if (!st.on[c]) { st.reg = false; st.cp = false; st.z = null; say(NAMES[c] + " removed."); }
-      else say(MSG[c] + (allOn() ? " All four constraints are drawn: on to Step 2." : ""));
+      else say(MSG[c] + (allOn() ? " All five inequalities are shown. Now find their overlap." : ""));
       render();
     });
   });
   root.querySelector('[data-a="reg"]').addEventListener("click", function () {
     stop(); st.reg = !st.reg;
-    if (st.reg) { setAll(true); say("The feasible region (blue) is where all four constraints hold: the area that every shading covered. Every point in it, including its edges, is a feasible production plan."); }
-    else { st.z = null; say("Feasible region hidden."); }
+    if (st.reg) { setAll(true); say("The feasible region (blue) is where all five inequalities hold, including both nonnegativity conditions. Every point in it, including its edges, is a feasible production plan."); }
+    else { st.z = null; st.cp = false; say("Feasible region and corners hidden."); }
     render();
   });
   root.querySelector('[data-a="cp"]').addEventListener("click", function () {
     stop(); st.cp = !st.cp;
-    if (st.cp) { setAll(true); say("Corner points are where two constraint boundaries meet. Filled dots are corner-point feasible (CPF) solutions: (0, 0), (4, 0), (4, 3), (2, 6), (0, 6). Open dots, (0, 9), (4, 6), (6, 0), are corner-point infeasible: they violate a constraint."); }
+    if (st.cp) { setAll(true); st.reg = true; say("Filled dots satisfy all five inequalities. Open dots fail at least one. At (4, 6), Plant 3 needs 3 &times; 4 + 2 &times; 6 = 24 hours, but only 18 are available."); }
     else say("Corner points hidden.");
     render();
   });
@@ -346,24 +386,71 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
   document.getElementById("iw-go").addEventListener("click", function () {
     stop();
     var z0 = (st.z === null || st.z >= 36) ? 0 : st.z, t0 = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setZ(36); return; }
+    say("Watch where the line crosses the region. As profit approaches its maximum, that segment shrinks to a point.");
     setZ(z0, true);
     function step(t) {
       if (t0 === null) t0 = t;
       var z = Math.min(36, z0 + (t - t0) / 1000 * 14);
-      setZ(z, z < 36); if (z < 36) say(zMessage(z));
+      if (!root.isConnected) return;
+      setZ(z, z < 36);
       anim = z < 36 ? requestAnimationFrame(step) : null;
     }
     anim = requestAnimationFrame(step);
   });
   document.getElementById("iw-reset").addEventListener("click", function () {
-    stop(); setAll(false); st.reg = false; st.cp = false; st.z = null; slider.value = 0; render();
-    say("Start with Step 1: draw the constraints one at a time.");
+    stop(); setAll(false); st.on.c3 = true; st.reg = false; st.cp = false; st.z = null; slider.value = 0; render();
+    say("Plant 3 is drawn. Which intercept does Plant 1 rule out? Add its boundary to check.");
   });
   render();
 })();
 </script>
-<p class="geo-cap">Figure 1. The running example, step by step. Each shaded area is where one constraint holds, and the feasible region is where they all overlap. The dashed red line is the objective line \(3x_1 + 5x_2 = Z\): its thick part contains the feasible solutions with that value of \(Z\), and the arrow points in the direction in which \(Z\) increases.</p>
-<p>For the running example, the optimal solution is \((x_1, x_2) = (2, 6)\) with \(Z = 36\): produce 2 batches of product 1 and 6 batches of product 2 per week, for a weekly profit of $36,000. At this point the constraints \(2x_2 \le 12\) and \(3x_1 + 2x_2 \le 18\) hold with equality, so they are <i>binding</i> (or <i>active</i>), while Plant 1 still has 2 of its 4 hours available.</p>
+<p class="geo-cap">Figure 1. The thick part of the dashed line shows the feasible plans with profit \(Z\). The arrow points in the direction \((3,5)\) of increasing profit.</p>
+<h3>Why stop at $36,000?</h3>
+<figure class="lesson-figure fig" id="profit-lines">
+<div class="profit-plots">
+<svg width="192" height="220" viewBox="0 0 192 220" role="img" aria-label="Z = 30. A segment.">
+<text x="96" y="17" text-anchor="middle" font-weight="bold">Z = 30</text>
+<path d="M38 179V65H76L114 122V179Z" fill="#e5eef8" stroke="#224b8d" stroke-width="1.6"/>
+<path d="M38 22V179H164" fill="none" stroke="#52677e"/>
+<path d="M38 65L152 133.4" stroke="#b44326" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+<path d="M38 65L101.3333 103" stroke="#b44326" stroke-width="5" stroke-linecap="round"/>
+<text x="21" y="23" text-anchor="middle" font-style="italic">x₂</text><text x="176" y="183" text-anchor="middle" font-style="italic">x₁</text>
+<text x="29" y="69" text-anchor="end">6</text><text x="76" y="194" text-anchor="middle">2</text>
+<text x="96" y="215" text-anchor="middle" fill="#923820">A segment</text>
+</svg>
+<svg width="192" height="220" viewBox="0 0 192 220" role="img" aria-label="Z = 36. One point.">
+<text x="96" y="17" text-anchor="middle" font-weight="bold">Z = 36</text>
+<path d="M38 179V65H76L114 122V179Z" fill="#e5eef8" stroke="#224b8d" stroke-width="1.6"/>
+<path d="M38 22V179H164" fill="none" stroke="#52677e"/>
+<path d="M38 42.2L152 110.6" stroke="#b44326" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+<circle cx="76" cy="65" r="5" fill="#b44326"/><text x="88" y="54">(2, 6)</text>
+<text x="21" y="23" text-anchor="middle" font-style="italic">x₂</text><text x="176" y="183" text-anchor="middle" font-style="italic">x₁</text>
+<text x="29" y="69" text-anchor="end">6</text><text x="76" y="194" text-anchor="middle">2</text>
+<text x="96" y="215" text-anchor="middle" fill="#923820">One point</text>
+</svg>
+<svg width="192" height="220" viewBox="0 0 192 220" role="img" aria-label="Z = 40. No contact.">
+<text x="96" y="17" text-anchor="middle" font-weight="bold">Z = 40</text>
+<path d="M38 179V65H76L114 122V179Z" fill="#e5eef8" stroke="#224b8d" stroke-width="1.6"/>
+<path d="M38 22V179H164" fill="none" stroke="#52677e"/>
+<path d="M38 27L152 95.4" stroke="#b44326" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+
+<text x="21" y="23" text-anchor="middle" font-style="italic">x₂</text><text x="176" y="183" text-anchor="middle" font-style="italic">x₁</text>
+<text x="29" y="69" text-anchor="end">6</text><text x="76" y="194" text-anchor="middle">2</text>
+<text x="96" y="215" text-anchor="middle" fill="#923820">No contact</text>
+</svg>
+</div>
+<figcaption>The feasible region stays fixed. At $30,000 there are many possible plans, at $36,000 there is exactly one, and at $40,000 there are none.</figcaption>
+</figure>
+<p>Which two lines meet at that last point? Plant 2 gives \(2x_2=12\), so \(x_2=6\). Put this into the Plant 3 equation to get \(3x_1+12=18\), so \(x_1=2\). Plant 1 has 2 hours left. Plants 2 and 3 use all their hours, so their constraints are <i>binding</i>.</p>
+<p>Make <b>2 batches of product 1 and 6 of product 2</b>. The weekly profit is \(3(2)+5(6)=36\) thousand dollars.</p>
+<details><summary>Can we prove the graph is right without relying on the drawing?</summary>
+<p>Every feasible plan satisfies \(3x_1+2x_2\le18\) and \(x_2\le6\), so</p>
+\[
+Z=(3x_1+2x_2)+3x_2\le18+3(6)=36.
+\]
+<p>The plan \((2,6)\) reaches this upper bound. To reach it, both inequalities have to hold with equality, and their lines meet only once.</p>
+</details>
 <h2>Terminology</h2>
 <dl class="terms">
 <dt>Feasible and infeasible solutions</dt>
@@ -375,7 +462,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <dt>Binding (active) constraint</dt>
 <dd>A constraint that holds with equality at a given solution.</dd>
 <dt>Corner point</dt>
-<dd>A point where constraint boundaries intersect: two lines in two dimensions, three planes in three dimensions, and in general \(n\) constraint boundaries when there are \(n\) decision variables. A corner point that is feasible is a <i>corner-point feasible (CPF) solution</i>; otherwise it is a <i>corner-point infeasible solution</i>.</dd>
+<dd>A point determined by the intersection of two nonparallel boundary lines in the plane. With \(n\) decision variables, we need \(n\) linearly independent boundary equations. More boundaries may pass through that same point. A corner point that is feasible is a <i>corner-point feasible (CPF) solution</i>; otherwise it is a <i>corner-point infeasible solution</i>.</dd>
 <dt>Adjacent CPF solutions</dt>
 <dd>Two CPF solutions joined by an edge of the feasible region. For example, \((4, 0)\) and \((2, 6)\) are the two CPF solutions adjacent to \((4, 3)\) in Figure 1 (with the corner points shown).</dd>
 </dl>
@@ -395,7 +482,7 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p><b>A unique optimal solution</b>, as in the running example.</p>
 <div class="oc-row">
 <div class="oc-col">
-<p><b>Multiple optimal solutions.</b> This happens when the objective line is parallel to a constraint that is binding at the optimum. For example:</p>
+<p><b>Multiple optimal solutions.</b> An entire feasible edge can lie on the best objective line. For example:</p>
 \[
 \begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
 \text{min} & Z = & x_1 & + & x_2 &  &  \\
@@ -405,17 +492,17 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
-<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figm1" style="width:245px;height:225px"><svg width="245" height="225" viewBox="0 0 245 225" role="img" aria-label="Multiple optimal solutions"><defs><marker id="ah-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="78,99 128,99 128,149" class="fr"/><line x1="28" y1="199" x2="213" y2="199" class="ax" marker-end="url(#ah-m1)"/><line x1="28" y1="199" x2="28" y2="14" class="ax" marker-end="url(#ah-m1)"/><line x1="78" y1="199" x2="78" y2="203" class="tick"/><text x="78" y="214" text-anchor="middle" class="tk">1</text><line x1="128" y1="199" x2="128" y2="203" class="tick"/><text x="128" y="214" text-anchor="middle" class="tk">2</text><line x1="178" y1="199" x2="178" y2="203" class="tick"/><text x="178" y="214" text-anchor="middle" class="tk">3</text><line x1="24" y1="149" x2="28" y2="149" class="tick"/><text x="21" y="153" text-anchor="end" class="tk">1</text><line x1="24" y1="99" x2="28" y2="99" class="tick"/><text x="21" y="103" text-anchor="end" class="tk">2</text><line x1="24" y1="49" x2="28" y2="49" class="tick"/><text x="21" y="53" text-anchor="end" class="tk">3</text><text x="22" y="213" text-anchor="end" class="tk">0</text><line x1="28" y1="49" x2="178" y2="199"/><line x1="128" y1="199" x2="128" y2="29"/><line x1="28" y1="99" x2="198" y2="99"/><line x1="63" y1="34" x2="193" y2="164" class="ob"/><line x1="78" y1="99" x2="128" y2="149" class="oe"/><line x1="175.5" y1="146.5" x2="153" y2="169" class="arr r" marker-end="url(#ar-m1)"/><circle cx="78" cy="99" r="4.0" class="opt"/><circle cx="128" cy="149" r="4.0" class="opt"/><circle cx="128" cy="99" r="2.6" class="pt"/></svg>
-<span class="gl s" style="left:225px;top:200px">\(x_1\)</span>
-<span class="gl s" style="left:28px;top:4px">\(x_2\)</span>
-<span class="gl t" style="left:87.8px;top:83.9px">\((1, 2)\)</span>
-<span class="gl t" style="left:149.7px;top:145.6px">\((2, 1)\)</span>
-<span class="gl t" style="left:145px;top:86.7px">\((2, 2)\)</span>
-<span class="gl t" style="left:131.8px;top:20px">\(x_1 = 2\)</span>
-<span class="gl t" style="left:190.5px;top:90px">\(x_2 = 2\)</span>
-<span class="gl t" style="left:60.5px;top:121.4px">\(x_1 + x_2 = 3\)</span>
-<span class="gl t z" style="left:197.2px;top:142.1px">\(Z = 4\)</span>
-<span class="gl t z" style="left:89.9px;top:137.1px">\(Z = 3\)</span>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figm1" style="width:245px;aspect-ratio:245/225"><svg width="245" height="225" viewBox="0 0 245 225" role="img" aria-label="Multiple optimal solutions"><defs><marker id="ah-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="78,99 128,99 128,149" class="fr"/><line x1="28" y1="199" x2="213" y2="199" class="ax" marker-end="url(#ah-m1)"/><line x1="28" y1="199" x2="28" y2="14" class="ax" marker-end="url(#ah-m1)"/><line x1="78" y1="199" x2="78" y2="203" class="tick"/><text x="78" y="214" text-anchor="middle" class="tk">1</text><line x1="128" y1="199" x2="128" y2="203" class="tick"/><text x="128" y="214" text-anchor="middle" class="tk">2</text><line x1="178" y1="199" x2="178" y2="203" class="tick"/><text x="178" y="214" text-anchor="middle" class="tk">3</text><line x1="24" y1="149" x2="28" y2="149" class="tick"/><text x="21" y="153" text-anchor="end" class="tk">1</text><line x1="24" y1="99" x2="28" y2="99" class="tick"/><text x="21" y="103" text-anchor="end" class="tk">2</text><line x1="24" y1="49" x2="28" y2="49" class="tick"/><text x="21" y="53" text-anchor="end" class="tk">3</text><text x="22" y="213" text-anchor="end" class="tk">0</text><line x1="28" y1="49" x2="178" y2="199"/><line x1="128" y1="199" x2="128" y2="29"/><line x1="28" y1="99" x2="198" y2="99"/><line x1="63" y1="34" x2="193" y2="164" class="ob"/><line x1="78" y1="99" x2="128" y2="149" class="oe"/><line x1="175.5" y1="146.5" x2="153" y2="169" class="arr r" marker-end="url(#ar-m1)"/><circle cx="78" cy="99" r="4.0" class="opt"/><circle cx="128" cy="149" r="4.0" class="opt"/><circle cx="128" cy="99" r="2.6" class="pt"/></svg>
+<span class="gl s" style="left:91.8367%;top:88.8889%">\(x_1\)</span>
+<span class="gl s" style="left:11.4286%;top:1.7778%">\(x_2\)</span>
+<span class="gl t" style="left:35.8367%;top:37.2889%">\((1, 2)\)</span>
+<span class="gl t" style="left:61.1020%;top:64.7111%">\((2, 1)\)</span>
+<span class="gl t" style="left:59.1837%;top:38.5333%">\((2, 2)\)</span>
+<span class="gl t" style="left:53.7959%;top:8.8889%">\(x_1 = 2\)</span>
+<span class="gl t" style="left:77.7551%;top:40.0000%">\(x_2 = 2\)</span>
+<span class="gl t" style="left:24.6939%;top:53.9556%">\(x_1 + x_2 = 3\)</span>
+<span class="gl t z" style="left:80.4898%;top:63.1556%">\(Z = 4\)</span>
+<span class="gl t z" style="left:36.6939%;top:60.9333%">\(Z = 3\)</span>
 </div></div></div>
 <p>Here the objective line is parallel to \(x_1 + x_2 = 3\), so every point of the edge from \((1, 2)\) to \((2, 1)\) is optimal, with \(Z = 3\). In fact, a linear program with an optimal solution has either exactly one or infinitely many: if two points are optimal, every point on the segment between them is feasible and has the same value of \(Z\).</p>
 </div>
@@ -429,14 +516,14 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
-<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figu1" style="width:252px;height:206px"><svg width="252" height="206" viewBox="0 0 252 206" role="img" aria-label="Unbounded objective"><defs><marker id="ah-u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="28,76 59.2,138.4 184,180 210,180 210,24 28,24" class="fr fade"/><line x1="28" y1="180" x2="220" y2="180" class="ax" marker-end="url(#ah-u1)"/><line x1="28" y1="180" x2="28" y2="14" class="ax" marker-end="url(#ah-u1)"/><line x1="54" y1="180" x2="54" y2="184" class="tick"/><line x1="80" y1="180" x2="80" y2="184" class="tick"/><text x="80" y="195" text-anchor="middle" class="tk">2</text><line x1="106" y1="180" x2="106" y2="184" class="tick"/><line x1="132" y1="180" x2="132" y2="184" class="tick"/><text x="132" y="195" text-anchor="middle" class="tk">4</text><line x1="158" y1="180" x2="158" y2="184" class="tick"/><line x1="184" y1="180" x2="184" y2="184" class="tick"/><text x="184" y="195" text-anchor="middle" class="tk">6</text><line x1="210" y1="180" x2="210" y2="184" class="tick"/><line x1="24" y1="154" x2="28" y2="154" class="tick"/><line x1="24" y1="128" x2="28" y2="128" class="tick"/><text x="21" y="132" text-anchor="end" class="tk">2</text><line x1="24" y1="102" x2="28" y2="102" class="tick"/><line x1="24" y1="76" x2="28" y2="76" class="tick"/><text x="21" y="80" text-anchor="end" class="tk">4</text><line x1="24" y1="50" x2="28" y2="50" class="tick"/><line x1="24" y1="24" x2="28" y2="24" class="tick"/><text x="21" y="28" text-anchor="end" class="tk">6</text><text x="22" y="194" text-anchor="end" class="tk">0</text><line x1="28" y1="76" x2="80" y2="180"/><line x1="28" y1="128" x2="184" y2="180"/><line x1="28" y1="50" x2="210" y2="141" class="ob"/><line x1="142.4" y1="107.2" x2="161" y2="70" class="arr r" marker-end="url(#ar-u1)"/><circle cx="28" cy="76" r="2.6" class="pt"/><circle cx="59.2" cy="138.4" r="2.6" class="pt"/><circle cx="184" cy="180" r="2.6" class="pt"/></svg>
-<span class="gl s" style="left:232px;top:181px">\(x_1\)</span>
-<span class="gl s" style="left:28px;top:4px">\(x_2\)</span>
-<span class="gl t" style="left:49.8px;top:78.7px">\((0, 4)\)</span>
-<span class="gl t" style="left:81.9px;top:124.8px">\((1.2, 1.6)\)</span>
-<span class="gl t" style="left:187.6px;top:166.5px">\((6, 0)\)</span>
-<span class="gl t z" style="left:197.4px;top:116.4px">\(Z = 10\)</span>
-<span class="gl t z" style="left:163.9px;top:61px">\(Z \to \infty\)</span>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figu1" style="width:252px;aspect-ratio:252/206"><svg width="252" height="206" viewBox="0 0 252 206" role="img" aria-label="Unbounded objective"><defs><marker id="ah-u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="28,76 59.2,138.4 184,180 210,180 210,24 28,24" class="fr fade"/><line x1="28" y1="180" x2="220" y2="180" class="ax" marker-end="url(#ah-u1)"/><line x1="28" y1="180" x2="28" y2="14" class="ax" marker-end="url(#ah-u1)"/><line x1="54" y1="180" x2="54" y2="184" class="tick"/><line x1="80" y1="180" x2="80" y2="184" class="tick"/><text x="80" y="195" text-anchor="middle" class="tk">2</text><line x1="106" y1="180" x2="106" y2="184" class="tick"/><line x1="132" y1="180" x2="132" y2="184" class="tick"/><text x="132" y="195" text-anchor="middle" class="tk">4</text><line x1="158" y1="180" x2="158" y2="184" class="tick"/><line x1="184" y1="180" x2="184" y2="184" class="tick"/><text x="184" y="195" text-anchor="middle" class="tk">6</text><line x1="210" y1="180" x2="210" y2="184" class="tick"/><line x1="24" y1="154" x2="28" y2="154" class="tick"/><line x1="24" y1="128" x2="28" y2="128" class="tick"/><text x="21" y="132" text-anchor="end" class="tk">2</text><line x1="24" y1="102" x2="28" y2="102" class="tick"/><line x1="24" y1="76" x2="28" y2="76" class="tick"/><text x="21" y="80" text-anchor="end" class="tk">4</text><line x1="24" y1="50" x2="28" y2="50" class="tick"/><line x1="24" y1="24" x2="28" y2="24" class="tick"/><text x="21" y="28" text-anchor="end" class="tk">6</text><text x="22" y="194" text-anchor="end" class="tk">0</text><line x1="28" y1="76" x2="80" y2="180"/><line x1="28" y1="128" x2="184" y2="180"/><line x1="28" y1="50" x2="210" y2="141" class="ob"/><line x1="142.4" y1="107.2" x2="161" y2="70" class="arr r" marker-end="url(#ar-u1)"/><circle cx="28" cy="76" r="2.6" class="pt"/><circle cx="59.2" cy="138.4" r="2.6" class="pt"/><circle cx="184" cy="180" r="2.6" class="pt"/></svg>
+<span class="gl s" style="left:92.0635%;top:87.8641%">\(x_1\)</span>
+<span class="gl s" style="left:11.1111%;top:1.9417%">\(x_2\)</span>
+<span class="gl t" style="left:19.7619%;top:38.2039%">\((0, 4)\)</span>
+<span class="gl t" style="left:32.5000%;top:60.5825%">\((1.2, 1.6)\)</span>
+<span class="gl t" style="left:74.4444%;top:80.8252%">\((6, 0)\)</span>
+<span class="gl t z" style="left:78.3333%;top:56.5049%">\(Z = 10\)</span>
+<span class="gl t z" style="left:65.0397%;top:29.6117%">\(Z \to \infty\)</span>
 </div></div></div>
 <p>Here the feasible region extends without limit in the direction in which \(Z\) increases. An unbounded feasible region does not necessarily mean an unbounded objective: minimizing \(x_1 + 2x_2\) over the same region gives the optimal solution \((1.2, 1.6)\) with \(Z = 4.4\). On the other hand, a bounded feasible region can never give an unbounded objective. In practice, an unbounded model usually signals a modeling error: a missing constraint, an inequality pointing the wrong way, or an objective with the wrong sign.</p>
 </div>
@@ -451,26 +538,27 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
  &  & x_1, &  & x_2 & \ge & 0
 \end{array}
 \]
-<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figi1" style="width:248px;height:174px"><svg width="248" height="174" viewBox="0 0 248 174" role="img" aria-label="Infeasible problem"><defs><marker id="ah-i1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-i1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="28,148.2 163,148.2 28,67.2" class="fr"/><polygon points="136,94.2 206.2,94.2 206.2,24 136,24" class="fr2"/><line x1="28" y1="148.2" x2="216.2" y2="148.2" class="ax" marker-end="url(#ah-i1)"/><line x1="28" y1="148.2" x2="28" y2="14" class="ax" marker-end="url(#ah-i1)"/><line x1="55" y1="148.2" x2="55" y2="152.2" class="tick"/><line x1="82" y1="148.2" x2="82" y2="152.2" class="tick"/><text x="82" y="163.2" text-anchor="middle" class="tk">2</text><line x1="109" y1="148.2" x2="109" y2="152.2" class="tick"/><line x1="136" y1="148.2" x2="136" y2="152.2" class="tick"/><text x="136" y="163.2" text-anchor="middle" class="tk">4</text><line x1="163" y1="148.2" x2="163" y2="152.2" class="tick"/><line x1="190" y1="148.2" x2="190" y2="152.2" class="tick"/><text x="190" y="163.2" text-anchor="middle" class="tk">6</text><line x1="24" y1="121.2" x2="28" y2="121.2" class="tick"/><line x1="24" y1="94.2" x2="28" y2="94.2" class="tick"/><text x="21" y="98.2" text-anchor="end" class="tk">2</text><line x1="24" y1="67.2" x2="28" y2="67.2" class="tick"/><line x1="24" y1="40.2" x2="28" y2="40.2" class="tick"/><text x="21" y="44.2" text-anchor="end" class="tk">4</text><text x="22" y="162.2" text-anchor="end" class="tk">0</text><line x1="28" y1="67.2" x2="163" y2="148.2"/><line x1="136" y1="148.2" x2="136" y2="24"/><line x1="28" y1="94.2" x2="206.2" y2="94.2"/></svg>
-<span class="gl s" style="left:228.2px;top:149.2px">\(x_1\)</span>
-<span class="gl s" style="left:28px;top:4px">\(x_2\)</span>
-<span class="gl t c" style="left:69.8px;top:126.6px">\(3x_1 + 5x_2 \le 15\)</span>
-<span class="gl t c" style="left:175.1px;top:48.3px">\(x_1 \ge 4\)</span>
-<span class="gl t c" style="left:175.1px;top:69.9px">\(x_2 \ge 2\)</span>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figi1" style="width:248px;aspect-ratio:248/174"><svg width="248" height="174" viewBox="0 0 248 174" role="img" aria-label="Infeasible problem"><defs><marker id="ah-i1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-i1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="28,148.2 163,148.2 28,67.2" class="fr"/><polygon points="136,94.2 206.2,94.2 206.2,24 136,24" class="fr2"/><line x1="28" y1="148.2" x2="216.2" y2="148.2" class="ax" marker-end="url(#ah-i1)"/><line x1="28" y1="148.2" x2="28" y2="14" class="ax" marker-end="url(#ah-i1)"/><line x1="55" y1="148.2" x2="55" y2="152.2" class="tick"/><line x1="82" y1="148.2" x2="82" y2="152.2" class="tick"/><text x="82" y="163.2" text-anchor="middle" class="tk">2</text><line x1="109" y1="148.2" x2="109" y2="152.2" class="tick"/><line x1="136" y1="148.2" x2="136" y2="152.2" class="tick"/><text x="136" y="163.2" text-anchor="middle" class="tk">4</text><line x1="163" y1="148.2" x2="163" y2="152.2" class="tick"/><line x1="190" y1="148.2" x2="190" y2="152.2" class="tick"/><text x="190" y="163.2" text-anchor="middle" class="tk">6</text><line x1="24" y1="121.2" x2="28" y2="121.2" class="tick"/><line x1="24" y1="94.2" x2="28" y2="94.2" class="tick"/><text x="21" y="98.2" text-anchor="end" class="tk">2</text><line x1="24" y1="67.2" x2="28" y2="67.2" class="tick"/><line x1="24" y1="40.2" x2="28" y2="40.2" class="tick"/><text x="21" y="44.2" text-anchor="end" class="tk">4</text><text x="22" y="162.2" text-anchor="end" class="tk">0</text><line x1="28" y1="67.2" x2="163" y2="148.2"/><line x1="136" y1="148.2" x2="136" y2="24"/><line x1="28" y1="94.2" x2="206.2" y2="94.2"/></svg>
+<span class="gl s" style="left:92.0161%;top:85.7471%">\(x_1\)</span>
+<span class="gl s" style="left:11.2903%;top:2.2989%">\(x_2\)</span>
+<span class="gl t c" style="left:28.1452%;top:72.7586%">\(3x_1 + 5x_2 \le 15\)</span>
+<span class="gl t c" style="left:70.6048%;top:27.7586%">\(x_1 \ge 4\)</span>
+<span class="gl t c" style="left:70.6048%;top:40.1724%">\(x_2 \ge 2\)</span>
 </div></div></div>
 <p>Here no point satisfies all of the constraints: the points with \(x_1 \ge 4\) and \(x_2 \ge 2\) all satisfy \(3x_1 + 5x_2 \ge 22 > 15\), so the two shaded sets never meet.</p>
 </div>
 </div>
 <p class="gf"><i>Going further (IE 521).</i> The graduate page <a href="/teaching/ie521/intro-lp/index.html#outcomes">Introduction to Linear Programming</a> has an interactive figure that produces every one of these outcomes on a single feasible region, just by turning the direction of the objective.</p>
 <h2>Beyond Two Variables</h2>
-<p>Each axis corresponds to one decision variable, so the graphical method only works for very small problems: two variables on paper, three with a three-dimensional picture, and no more. But the key fact survives in any dimension: when there are \(n\) decision variables, a corner point lies where \(n\) constraint boundaries meet, that is, where \(n\) constraints are binding. This suggests an algebraic way to generate and check corner points, which is how a computer solves larger problems.</p>
-<p>The <b>simplex method</b> starts at a CPF solution (often the origin) and repeatedly moves along an edge of the feasible region to an adjacent CPF solution with a better value of \(Z\). Moving along an edge means relaxing one of the \(n\) binding constraint boundaries while keeping the other \(n - 1\). It stops when no adjacent CPF solution is better, which, by property 4, means the current one is optimal. For the running example, one such path is</p>
+<p>Each axis corresponds to one decision variable, so the graphical method only works for very small problems: two variables on paper, three with a three-dimensional picture, and no more. The useful part carries over. With \(n\) decision variables, we can locate a corner by solving \(n\) linearly independent boundary equations. That is a calculation we can do without drawing anything.</p>
+<p>For a bounded feasible region, picture the <a href="../simplex/index.html">simplex method</a> starting at a feasible corner and following improving edges. When several bases describe the same corner, an algebraic step can leave the point unchanged. We will see why in the next lesson. For the running example, one such path is</p>
 \[
 (0, 0),\ Z = 0 \quad\longrightarrow\quad (0, 6),\ Z = 30 \quad\longrightarrow\quad (2, 6),\ Z = 36,
 \]
 <p>and at \((2, 6)\) both adjacent CPF solutions are worse: \((0, 6)\) with \(Z = 30\) and \((4, 3)\) with \(Z = 27\). The simplex method makes this precise: where to start, which edge to follow, and when to stop.</p>
 <p><b>Remark (integer programs).</b> If we also require the variables to be integers, every feasible solution of the integer program is a feasible solution of the linear program obtained by dropping that requirement. Therefore, when maximizing, the optimal value of the linear program is an upper bound on that of the integer program, <span class="nw">\(Z^*_{\text{LP}} \ge Z^*_{\text{IP}}\);</span> when minimizing, it is a lower bound, <span class="nw">\(Z^*_{\text{LP}} \le Z^*_{\text{IP}}\).</span></p>
-<h2>Practice Problems</h2>
+
+<h2 id="practice">Practice Problems</h2>
 <p>Solve each problem graphically, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
@@ -489,18 +577,18 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p class="part">(c)&nbsp; Which constraints are binding at the optimal solution?</p>
 <details><summary>Show answer</summary>
 <p class="part"><b>(a)</b>&nbsp; The feasible region is the shaded polygon below. Its corner points are <span class="nw">\((0, 0)\),</span> <span class="nw">\((6, 0)\),</span> <span class="nw">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\),</span> <span class="nw">\((3, 5)\),</span> and <span class="nw">\((0, 5)\).</span> The corner \(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) is where \(x_1 + x_2 = 8\) meets <span class="nw">\(2x_1 - x_2 = 12\).</span></p>
-<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp1" style="width:396px;height:364px"><svg width="396" height="364" viewBox="0 0 396 364" role="img" aria-label="Solution of Problem 1"><defs><marker id="ah-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,335.6 246,335.6 270,287.6 138,155.6 30,155.6" class="fr"/><line x1="30" y1="335.6" x2="364" y2="335.6" class="ax" marker-end="url(#ah-p1)"/><line x1="30" y1="335.6" x2="30" y2="16" class="ax" marker-end="url(#ah-p1)"/><line x1="66" y1="335.6" x2="66" y2="339.6" class="tick"/><line x1="102" y1="335.6" x2="102" y2="339.6" class="tick"/><text x="102" y="350.6" text-anchor="middle" class="tk">2</text><line x1="138" y1="335.6" x2="138" y2="339.6" class="tick"/><line x1="174" y1="335.6" x2="174" y2="339.6" class="tick"/><text x="174" y="350.6" text-anchor="middle" class="tk">4</text><line x1="210" y1="335.6" x2="210" y2="339.6" class="tick"/><line x1="246" y1="335.6" x2="246" y2="339.6" class="tick"/><text x="246" y="350.6" text-anchor="middle" class="tk">6</text><line x1="282" y1="335.6" x2="282" y2="339.6" class="tick"/><line x1="318" y1="335.6" x2="318" y2="339.6" class="tick"/><text x="318" y="350.6" text-anchor="middle" class="tk">8</text><line x1="26" y1="299.6" x2="30" y2="299.6" class="tick"/><line x1="26" y1="263.6" x2="30" y2="263.6" class="tick"/><text x="23" y="267.6" text-anchor="end" class="tk">2</text><line x1="26" y1="227.6" x2="30" y2="227.6" class="tick"/><line x1="26" y1="191.6" x2="30" y2="191.6" class="tick"/><text x="23" y="195.6" text-anchor="end" class="tk">4</text><line x1="26" y1="155.6" x2="30" y2="155.6" class="tick"/><line x1="26" y1="119.6" x2="30" y2="119.6" class="tick"/><text x="23" y="123.6" text-anchor="end" class="tk">6</text><line x1="26" y1="83.6" x2="30" y2="83.6" class="tick"/><line x1="26" y1="47.6" x2="30" y2="47.6" class="tick"/><text x="23" y="51.6" text-anchor="end" class="tk">8</text><text x="24" y="349.6" text-anchor="end" class="tk">0</text><line x1="30" y1="155.6" x2="350.4" y2="155.6"/><line x1="30" y1="47.6" x2="318" y2="335.6"/><line x1="246" y1="335.6" x2="350.4" y2="126.8"/><line x1="138" y1="335.6" x2="30" y2="191.6" class="ob"/><line x1="306" y1="335.6" x2="76.5" y2="29.6" class="ob"/><line x1="192" y1="263.6" x2="238.1" y2="229" class="arr r" marker-end="url(#ar-p1)"/><circle cx="30" cy="335.6" r="2.6" class="pt"/><circle cx="246" cy="335.6" r="2.6" class="pt"/><circle cx="138" cy="155.6" r="2.6" class="pt"/><circle cx="30" cy="155.6" r="2.6" class="pt"/><circle cx="270" cy="287.6" r="4.0" class="opt"/></svg>
-<span class="gl s" style="left:376px;top:336.6px">\(x_1\)</span>
-<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
-<span class="gl s" style="left:173.2px;top:126px">\((3, 5)\)</span>
-<span class="gl s" style="left:48.7px;top:168.2px">\((0, 5)\)</span>
-<span class="gl s" style="left:231.4px;top:320.5px">\((6, 0)\)</span>
-<span class="gl s z" style="left:302.3px;top:283.6px">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\)</span>
-<span class="gl s" style="left:317.1px;top:142.6px">\(x_2 = 5\)</span>
-<span class="gl s" style="left:66.8px;top:129.2px">\(x_1 + x_2 = 8\)</span>
-<span class="gl s" style="left:283.1px;top:167.1px">\(2x_1 - x_2 = 12\)</span>
-<span class="gl s z" style="left:101.5px;top:247.9px">\(Z = 12\)</span>
-<span class="gl s z" style="left:257.2px;top:209.9px">\(\text{increasing } Z\)</span>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp1" style="width:396px;aspect-ratio:396/364"><svg width="396" height="364" viewBox="0 0 396 364" role="img" aria-label="Solution of Problem 1"><defs><marker id="ah-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,335.6 246,335.6 270,287.6 138,155.6 30,155.6" class="fr"/><line x1="30" y1="335.6" x2="364" y2="335.6" class="ax" marker-end="url(#ah-p1)"/><line x1="30" y1="335.6" x2="30" y2="16" class="ax" marker-end="url(#ah-p1)"/><line x1="66" y1="335.6" x2="66" y2="339.6" class="tick"/><line x1="102" y1="335.6" x2="102" y2="339.6" class="tick"/><text x="102" y="350.6" text-anchor="middle" class="tk">2</text><line x1="138" y1="335.6" x2="138" y2="339.6" class="tick"/><line x1="174" y1="335.6" x2="174" y2="339.6" class="tick"/><text x="174" y="350.6" text-anchor="middle" class="tk">4</text><line x1="210" y1="335.6" x2="210" y2="339.6" class="tick"/><line x1="246" y1="335.6" x2="246" y2="339.6" class="tick"/><text x="246" y="350.6" text-anchor="middle" class="tk">6</text><line x1="282" y1="335.6" x2="282" y2="339.6" class="tick"/><line x1="318" y1="335.6" x2="318" y2="339.6" class="tick"/><text x="318" y="350.6" text-anchor="middle" class="tk">8</text><line x1="26" y1="299.6" x2="30" y2="299.6" class="tick"/><line x1="26" y1="263.6" x2="30" y2="263.6" class="tick"/><text x="23" y="267.6" text-anchor="end" class="tk">2</text><line x1="26" y1="227.6" x2="30" y2="227.6" class="tick"/><line x1="26" y1="191.6" x2="30" y2="191.6" class="tick"/><text x="23" y="195.6" text-anchor="end" class="tk">4</text><line x1="26" y1="155.6" x2="30" y2="155.6" class="tick"/><line x1="26" y1="119.6" x2="30" y2="119.6" class="tick"/><text x="23" y="123.6" text-anchor="end" class="tk">6</text><line x1="26" y1="83.6" x2="30" y2="83.6" class="tick"/><line x1="26" y1="47.6" x2="30" y2="47.6" class="tick"/><text x="23" y="51.6" text-anchor="end" class="tk">8</text><text x="24" y="349.6" text-anchor="end" class="tk">0</text><line x1="30" y1="155.6" x2="350.4" y2="155.6"/><line x1="30" y1="47.6" x2="318" y2="335.6"/><line x1="246" y1="335.6" x2="350.4" y2="126.8"/><line x1="138" y1="335.6" x2="30" y2="191.6" class="ob"/><line x1="306" y1="335.6" x2="76.5" y2="29.6" class="ob"/><line x1="192" y1="263.6" x2="238.1" y2="229" class="arr r" marker-end="url(#ar-p1)"/><circle cx="30" cy="335.6" r="2.6" class="pt"/><circle cx="246" cy="335.6" r="2.6" class="pt"/><circle cx="138" cy="155.6" r="2.6" class="pt"/><circle cx="30" cy="155.6" r="2.6" class="pt"/><circle cx="270" cy="287.6" r="4.0" class="opt"/></svg>
+<span class="gl s" style="left:94.9495%;top:92.4725%">\(x_1\)</span>
+<span class="gl s" style="left:7.5758%;top:1.6484%">\(x_2\)</span>
+<span class="gl s" style="left:43.7374%;top:34.6154%">\((3, 5)\)</span>
+<span class="gl s" style="left:12.2980%;top:46.2088%">\((0, 5)\)</span>
+<span class="gl s" style="left:58.4343%;top:88.0495%">\((6, 0)\)</span>
+<span class="gl s z" style="left:76.3384%;top:77.9121%">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\)</span>
+<span class="gl s" style="left:80.0758%;top:39.1758%">\(x_2 = 5\)</span>
+<span class="gl s" style="left:16.8687%;top:35.4945%">\(x_1 + x_2 = 8\)</span>
+<span class="gl s" style="left:71.4899%;top:45.9066%">\(2x_1 - x_2 = 12\)</span>
+<span class="gl s z" style="left:25.6313%;top:68.1044%">\(Z = 12\)</span>
+<span class="gl s z" style="left:64.9495%;top:57.6648%">\(\text{increasing } Z\)</span>
 </div><p class="lp-sub">Optimal: \(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\), \(Z = \tfrac{92}{3}\)</p></div></div>
 <p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 4x_1 + 3x_2\) at the corner points, the largest value is at <span class="nw">\(\left(\tfrac{20}{3}, \tfrac{4}{3}\right)\):</span> the optimal solution is \((x_1, x_2) = \left(\tfrac{20}{3}, \tfrac{4}{3}\right)\) with <span class="nw">\(Z = \tfrac{92}{3} \approx 30.67\).</span> Its coordinates are not integers, which is perfectly normal for a linear program.</p>
 <div class="geo-wrap tw"><table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 0)\)</td><td>\(0\)</td></tr><tr><td>\((6, 0)\)</td><td>\(24\)</td></tr><tr class="best"><td>\((\tfrac{20}{3}, \tfrac{4}{3})\)</td><td>\(\tfrac{92}{3}\)</td></tr><tr><td>\((3, 5)\)</td><td>\(27\)</td></tr><tr><td>\((0, 5)\)</td><td>\(15\)</td></tr></table></div>
@@ -524,16 +612,16 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p class="part">(d)&nbsp; Would the problem still have an optimal solution if we maximized \(Z\) instead?</p>
 <details><summary>Show answer</summary>
 <p class="part"><b>(a)</b>&nbsp; The feasible region is unbounded: it extends without limit up and to the right (shaded below). Its corner points are <span class="nw">\((0, 6)\),</span> <span class="nw">\((1, 3)\),</span> <span class="nw">\((3, 1)\),</span> and <span class="nw">\((6, 0)\).</span></p>
-<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp2" style="width:376px;height:342px"><svg width="376" height="342" viewBox="0 0 376 342" role="img" aria-label="Solution of Problem 2"><defs><marker id="ah-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,74 70,194 150,274 270,314 334,314 334,26 30,26" class="fr"/><line x1="30" y1="314" x2="344" y2="314" class="ax" marker-end="url(#ah-p2)"/><line x1="30" y1="314" x2="30" y2="16" class="ax" marker-end="url(#ah-p2)"/><line x1="70" y1="314" x2="70" y2="318" class="tick"/><text x="70" y="329" text-anchor="middle" class="tk">1</text><line x1="110" y1="314" x2="110" y2="318" class="tick"/><text x="110" y="329" text-anchor="middle" class="tk">2</text><line x1="150" y1="314" x2="150" y2="318" class="tick"/><text x="150" y="329" text-anchor="middle" class="tk">3</text><line x1="190" y1="314" x2="190" y2="318" class="tick"/><text x="190" y="329" text-anchor="middle" class="tk">4</text><line x1="230" y1="314" x2="230" y2="318" class="tick"/><text x="230" y="329" text-anchor="middle" class="tk">5</text><line x1="270" y1="314" x2="270" y2="318" class="tick"/><text x="270" y="329" text-anchor="middle" class="tk">6</text><line x1="310" y1="314" x2="310" y2="318" class="tick"/><text x="310" y="329" text-anchor="middle" class="tk">7</text><line x1="26" y1="274" x2="30" y2="274" class="tick"/><text x="23" y="278" text-anchor="end" class="tk">1</text><line x1="26" y1="234" x2="30" y2="234" class="tick"/><text x="23" y="238" text-anchor="end" class="tk">2</text><line x1="26" y1="194" x2="30" y2="194" class="tick"/><text x="23" y="198" text-anchor="end" class="tk">3</text><line x1="26" y1="154" x2="30" y2="154" class="tick"/><text x="23" y="158" text-anchor="end" class="tk">4</text><line x1="26" y1="114" x2="30" y2="114" class="tick"/><text x="23" y="118" text-anchor="end" class="tk">5</text><line x1="26" y1="74" x2="30" y2="74" class="tick"/><text x="23" y="78" text-anchor="end" class="tk">6</text><line x1="26" y1="34" x2="30" y2="34" class="tick"/><text x="23" y="38" text-anchor="end" class="tk">7</text><text x="24" y="328" text-anchor="end" class="tk">0</text><line x1="30" y1="154" x2="190" y2="314"/><line x1="30" y1="234" x2="270" y2="314"/><line x1="30" y1="74" x2="110" y2="314"/><line x1="30" y1="194" x2="210" y2="314" class="ob"/><line x1="30" y1="114" x2="330" y2="314" class="ob"/><line x1="240" y1="254" x2="217.8" y2="287.3" class="arr r" marker-end="url(#ar-p2)"/><circle cx="30" cy="74" r="2.6" class="pt"/><circle cx="70" cy="194" r="2.6" class="pt"/><circle cx="270" cy="314" r="2.6" class="pt"/><circle cx="150" cy="274" r="4.0" class="opt"/></svg>
-<span class="gl s" style="left:356px;top:315px">\(x_1\)</span>
-<span class="gl s" style="left:30px;top:6px">\(x_2\)</span>
-<span class="gl s" style="left:51.5px;top:74px">\((0, 6)\)</span>
-<span class="gl s" style="left:86.7px;top:180.5px">\((1, 3)\)</span>
-<span class="gl s" style="left:275.1px;top:299.9px">\((6, 0)\)</span>
-<span class="gl s z" style="left:162.3px;top:258.8px">\((3, 1)\)</span>
-<span class="gl s z" style="left:103.1px;top:138.9px">\(Z = 15\)</span>
-<span class="gl s z" style="left:258.9px;top:230.7px">\(\text{decreasing } Z\)</span>
-<span class="gl c" style="left:218px;top:90px">\(\text{feasible region}\)</span>
+<div class="pp-fig"><div class="lp-panel"><div class="geo-fig" id="geo-figp2" style="width:376px;aspect-ratio:376/342"><svg width="376" height="342" viewBox="0 0 376 342" role="img" aria-label="Solution of Problem 2"><defs><marker id="ah-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahk"/></marker><marker id="ar-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" class="ahr"/></marker></defs><polygon points="30,74 70,194 150,274 270,314 334,314 334,26 30,26" class="fr"/><line x1="30" y1="314" x2="344" y2="314" class="ax" marker-end="url(#ah-p2)"/><line x1="30" y1="314" x2="30" y2="16" class="ax" marker-end="url(#ah-p2)"/><line x1="70" y1="314" x2="70" y2="318" class="tick"/><text x="70" y="329" text-anchor="middle" class="tk">1</text><line x1="110" y1="314" x2="110" y2="318" class="tick"/><text x="110" y="329" text-anchor="middle" class="tk">2</text><line x1="150" y1="314" x2="150" y2="318" class="tick"/><text x="150" y="329" text-anchor="middle" class="tk">3</text><line x1="190" y1="314" x2="190" y2="318" class="tick"/><text x="190" y="329" text-anchor="middle" class="tk">4</text><line x1="230" y1="314" x2="230" y2="318" class="tick"/><text x="230" y="329" text-anchor="middle" class="tk">5</text><line x1="270" y1="314" x2="270" y2="318" class="tick"/><text x="270" y="329" text-anchor="middle" class="tk">6</text><line x1="310" y1="314" x2="310" y2="318" class="tick"/><text x="310" y="329" text-anchor="middle" class="tk">7</text><line x1="26" y1="274" x2="30" y2="274" class="tick"/><text x="23" y="278" text-anchor="end" class="tk">1</text><line x1="26" y1="234" x2="30" y2="234" class="tick"/><text x="23" y="238" text-anchor="end" class="tk">2</text><line x1="26" y1="194" x2="30" y2="194" class="tick"/><text x="23" y="198" text-anchor="end" class="tk">3</text><line x1="26" y1="154" x2="30" y2="154" class="tick"/><text x="23" y="158" text-anchor="end" class="tk">4</text><line x1="26" y1="114" x2="30" y2="114" class="tick"/><text x="23" y="118" text-anchor="end" class="tk">5</text><line x1="26" y1="74" x2="30" y2="74" class="tick"/><text x="23" y="78" text-anchor="end" class="tk">6</text><line x1="26" y1="34" x2="30" y2="34" class="tick"/><text x="23" y="38" text-anchor="end" class="tk">7</text><text x="24" y="328" text-anchor="end" class="tk">0</text><line x1="30" y1="154" x2="190" y2="314"/><line x1="30" y1="234" x2="270" y2="314"/><line x1="30" y1="74" x2="110" y2="314"/><line x1="30" y1="194" x2="210" y2="314" class="ob"/><line x1="30" y1="114" x2="330" y2="314" class="ob"/><line x1="240" y1="254" x2="217.8" y2="287.3" class="arr r" marker-end="url(#ar-p2)"/><circle cx="30" cy="74" r="2.6" class="pt"/><circle cx="70" cy="194" r="2.6" class="pt"/><circle cx="270" cy="314" r="2.6" class="pt"/><circle cx="150" cy="274" r="4.0" class="opt"/></svg>
+<span class="gl s" style="left:94.6809%;top:92.1053%">\(x_1\)</span>
+<span class="gl s" style="left:7.9787%;top:1.7544%">\(x_2\)</span>
+<span class="gl s" style="left:13.6968%;top:21.6374%">\((0, 6)\)</span>
+<span class="gl s" style="left:23.0585%;top:52.7778%">\((1, 3)\)</span>
+<span class="gl s" style="left:73.1649%;top:87.6901%">\((6, 0)\)</span>
+<span class="gl s z" style="left:43.1649%;top:75.6725%">\((3, 1)\)</span>
+<span class="gl s z" style="left:27.4202%;top:40.6140%">\(Z = 15\)</span>
+<span class="gl s z" style="left:68.8564%;top:67.4561%">\(\text{decreasing } Z\)</span>
+<span class="gl c" style="left:57.9787%;top:26.3158%">\(\text{feasible region}\)</span>
 </div><p class="lp-sub">Optimal: \((3, 1)\), \(Z = 9\)</p></div></div>
 <p class="part"><b>(b)</b>&nbsp; Evaluating \(Z = 2x_1 + 3x_2\) at the corner points, the smallest value is at <span class="nw">\((3, 1)\):</span> the optimal solution is \((x_1, x_2) = (3, 1)\) with <span class="nw">\(Z = 9\).</span> Even though the region is unbounded, we are minimizing, so the objective line moves toward the origin and stops at <span class="nw">\((3, 1)\).</span></p>
 <div class="geo-wrap tw"><table class="cp"><tr><th>Corner point</th><th>\(Z\)</th></tr><tr><td>\((0, 6)\)</td><td>\(18\)</td></tr><tr><td>\((1, 3)\)</td><td>\(11\)</td></tr><tr class="best"><td>\((3, 1)\)</td><td>\(9\)</td></tr><tr><td>\((6, 0)\)</td><td>\(12\)</td></tr></table></div>
@@ -542,9 +630,10 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 </details>
 </div>
 </div>
-<h2>Quick Check</h2>
+
+<h2 id="check">Quick Check</h2>
 <details><summary>Are all corner points feasible solutions?</summary>
-<p>No. A corner point is any intersection of constraint boundaries, and it may lie outside the feasible region, like \((0, 9)\), \((4, 6)\), and \((6, 0)\) in the running example.</p>
+<p>No. A corner point is a unique intersection of independent boundary equations, and it may lie outside the feasible region, like \((0, 9)\), \((4, 6)\), and \((6, 0)\) in the running example.</p>
 </details>
 <details><summary>Can more than one corner point be optimal?</summary>
 <p>Yes. When the objective line is parallel to a binding constraint, two adjacent corner points can both be optimal, as in the multiple-optima example above.</p>
@@ -556,11 +645,16 @@ p.iw-status { width: 404px; max-width: 100%; box-sizing: border-box; margin: 0.4
 <p>No. A linear program has no optimal solution when it is infeasible (no feasible solutions) or unbounded (the objective improves without limit).</p>
 </details>
 <details><summary>With \(n\) decision variables, how many constraint boundaries meet at a corner point?</summary>
-<p>\(n\): two lines in the plane, three planes in space. Equivalently, \(n\) constraints are binding at a corner point.</p>
+<p>At least \(n\), including \(n\) with linearly independent normals. In the plane, \(x_1=0\), \(x_2=0\), and \(x_1+x_2=0\) all meet at the origin. The first two already determine the point.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../computer/index.html">&larr; Solving models with Excel and Python</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../simplex/index.html">The simplex method &rarr;</a>
+</nav>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-15 19:01:41 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-15 20:34:17 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

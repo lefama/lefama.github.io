@@ -129,3 +129,75 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
 .bmx > .br { flex: 1 1 515px; min-width: 0; }
 .bmx > .bl .fig { margin: 0.8em 0 0.2em 0; }
 .bmx > .bl p.cap { margin-bottom: 0.8em; }
+
+/* Repeated elements of the nine study guides. */
+.study-links, .lesson-pager { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3em 1.2em; font-size:.94em; }
+.study-links span { color:#51627a; margin-right:auto; }
+.lesson-pager { border-top:1px solid #c6d2e0; padding-top:1em; margin-top:2em; justify-content:space-between; }
+.lesson-pager a { max-width: 42%; }
+#layout-content .infoblock { margin:1.35em 0 .6em; border-left:3px solid #4973a6; padding-left:1em; }
+#layout-content .infoblock .blocktitle { display:none; }
+#layout-content .infoblock .blockcontent { background:none; border:0; padding:0; max-width:84ch; }
+#layout-content table th { color:#284e7c; }
+.lesson-figure { margin:1.25rem auto; max-width:100%; }
+.lesson-figure svg, .fig svg { max-width:100%; height:auto; }
+.lesson-figure > svg { display:block; margin-inline:auto; }
+.lesson-figure figcaption { max-width:70ch; margin:.55em auto 0; text-align:center; color:#3e5063; font-size:.94em; line-height:1.45; }
+.lesson-figure input[type="range"] { cursor:pointer; }
+#layout-content summary { line-height:1.44; }
+#layout-content details[open] > summary { margin-bottom:.55em; }
+#layout-content details > p:first-of-type { margin-top:.3em; }
+#layout-content mjx-container[display="true"] { max-width:100%; padding-block:.32em; }
+#layout-content .tw, #layout-content pre { max-width:100%; box-sizing:border-box; }
+#layout-content .fig { justify-content:safe center; }
+#layout-content p.gf { font-size:.94em; color:#3d4c5d; }
+@media (max-width: 780px) {
+  .study-links { gap:.4em 1em; }
+  .study-links span { margin-right:0; }
+  .lesson-pager { flex-direction:column; gap:.75em; }
+  .lesson-pager a { max-width:100%; }
+  #layout-content details { margin-left:0; }
+  #layout-content table.cp, #layout-content table.xl, #layout-content table.tab { margin-inline:auto; }
+  #layout-content table.cp th, #layout-content table.cp td { padding-inline:6px; }
+  #layout-content p, #layout-content li, #layout-content dd { overflow-wrap:anywhere; }
+  #layout-content pre, #layout-content code { white-space:pre; overflow-wrap:normal; }
+  #layout-content :not(pre) > code { white-space:normal; overflow-wrap:anywhere; }
+  #layout-content .nw { white-space:normal; }
+  #layout-content .sbs > div:not(.sx,.fig) { overflow-x:auto; }
+}
+
+/* Keep a figure and its controls together on the same sheet. */
+#layout-content figure.lesson-figure.fig { display:block; }
+.book-open #layout-content figure.lesson-figure.fig { break-after:auto; }
+.book-open #layout-content :is(.study-links, .lesson-pager) { break-inside:avoid; }
+.book-open #layout-content .lesson-pager { flex-direction:column; gap:.4em; }
+.book-open #layout-content .lesson-pager a { max-width:100%; }
+#layout-content .study-links { margin:.65em 0 1.1em; }
+#layout-content .study-links ~ p:has(+ .infoblock) { margin-bottom:.6em; }
+.reader-bar > details { margin:0; }
+.reader-bar > details[open] > summary { margin-bottom:0; }
+#layout-content .infoblock { margin-top:.75em; margin-bottom:1.1em; }
+.reader-bar .lesson-index { margin:0 0 .4em; padding-bottom:.4em; border-bottom:1px solid #d4dfe9; }
+.reader-bar .lesson-index summary { display:flex; padding:.5em .8em; font-weight:600; }
+.reader-bar .lesson-index summary::after { content:"+"; margin-left:auto; }
+.reader-bar .lesson-index[open] summary::after { content:"−"; }
+.reader-bar .lesson-index a { padding-left:1.2em; }
+@media print { .lesson-pager, .study-links { display:none; } .lesson-figure { break-inside:avoid; } }
+/* Keep the graph in sight while moving between the four sets of controls. */
+@media screen {
+  .book-open #layout-content #iw {
+    height:calc(var(--page-height) - 8px); margin-block:0;
+    grid-template-rows:auto minmax(0,1fr); align-items:stretch;
+  }
+  .book-open #layout-content #iw .iw-left {
+    display:grid; grid-template-columns:minmax(0,min(68%,45dvh)) minmax(0,1fr);
+    gap:.55em; align-items:center; justify-content:center;
+  }
+  .book-open #layout-content #iw .iw-status { width:auto; margin:0; font-size:.9em; }
+  .book-open #layout-content #iw .iw-right {
+    overflow:auto; overscroll-behavior:contain; min-height:0; max-height:100%;
+    padding:.5em .45em 0 0; border-top:1px solid #c6d2e0; box-sizing:border-box;
+  }
+  .book-open #layout-content #sa-hours .sa-graphs { flex-wrap:nowrap; gap:.6em; }
+  .book-open #layout-content #sa-hours .sa-graphs svg { flex:1 1 0; min-width:0; }
+}
