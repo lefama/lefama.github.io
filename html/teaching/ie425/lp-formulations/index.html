@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../jemdoc.css" type="text/css" />
 <link rel="stylesheet" href="../course.css" type="text/css" />
 <link rel="stylesheet" href="../topic.css" type="text/css" />
+<script src="../course.js" type="text/javascript"></script>
 <title>Linear Programming Formulations</title>
 <link rel="stylesheet" href="/site.css?v=2" type="text/css" />
 <link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
@@ -32,10 +33,22 @@
 <div id="subtitle">IE 425: Industrial Systems Optimization</div>
 </div>
 <p>&larr; <a href="/teaching/ie425/index.html">Back to IE 425</a></p>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 2 of 9</span>
+<a href="#example">Production model</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <p><em>The mathematics is sometimes the easy part. What exactly are we trying to optimize?</em></p>
+<p>Suppose the manager asks for &ldquo;as much as possible.&rdquo; Does she mean the most batches or the most profit? We need to settle that question before we write the objective.</p>
+<div class="infoblock">
+<div class="blocktitle">In this topic</div>
+<div class="blockcontent">
+<p>Two products share a plant with 18 hours available each week. How do you turn that sentence into a constraint? We&rsquo;ll build a <b>linear program (LP)</b> for weekly production, then see how to link several months of decisions using inventory. In each example, pay attention to the units on both sides of an equation.</p>
+</div>
+</div>
 <h2>Linear Algebra You Will Use</h2>
-<p>A factory can aim to produce as many batches as possible or to earn as much profit as possible. The two goals can lead to different production plans. In a <b>linear program (LP)</b>, we use vectors and matrices to describe the decisions, the goal, and the limits on production.</p>
 <p>A <b>vector</b> \(x = (x_1, \ldots, x_n)\) is an ordered list of \(n\) real numbers, and \(\mathbb{R}^n\) is the set of all of them. Vectors are added entry by entry and multiplied by scalars entry by entry. A few ideas come up again and again in optimization:</p>
 <dl class="terms">
 <dt>Linear independence</dt>
@@ -47,7 +60,33 @@
 <dt>Systems of linear constraints</dt>
 <dd>Entry \(i\) of \(Ax\) is the inner product of row \(i\) of \(A\) with <span class="nw">\(x\),</span> so a list of \(m\) linear constraints is written compactly as <span class="nw">\(Ax \le b\).</span> A system \(Ax = b\) can have one solution, none, or infinitely many; it is solved by Gaussian elimination.</dd>
 </dl>
-<p><b>Hyperplanes and half-spaces.</b> For a vector \(a \ne 0\) and a number <span class="nw">\(b\),</span> the set \(\{x : a^T x = b\}\) is a <i>hyperplane</i> (a line in <span class="nw">\(\mathbb{R}^2\),</span> a plane in \(\mathbb{R}^3\)), and \(\{x : a^T x \le b\}\) is a <i>half-space</i>: the hyperplane plus everything on one side of it. Every linear inequality constraint is a half-space, so the feasible region of an LP is an intersection of half-spaces, a <i>polyhedron</i>. To see which side of a line a constraint keeps, test a point not on the line: for <span class="nw">\(3x_1 + 2x_2 \le 18\),</span> the origin gives <span class="nw">\(0 \le 18\),</span> so the origin&rsquo;s side is feasible. The vector \(a = (3, 2)\) points toward larger values of <span class="nw">\(3x_1 + 2x_2\),</span> away from the feasible side.</p>
+<p><b>Hyperplanes and half-spaces.</b> For a vector \(a \ne 0\) and a number <span class="nw">\(b\),</span> the set \(\{x : a^T x = b\}\) is a <i>hyperplane</i> (a line in <span class="nw">\(\mathbb{R}^2\),</span> a plane in \(\mathbb{R}^3\)), and \(\{x : a^T x \le b\}\) is a <i>half-space</i>: the hyperplane plus everything on one side of it. An equality can be written as two opposite inequalities. The feasible region of an LP is therefore an intersection of finitely many half-spaces, a <i>polyhedron</i>.</p>
+<p><b>Which side do we keep?</b> Think of \(3x_1+2x_2\) as the hours used in a plant. We have 18 hours. The line shows exactly 18 hours of work. What happens at \((1,4)\) and \((4,5)\)?</p>
+<figure class="lesson-figure fig">
+<svg width="380" height="274" viewBox="0 0 380 274" role="img" aria-label="The boundary passes through (0,9) and (6,0). The point (1,4) on the shaded side uses 11 hours. The point (4,5) on the opposite side uses 22 hours. The normal vector (3,2) points toward greater use." font-family="Georgia,serif" fill="#243446" font-size="15">
+<path d="M12 268V16H29.333L197.333 268Z" fill="#e5eef8"/>
+<path d="M12 236H327 M44 268V10" fill="none" stroke="#475f78" stroke-width="1.3"/>
+<path d="M29.333 16L197.333 268" fill="none" stroke="#224b8d" stroke-width="2"/>
+<text x="352" y="240" font-style="italic">x₁</text><text x="22" y="14" font-style="italic">x₂</text>
+<g text-anchor="middle"><text x="30" y="45">9</text><text x="174" y="256">6</text><text x="31" y="255">0</text></g>
+<path d="M176 232v8" stroke="#475f78"/>
+<path d="M40 38h8" stroke="#475f78"/>
+<circle cx="66" cy="148" r="4.8" fill="#224b8d"/><text x="56" y="172" fill="#224b8d">(1, 4)</text>
+<circle cx="132" cy="126" r="4.8" fill="#b44326"/><text x="144" y="131" fill="#943718">(4, 5)</text>
+<path d="M88 104L154 60" fill="none" stroke="#b44326" stroke-width="2.3"/>
+<path d="M154 60L141 62L147 71Z" fill="#b44326"/>
+<path d="M82 95L91 89L97 98" fill="none" stroke="#475f78"/>
+<text x="166" y="62" fill="#943718">a = (3, 2)</text>
+<text x="166" y="82" fill="#943718">More hours</text>
+<path d="M143 186.5L200 172H212" fill="none" stroke="#52677e"/>
+<text x="219" y="177" fill="#224b8d">3x₁ + 2x₂ = 18</text>
+</svg>
+<figcaption>The plant can accommodate every point on the line and on the shaded side. The arrow is perpendicular to the line and points toward greater use.</figcaption>
+</figure>
+<details><summary>Check both plans and the direction of the arrow</summary>
+<p>At \((1,4)\) we need \(3(1)+2(4)=11\) hours, leaving 7 hours. At \((4,5)\) we need \(3(4)+2(5)=22\), so we are short by 4 hours. Testing the origin also works because it uses zero hours.</p>
+<p>Moving along the line by \((2,-3)\) adds \(3(2)+2(-3)=0\) hours. This is the inner product of the arrow \(a=(3,2)\) and the direction \((2,-3)\). That is why they are perpendicular.</p>
+</details>
 <h2>Parts of a Formulation</h2>
 <p>A <b>formulation</b> (or <b>model</b>) is a mathematical description of an optimization problem that, when solved, meets the goals of the decision maker. It has four parts:</p>
 <dl class="terms">
@@ -69,8 +108,9 @@
 <li>Add helper variables or constraints when they make the model easier to write, for example an inventory variable that links two time periods.</li>
 </ol>
 <p>The same problem can often be modeled in several correct ways, and some models are much easier to solve than others.</p>
-<h2>Running Example: Production Planning</h2>
-<p>A company makes two products in batches in three plants. One batch of product 1 uses 1 hour in Plant 1 and 3 hours in Plant 3; one batch of product 2 uses 2 hours in Plant 2 and 2 hours in Plant 3. Each week Plants 1, 2, and 3 have 4, 12, and 18 hours available, and each batch earns $3,000 (product 1) or $5,000 (product 2). The company can sell everything it makes.</p>
+
+<h2 id="example">Running Example: Production Planning</h2>
+<p>A company makes two products in three plants. One batch of product 1 uses 1 hour in Plant 1 and 3 hours in Plant 3. One batch of product 2 uses 2 hours in Plant 2 and 2 hours in Plant 3. Each week Plants 1, 2, and 3 have 4, 12, and 18 hours available, respectively. Each batch earns $3,000 for product 1 or $5,000 for product 2. The company can sell everything it makes. For now, assume it can make fractions of a batch.</p>
 <dl class="terms">
 <dt>Goal</dt>
 <dd>Maximize the total weekly profit.</dd>
@@ -79,6 +119,32 @@
 <dt>Rules</dt>
 <dd>The hours used in each plant cannot exceed the hours available; production cannot be negative.</dd>
 </dl>
+<p><b>Try a plan first.</b> Suppose we make 2 batches of product 1 and 6 of product 2. Plant 1 still has 2 hours available. Could we make one more batch of product 1?</p>
+<figure class="lesson-figure fig">
+<svg width="444" viewBox="0 0 444 165" role="img" aria-label="For 2 batches of product 1 and 6 of product 2, Plant 1 uses 2 of 4 hours on product 1. Plant 2 uses all 12 hours on product 2. Plant 3 uses 6 hours on product 1 and 12 on product 2, all 18 available hours." font-family="Georgia, serif" font-size="16" fill="#243446">
+<rect x="71" y="5" width="15" height="15" fill="#224b8d"/>
+<rect x="182" y="5" width="15" height="15" fill="#e5eef8" stroke="#224b8d"/>
+<rect x="295" y="5" width="15" height="15" fill="white" stroke="#b44326" stroke-dasharray="4 2"/>
+<text x="94" y="18">Product 1</text><text x="205" y="18">Product 2</text><text x="318" y="18">Idle</text>
+<text x="4" y="56">Plant 1</text><text x="4" y="102">Plant 2</text><text x="4" y="148">Plant 3</text>
+<rect x="71" y="36" width="32" height="30" fill="#224b8d"/>
+<rect x="103" y="36" width="32" height="30" fill="white" stroke="#b44326" stroke-dasharray="4 2"/>
+<rect x="71" y="82" width="192" height="30" fill="#e5eef8" stroke="#224b8d"/>
+<rect x="71" y="128" width="96" height="30" fill="#224b8d"/>
+<rect x="167" y="128" width="192" height="30" fill="#e5eef8" stroke="#224b8d"/>
+<g text-anchor="middle">
+<text x="87" y="56" fill="white">2</text><text x="119" y="56" fill="#b44326">2</text>
+<text x="167" y="102">12</text>
+<text x="119" y="148" fill="white">6</text><text x="263" y="148">12</text>
+</g>
+<text x="146" y="56">4 hours</text><text x="274" y="102">12 hours</text><text x="369" y="148">18 hours</text>
+</svg>
+<figcaption>The full length of each bar represents that plant&rsquo;s weekly capacity. Only Plant 3 splits its time between both products.</figcaption>
+</figure>
+<details><summary>Check the extra batch</summary>
+<p>No. It would need 1 hour at Plant 1 <i>and</i> 3 hours at Plant 3. Plant 3 already uses \(3(2)+2(6)=18\) hours. We can&rsquo;t transfer idle hours from one plant to another.</p>
+</details>
+<p>Now replace the two batch counts by \(x_1\) and \(x_2\). At Plant 3, multiplying hours per batch by batches per week gives hours per week. Since both products draw on the same 18 hours, we need <b>one shared constraint</b>, \(3x_1+2x_2\le 18\). Measuring weekly profit in thousands of dollars gives the model</p>
 \[
 \begin{array}{l@{\quad}r@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l@{\qquad}l}
 \text{maximize} & Z = & 3x_1 & + & 5x_2 & & & \text{weekly profit (\$1,000s)} \\
@@ -88,7 +154,7 @@
  & & x_1, & & x_2 & \ge & 0 & \text{non-negativity}
 \end{array}
 \]
-<p>The optimal plan is <span class="nw">\(x_1 = 2\),</span> <span class="nw">\(x_2 = 6\),</span> with <span class="nw">\(Z = 36\);</span> the <a href="/teaching/ie425/graphical/index.html">graphical solution method</a> shows how to find it.</p>
+<p>Our trial plan earns \(3(2)+5(6)=36\), or $36,000 per week. We have checked feasibility. Could changing <i>both</i> batch counts improve profit? The <a href="/teaching/ie425/graphical/index.html">graphical solution method</a> will show why \((2,6)\) is optimal.</p>
 <h2>Assumptions of Linear Programming</h2>
 <p>A model is a linear program when the objective and every constraint are linear functions of continuous decision variables. This amounts to four assumptions about the real problem:</p>
 <dl class="terms">
@@ -97,23 +163,53 @@
 <dt>Additivity</dt>
 <dd>The objective and each constraint are the sum of the separate contributions of the variables; there are no interaction terms such as <span class="nw">\(x_1 x_2\).</span></dd>
 <dt>Divisibility</dt>
-<dd>Variables may take any real value, including fractions such as <span class="nw">\(x_1 = 1.5\).</span> If they must be whole numbers, the model becomes an integer program.</dd>
+<dd>Variables may take fractional values allowed by the constraints, such as <span class="nw">\(x_1 = 1.5\).</span> If they must be whole numbers, the model becomes an integer program.</dd>
 <dt>Certainty</dt>
-<dd>All parameters are known constants. Real data are estimates, so LP is a deterministic technique; sensitivity analysis studies what happens when the data change.</dd>
+<dd>In the model above we treat each parameter as fixed, even if its value comes from an estimate. Sensitivity analysis studies what happens when the data change.</dd>
 </dl>
 <h2>Worked Example: Production and Inventory over Time</h2>
-<div class="key"><p>A manufacturer must deliver a product over the next 6 months. The demands are 100, 250, 190, 140, 220, and 110 units, and the production cost per unit is $15, $10, $20, $8, $18, and $15 in months 1 to 6. The company may produce more than needed in a month and store the extra units for later months, at $1.50 per unit held at the end of a month. There is no inventory at the start, and none should remain at the end. Find the production schedule with the lowest total cost.</p></div>
+<div class="key"><p>A manufacturer must deliver a product over the next 6 months. The demands are 100, 250, 190, 140, 220, and 110 units, and the production cost per unit is $15, $10, $20, $8, $18, and $15 in months 1 to 6. There are no production or storage limits. The company may produce more than needed in a month and store the extra units for later months, at $1.50 per unit held at the end of a month. There is no inventory at the start, and none should remain at the end. Find the production schedule with the lowest total cost.</p></div>
 <p><b>In words.</b> The goal is to minimize production plus storage cost. The decisions are how many units to produce each month and how many to hold at the end of each month. The rule is an inventory balance: what we had, plus what we make, minus what we ship, is what we keep.</p>
 <p><b>Variables.</b> \(x_t\) = units produced in month <span class="nw">\(t\),</span> and \(I_t\) = units in inventory at the end of month <span class="nw">\(t\),</span> for <span class="nw">\(t = 1, \ldots, 6\).</span> The inventory variables are helper variables: they make the balance constraints easy to write.</p>
 \[
 \begin{array}{l@{\quad}l}
-\text{minimize} & Z = 15x_1 + 10x_2 + 20x_3 + 8x_4 + 18x_5 + 15x_6 + 1.5\,(I_1 + I_2 + I_3 + I_4 + I_5 + I_6) \\[4pt]
+\text{minimize} & Z = 15x_1 + 10x_2 + 20x_3 + 8x_4 + 18x_5 + 15x_6 \\
+ & \quad {}+ 1.5\,(I_1 + I_2 + I_3 + I_4 + I_5 + I_6) \\[4pt]
 \text{subject to} & x_1 - I_1 = 100, \quad I_1 + x_2 - I_2 = 250, \quad I_2 + x_3 - I_3 = 190, \\
  & I_3 + x_4 - I_4 = 140, \quad I_4 + x_5 - I_5 = 220, \quad I_5 + x_6 - I_6 = 110, \\
  & I_6 = 0, \qquad x_t \ge 0, \; I_t \ge 0 \quad (t = 1, \ldots, 6).
 \end{array}
 \]
-<p>Solving this LP with software gives the schedule: produce 100 units in month 1, 440 in month 2 (for months 2 and 3), and 470 in month 4 (for months 4, 5, and 6), at a total cost of $10,605. Production happens only in the cheap months, and storage is worth paying for because it costs less than the difference in production costs.</p>
+<p>Solving this LP gives 100 units in month 1, 440 in month 2 and 470 in month 4, with no production in the other months. <b>Why make 470 units in month 4 when the customer only needs 140?</b></p>
+<figure class="lesson-figure fig">
+<svg width="420" viewBox="0 0 420 180" role="img" aria-label="Follow the 470 units produced in month 4. Ship 140 and carry 330 into month 5. Ship 220 and carry 110 into month 6. Ship the final 110 and finish with zero inventory." font-family="Georgia, serif" font-size="16" fill="#243446">
+<rect x="82" y="4" width="15" height="15" fill="#224b8d"/>
+<rect x="185" y="4" width="15" height="15" fill="#e5eef8" stroke="#224b8d"/>
+<text x="105" y="17">Shipped</text><text x="208" y="17">Held for next month</text>
+<text x="4" y="54">Month 4</text><text x="4" y="109">Month 5</text><text x="4" y="164">Month 6</text>
+<g fill="#224b8d">
+<rect x="82" y="34" width="98" height="30"/>
+<rect x="180" y="89" width="154" height="30"/>
+<rect x="334" y="144" width="77" height="30"/>
+</g>
+<g fill="#e5eef8" stroke="#224b8d">
+<rect x="180" y="34" width="231" height="30"/>
+<rect x="334" y="89" width="77" height="30"/>
+</g>
+<path d="M180 65 V89 M411 65 V89 M334 120 V144 M411 120 V144" stroke="#224b8d" stroke-dasharray="3 3"/>
+<path d="M295 68 V84 M290 79 L295 84 L300 79 M372 123 V139 M367 134 L372 139 L377 134" stroke="#224b8d" stroke-width="1.8" fill="none"/>
+<g text-anchor="middle" fill="white">
+<text x="131" y="54">140</text><text x="257" y="109">220</text><text x="372.5" y="164">110</text>
+</g>
+<g text-anchor="middle"><text x="295.5" y="54">330</text><text x="372.5" y="109">110</text></g>
+</svg>
+<figcaption>Follow the 470 units made in month 4. Each month&rsquo;s ending inventory becomes the next month&rsquo;s starting inventory.</figcaption>
+</figure>
+<p>Read the second bar as \(330+0-110=220\). We started month 5 with 330 units, made none, and kept 110. That left 220 for delivery, exactly the demand in month 5.</p>
+<details><summary>Which units incur storage costs twice? Check the $10,605 total.</summary>
+<p>The 110 units for month 6 are in storage at the end of months 4 and 5. Each costs \(\$8+2(\$1.50)=\$11\) delivered, compared with $15 if produced in month 6. The 220 units for month 5 cost $9.50 each instead of $18.</p>
+<p>In month 2 we also hold \(440-250=190\) units for month 3. Production costs \(15(100)+10(440)+8(470)=9{,}660\) dollars. Storage costs \(1.50(190+330+110)=945\) dollars. Together they give <b>$10,605</b>.</p>
+</details>
 <h2>Standard Form and Other Forms</h2>
 <span id="forms" style="display:block;position:relative;top:-3.4em;visibility:hidden"></span>
 <p>An LP with \(n\) variables and \(m\) functional constraints is in <b>standard form</b> when it maximizes, all functional constraints are <span class="nw">\(\le\),</span> and all variables are non-negative:</p>
@@ -123,10 +219,12 @@
 \text{subject to} & a_{i1} x_1 + a_{i2} x_2 + \cdots + a_{in} x_n \le b_i, \quad i = 1, \ldots, m, \\
  & x_1, x_2, \ldots, x_n \ge 0,
 \end{array}
-\qquad\text{or, in matrix form,}\qquad
+\]
+<p>In matrix form we write the same model as</p>
+\[
 \max \{\, c^T x : Ax \le b,\; x \ge 0 \,\}.
 \]
-<p>Standard form matters for the simplex method, which starts from it. Other LPs are just as legitimate: they may minimize, have \(\ge\) or \(=\) constraints, or have variables that can be negative. The <a href="/teaching/ie425/simplex/index.html">simplex method</a> topic shows how to convert them.</p>
+<p>When all right-hand sides \(b_i\) are non-negative, the origin satisfies every constraint in this form. That gives us a starting point for simplex. Other LPs are just as legitimate: they may minimize, have \(\ge\) or \(=\) constraints, or have variables that can be negative. The <a href="/teaching/ie425/simplex/index.html">simplex method</a> topic shows how to convert them.</p>
 <p class="gf"><b>Names vary between textbooks.</b> IE 425 and Vanderbei call the form above standard form. In IE 521, and in many other texts, it is called <i>canonical form</i>, and <i>standard form</i> means equality constraints \(Ax = b\) with <span class="nw">\(x \ge 0\),</span> which is the augmented form of the simplex method topic; Bertsimas and Tsitsiklis also minimize in their standard form. <i>Going further (IE 521):</i> the graduate page <a href="/teaching/ie521/intro-lp/index.html#forms">Introduction to Linear Programming</a> proves that every LP can be converted to either form without changing its optimal solutions.</p>
 <h2>Abstract Notation</h2>
 <p>If the profits change, a plant gains capacity, or a new product is added, we do not want to rewrite the model. <b>Abstract</b> (or generic) notation uses symbols for the data, so one formulation fits every data set; plugging in numbers gives an <i>instance</i> of the model.</p>
@@ -145,17 +243,18 @@
 \min \; Z = \sum_{t=1}^{T} \left( c_t x_t + h_t I_t \right) \quad \text{subject to} \quad I_{t-1} + x_t - I_t = d_t \;\; (t = 1, \ldots, T), \quad I_0 = I_T = 0, \quad x_t, I_t \ge 0.
 \]
 <p>Double sums work the same way: \(\sum_{i=1}^{3} \sum_{j=1}^{2} x_{ij}\) adds the 6 variables <span class="nw">\(x_{11}, x_{12}, x_{21}, x_{22}, x_{31}, x_{32}\).</span></p>
-<h2>Practice Problems</h2>
+
+<h2 id="practice">Practice Problems</h2>
 <p>Try each problem on your own first, then open the answer to check your work.</p>
 <div class="pp-row">
 <div class="pp-col">
-<p class="prob"><b>Problem 1.</b> A furniture shop makes tables, chairs, and bookcases. A table needs 4 hours of carpentry and 2 hours of finishing, a chair needs 2 and 1, and a bookcase needs 3 and 3. Each week there are 240 carpentry hours and 120 finishing hours. The profits are $70 per table, $30 per chair, and $50 per bookcase. Tables are sold with chairs, so at least two chairs must be made for every table, and the market can absorb at most 20 bookcases per week.</p>
+<p class="prob"><b>Problem 1.</b> A furniture shop makes tables, chairs, and bookcases. Model average weekly production rates, so fractional values are allowed. A table needs 4 hours of carpentry and 2 hours of finishing, a chair needs 2 and 1, and a bookcase needs 3 and 3. Each week there are 240 carpentry hours and 120 finishing hours. The profits are $70 per table, $30 per chair, and $50 per bookcase. Tables are sold with chairs, so at least two chairs must be made for every table, and the market can absorb at most 20 bookcases per week.</p>
 <p class="part">(a)&nbsp; Define the decision variables.</p>
 <p class="part">(b)&nbsp; Write the objective function.</p>
 <p class="part">(c)&nbsp; Write the constraints.</p>
 <p class="part">(d)&nbsp; Is the plan of 20 tables, 40 chairs, and no bookcases feasible? What profit does it earn?</p>
 <details><summary>Show answer</summary>
-<p class="part"><b>(a)</b>&nbsp; <span class="nw">\(x_1\),</span> <span class="nw">\(x_2\),</span> \(x_3\) = number of tables, chairs, and bookcases made per week.</p><p class="part"><b>(b)</b>&nbsp; Maximize the weekly profit <span class="nw">\(Z = 70x_1 + 30x_2 + 50x_3\).</span></p><p class="part"><b>(c)</b>&nbsp; Carpentry: <span class="nw">\(4x_1 + 2x_2 + 3x_3 \le 240\).</span> Finishing: <span class="nw">\(2x_1 + x_2 + 3x_3 \le 120\).</span> Chairs per table: <span class="nw">\(x_2 \ge 2x_1\),</span> or <span class="nw">\(2x_1 - x_2 \le 0\).</span> Market: <span class="nw">\(x_3 \le 20\).</span> Non-negativity: <span class="nw">\(x_1, x_2, x_3 \ge 0\).</span></p><p class="part"><b>(d)</b>&nbsp; Yes. Carpentry uses \(4(20) + 2(40) = 160 \le 240\) hours, finishing uses \(2(20) + 40 = 80 \le 120\) hours, <span class="nw">\(40 \ge 2(20)\),</span> and no bookcases are made. The profit is <span class="nw">\(70(20) + 30(40) = \$2{,}600\).</span> It is feasible but not optimal: solving the LP gives 30 tables, 60 chairs, and no bookcases, for \$3,900, which uses all carpentry and finishing hours.</p>
+<p class="part"><b>(a)</b>&nbsp; <span class="nw">\(x_1\),</span> <span class="nw">\(x_2\),</span> \(x_3\) = number of tables, chairs, and bookcases made per week.</p><p class="part"><b>(b)</b>&nbsp; Maximize the weekly profit <span class="nw">\(Z = 70x_1 + 30x_2 + 50x_3\).</span></p><p class="part"><b>(c)</b>&nbsp; Carpentry: <span class="nw">\(4x_1 + 2x_2 + 3x_3 \le 240\).</span> Finishing: <span class="nw">\(2x_1 + x_2 + 3x_3 \le 120\).</span> Chairs per table: <span class="nw">\(x_2 \ge 2x_1\),</span> or <span class="nw">\(2x_1 - x_2 \le 0\).</span> Market: <span class="nw">\(x_3 \le 20\).</span> Non-negativity: <span class="nw">\(x_1, x_2, x_3 \ge 0\).</span></p><p class="part"><b>(d)</b>&nbsp; Yes. Carpentry uses \(4(20) + 2(40) = 160 \le 240\) hours, finishing uses \(2(20) + 40 = 80 \le 120\) hours, <span class="nw">\(40 \ge 2(20)\),</span> and no bookcases are made. The profit is <span class="nw">\(70(20) + 30(40) = \$2{,}600\).</span> It is feasible but not optimal: solving the LP gives 30 tables, 60 chairs, and no bookcases, for $3,900, which uses all carpentry and finishing hours.</p>
 </details>
 </div>
 <div class="pp-col">
@@ -169,7 +268,8 @@
 </details>
 </div>
 </div>
-<h2>Quick Check</h2>
+
+<h2 id="check">Quick Check</h2>
 <details><summary>In an LP, are the decision variables always non-negative?</summary>
 <p>No. They are always continuous (divisibility), but a variable can be unrestricted in sign. Non-negativity is a constraint we add when it makes sense.</p>
 </details>
@@ -185,9 +285,14 @@
 <details><summary>What does it mean that a model in abstract notation is data independent?</summary>
 <p>The model uses symbols for the data, so the same formulation works for any data set; substituting numbers gives an instance-based model.</p>
 </details>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="../intro/index.html">&larr; Introduction to operations research</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="../ip-nlp-formulations/index.html">Integer and nonlinear programming &rarr;</a>
+</nav>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-15 17:28:31 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-15 20:34:17 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>
