@@ -57,7 +57,12 @@ html/matholympiad/book.css: jemdoc/matholympiad/book.css
 	mkdir -p $(@D)
 	cp $< $@
 
-$(IE_ASSETS): html/teaching/%: jemdoc/teaching/%
+# Only the Python and C++ lessons use the book. Keep the index and schedules as ordinary pages.
+ENGR_GUIDES := $(filter html/teaching/engr103/python/% html/teaching/engr103/cpp/%,$(PHDOCS))
+$(ENGR_GUIDES): PAGE_CONFIG = engr-book.conf
+$(ENGR_GUIDES): engr-book.conf | $(IE_ASSETS) html/teaching/engr-book.css
+
+$(IE_ASSETS) html/teaching/engr-book.css: html/teaching/%: jemdoc/teaching/%
 	mkdir -p $(@D)
 	cp $< $@
 
