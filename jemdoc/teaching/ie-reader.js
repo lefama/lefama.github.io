@@ -3,8 +3,12 @@
   'use strict';
   const body = document.body;
   const page = document.getElementById('layout-content');
-  const course = page?.querySelector('#toptitle + p a[href$="/ie425/index.html"], #toptitle + p a[href$="/ie521/index.html"], #toptitle + p a[href^="/matholympiad/"][href$="/index.html"]');
-  if (!course || !document.getElementById('MathJax-script') ||
+  const programming = body.classList.contains('engr-book');
+  const topicNav = programming && page?.querySelector('nav.topic-nav');
+  const course = programming
+    ? page?.querySelector('nav.topic-nav a[href*="/engr103/index.html"], #toptitle + p a[href$="/engr103/index.html"]')
+    : page?.querySelector('#toptitle + p a[href$="/ie425/index.html"], #toptitle + p a[href$="/ie521/index.html"], #toptitle + p a[href^="/matholympiad/"][href$="/index.html"]');
+  if (!course || (!programming && !document.getElementById('MathJax-script')) ||
       !CSS.supports('column-fill', 'auto') || !CSS.supports('height', '100dvh')) return;
 
   const toolbar = document.createElement('header');
@@ -25,10 +29,22 @@
   home.href = course.href;
   // Olympiad problems name their chapter ("Back to Algebra"); lessons name their course.
   const olympiad = course.getAttribute('href').startsWith('/matholympiad/');
-  home.querySelector('span').textContent = course.textContent.match(/IE \d+/)?.[0] ||
+  home.querySelector('span').textContent = course.textContent.match(/(?:IE|ENGR) \d+/)?.[0] ||
     (olympiad && course.textContent.replace(/^\s*Back to\s*/, '').trim()) || 'Course';
   const runningTitle = toolbar.querySelector('.reader-name');
   const subject = page.querySelector('#subtitle')?.textContent.split(': ').slice(1).join(': ');
+  // Preserve the direct Practice and alternate-language links in book mode.
+  if (programming) {
+    const links = topicNav ? topicNav.querySelectorAll('a') : page.querySelectorAll('.track a');
+    const actions = toolbar.querySelector('details:last-of-type');
+    links.forEach(link => {
+      if (link === course) return;
+      const copy = link.cloneNode(true);
+      copy.className = link.hash === '#practice' ? 'reader-practice' : 'reader-language';
+      if (!topicNav) copy.textContent = link.href.includes('/cpp/') ? 'View in C++' : 'View in Python';
+      toolbar.insertBefore(copy, actions);
+    });
+  }
   const [site, toc] = toolbar.querySelectorAll('nav');
   document.querySelectorAll('#layout-menu a').forEach(a => site.append(a.cloneNode(true)));
   const sections = [title, ...headings];
@@ -57,7 +73,8 @@
   marker.className = 'reader-last';
   marker.setAttribute('aria-hidden', 'true');
   page.append(marker);
-  course.parentElement.prepend(enter);
+  if (topicNav) topicNav.append(enter);
+  else course.parentElement.prepend(enter);
   body.prepend(toolbar);
   body.append(controls);
 
@@ -66,7 +83,9 @@
   try { preference = localStorage.getItem('ie-reading-mode'); } catch {}
   let open = false, sheets = 2, pitch = 0, total = 1, spread = 0, last = 0;
   let anchor = title, timer, resizeTimer, pending;
-  const landmarks = [...page.querySelectorAll('#toptitle, h2, h3, p, .blk, .fig, .exr, .tw, .stw, .sxw, .iw, .sp, .bx')];
+  const widgets = '.study-example, .cell, .trace, .qc, .order, .flow, .namechk, .exprs, .strx';
+  const landmarks = [...page.querySelectorAll('#toptitle, h2, h3, p, .blk, .fig, .exr, .tw, .stw, .sxw, .iw, .sp, .bx' +
+    (programming ? ', summary, pre.code, ' + widgets : ''))];
 
   function hashTarget() {
     try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; }
@@ -174,6 +193,7 @@
       menus.forEach(d => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
       return;
     }
+    if (programming && e.target.closest('.trace, .cell, .edw')) return;
     if (menus.some(d => d.open) || e.target.closest('input,textarea,select,[contenteditable], [role=slider], [role=tab], .tw, pre, mjx-container')) return;
     const actions = {ArrowLeft:spread-1, PageUp:spread-1, ArrowRight:spread+1, PageDown:spread+1, Home:0, End:last};
     if (Object.hasOwn(actions, e.key)) {
@@ -201,8 +221,22 @@
       reflow(focused ? related : anchor || readingPosition());
     }
   }, true);
+  if (programming && window.ResizeObserver) {
+    // Editor output, quiz feedback and trace steps can change the column count.
+    // Observe the containing example once, including its collapsed state.
+    const observer = new ResizeObserver(entries => {
+      if (!open) return;
+      const active = document.activeElement;
+      const box = entries.find(entry => entry.target.contains(active));
+      reflow(box ? box.target : anchor);
+    });
+    page.querySelectorAll(widgets).forEach(box => {
+      if (!box.parentElement.closest(widgets)) observer.observe(box);
+    });
+  }
   let touch;
   function interactive(el) {
+    if (programming && el.closest('textarea, .edw, .cell, .trace, .sx-grid')) return true;
     if (el.closest('a, button, input, select, summary, pre, .tw, .iw, .sxw, .stw, .bx, .ow, .sp, .fig')) return true;
     // Ordinary expressions are part of the page. Wide equations need their own pan.
     const math = el.closest('mjx-container');
