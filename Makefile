@@ -6,6 +6,11 @@ MEMBER_DOCS= \
 TEACHING_DOCS= \
 	teaching/engr103/index teaching/engr103/spring2026/index teaching/engr103/python/algorithms/index teaching/engr103/python/basics/index teaching/engr103/python/strings/index teaching/engr103/python/functions/index teaching/engr103/cpp/algorithms/index teaching/engr103/cpp/basics/index teaching/engr103/cpp/strings/index teaching/engr103/cpp/functions/index teaching/ie521/index teaching/ie521/spring2026/index teaching/ie521/preliminaries/index teaching/ie521/preliminaries/proofs/index teaching/ie521/preliminaries/linear-algebra/index teaching/ie521/preliminaries/real-analysis/index teaching/ie521/intro-lp/index teaching/ie521/geometry/index teaching/ie521/simplex-1/index teaching/ie521/simplex-2/index teaching/ie425/index teaching/ie425/fall2026/index teaching/ie425/graphical/index teaching/ie425/intro/index teaching/ie425/lp-formulations/index teaching/ie425/ip-nlp-formulations/index teaching/ie425/computer/index teaching/ie425/simplex/index teaching/ie425/sensitivity/index teaching/ie425/networks/index teaching/ie425/metaheuristics/index teaching/ie599/index teaching/course1/index teaching/course2/index teaching/course3/index
 
+# ENGR 103 has a parallel set of chapters in each language.
+ENGR_TOPICS := branching loops lists grids files plotting review
+ENGR_CHAPTERS := $(foreach lang,python cpp,$(foreach topic,$(ENGR_TOPICS),teaching/engr103/$(lang)/$(topic)/index))
+TEACHING_DOCS += $(ENGR_CHAPTERS)
+
 # Software
 SOFTWARE_DOCS= \
 	software/tool1/index software/tool2/index  software/tool3/index
@@ -61,6 +66,16 @@ html/matholympiad/book.css: jemdoc/matholympiad/book.css
 ENGR_GUIDES := $(filter html/teaching/engr103/python/% html/teaching/engr103/cpp/%,$(PHDOCS))
 $(ENGR_GUIDES): PAGE_CONFIG = engr-book.conf
 $(ENGR_GUIDES): engr-book.conf | $(IE_ASSETS) html/teaching/engr-book.css
+
+# Map the new single-file chapters to the same URLs as the original guides.
+ENGR_NEW_PAGES := $(addprefix html/,$(addsuffix .html,$(ENGR_CHAPTERS)))
+$(ENGR_NEW_PAGES): html/teaching/engr103/%/index.html: jemdoc/teaching/engr103/%.jemdoc jemdoc/jemdoc.css | html/teaching/engr103/practice.css
+	mkdir -p $(@D)
+	./jemdoc.py -c $(PAGE_CONFIG) -o $@ jemdoc/teaching/engr103/$*.jemdoc
+
+html/teaching/engr103/practice.css: jemdoc/teaching/engr103/practice.css
+	mkdir -p $(@D)
+	cp $< $@
 
 $(IE_ASSETS) html/teaching/engr-book.css: html/teaching/%: jemdoc/teaching/%
 	mkdir -p $(@D)
