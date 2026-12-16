@@ -37,7 +37,24 @@
   .book-open #layout-content .tr-main { padding: .4em .5em 0; }
   .book-open #layout-content .tr-code { flex-basis: 20em; }
   .book-open #layout-content .tr-mem { flex-basis: 12em; overflow-x: auto; }
+  /* Let a long program scroll below its step controls on short screens. */
+  .book-open #layout-content .study-example .trace.live { overflow: visible; }
+  .book-open #layout-content .trace .tr-body { display: flex; flex-direction: column; }
   .book-open #layout-content .tr-ctl { gap: .3em; }
+  .book-open #layout-content .tr-body > .tr-ctl {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-top: 0;
+    border-bottom: 1px solid #e3e7ec;
+  }
+  .book-open #layout-content .flow .nc-row { gap: .25em .5em; }
+  .book-open #layout-content .flow .fl-in { width: 4em; }
+  .book-open #layout-content .flow .fig svg {
+    max-height: max(275px, calc(var(--page-height) - 165px));
+  }
+  .book-open #layout-content .flow .fl-state p { margin: .15em 0; line-height: 1.35; }
   .book-open #layout-content .tr-ctl button { padding-inline: .5em; }
   .book-open #layout-content :is(.io-out,.tr-out) pre.out { max-height: none; }
   /* The highlighter, line numbers and transparent textarea must scroll together. */

@@ -236,7 +236,11 @@
   }
   let touch;
   function interactive(el) {
-    if (programming && el.closest('textarea, .edw, .cell, .trace, .sx-grid')) return true;
+    if (programming) {
+      if (el.closest('textarea, .edw, .cell, .trace, .sx-grid')) return true;
+      const panel = el.closest(widgets);
+      if (panel && panel.scrollHeight > panel.clientHeight + 1) return true;
+    }
     if (el.closest('a, button, input, select, summary, pre, .tw, .iw, .sxw, .stw, .bx, .ow, .sp, .fig')) return true;
     // Ordinary expressions are part of the page. Wide equations need their own pan.
     const math = el.closest('mjx-container');
