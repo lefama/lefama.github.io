@@ -186,7 +186,7 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
 /* Keep the graph in sight while moving between the four sets of controls. */
 @media screen {
   .book-open #layout-content #iw {
-    height:calc(var(--page-height) - 8px); margin-block:0;
+    height:calc(var(--page-height) - 2.5em); margin-block:0;
     grid-template-rows:auto minmax(0,1fr); align-items:stretch;
   }
   .book-open #layout-content #iw .iw-left {
@@ -200,4 +200,14 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
   }
   .book-open #layout-content #sa-hours .sa-graphs { flex-wrap:nowrap; gap:.6em; }
   .book-open #layout-content #sa-hours .sa-graphs svg { flex:1 1 0; min-width:0; }
+}
+
+/* Reserve space for the intercept calculation beside the full-page graph. */
+@media screen {
+  .book-open #layout-content #profit-line-video {
+    max-width:min(100%,max(356px,calc((var(--page-height) - 18.5em) * 1.77778)));
+    margin-block:.5em .75em;
+  }
+  .book-open #layout-content #profit-line-video + p { margin-bottom:.55em; }
+  .book-open #layout-content #profit-line-video + p + p { margin-bottom:.5em; }
 }
