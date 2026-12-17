@@ -1,4 +1,3 @@
-# jemdoc: addjs{../course}
 # jemdoc: menu{MENU}{teaching.html}
 # jemdoc: addcss{../../../jemdoc.css}
 # jemdoc: addcss{../course.css}

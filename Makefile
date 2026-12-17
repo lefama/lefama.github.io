@@ -46,12 +46,13 @@ all : $(PHDOCS)
 	cp -f -r ./eqs ./html | true
 	@echo "Website building is complete !"
 
-# Only the IE 425 and IE 521 course notes share the responsive layout.
-IE_PAGES := $(filter html/teaching/ie425/% html/teaching/ie521/%,$(PHDOCS))
+# Use the same overview and lesson navigation in the three study guides.
+IE_PAGES := html/teaching/engr103/index.html $(filter html/teaching/ie425/% html/teaching/ie521/%,$(PHDOCS))
 PAGE_CONFIG = website.conf
 $(IE_PAGES): PAGE_CONFIG = ie-notes.conf
 IE_ASSETS := html/teaching/ie-notes.css html/teaching/ie-reader.js
-$(IE_PAGES): ie-notes.conf | $(IE_ASSETS)
+GUIDE_ASSETS := html/teaching/study-guides.css html/teaching/study-guides.js
+$(IE_PAGES): ie-notes.conf | $(IE_ASSETS) $(GUIDE_ASSETS)
 
 # The Olympiad problems use the same reader, with their own version of its script.
 OLYMPIAD_PAGES := $(addprefix html/,$(addsuffix .html,$(OLYMPIAD_BOOK_DOCS)))
@@ -62,10 +63,10 @@ html/matholympiad/book.css: jemdoc/matholympiad/book.css
 	mkdir -p $(@D)
 	cp $< $@
 
-# Only the Python and C++ lessons use the book. Keep the index and schedules as ordinary pages.
+# Load the programming tools only in the Python and C++ lessons.
 ENGR_GUIDES := $(filter html/teaching/engr103/python/% html/teaching/engr103/cpp/%,$(PHDOCS))
 $(ENGR_GUIDES): PAGE_CONFIG = engr-book.conf
-$(ENGR_GUIDES): engr-book.conf | $(IE_ASSETS) html/teaching/engr-book.css
+$(ENGR_GUIDES): engr-book.conf | $(IE_ASSETS) $(GUIDE_ASSETS) html/teaching/engr-book.css
 
 # Map the new single-file chapters to the same URLs as the original guides.
 ENGR_NEW_PAGES := $(addprefix html/,$(addsuffix .html,$(ENGR_CHAPTERS)))
@@ -77,7 +78,7 @@ html/teaching/engr103/practice.css: jemdoc/teaching/engr103/practice.css
 	mkdir -p $(@D)
 	cp $< $@
 
-$(IE_ASSETS) html/teaching/engr-book.css: html/teaching/%: jemdoc/teaching/%
+$(IE_ASSETS) $(GUIDE_ASSETS) html/teaching/engr-book.css: html/teaching/%: jemdoc/teaching/%
 	mkdir -p $(@D)
 	cp $< $@
 

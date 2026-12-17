@@ -12,9 +12,11 @@ IE 521: Industrial Systems Optimization I
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
-<span><a href="/teaching/ie521/simplex-1/index.html" rel="next">Next topic: The Simplex Method I &rarr;</a></span>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 6 of 8</span>
+<a href="#corners">Finding corners</a>
+<a href="#practice">Practice</a>
+<a href="#mistakes">Common mistakes</a>
 </nav>
 <p><em>Can you draw a polyhedron in 10,000 dimensions? Fortunately, you won&rsquo;t have to.</em></p>
 <p>We&rsquo;ll use linear algebra to identify the corners of a polyhedron and prove when at least one of them must be optimal. This result is the starting point for the simplex method.</p>
@@ -789,9 +791,10 @@ def basic_solutions(A, b, tol=1e-9):
 <li>M.S. Bazaraa, J.J. Jarvis, and H.D. Sherali, <i>Linear Programming and Network Flows</i>, 4th edition, Wiley, 2010, Chapter 2 (convex analysis and polyhedral sets) and Chapter 3 (extreme points and basic feasible solutions).</li>
 <li>G.M. Ziegler, <i>Lectures on Polytopes</i>, Springer, 1995, for much more on the geometry of polyhedra, including the representation theorem and Fourier&ndash;Motzkin elimination.</li>
 </ul>
-<nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/intro-lp/index.html" rel="prev">&larr; Previous topic: Introduction to Linear Programming</a></span>
-<span><a href="/teaching/ie521/simplex-1/index.html" rel="next">Next topic: The Simplex Method I &rarr;</a></span>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="/teaching/ie521/intro-lp/index.html">&larr; Introduction to linear programming</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="/teaching/ie521/simplex-1/index.html">The simplex method I &rarr;</a>
 </nav>
 </div></div>
 <script>

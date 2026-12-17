@@ -11,9 +11,14 @@ ENGR 103: Engineering Computation and Algorithmic Thinking
 <script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
 <nav class="topic-nav" aria-label="Study guide">
-<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
-<a href="#practice">Practice</a>
+<a href="/teaching/engr103/index.html#topics">&larr; Back to ENGR 103</a>
 <a href="/teaching/engr103/cpp/functions/index.html">View in C++</a>
+</nav>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 4 of 11</span>
+<a href="#return">Return values</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
 </nav>
 <p id="why">An item costs $50 and the sales tax is 20%. Before you run this program, predict two values. <b>What does <code>calc_tax</code> return? What does the program print?</b></p>
 <div class="cell" data-lang="py" data-title="Tax and total price">
@@ -317,7 +322,7 @@ Calories burned: 320.0
 </details>
 
 <h2 id="practice">Practice exercises</h2>
-<details class="more checks"><summary>Quick check</summary>
+<details class="more checks" id="check"><summary>Quick check</summary>
 <div class="qc">
 <p class="qq">After <code>result = print("Hi")</code>, what value does <code>result</code> hold?</p>
 <ol class="qo">
@@ -514,8 +519,9 @@ Final grade: 91.6
 </div>
 
 <p id="later">Next, we will use conditionals to choose which statements run and loops to repeat them.</p>
-<nav class="pager bottom" aria-label="Previous and next topic">
-<a rel="prev" href="/teaching/engr103/python/strings/index.html">&larr; Strings and math functions</a>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="/teaching/engr103/python/strings/index.html">&larr; Strings, escape sequences, and math functions</a>
+<a href="#toptitle">Back to top</a>
 <a rel="next" href="/teaching/engr103/python/branching/index.html">Conditionals and logical operators &rarr;</a>
 </nav>
 </div></div>

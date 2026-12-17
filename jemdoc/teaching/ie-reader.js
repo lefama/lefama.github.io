@@ -35,7 +35,9 @@
   const subject = page.querySelector('#subtitle')?.textContent.split(': ').slice(1).join(': ');
   // Preserve the direct Practice and alternate-language links in book mode.
   if (programming) {
-    const links = topicNav ? topicNav.querySelectorAll('a') : page.querySelectorAll('.track a');
+    const links = topicNav
+      ? page.querySelectorAll('nav.topic-nav a, .study-links a[href="#practice"]')
+      : page.querySelectorAll('.track a');
     const actions = toolbar.querySelector('details:last-of-type');
     links.forEach(link => {
       if (link === course) return;

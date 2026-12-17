@@ -12,9 +12,14 @@ ENGR 103: Engineering Computation and Algorithmic Thinking
 <script src="../../code.js" defer></script>
 <div class="pnw"><div class="pn">
 <nav class="topic-nav" aria-label="Study guide">
-<a href="/teaching/engr103/index.html#topics">&larr; ENGR 103 topics</a>
-<a href="#practice">Practice</a>
+<a href="/teaching/engr103/index.html#topics">&larr; Back to ENGR 103</a>
 <a href="/teaching/engr103/cpp/lists/index.html">View in C++</a>
+</nav>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 7 of 11</span>
+<a href="#position">Finding a reading</a>
+<a href="#practice">Practice</a>
+<a href="#check">Quick check</a>
 </nav>
 <p>A load cell records five trials, A through E, in newtons. Trial C was a calibration test. We need to discard its reading before we analyze the data. <b>Three trials measured 5 N. Which one will this program discard?</b></p>
 <div class="cell" data-lang="py" data-title="The first matching load">
@@ -433,8 +438,9 @@ benbea
 </ol>
 <div class="qe"><p>A field width reserves a minimum amount of space. It pads short values and leaves longer values intact.</p></div></div>
 
-<nav class="pager bottom" aria-label="Previous and next topic">
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
 <a rel="prev" href="/teaching/engr103/python/loops/index.html">&larr; While and for loops</a>
+<a href="#toptitle">Back to top</a>
 <a rel="next" href="/teaching/engr103/python/grids/index.html">Two- and three-dimensional lists &rarr;</a>
 </nav>
 </div></div>

@@ -12,9 +12,11 @@ IE 521: Industrial Systems Optimization I
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/geometry/index.html" rel="prev">&larr; Previous topic: The Geometry of Linear Programming</a></span>
-<span><a href="/teaching/ie521/simplex-2/index.html" rel="next">Next: The Simplex Method II &rarr;</a></span>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 7 of 8</span>
+<a href="#example">Worked example</a>
+<a href="#practice">Practice</a>
+<a href="#mistakes">Common mistakes</a>
 </nav>
 <p><em>If an optimal vertex exists, how do we find it without checking every vertex?</em></p>
 <p>Starting at a given corner, we&rsquo;ll use George Dantzig&rsquo;s <b>simplex method</b> to decide where to move next and how to recognize an optimal solution. <a href="/teaching/ie521/simplex-2/index.html">The Simplex Method II</a> takes up the question of how to find that first corner.</p>
@@ -917,9 +919,10 @@ print(simplex([10, 12, 12, 0, 0, 0],
 <li>G.B. Dantzig, <i>Linear Programming and Extensions</i>, Princeton University Press, 1963, the classic account by the method&rsquo;s inventor.</li>
 <li>V. Chv&aacute;tal, <i>Linear Programming</i>, W.H. Freeman, 1983, Chapters 2 and 7: a careful treatment with dictionaries and of the revised method.</li>
 </ul>
-<nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/geometry/index.html" rel="prev">&larr; Previous topic: The Geometry of Linear Programming</a></span>
-<span><a href="/teaching/ie521/simplex-2/index.html" rel="next">Next: The Simplex Method II &rarr;</a></span>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="/teaching/ie521/geometry/index.html">&larr; The geometry of linear programming</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="/teaching/ie521/simplex-2/index.html">The simplex method II &rarr;</a>
 </nav>
 </div></div>
 <script>

@@ -12,9 +12,11 @@ IE 521: Industrial Systems Optimization I
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/preliminaries/index.html" rel="prev">&larr; Previous topic: Mathematical Preliminaries</a></span>
-<span><a href="/teaching/ie521/geometry/index.html" rel="next">Next topic: The Geometry of Linear Programming &rarr;</a></span>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 5 of 8</span>
+<a href="#first">Tables and chairs</a>
+<a href="#practice">Practice</a>
+<a href="#mistakes">Common mistakes</a>
 </nav>
 <p><em>How much mathematics can possibly hide behind a few linear inequalities?</em></p>
 <p>A <b>linear program</b> (LP) optimizes a linear function of finitely many variables subject to finitely many linear equations and inequalities. We&rsquo;ll see how to put different models into this form and how to tell what can happen when we try to solve them.</p>
@@ -737,9 +739,10 @@ b = \begin{bmatrix} 2 \\ 5 \\ -5 \\ -3 \end{bmatrix}\!.
 <li>N. Karmarkar, &ldquo;A new polynomial-time algorithm for linear programming,&rdquo; <i>Combinatorica</i> 4, 1984, 373&ndash;395, <a href="https://doi.org/10.1007/BF02579150">doi:10.1007/BF02579150</a>.</li>
 <li>INFORMS, <a href="https://www.informs.org/Explore/History-of-O.R.-Excellence/O.R.-Methodologies/Mathematical-Programming">History of optimization and mathematical programming</a>, a source for several dates in the timeline.</li>
 </ul>
-<nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/preliminaries/index.html" rel="prev">&larr; Previous topic: Mathematical Preliminaries</a></span>
-<span><a href="/teaching/ie521/geometry/index.html" rel="next">Next topic: The Geometry of Linear Programming &rarr;</a></span>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="/teaching/ie521/preliminaries/real-analysis/index.html">&larr; Real analysis for linear programming</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="/teaching/ie521/geometry/index.html">The geometry of linear programming &rarr;</a>
 </nav>
 </div></div>
 <script>
