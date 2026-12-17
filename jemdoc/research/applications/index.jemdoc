@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}
 # jemdoc: addcss{../../jemdoc.css}
-# jemdoc: addcss{../../research.css?v=2}
+# jemdoc: addcss{../../research.css?v=4}
 = Applications
 Where large-scale optimization is used
 
@@ -10,8 +10,11 @@ Where large-scale optimization is used
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
 <nav class="research-nav" aria-label="Research pages and sections">
-<a href="/research.html">&larr; Research overview</a>
-<a href="/research/algorithms/index.html">Next: Algorithms &rarr;</a>
+<a href="/research.html">Overview</a>
+<a href="/research/optimization.html">Introduction</a>
+<a href="/research/applications/index.html" aria-current="page">Applications</a>
+<a href="/research/algorithms/index.html">Algorithms</a>
+<a href="/research/my-work/index.html">Contributions</a>
 <details>
 <summary id="toc-title">On this page</summary>
 <ol>
@@ -24,6 +27,7 @@ Where large-scale optimization is used
 </ol>
 </details>
 </nav>
+
 <script src="/research.js?v=1" defer="defer"></script>
 
 <div class="lead">
@@ -943,9 +947,9 @@ This is a projected gradient step; for a small enough step size it converges to 
   });
 })();
 </script>
-<nav class="pager bottom" aria-label="Research pages">
-<span><a href="/research.html">&larr; Research overview</a></span>
-<span><a href="/research/algorithms/index.html">Next: Algorithms &rarr;</a></span>
+<nav class="pager bottom" aria-label="Related research pages">
+<a href="/research/optimization.html">&larr; Introduction</a>
+<a href="/research/algorithms/index.html">Algorithms &rarr;</a>
 </nav>
 </div>
 ~~~
