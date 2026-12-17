@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}, nofooter
 # jemdoc: addcss{../../jemdoc.css}
-# jemdoc: addcss{../../research.css?v=3}
+# jemdoc: addcss{../../research.css?v=4}
 = Algorithms
 How the main methods work, in code and in experiments
 
@@ -9,22 +9,34 @@ How the main methods work, in code and in experiments
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
-<nav class="pager" aria-label="Research pages">
-<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
-<span><a href="/research/my-work/index.html">Research Contributions &rarr;</a></span>
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research.html">Overview</a>
+<a href="/research/optimization.html">Introduction</a>
+<a href="/research/applications/index.html">Applications</a>
+<a href="/research/algorithms/index.html" aria-current="page">Algorithms</a>
+<a href="/research/my-work/index.html">Contributions</a>
+<details>
+<summary id="toc-title">On this page</summary>
+<ol>
+<li><a href="#smooth">Smooth problems</a></li>
+<li><a href="#nonsmooth">Constraints and nonsmooth terms</a></li>
+</ol>
+</details>
 </nav>
+<script src="/research.js?v=1" defer="defer"></script>
+
 <div class="lead">
 <p>One page per algorithm, each with the idea, an interactive demo, pseudocode, Python code and experiments on synthetic and real data. The code is on GitHub, and every figure can be reproduced from it.</p>
 </div>
 
-<h2>Smooth problems</h2>
+<h2 id="smooth">Smooth problems</h2>
 <div class="cards algs">
 <div class="card alg"><p class="ct"><a href="/research/algorithms/gradient-descent/index.html"><b>Gradient descent</b></a></p>
 <p class="upd">\(x_{k+1} = x_k - t\,\nabla f(x_k)\)</p>
 <p>The basic first-order method, for smooth functions with cheap gradients.</p></div>
 </div>
 
-<h2>Constraints and nonsmooth terms</h2>
+<h2 id="nonsmooth">Constraints and nonsmooth terms</h2>
 <div class="cards algs">
 <div class="card alg soon"><p class="ct"><b>Subgradient method</b></p>
 <p class="upd">\(x_{k+1} = x_k - t_k\, g_k,\ \ g_k \in \partial f(x_k)\)</p>
@@ -39,9 +51,9 @@ How the main methods work, in code and in experiments
 <p>For a smooth term plus a simple nonsmooth one, such as the lasso.</p>
 <p class="tag">Coming soon</p></div>
 </div>
-<nav class="pager bottom" aria-label="Research pages">
-<span><a href="/research/applications/index.html">&larr; Previous: Applications</a></span>
-<span><a href="/research/my-work/index.html">Research Contributions &rarr;</a></span>
+<nav class="pager bottom" aria-label="Related research pages">
+<a href="/research/applications/index.html">&larr; Applications</a>
+<a href="/research/my-work/index.html">Contributions &rarr;</a>
 </nav>
 </div>
 ~~~
