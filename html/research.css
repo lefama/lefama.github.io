@@ -239,7 +239,6 @@ ol.refs li:target { background: #fff8d8; }
   .rw.research-primer .stats { grid-template-columns: minmax(0,1fr); }
   .research-questions p + p { margin-top: .5em; }
 
-  .rw.research-overview .research-nav details { margin-left: 0; }
 }
 
 /* Keep the research destinations in the same place on every article. */
@@ -248,16 +247,34 @@ ol.refs li:target { background: #fff8d8; }
 .rw .research-nav > a[aria-current] {border-color:#224b8d; color:#1f3f73; font-weight:bold}
 .rw .research-nav details {margin:0 0 0 auto}
 .rw .research-nav.can-jump ol {z-index:6; max-width:100%; max-height:60vh}
-.rw .research-questions a {border-bottom:0}
+.rw .research-questions a {display:inline-block; border-bottom:0}
 .rw .research-questions a:hover {text-decoration:underline}
 .rw .research-nav + .lead {margin-top:.75rem}
 @media (max-width: 850px) {
   .rw .research-nav.can-jump {position:relative}
-  .rw .research-nav {gap:.2em 1em; line-height:1.3}
+  .rw .research-nav {gap:.2em .8em; line-height:1.3; font-size:.90em}
   .rw .research-nav :is(a,summary) {display:inline-block; padding:.45rem 0}
   .rw .research-nav summary {display:list-item}
   .rw .research-nav details, .rw.research-overview .research-nav details {margin:0}
   .rw h2, .rw h3, .rw [id], #layout-content .research-overview h2 {scroll-margin-top:1rem}
+}
+/* Reserve a column for each link so bold labels do not force a new row. */
+@media (max-width: 680px), (min-width: 801px) and (max-width: 850px) {
+  .rw .research-nav {
+    display: grid;
+    grid-template-columns: 5.8em 7.5em minmax(0,1fr);
+    column-gap: clamp(.45rem, calc(8vw - 1.3rem), 1.8rem);
+    row-gap: 0;
+    justify-items: start;
+  }
+  .rw .research-nav > a, .rw .research-nav summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: .72rem .55rem;
+  }
+}
+@media (max-width: 364px) {
+  .rw .research-nav {grid-template-columns: repeat(2, minmax(0,1fr))}
 }
 #layout-content .research-overview #research-examples > p {text-align:justify; hyphens:auto; -webkit-hyphens:auto}
 @media (max-width:640px) {#layout-content .research-overview #research-examples > p {text-align:left}}
