@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}
 # jemdoc: addcss{../../../jemdoc.css}
-# jemdoc: addcss{../../../research.css?v=2}
+# jemdoc: addcss{../../../research.css?v=4}
 = Gradient Descent
 The basic first-order method
 
@@ -10,7 +10,11 @@ The basic first-order method
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="rw">
 <nav class="research-nav" aria-label="Research pages and sections">
-<a href="/research/algorithms/index.html">&larr; All algorithms</a>
+<a href="/research.html">Overview</a>
+<a href="/research/optimization.html">Introduction</a>
+<a href="/research/applications/index.html">Applications</a>
+<a href="/research/algorithms/index.html" aria-current="location">Algorithms</a>
+<a href="/research/my-work/index.html">Contributions</a>
 <details>
 <summary id="toc-title">On this page</summary>
 <ol>
@@ -23,6 +27,7 @@ The basic first-order method
 </ol>
 </details>
 </nav>
+
 <script src="/research.js?v=1" defer="defer"></script>
 
 \[ x_{k+1} = x_k - t_k\, \nabla f(x_k), \qquad k = 0, 1, 2, \dots \]
@@ -315,9 +320,9 @@ The basic first-order method
   }
 })();
 </script>
-<nav class="pager bottom" aria-label="Research pages">
-<span><a href="/research/algorithms/index.html">&larr; All algorithms</a></span>
-<span></span>
+<nav class="pager bottom" aria-label="Related research pages">
+<a href="/research/algorithms/index.html">&larr; Algorithms</a>
+<a href="/research/my-work/index.html">Contributions &rarr;</a>
 </nav>
 </div>
 ~~~
