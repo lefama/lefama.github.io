@@ -315,10 +315,6 @@ ol.refs li:target { background: #fff8d8; }
 #research-examples .rx-choose button[aria-pressed=true] {font-weight:bold; border-bottom-color:var(--navy); color:var(--navy)}
 #research-examples button[data-action=play] {background:var(--navy); border-color:var(--navy); color:white; min-width:5rem}
 #research-examples button[data-action=play]:hover { background:#183561; color:white }
-#research-examples .rx-pair {display:grid; align-items:center; grid-template-columns:minmax(0,1.26fr) minmax(0,1fr); gap:5%; margin:1rem auto; max-width:44rem}
-#research-examples .rx-count {font:600 .82rem/1.4 system-ui,sans-serif; letter-spacing:.02em; color:var(--muted); margin-bottom:.45rem}
-#research-examples .rx-title {color:var(--focus); display:block; font-size:1.15rem; line-height:1.3}
-#research-examples .rx-note {min-height:4.2em; margin-top:.35rem; line-height:1.4; max-width:32em}
 /* Keep the figure height steady as the chosen block method changes. */
 #research-examples .bpf {
   display:flex; gap:1em; flex-wrap:wrap; justify-content:center; align-items:center;
@@ -333,18 +329,17 @@ ol.refs li:target { background: #fff8d8; }
 @container (max-width: 23rem) {
   #research-examples #bpw .rx-choose button {min-width:0; padding-inline:.45rem}
 }
-#research-examples .rx-plot {overflow:hidden; display:block; height:auto; width:100%; max-width:23rem; justify-self:center}
-#research-examples .rx-plot text {font:15px Georgia,serif; fill:var(--navy)}
-#research-examples .rx-test {color:var(--navy); font-size:clamp(1.55rem,4.6cqi,2rem); line-height:1.3; margin:.15rem 0 .65rem}
-#research-examples .rx-accepted .rx-title {color:var(--stop)}
-#research-examples .rx-math summary { color:var(--navy); cursor:pointer; }
-#research-examples .rx-math { margin:.6rem 0; }
-@container (max-width: 36rem) {
-  #research-examples .rx-pair {grid-template-columns:minmax(0,1fr); gap:.9rem; margin:.9rem auto}
-  #research-examples .rx-explain {text-align:center; margin:auto; width:100%}
-  #research-examples .rx-count {margin-bottom:.15rem}
-  #research-examples .rx-test {margin:.1rem 0 .35rem}
-  #research-examples .rx-note {font-size:.96rem; min-height:4.2em; max-width:26rem; margin-inline:auto}
+/* The original contour plot and a step-by-step comparison of the two points. */
+#in-demo #in-svg {display:block; width:100%; max-width:42rem; height:auto; margin:0 auto}
+#in-demo #in-svg text {font-size:15px; paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round}
+#in-demo .in-readout {text-align:center; margin:.3rem auto .8rem; line-height:1.4; text-wrap:balance}
+#in-demo .in-count {color:var(--muted); font:600 .86rem/1.6 system-ui,sans-serif}
+#in-demo .in-test {color:var(--navy); font-size:clamp(1.3rem,5cqi,1.65rem); margin:.12rem 0}
+#in-demo .in-verdict {color:var(--focus); font-weight:bold}
+#in-demo .in-accepted .in-verdict {color:var(--stop)}
+@container (max-width: 31rem) {
+  #in-demo #in-svg text {font-size:20px}
+  #in-demo .in-readout {font-size:1rem}
 }
 @container (max-width: 22rem) {
   #research-examples :is(.rx-controls,.rx-choose) {gap:.27rem; font-size:.9rem}
