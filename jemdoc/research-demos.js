@@ -3,61 +3,9 @@
   const inner = root.querySelector('#in-demo');
   if (!block || !inner) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = null, settle = null;
-  function finishMove() {
-    if (settle) settle();
-  }
+  let playing = null;
   function stop() {
     if (playing) playing.pause();
-    finishMove();
-  }
-  function player(el, draw, delay) {
-    const find = action => el.querySelector('[data-action="' + action + '"]');
-    const back = find('back'), play = find('play'), next = find('next');
-    let index = 0, end = 0, timer;
-    const api = {
-      pause() {
-        clearTimeout(timer);
-        if (playing === api) playing = null;
-        play.textContent = index === end ? 'Replay' : 'Play';
-      },
-      set(n, last = end, animate = false) {
-        stop();
-        end = last;
-        index = Math.max(0, Math.min(n, end));
-        draw(index, animate && !reduced.matches);
-        back.disabled = index === 0;
-        next.disabled = index === end;
-        api.pause();
-      },
-      current: () => index
-    };
-    function run() {
-      if (index === end) return;
-      playing = api;
-      play.textContent = 'Pause';
-      timer = setTimeout(() => {
-        api.set(index + 1, end, true);
-        run();
-      }, delay);
-    }
-    play.onclick = () => {
-      if (playing === api) return stop();
-      stop();
-      if (index === end) api.set(0);
-      run();
-    };
-    back.onclick = () => api.set(index - 1);
-    next.onclick = () => api.set(index + 1, end, true);
-    find('reset').onclick = () => api.set(0);
-    el.querySelector('.rx-controls').hidden = false;
-    el.querySelector('.rx-choose').hidden = false;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        if (!entries[0].isIntersecting && playing === api) stop();
-      }).observe(el);
-    }
-    return api;
   }
   function hidePage() {
     if (playing === loop) loop.suspend();
@@ -75,75 +23,169 @@
     select(buttons[0]);
   }
 
-  // Gradient descent on (u² + 3v²)/2 with stepsize 1/2, relative to the exact minimizer.
-  const plot = inner.querySelector('.rx-plot');
-  const pt = plot.querySelector('.rx-point'), guide = plot.querySelector('.rx-distance');
-  const path = plot.querySelector('.rx-path'), trail = plot.querySelector('.rx-trials');
-  const cx = 229, cy = 154, scale = 53;
-  function trial(k) {
-    const u = -3.2 * Math.pow(0.5, k), v = 2.4 * Math.pow(-0.5, k);
-    return {x:cx + u * scale, y:cy - v * scale, d:Math.hypot(u, v)};
+  // One subproblem per step. Use the original drawing as the source for the
+  // target, tolerance and both iterates. Ten SVG units represent one unit.
+  function inexactDemo() {
+    const find = id => inner.querySelector('#in-' + id);
+    const plot = find('svg'), guide = find('guide'), path = find('path');
+    const exact = find('exact'), point = find('pt');
+    const detail = find('detail'), zoomDisk = find('zoom-disk');
+    const zoomGuide = find('zoom-guide'), zoomPoint = find('zoom-point');
+    const disks = [...plot.querySelectorAll('.in-d')];
+    const targets = [...plot.querySelectorAll('.in-t')];
+    const dots = [...plot.querySelectorAll('.in-p')];
+    const coords = c => [+c.getAttribute('cx'), +c.getAttribute('cy')];
+    const points = dots.map(coords), radii = disks.map(c => +c.getAttribute('r'));
+    const readout = inner.querySelector('.in-readout');
+    const count = inner.querySelector('.in-count'), test = inner.querySelector('.in-test');
+    const verdict = inner.querySelector('.in-verdict');
+    const control = name => inner.querySelector('[data-action="' + name + '"]');
+    const back = control('back'), play = control('play'), next = control('next');
+    const steps = disks.length;
+    const fmt = v => (v / 10).toFixed(2);
+    const startMove = 1900, land = startMove + 800, duration = land + 2100;
+    let step = 0, elapsed = 0, frame, lastTime, started = false;
+    let activeStep = -1, phase = '', revealing = false;
+    const ended = () => step === steps - 1 && elapsed >= land;
+
+    function place(dot, x, y) {
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+    }
+    function connect(line, x, y) {
+      line.setAttribute('x2', x);
+      line.setAttribute('y2', y);
+    }
+    // Introduce each new target and let its tolerance disk expand before
+    // the red point moves. Manual stepping always shows a complete diagram.
+    function reveal(u) {
+      guide.setAttribute('opacity', Math.min(1, 2 * u));
+      exact.setAttribute('opacity', Math.min(1, 2 * u));
+      const radius = radii[step] * ease(Math.max(0, (u - .2) / .8));
+      disks[step].setAttribute('r', radius);
+      zoomDisk.setAttribute('r', Math.floor(55 / radii[step]) * radius);
+      revealing = u < 1;
+    }
+    function draw() {
+      if (revealing) reveal(Math.min(1, elapsed / 480));
+      const moving = elapsed > startMove && elapsed < land && !reduced.matches;
+      const state = elapsed >= land ? 'after' : moving ? 'moving' : 'before';
+      const changed = activeStep !== step || phase !== state;
+      if (!changed && !moving) return;
+      const [tx, ty] = coords(targets[step]);
+      const radius = radii[step], zoom = Math.floor(55 / radius);
+      const [ax, ay] = points[step], [bx, by] = points[step + 1];
+      const u = moving ? ease((elapsed - startMove) / (land - startMove)) : +(state === 'after');
+      const x = ax + (bx - ax) * u, y = ay + (by - ay) * u;
+      const distance = Math.hypot(x - tx, y - ty);
+
+      if (step !== activeStep) {
+        activeStep = step;
+        disks.forEach((disk, i) => {
+          disk.setAttribute('opacity', i < step ? .65 : +(i === step));
+          disk.setAttribute('stroke', i === step ? '#b85740' : 'none');
+          disk.setAttribute('stroke-opacity', .65);
+          targets[i].setAttribute('opacity', +(i < step));
+        });
+        dots.forEach((dot, i) => dot.setAttribute('opacity', +(i <= step)));
+        guide.setAttribute('x1', tx);
+        guide.setAttribute('y1', ty);
+        place(exact, tx, ty);
+        const size = Math.min(5, .26 * radius);
+        for (const dot of [point, exact]) {
+          dot.setAttribute('r', size);
+          dot.setAttribute('stroke-width', .36 * size);
+        }
+        // Once the two markers become hard to separate, repeat the same
+        // geometry at a larger scale. Measurements always use the main plot.
+        detail.setAttribute('opacity', +(zoom >= 2));
+        if (zoom >= 2) {
+          find('zoom').textContent = 'Detail · ' + zoom + '×';
+          if (!revealing) zoomDisk.setAttribute('r', radius * zoom);
+        }
+      }
+      phase = state;
+      place(point, x, y);
+      connect(guide, x, y);
+      path.setAttribute('points', points.slice(0, step + 1).concat([[x,y]]).join(' '));
+      if (zoom >= 2) {
+        const zx = 469 + zoom * (x - tx), zy = 127 + zoom * (y - ty);
+        place(zoomPoint, zx, zy);
+        connect(zoomGuide, zx, zy);
+      }
+
+      // Interpolation is only a visual transition. Test actual iterates only.
+      const sub = '₁₂₃₄₅₆₇₈'[step], accepted = distance <= radius;
+      const dist = 'd' + sub + ' = ' + fmt(distance);
+      const bound = 'ε' + sub + ' = ' + fmt(radius);
+      if (changed) {
+        readout.setAttribute('aria-live', moving ? 'off' : 'polite');
+        count.textContent = 'Step ' + (step + 1) + ' of ' + steps;
+        readout.classList.toggle('in-accepted', !moving && accepted);
+        verdict.textContent = moving ? 'Updating the inexact point…' :
+          accepted ? 'Accept the inexact point.' : 'Outside the disk. Keep solving.';
+        back.disabled = step === 0 && state === 'before';
+        next.disabled = ended();
+      }
+      test.textContent = dist + (moving ? '   ·   ' : accepted ? ' ≤ ' : ' > ') + bound;
+    }
+    const walk = {
+      pause() {
+        cancelAnimationFrame(frame);
+        if (revealing) reveal(1);
+        if (playing === walk) playing = null;
+        play.textContent = ended() ? 'Replay' : 'Play';
+      },
+      run() {
+        stop();
+        started = true;
+        if (ended()) jump(0, 0);
+        lastTime = null;
+        playing = walk;
+        play.textContent = 'Pause';
+        frame = requestAnimationFrame(tickStep);
+      }
+    };
+    function tickStep(now) {
+      if (playing !== walk) return;
+      if (lastTime !== null) elapsed += Math.min(100, now - lastTime);
+      lastTime = now;
+      if (elapsed >= duration) {
+        step++;
+        elapsed = 0;
+        revealing = !reduced.matches;
+      }
+      draw();
+      if (ended()) walk.pause();
+      else frame = requestAnimationFrame(tickStep);
+    }
+    function jump(index, time) {
+      stop();
+      started = true;
+      step = index;
+      elapsed = time;
+      draw();
+      walk.pause();
+    }
+    // Back and Next visit each comparison, skipping the transition.
+    back.onclick = () => phase !== 'before' ? jump(step, 0) : jump(step - 1, land);
+    next.onclick = () => elapsed < land ? jump(step, land) : jump(step + 1, 0);
+    play.onclick = () => playing === walk ? walk.pause() : walk.run();
+    control('reset').onclick = () => jump(0, 0);
+    inner.querySelector('.rx-controls').hidden = false;
+    [exact, point, guide].forEach(el => el.setAttribute('opacity', 1));
+    draw();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        if (!entry.isIntersecting && playing === walk) walk.pause();
+        if (!started && entry.intersectionRatio >= .6 && !document.hidden && !reduced.matches) walk.run();
+      }, {threshold:[0, .6]}).observe(inner);
+    }
+    reduced.addEventListener?.('change', e => {
+      if (e.matches && playing === walk) jump(step, elapsed > startMove ? land : 0);
+    });
   }
-  let eps, limit, frame = 0;
-  function drawTrial(k, animate) {
-    cancelAnimationFrame(frame);
-    const q = trial(k), last = trial(Math.max(0,k - 1));
-    const previous = Array.from({length:k}, (_, i) => trial(i));
-    const prefix = previous.map(p => p.x + ',' + p.y).join(' ');
-    const accepted = q.d <= eps;
-    const msg = inner.querySelector('.rx-title'), test = inner.querySelector('.rx-test');
-    const note = inner.querySelector('.rx-note');
-    const count = inner.querySelector('.rx-count');
-    const fmt = n => n.toFixed(2);
-    plot.querySelector('.rx-radius').setAttribute('r', scale * eps);
-    trail.innerHTML = previous.map(p => '<circle cx="' + p.x + '" cy="' + p.y + '" r="4"/>').join('');
-    function position(t) {
-      const x = last.x + (q.x - last.x) * t, y = last.y + (q.y - last.y) * t;
-      pt.setAttribute('cx', x);
-      pt.setAttribute('cy', y);
-      guide.setAttribute('x1', x);
-      guide.setAttribute('y1', y);
-      path.setAttribute('points', prefix + ' ' + x + ',' + y);
-    }
-    function finish() {
-      cancelAnimationFrame(frame);
-      settle = null;
-      position(1);
-      const comparison = fmt(q.d) + (accepted ? ' ≤ ' : ' > ') + fmt(eps);
-      pt.setAttribute('r', k === 4 ? 2.45 : k === 3 ? 4.5 : 5.8);
-      pt.setAttribute('stroke-width', k === 4 ? .8 : 1.6);
-      pt.setAttribute('fill', accepted ? '#17644d' : '#b54423');
-      inner.classList.toggle('rx-accepted', accepted);
-      count.textContent = k === 0 ? 'Starting point' : 'Step ' + k;
-      test.textContent = comparison;
-      msg.textContent = accepted ? 'd ≤ ε · Accept this point' : 'd > ε · Keep solving';
-      note.textContent = accepted ? 'The point is inside the disk. We can stop before reaching the star.' :
-        'The point is outside the disk. Take another step toward the minimizer.';
-      plot.setAttribute('aria-label', count.textContent + '. Distance ' + fmt(q.d) +
-        (accepted ? ' is within' : ' exceeds') + ' the tolerance ' + fmt(eps) + '. ' + msg.textContent + '.');
-    }
-    if (!animate || k === 0) return finish();
-    count.textContent = 'Step ' + k;
-    test.textContent = fmt(last.d) + ' → ' + fmt(q.d);
-    msg.textContent = 'Taking a step';
-    note.textContent = 'The distance halves with each step.';
-    settle = finish;
-    const start = performance.now();
-    function move(now) {
-      const t = Math.max(0, Math.min(1, (now - start) / 600));
-      if (t === 1) return finish();
-      position(t * t * (3 - 2 * t));
-      frame = requestAnimationFrame(move);
-    }
-    frame = requestAnimationFrame(move);
-  }
-  const solve = player(inner, drawTrial, 3400);
-  choose(inner, '[data-eps]', b => {
-    eps = Number(b.dataset.eps);
-    limit = 0;
-    while (trial(limit).d > eps) limit++;
-    solve.set(solve.current(), limit);
-  });
 
   // Block illustrations from the original research overview.
   var NS = "http://www.w3.org/2000/svg";
@@ -330,6 +372,7 @@
     }
   };
 
+  inexactDemo();
   const stage = block.querySelector('.bpf');
   const originals = [...stage.querySelectorAll('svg.bp')];
   const toggle = block.querySelector('#bp-play');

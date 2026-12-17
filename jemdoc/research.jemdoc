@@ -1,5 +1,5 @@
 # jemdoc: menu{MENU}{research.html}, nofooter
-# jemdoc: addcss{research.css?v=5}
+# jemdoc: addcss{research.css?v=6}
 = Research
 
 ~~~
@@ -135,57 +135,86 @@
 </section>
 
 <h2 id="inexact">Theme 2: Inexact Optimization</h2>
-<p>Updating a block can itself require solving an optimization problem. How much work should we spend on it before moving to the next block? My research asks when an approximate solution is accurate enough to preserve convergence.</p>
-<p>In this example, the star marks the exact minimizer <i>y</i>★ of the current subproblem. The dashed line shows the distance <i>d</i> from the trial point to the star. The shaded disk has radius ε. We can stop as soon as <i>d</i> ≤ ε.</p>
+<p>Updating a block can require solving an optimization problem of its own. How accurately do we need to solve it before moving to the next block?</p>
+<p>The open circle marks the exact solution of the current subproblem. The dashed line shows the distance <i>d</i> from the red inexact point to the exact solution. The shaded disk has radius ε. We accept the point when <i>d</i> ≤ ε. In this example, the disk shrinks at each step as we approach the blue star, the solution of the original problem.</p>
 
-<section class="rx-demo" id="in-demo" aria-label="When to stop solving one subproblem">
-<div class="rx-choose" role="group" aria-label="Distance tolerance" hidden>
-<span>Tolerance</span>
-<button type="button" data-eps="0.6" aria-pressed="true">ε = 0.60</button>
-<button type="button" data-eps="0.3" aria-pressed="false">ε = 0.30</button>
-</div>
-<div class="rx-pair">
-<svg id="in-svg" class="rx-plot" viewBox="0 0 360 252" role="img" aria-label="A trial point approaches the exact subproblem minimizer" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#d3deed" stroke-width="1">
-<ellipse cx="229" cy="154" rx="275" ry="158.77"/>
-<ellipse cx="229" cy="154" rx="211" ry="121.82"/>
-<ellipse cx="229" cy="154" rx="146" ry="84.29"/>
-<ellipse cx="229" cy="154" rx="92" ry="53.12"/>
-<ellipse cx="229" cy="154" rx="49" ry="28.29"/>
+<section class="rx-demo" id="in-demo" aria-label="Exact and inexact points at each step">
+<svg class="sv" id="in-svg" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="The red inexact points approach the blue star. Each open circle is the exact solution of one subproblem. Each red point lands within the corresponding shaded disk." xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="580" height="310" rx="6" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
+<defs><clipPath id="inclip"><rect x="10" y="10" width="580" height="310" rx="6"/></clipPath></defs>
+<g clip-path="url(#inclip)"><ellipse cx="300" cy="165" rx="54.2" ry="22" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="108.4" ry="44.1" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="162.6" ry="66.1" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="216.8" ry="88.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="271" ry="110.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="325.2" ry="132.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
+<ellipse cx="300" cy="165" rx="383.2" ry="155.8" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/></g>
+<circle cx="128.6" cy="161.2" r="72.3" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="222" cy="168.7" r="32.9" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="238.9" cy="188.1" r="27.4" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="272.9" cy="177.4" r="12.5" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="288.6" cy="181.4" r="8.2" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="291.4" cy="175.6" r="5.6" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="298.5" cy="174" r="3.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="299.6" cy="169.1" r="1.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d"/>
+<circle cx="128.6" cy="161.2" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="222" cy="168.7" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="238.9" cy="188.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="272.9" cy="177.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="288.6" cy="181.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="291.4" cy="175.6" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="298.5" cy="174" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<circle cx="299.6" cy="169.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t"/>
+<polyline id="in-path" points="39.9,98.6 179.9,143 199.3,178.6 254.6,174.3 277.3,186 283.4,178 294.8,178.2 298,171.1 299.9,170.4" fill="none" stroke="#c8462b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39.9" cy="98.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="179.9" cy="143" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="199.3" cy="178.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="254.6" cy="174.3" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="277.3" cy="186" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="283.4" cy="178" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="294.8" cy="178.2" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="298" cy="171.1" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<circle cx="299.9" cy="170.4" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p"/>
+<polygon points="300,156 302.4,161.8 308.6,162.2 303.8,166.2 305.3,172.3 300,169 294.7,172.3 296.2,166.2 291.4,162.2 297.6,161.8" fill="#224b8d" stroke="none" stroke-width="1"/>
+<line id="in-guide" stroke="#203f6a" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
+<circle id="in-exact" cx="128.6" cy="161.2" r="5" fill="white" stroke="#203f6a" stroke-width="2" opacity="0"/>
+<circle cx="39.9" cy="98.6" r="5" fill="#c8462b" stroke="#fff" stroke-width="1.6" id="in-pt" opacity="0"/>
+<text x="37.9" y="86.6" class="b">start</text>
+<text x="297" y="144" class="b m" style="fill:#224b8d">solution</text>
+<g id="in-detail" opacity="0">
+<rect x="362" y="25" width="214" height="181" rx="4" fill="white" stroke="#bdcde3"/>
+<text x="469" y="49" class="m b n" id="in-zoom">Enlarged view</text>
+<circle cx="469" cy="127" r="0" fill="#c8462b" fill-opacity=".13" stroke="#b85740" stroke-opacity=".65" id="in-zoom-disk"/>
+<line x1="469" y1="127" stroke="#203f6a" stroke-width="2" stroke-dasharray="4 3" id="in-zoom-guide"/>
+<circle cx="469" cy="127" r="5" fill="white" stroke="#203f6a" stroke-width="2"/>
+<circle cx="469" cy="127" r="5" fill="#c8462b" stroke="white" stroke-width="1.6" id="in-zoom-point"/>
 </g>
-<circle class="rx-radius" cx="229" cy="154" r="31.8" fill="#d3eee4" fill-opacity=".85" stroke="#26715a" stroke-width="1.6"/>
-<path d="M237 148 L278 109 H331" stroke="#335682" fill="none"/>
-<text x="304" y="100" text-anchor="middle">Target y★</text>
-<text x="47" y="32" text-anchor="end">Start</text>
-<polyline class="rx-path" fill="none" stroke="#a64b2c" stroke-width="2" stroke-linejoin="round"/>
-<g class="rx-trials" stroke="white" stroke-width="1.5" fill="#b44c28"></g>
-<line class="rx-distance" x1="59.4" y1="26.8" x2="229" y2="154" stroke="#224b8d" stroke-width="1.8" stroke-dasharray="4 3"/>
-<path transform="translate(229 154) scale(.80) translate(-229 -154)" d="M229 144.5l2.6 6.2 6.7.55-5.1 4.35 1.6 6.55-5.8-3.5-5.8 3.5 1.6-6.55-5.1-4.35 6.7-.55z" fill="#1e4077" stroke="white" stroke-width="1.1"/>
-<circle class="rx-point" cx="59.4" cy="26.8" r="5.8" fill="#b54423" stroke="#fff" stroke-width="2"/>
+<rect x="362" y="217" width="214" height="88" rx="4" fill="#fff" stroke="#bdcde3"/>
+<circle cx="381" cy="235" r="5" fill="white" stroke="#203f6a" stroke-width="2"/>
+<text x="400" y="241">Exact point</text>
+<circle cx="381" cy="261" r="5" fill="#c8462b"/>
+<text x="400" y="267">Inexact point</text>
+<circle cx="381" cy="287" r="9" fill="#c8462b" fill-opacity=".13" stroke="#b85740" stroke-opacity=".65"/>
+<text x="400" y="293">Allowed error ε</text>
 </svg>
-<div class="rx-explain" role="status" aria-atomic="true">
-<div class="rx-count">Starting point</div>
-<div>Distance to the minimizer</div>
-<div class="rx-test">4.00 &gt; 0.60</div>
-<strong class="rx-title">d &gt; ε · Keep solving</strong>
-<div class="rx-note">The trial point lies outside the disk. Each step halves the distance. With ε = 0.60, we can stop after three steps at distance 0.50.</div>
+<div class="in-readout" role="status" aria-atomic="true">
+<div class="in-count">Step 8 of 8</div>
+<div>Distance between the exact and inexact points</div>
+<div class="in-test">d₈ = 0.13 ≤ ε₈ = 0.17</div>
+<div class="in-verdict">Accept the inexact point.</div>
 </div>
-</div>
-<div class="rx-controls" role="group" aria-label="Playback" hidden>
+<div class="rx-controls" role="group" aria-label="Inexact step playback" hidden>
 <button type="button" data-action="back">Back</button>
 <button type="button" data-action="play">Play</button>
 <button type="button" data-action="next">Next</button>
-<button type="button" data-action="reset">Reset</button>
+<button type="button" data-action="reset">Restart</button>
 </div>
 </section>
 
-<p>With ε = 0.60, we stop after three steps. Tightening ε to 0.30 costs one more step. The next subproblem may have a different minimizer, so solving this one to high precision can waste work.</p>
-<p>In practice, we rarely know the exact minimizer. I study how to replace this distance test with quantities we can compute, such as a measure of stationarity. This question arises in my work on <a href="/research/my-work/index.html#bcd">block methods</a>, <a href="/research/my-work/index.html#tr">trust-region methods</a> and augmented Lagrangian methods.</p>
-<details class="rx-math"><summary>Why does the distance halve?</summary>
-<p>Write <i>u</i> and <i>v</i> for the two coordinates relative to the star. The contours show the quadratic (<i>u</i>² + 3<i>v</i>²)/2. Gradient descent with step size 1/2 takes (<i>u</i>, <i>v</i>) to (<i>u</i>/2, −<i>v</i>/2). The second coordinate changes sign, so the path zigzags even as the distance halves.</p>
-</details>
+<p>At the first step, the distance drops from 10.86 to 5.44. The allowed error is 7.23, so we can accept the inexact point. At the next step, both the exact solution and the allowed error change.</p>
+<p>In practice, we rarely know the exact solution of a subproblem. I develop stopping rules based on quantities we can compute, such as a measure of stationarity, and study when they guarantee convergence. This question arises in my work on <a href="/research/my-work/index.html#bcd">block methods</a>, <a href="/research/my-work/index.html#tr">trust-region methods</a> and augmented Lagrangian methods.</p>
 </div>
-<script src="/research-demos.js?v=2" defer="defer"></script>
+<script src="/research-demos.js?v=3" defer="defer"></script>
 
 <h2 id="directions">Current Research Directions</h2>
 <ul>
