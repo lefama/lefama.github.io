@@ -1,6 +1,6 @@
 # jemdoc: menu{MENU}{research.html}, nofooter
 # jemdoc: addcss{../jemdoc.css}
-# jemdoc: addcss{../research.css?v=3}
+# jemdoc: addcss{../research.css?v=4}
 = Introduction to Optimization
 Decisions, algorithms, and convergence
 
@@ -8,8 +8,11 @@ Decisions, algorithms, and convergence
 {}{raw}
 <div class="rw research-primer" lang="en">
 <nav class="research-nav" aria-label="Research pages and sections">
-<a href="/research.html">&larr; Research overview</a>
-<a href="/research/algorithms/gradient-descent/index.html">Gradient descent &rarr;</a>
+<a href="/research.html">Overview</a>
+<a href="/research/optimization.html" aria-current="page">Introduction</a>
+<a href="/research/applications/index.html">Applications</a>
+<a href="/research/algorithms/index.html">Algorithms</a>
+<a href="/research/my-work/index.html">Contributions</a>
 <details>
 <summary id="toc-title">On this page</summary>
 <ol>
@@ -19,6 +22,7 @@ Decisions, algorithms, and convergence
 </ol>
 </details>
 </nav>
+
 <script src="/research.js?v=1" defer="defer"></script>
 
 <h2 id="what">What is optimization?</h2>
@@ -215,7 +219,7 @@ Decisions, algorithms, and convergence
 
 <p>For more on these topics, see <a href="/teaching/ie599/index.html">IE 599, Large-Scale Optimization for Machine Learning</a>.</p>
 <nav class="pager bottom" aria-label="Related research pages">
-<a href="/research.html">&larr; Research overview</a>
+<a href="/research.html">&larr; Overview</a>
 <a href="/research/applications/index.html">Applications &rarr;</a>
 </nav>
 </div>
