@@ -11,7 +11,9 @@
 <title>The Simplex Method II</title>
 <link rel="stylesheet" href="/site.css?v=2" type="text/css" />
 <link rel="stylesheet" href="/teaching/ie-notes.css?v=6" type="text/css" />
+<link rel="stylesheet" href="/teaching/study-guides.css" type="text/css" />
 <script defer="defer" src="/teaching/ie-reader.js?v=4"></script>
+<script defer="defer" src="/teaching/study-guides.js"></script>
 </head>
 <body class="ie-notes">
 <table summary="Table for page layout." id="tlayout">
@@ -35,9 +37,11 @@
 <script>window.MathJax = { options: { menuOptions: { settings: { inTabOrder: false } } } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
 <div class="pnw"><div class="pn">
-<nav class="pager" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/simplex-1/index.html" rel="prev">&larr; Previous: The Simplex Method I</a></span>
-<span class="soon">Next topic: Duality Theory (coming soon)</span>
+<nav class="study-links" aria-label="Lesson navigation">
+<span>Lesson 8 of 8</span>
+<a href="#degeneracy">Degeneracy and cycling</a>
+<a href="#practice">Practice</a>
+<a href="#mistakes">Common mistakes</a>
 </nav>
 <p><em>Can the simplex method keep changing its basis without ever changing its solution?</em></p>
 <p>In <a href="/teaching/ie521/simplex-1/index.html">The Simplex Method I</a>, we started with a basic feasible solution and proved termination in the absence of degeneracy. Now we&rsquo;ll see how to find a starting point or prove infeasibility, how to prevent cycling, and how many pivots a problem can require.</p>
@@ -848,9 +852,10 @@ def two_phase(c, A, b):
 <li>D.A. Spielman and S.-H. Teng, Smoothed analysis of algorithms: why the simplex algorithm usually takes polynomial time, <i>Journal of the ACM</i> 51 (2004), 385&ndash;463.</li>
 <li>G. Kalai, <a href="https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/">The polynomial Hirsch conjecture is false, and other big news on linear programming</a>, blog post, November 28, 2026.</li>
 </ul>
-<nav class="pager bottom" aria-label="Previous and next topic">
-<span><a href="/teaching/ie521/simplex-1/index.html" rel="prev">&larr; Previous: The Simplex Method I</a></span>
-<span class="soon">Next topic: Duality Theory (coming soon)</span>
+<nav class="lesson-pager pager bottom" aria-label="Continue studying">
+<a rel="prev" href="/teaching/ie521/simplex-1/index.html">&larr; The simplex method I</a>
+<a href="#toptitle">Back to top</a>
+<a rel="next" href="/teaching/ie521/index.html#lessons">All lessons &rarr;</a>
 </nav>
 </div></div>
 <script>
@@ -869,7 +874,7 @@ def two_phase(c, A, b):
 </script>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-15 21:11:58 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+Page generated 2026-12-16 20:31:26 PST, by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
 </div>
 </div>
 </td>

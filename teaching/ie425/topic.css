@@ -131,10 +131,6 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
 .bmx > .bl p.cap { margin-bottom: 0.8em; }
 
 /* Repeated elements of the nine study guides. */
-.study-links, .lesson-pager { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3em 1.2em; font-size:.94em; }
-.study-links span { color:#51627a; margin-right:auto; }
-.lesson-pager { border-top:1px solid #c6d2e0; padding-top:1em; margin-top:2em; justify-content:space-between; }
-.lesson-pager a { max-width: 42%; }
 #layout-content .infoblock { margin:1.35em 0 .6em; border-left:3px solid #4973a6; padding-left:1em; }
 #layout-content .infoblock .blocktitle { display:none; }
 #layout-content .infoblock .blockcontent { background:none; border:0; padding:0; max-width:84ch; }
@@ -152,10 +148,6 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
 #layout-content .fig { justify-content:safe center; }
 #layout-content p.gf { font-size:.94em; color:#3d4c5d; }
 @media (max-width: 780px) {
-  .study-links { gap:.4em 1em; }
-  .study-links span { margin-right:0; }
-  .lesson-pager { flex-direction:column; gap:.75em; }
-  .lesson-pager a { max-width:100%; }
   #layout-content details { margin-left:0; }
   #layout-content table.cp, #layout-content table.xl, #layout-content table.tab { margin-inline:auto; }
   #layout-content table.cp th, #layout-content table.cp td { padding-inline:6px; }
@@ -169,20 +161,9 @@ table.tab.bm th, table.tab.bm td { padding-left: 3px; padding-right: 3px; }
 /* Keep a figure and its controls together on the same sheet. */
 #layout-content figure.lesson-figure.fig { display:block; }
 .book-open #layout-content figure.lesson-figure.fig { break-after:auto; }
-.book-open #layout-content :is(.study-links, .lesson-pager) { break-inside:avoid; }
-.book-open #layout-content .lesson-pager { flex-direction:column; gap:.4em; }
-.book-open #layout-content .lesson-pager a { max-width:100%; }
-#layout-content .study-links { margin:.65em 0 1.1em; }
 #layout-content .study-links ~ p:has(+ .infoblock) { margin-bottom:.6em; }
-.reader-bar > details { margin:0; }
-.reader-bar > details[open] > summary { margin-bottom:0; }
 #layout-content .infoblock { margin-top:.75em; margin-bottom:1.1em; }
-.reader-bar .lesson-index { margin:0 0 .4em; padding-bottom:.4em; border-bottom:1px solid #d4dfe9; }
-.reader-bar .lesson-index summary { display:flex; padding:.5em .8em; font-weight:600; }
-.reader-bar .lesson-index summary::after { content:"+"; margin-left:auto; }
-.reader-bar .lesson-index[open] summary::after { content:"−"; }
-.reader-bar .lesson-index a { padding-left:1.2em; }
-@media print { .lesson-pager, .study-links { display:none; } .lesson-figure { break-inside:avoid; } }
+@media print { .lesson-figure { break-inside:avoid; } }
 /* Keep the graph in sight while moving between the four sets of controls. */
 @media screen {
   .book-open #layout-content #iw {
