@@ -1,5 +1,5 @@
 # jemdoc: menu{MENU}{research.html}, nofooter
-# jemdoc: addcss{research.css?v=4}
+# jemdoc: addcss{research.css?v=5}
 = Research
 
 ~~~
@@ -14,8 +14,8 @@
 <details>
 <summary id="toc-title">On this page</summary>
 <ol>
-<li><a href="#divide">Decomposition Methods</a></li>
-<li><a href="#inexact">Inexact Optimization</a></li>
+<li><a href="#divide">Theme 1: Block Decomposable Methods</a></li>
+<li><a href="#inexact">Theme 2: Inexact Optimization</a></li>
 <li><a href="#directions">Current Research Directions</a></li>
 <li><a href="#explore">Explore My Research</a></li>
 </ol>
@@ -37,16 +37,16 @@
   window.addEventListener("hashchange", followOldLink);
 })();
 </script>
-<p>I design and analyze algorithms for large-scale continuous optimization. Two questions guide much of my research.</p>
+<p>I design and analyze algorithms for large-scale continuous optimization. My research centers on two questions.</p>
 <div class="research-questions">
-<p><a href="#divide"><em>How can we use the structure of a large problem to solve it more efficiently?</em></a></p>
-<p><a href="#inexact"><em>How accurately do we need to solve each subproblem to guarantee convergence?</em></a></p>
+<p><a href="#divide"><strong>Theme 1</strong> <em>How can we use the structure of a large problem to solve it more efficiently?</em></a></p>
+<p><a href="#inexact"><strong>Theme 2</strong> <em>How accurately do we need to solve each subproblem to guarantee convergence?</em></a></p>
 </div>
 
 <div id="research-examples">
-<h2 id="divide">Decomposition Methods</h2>
+<h2 id="divide">Theme 1: Block Decomposable Methods</h2>
 <p>Consider a <a href="/research/applications/index.html#regions">power grid</a>. Each region plans how much electricity to generate, and neighboring regions must agree on how much power they exchange. I study how to split a problem into smaller parts and coordinate their solutions using <a href="/research/my-work/index.html#bcd">block coordinate methods</a> and the <a href="/research/my-work/index.html#admm">alternating direction method of multipliers (ADMM)</a>.</p>
-<p>Which part of the decision vector changes at each step? Here each row represents a block of three variables. To make the order easy to see, we halve the entries of each selected block.</p>
+<p>We can write the decision vector <i>x</i> as a collection of blocks, one for each region. Select a method to see which blocks change at each step.</p>
 
 <section class="rx-demo" id="bpw" aria-label="Block updates">
 <div class="rx-choose" role="group" aria-label="Update rule" hidden>
@@ -54,24 +54,87 @@
 <button type="button" data-mode="1" aria-pressed="false">Randomized</button>
 <button type="button" data-mode="2" aria-pressed="false">Parallel</button>
 </div>
-<div class="rx-pair">
-<div class="rx-matrix" role="img" aria-label="Four blocks before and after an update"></div>
-<div class="rx-explain" role="status" aria-atomic="true">
-<div class="rx-count"></div>
-<strong class="rx-title">Which blocks change?</strong>
-<div class="rx-note">Cyclic updates follow a fixed order. Randomized updates sample a block at each step. Parallel updates change several blocks in the same round.</div>
-<div class="rx-sequence" aria-hidden="true"></div>
+<div class="bpf">
+<svg class="sv bp" id="bp-cyc" data-kind="cyc" viewBox="0 0 214 300" width="214" height="300" role="img" aria-label="Cyclic: the vector x is split into blocks x1, x2, and so on up to xn, and they are updated one at a time in a fixed order, while the other blocks stay fixed." xmlns="http://www.w3.org/2000/svg">
+<text x="107" y="20" class="t m">Cyclic</text>
+<text x="107" y="37" class="s g m">one block at a time, in order</text>
+<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#89a0c6" stroke="none" stroke-width="1" class="cl" data-v="0.51"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#4f71a7" stroke="none" stroke-width="1" class="cl" data-v="0.82"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#b9c8df" stroke="none" stroke-width="1" class="cl" data-v="0.25"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#5172a8" stroke="none" stroke-width="1" class="cl" data-v="0.81"/></g>
+<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#a3b5d3" stroke="none" stroke-width="1" class="cl" data-v="0.37"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#94a9cb" stroke="none" stroke-width="1" class="cl" data-v="0.45"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#5f7eb0" stroke="none" stroke-width="1" class="cl" data-v="0.73"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#96abcc" stroke="none" stroke-width="1" class="cl" data-v="0.44"/></g>
+<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#859dc4" stroke="none" stroke-width="1" class="cl" data-v="0.53"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#c8d4e7" stroke="none" stroke-width="1" class="cl" data-v="0.17"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#6986b5" stroke="none" stroke-width="1" class="cl" data-v="0.68"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#859dc4" stroke="none" stroke-width="1" class="cl" data-v="0.53"/></g>
+<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
+<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#bbc9e0" stroke="none" stroke-width="1" class="cl" data-v="0.24"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#98accd" stroke="none" stroke-width="1" class="cl" data-v="0.43"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#b2c2db" stroke="none" stroke-width="1" class="cl" data-v="0.29"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#aabcd7" stroke="none" stroke-width="1" class="cl" data-v="0.33"/></g>
+<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="14" y="156" style="font-size:17px;font-style:italic">x</text>
+<text x="30" y="156" style="font-size:16px">=</text>
+<g class="ptr" opacity="0" transform="translate(0 80)"><polygon points="162,0 174,-7 174,7" fill="#c8462b"/></g>
+<path d="M186 70 L186 228" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><polygon points="186,234 189.6,226 182.4,226" fill="#8aa2c4" stroke="none" stroke-width="1"/>
+<path d="M186 234 C 186 252, 200 252, 200 232 L 200 70 C 200 52, 186 52, 186 62" fill="none" stroke="#8aa2c4" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="107" y="266" class="s m st1">order: <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;</text>
+<text x="107" y="283" class="s g m st2">the other blocks stay fixed</text>
+</svg>
+<svg class="sv bp" id="bp-rnd" data-kind="rnd" viewBox="0 0 214 300" width="214" height="300" role="img" aria-label="Randomized: the blocks of x are updated one at a time, each time choosing a block at random, while the other blocks stay fixed." xmlns="http://www.w3.org/2000/svg">
+<text x="107" y="20" class="t m">Randomized</text>
+<text x="107" y="37" class="s g m">one block at a time, at random</text>
+<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#aabcd7" stroke="none" stroke-width="1" class="cl" data-v="0.33"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#a5b7d4" stroke="none" stroke-width="1" class="cl" data-v="0.36"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#6180b1" stroke="none" stroke-width="1" class="cl" data-v="0.72"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#c1cee3" stroke="none" stroke-width="1" class="cl" data-v="0.21"/></g>
+<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#7d97c0" stroke="none" stroke-width="1" class="cl" data-v="0.57"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#6d89b7" stroke="none" stroke-width="1" class="cl" data-v="0.66"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#b4c3dc" stroke="none" stroke-width="1" class="cl" data-v="0.28"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#c4d1e5" stroke="none" stroke-width="1" class="cl" data-v="0.19"/></g>
+<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#a8bad6" stroke="none" stroke-width="1" class="cl" data-v="0.34"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#7691bc" stroke="none" stroke-width="1" class="cl" data-v="0.61"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#839bc3" stroke="none" stroke-width="1" class="cl" data-v="0.54"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#b7c6de" stroke="none" stroke-width="1" class="cl" data-v="0.26"/></g>
+<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
+<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#4d6fa6" stroke="none" stroke-width="1" class="cl" data-v="0.83"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#728eba" stroke="none" stroke-width="1" class="cl" data-v="0.63"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#99aece" stroke="none" stroke-width="1" class="cl" data-v="0.42"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#b4c3dc" stroke="none" stroke-width="1" class="cl" data-v="0.28"/></g>
+<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="14" y="156" style="font-size:17px;font-style:italic">x</text>
+<text x="30" y="156" style="font-size:16px">=</text>
+<g class="ptr" opacity="0" transform="translate(0 80)"><polygon points="162,0 174,-7 174,7" fill="#c8462b"/></g>
+<g class="die"><rect x="176" y="136" width="30" height="30" rx="6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
+<g class="face" data-f="1" opacity="0"><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+<g class="face" data-f="2" opacity="0"><circle cx="184.1" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+<g class="face" data-f="3" opacity="0"><circle cx="183.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+<g class="face" data-f="4" opacity="0"><circle cx="184.1" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+<g class="face" data-f="5"><circle cx="183.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="183.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+<g class="face" data-f="6" opacity="0"><circle cx="184.1" cy="142.6" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="142.6" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="159.4" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="159.4" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
+</g>
+<text x="107" y="266" class="s m st1">order: random, e.g. <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;</text>
+<text x="107" y="283" class="s g m st2">the other blocks stay fixed</text>
+</svg>
+<svg class="sv bp" id="bp-par" data-kind="par" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Parallel: one processor per block updates all blocks of x at the same time; the results go to a coordinator, which checks that the blocks agree and sends new prices back before the next round." xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="20" class="t m">Parallel</text>
+<text x="150" y="37" class="s g m">all blocks at once, then coordinate</text>
+<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#c1cee3" stroke="none" stroke-width="1" class="cl" data-v="0.21"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#acbdd8" stroke="none" stroke-width="1" class="cl" data-v="0.32"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#6381b2" stroke="none" stroke-width="1" class="cl" data-v="0.71"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#7f98c1" stroke="none" stroke-width="1" class="cl" data-v="0.56"/></g>
+<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#bfcce2" stroke="none" stroke-width="1" class="cl" data-v="0.22"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#94a9cb" stroke="none" stroke-width="1" class="cl" data-v="0.45"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#8ca3c7" stroke="none" stroke-width="1" class="cl" data-v="0.49"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#b7c6de" stroke="none" stroke-width="1" class="cl" data-v="0.26"/></g>
+<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#6d89b7" stroke="none" stroke-width="1" class="cl" data-v="0.66"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#bdcbe1" stroke="none" stroke-width="1" class="cl" data-v="0.23"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#99aece" stroke="none" stroke-width="1" class="cl" data-v="0.42"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#89a0c6" stroke="none" stroke-width="1" class="cl" data-v="0.51"/></g>
+<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
+<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#a7b8d5" stroke="none" stroke-width="1" class="cl" data-v="0.35"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#7892bd" stroke="none" stroke-width="1" class="cl" data-v="0.60"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#708cb9" stroke="none" stroke-width="1" class="cl" data-v="0.64"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#a7b8d5" stroke="none" stroke-width="1" class="cl" data-v="0.35"/></g>
+<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
+<g class="cpu" data-r="0"><rect x="6" y="69" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="84" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
+<line x1="38" y1="80" x2="42" y2="80" stroke="#8aa2c4" stroke-width="1.2"/>
+<line x1="158" y1="80" x2="194" y2="123" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="0"/>
+<g class="cpu" data-r="1"><rect x="6" y="108" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="123" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
+<line x1="38" y1="119" x2="42" y2="119" stroke="#8aa2c4" stroke-width="1.2"/>
+<line x1="158" y1="119" x2="194" y2="138.6" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="1"/>
+<g class="cpu" data-r="2"><rect x="6" y="147" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="162" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
+<line x1="38" y1="158" x2="42" y2="158" stroke="#8aa2c4" stroke-width="1.2"/>
+<line x1="158" y1="158" x2="194" y2="154.1" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="2"/>
+<text x="22" y="195" class="m b" style="fill:#527bbd">&#8942;</text>
+<line x1="158" y1="190" x2="192" y2="151" stroke="#c3cfe2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<g class="cpu" data-r="4"><rect x="6" y="211" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="226" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
+<line x1="38" y1="222" x2="42" y2="222" stroke="#8aa2c4" stroke-width="1.2"/>
+<line x1="158" y1="222" x2="194" y2="179" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="4"/>
+<g class="crd"><rect x="196" y="113" width="98" height="76" rx="7" fill="#f4f7fb" stroke="#224b8d" stroke-width="1.4" class="cb"/><text x="245" y="137" class="m b c1" style="fill:#1f3f73">coordinator</text><text x="245" y="157" class="m s c2">checks agreement,</text><text x="245" y="173" class="m s c3">sets prices</text></g>
+<g class="dots"></g>
+<text x="150" y="266" class="s m st1">each processor updates its block,</text>
+<text x="150" y="283" class="s g m st2">then the coordinator decides</text>
+</svg>
 </div>
-</div>
-<div class="rx-controls" role="group" aria-label="Playback" hidden>
-<button type="button" data-action="back">Back</button>
-<button type="button" data-action="play">Play</button>
-<button type="button" data-action="next">Next</button>
-<button type="button" data-action="reset">Reset</button>
+<div class="rx-controls" role="group" aria-label="Block animation playback" hidden>
+<button type="button" id="bp-play" data-action="play">Play</button>
+<button type="button" data-action="next">Next step</button>
+<button type="button" data-action="reset">Restart</button>
 </div>
 </section>
 
-<h2 id="inexact">Inexact Optimization</h2>
+<h2 id="inexact">Theme 2: Inexact Optimization</h2>
 <p>Updating a block can itself require solving an optimization problem. How much work should we spend on it before moving to the next block? My research asks when an approximate solution is accurate enough to preserve convergence.</p>
 <p>In this example, the star marks the exact minimizer <i>y</i>★ of the current subproblem. The dashed line shows the distance <i>d</i> from the trial point to the star. The shaded disk has radius ε. We can stop as soon as <i>d</i> ≤ ε.</p>
 
@@ -122,7 +185,7 @@
 <p>Write <i>u</i> and <i>v</i> for the two coordinates relative to the star. The contours show the quadratic (<i>u</i>² + 3<i>v</i>²)/2. Gradient descent with step size 1/2 takes (<i>u</i>, <i>v</i>) to (<i>u</i>/2, −<i>v</i>/2). The second coordinate changes sign, so the path zigzags even as the distance halves.</p>
 </details>
 </div>
-<script src="/research-demos.js?v=1" defer="defer"></script>
+<script src="/research-demos.js?v=2" defer="defer"></script>
 
 <h2 id="directions">Current Research Directions</h2>
 <ul>
