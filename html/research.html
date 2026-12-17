@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="/jemdoc.css" type="text/css" />
-<link rel="stylesheet" href="research.css?v=3" type="text/css" />
+<link rel="stylesheet" href="research.css?v=4" type="text/css" />
 <title>Research</title>
 <link rel="stylesheet" href="/site.css?v=4" type="text/css" />
 </head>
@@ -28,6 +28,23 @@
 <h1>Research</h1>
 </div>
 <div class="rw research-overview" lang="en">
+<nav class="research-nav" aria-label="Research pages and sections">
+<a href="/research.html" aria-current="page">Overview</a>
+<a href="/research/optimization.html">Introduction</a>
+<a href="/research/applications/index.html">Applications</a>
+<a href="/research/algorithms/index.html">Algorithms</a>
+<a href="/research/my-work/index.html">Contributions</a>
+<details>
+<summary id="toc-title">On this page</summary>
+<ol>
+<li><a href="#divide">Decomposition Methods</a></li>
+<li><a href="#inexact">Inexact Optimization</a></li>
+<li><a href="#directions">Current Research Directions</a></li>
+<li><a href="#explore">Explore My Research</a></li>
+</ol>
+</details>
+</nav>
+<script src="/research.js?v=1" defer="defer"></script>
 <script>
 (function () {
   // Keep links to sections that now have their own pages working.
@@ -45,459 +62,90 @@
 </script>
 <p>I design and analyze algorithms for large-scale continuous optimization. Two questions guide much of my research.</p>
 <div class="research-questions">
-<p><em>How can we use the structure of a large problem to solve it more efficiently?</em></p>
-<p><em>How accurately do we need to solve each subproblem to guarantee convergence?</em></p>
+<p><a href="#divide"><em>How can we use the structure of a large problem to solve it more efficiently?</em></a></p>
+<p><a href="#inexact"><em>How accurately do we need to solve each subproblem to guarantee convergence?</em></a></p>
 </div>
 
-<nav class="research-nav" aria-label="Research pages and sections">
-<a href="/research/optimization.html">Introduction to Optimization</a>
-<a href="/research/my-work/index.html">Research Contributions</a>
-<details>
-<summary id="toc-title">On this page</summary>
-<ol>
-<li><a href="#divide">Decomposition Methods</a></li>
-<li><a href="#inexact">Inexact Optimization</a></li>
-<li><a href="#directions">Current Research Directions</a></li>
-<li><a href="#explore">Explore My Research</a></li>
-</ol>
-</details>
-</nav>
-<script src="/research.js?v=1" defer="defer"></script>
-
+<div id="research-examples">
 <h2 id="divide">Decomposition Methods</h2>
-<p>Consider a <a href="/research/applications/index.html#regions">power grid</a>. Each region can plan how much electricity to generate, but neighboring regions must agree on how much power they exchange. I study how to split problems like this into smaller ones, solve them in sequence or in parallel, and coordinate their solutions. My work includes <a href="/research/my-work/index.html#bcd">block coordinate methods</a> and the <a href="/research/my-work/index.html#admm">alternating direction method of multipliers (ADMM)</a>.</p>
+<p>Consider a <a href="/research/applications/index.html#regions">power grid</a>. Each region plans how much electricity to generate, and neighboring regions must agree on how much power they exchange. I study how to split a problem into smaller parts and coordinate their solutions using <a href="/research/my-work/index.html#bcd">block coordinate methods</a> and the <a href="/research/my-work/index.html#admm">alternating direction method of multipliers (ADMM)</a>.</p>
+<p>Which part of the decision vector changes at each step? Here each row represents a block of three variables. To make the order easy to see, we halve the entries of each selected block.</p>
 
-<div class="bpw" id="bpw">
-<div class="bpf">
-<svg class="sv bp" id="bp-cyc" data-kind="cyc" viewBox="0 0 214 300" width="214" height="300" role="img" aria-label="Cyclic: the vector x is split into blocks x1, x2, and so on up to xn, and they are updated one at a time in a fixed order, while the other blocks stay fixed." xmlns="http://www.w3.org/2000/svg">
-<text x="107" y="20" class="t m">Cyclic</text>
-<text x="107" y="37" class="s g m">one block at a time, in order</text>
-<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#89a0c6" stroke="none" stroke-width="1" class="cl" data-v="0.51"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#4f71a7" stroke="none" stroke-width="1" class="cl" data-v="0.82"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#b9c8df" stroke="none" stroke-width="1" class="cl" data-v="0.25"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#5172a8" stroke="none" stroke-width="1" class="cl" data-v="0.81"/></g>
-<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#a3b5d3" stroke="none" stroke-width="1" class="cl" data-v="0.37"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#94a9cb" stroke="none" stroke-width="1" class="cl" data-v="0.45"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#5f7eb0" stroke="none" stroke-width="1" class="cl" data-v="0.73"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#96abcc" stroke="none" stroke-width="1" class="cl" data-v="0.44"/></g>
-<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#859dc4" stroke="none" stroke-width="1" class="cl" data-v="0.53"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#c8d4e7" stroke="none" stroke-width="1" class="cl" data-v="0.17"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#6986b5" stroke="none" stroke-width="1" class="cl" data-v="0.68"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#859dc4" stroke="none" stroke-width="1" class="cl" data-v="0.53"/></g>
-<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
-<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#bbc9e0" stroke="none" stroke-width="1" class="cl" data-v="0.24"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#98accd" stroke="none" stroke-width="1" class="cl" data-v="0.43"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#b2c2db" stroke="none" stroke-width="1" class="cl" data-v="0.29"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#aabcd7" stroke="none" stroke-width="1" class="cl" data-v="0.33"/></g>
-<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<text x="14" y="156" style="font-size:17px;font-style:italic">x</text>
-<text x="30" y="156" style="font-size:16px">=</text>
-<g class="ptr" opacity="0" transform="translate(0 80)"><polygon points="162,0 174,-7 174,7" fill="#c8462b"/></g>
-<path d="M186 70 L186 228" fill="none" stroke="#8aa2c4" stroke-width="1.6"/><polygon points="186,234 189.6,226 182.4,226" fill="#8aa2c4" stroke="none" stroke-width="1"/>
-<path d="M186 234 C 186 252, 200 252, 200 232 L 200 70 C 200 52, 186 52, 186 62" fill="none" stroke="#8aa2c4" stroke-width="1.6" stroke-dasharray="3 3"/>
-<text x="107" y="266" class="s m st1">order: <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;</text>
-<text x="107" y="283" class="s g m st2">the other blocks stay fixed</text>
-</svg>
-<svg class="sv bp" id="bp-rnd" data-kind="rnd" viewBox="0 0 214 300" width="214" height="300" role="img" aria-label="Randomized: the blocks of x are updated one at a time, each time choosing a block at random, while the other blocks stay fixed." xmlns="http://www.w3.org/2000/svg">
-<text x="107" y="20" class="t m">Randomized</text>
-<text x="107" y="37" class="s g m">one block at a time, at random</text>
-<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#aabcd7" stroke="none" stroke-width="1" class="cl" data-v="0.33"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#a5b7d4" stroke="none" stroke-width="1" class="cl" data-v="0.36"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#6180b1" stroke="none" stroke-width="1" class="cl" data-v="0.72"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#c1cee3" stroke="none" stroke-width="1" class="cl" data-v="0.21"/></g>
-<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#7d97c0" stroke="none" stroke-width="1" class="cl" data-v="0.57"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#6d89b7" stroke="none" stroke-width="1" class="cl" data-v="0.66"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#b4c3dc" stroke="none" stroke-width="1" class="cl" data-v="0.28"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#c4d1e5" stroke="none" stroke-width="1" class="cl" data-v="0.19"/></g>
-<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#a8bad6" stroke="none" stroke-width="1" class="cl" data-v="0.34"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#7691bc" stroke="none" stroke-width="1" class="cl" data-v="0.61"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#839bc3" stroke="none" stroke-width="1" class="cl" data-v="0.54"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#b7c6de" stroke="none" stroke-width="1" class="cl" data-v="0.26"/></g>
-<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
-<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#4d6fa6" stroke="none" stroke-width="1" class="cl" data-v="0.83"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#728eba" stroke="none" stroke-width="1" class="cl" data-v="0.63"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#99aece" stroke="none" stroke-width="1" class="cl" data-v="0.42"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#b4c3dc" stroke="none" stroke-width="1" class="cl" data-v="0.28"/></g>
-<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<text x="14" y="156" style="font-size:17px;font-style:italic">x</text>
-<text x="30" y="156" style="font-size:16px">=</text>
-<g class="ptr" opacity="0" transform="translate(0 80)"><polygon points="162,0 174,-7 174,7" fill="#c8462b"/></g>
-<g class="die"><rect x="176" y="136" width="30" height="30" rx="6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<g class="face" data-f="1" opacity="0"><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-<g class="face" data-f="2" opacity="0"><circle cx="184.1" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-<g class="face" data-f="3" opacity="0"><circle cx="183.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-<g class="face" data-f="4" opacity="0"><circle cx="184.1" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="144.1" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="157.9" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-<g class="face" data-f="5"><circle cx="183.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="143.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="191" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="183.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="198.5" cy="158.5" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-<g class="face" data-f="6" opacity="0"><circle cx="184.1" cy="142.6" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="142.6" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="151" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="184.1" cy="159.4" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/><circle cx="197.9" cy="159.4" r="2.6" fill="#1f3f73" stroke="none" stroke-width="1"/></g>
-</g>
-<text x="107" y="266" class="s m st1">order: random, e.g. <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan>, <tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan>, &#8230;</text>
-<text x="107" y="283" class="s g m st2">the other blocks stay fixed</text>
-</svg>
-<svg class="sv bp" id="bp-par" data-kind="par" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Parallel: one processor per block updates all blocks of x at the same time; the results go to a coordinator, which checks that the blocks agree and sends new prices back before the next round." xmlns="http://www.w3.org/2000/svg">
-<text x="150" y="20" class="t m">Parallel</text>
-<text x="150" y="37" class="s g m">all blocks at once, then coordinate</text>
-<g class="bk" data-r="0"><rect x="50" y="64" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="84" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="70" width="13" height="20" rx="2" fill="#c1cee3" stroke="none" stroke-width="1" class="cl" data-v="0.21"/><rect x="102" y="70" width="13" height="20" rx="2" fill="#acbdd8" stroke="none" stroke-width="1" class="cl" data-v="0.32"/><rect x="117" y="70" width="13" height="20" rx="2" fill="#6381b2" stroke="none" stroke-width="1" class="cl" data-v="0.71"/><rect x="132" y="70" width="13" height="20" rx="2" fill="#7f98c1" stroke="none" stroke-width="1" class="cl" data-v="0.56"/></g>
-<g class="bk" data-r="1"><rect x="50" y="103" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="123" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="109" width="13" height="20" rx="2" fill="#bfcce2" stroke="none" stroke-width="1" class="cl" data-v="0.22"/><rect x="102" y="109" width="13" height="20" rx="2" fill="#94a9cb" stroke="none" stroke-width="1" class="cl" data-v="0.45"/><rect x="117" y="109" width="13" height="20" rx="2" fill="#8ca3c7" stroke="none" stroke-width="1" class="cl" data-v="0.49"/><rect x="132" y="109" width="13" height="20" rx="2" fill="#b7c6de" stroke="none" stroke-width="1" class="cl" data-v="0.26"/></g>
-<g class="bk" data-r="2"><rect x="50" y="142" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="162" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="148" width="13" height="20" rx="2" fill="#6d89b7" stroke="none" stroke-width="1" class="cl" data-v="0.66"/><rect x="102" y="148" width="13" height="20" rx="2" fill="#bdcbe1" stroke="none" stroke-width="1" class="cl" data-v="0.23"/><rect x="117" y="148" width="13" height="20" rx="2" fill="#99aece" stroke="none" stroke-width="1" class="cl" data-v="0.42"/><rect x="132" y="148" width="13" height="20" rx="2" fill="#89a0c6" stroke="none" stroke-width="1" class="cl" data-v="0.51"/></g>
-<g class="bk" data-r="3"><rect x="50" y="181" width="100" height="18" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="100" y="195" class="m b" style="fill:#527bbd">&#8942;</text></g>
-<g class="bk" data-r="4"><rect x="50" y="206" width="100" height="32" rx="5" fill="#f4f7fb" stroke="#9fb3d6" stroke-width="1.2" class="bb"/><text x="59" y="226" class="b" style="fill:#1f3f73"><tspan font-style="italic">x</tspan><tspan dy="3.5" font-size="9.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text><rect x="87" y="212" width="13" height="20" rx="2" fill="#a7b8d5" stroke="none" stroke-width="1" class="cl" data-v="0.35"/><rect x="102" y="212" width="13" height="20" rx="2" fill="#7892bd" stroke="none" stroke-width="1" class="cl" data-v="0.60"/><rect x="117" y="212" width="13" height="20" rx="2" fill="#708cb9" stroke="none" stroke-width="1" class="cl" data-v="0.64"/><rect x="132" y="212" width="13" height="20" rx="2" fill="#a7b8d5" stroke="none" stroke-width="1" class="cl" data-v="0.35"/></g>
-<polyline points="49,61 44,61 44,241 49,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<polyline points="151,61 156,61 156,241 151,241" fill="none" stroke="#555" stroke-width="1.3"/>
-<g class="cpu" data-r="0"><rect x="6" y="69" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="84" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">1</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
-<line x1="38" y1="80" x2="42" y2="80" stroke="#8aa2c4" stroke-width="1.2"/>
-<line x1="158" y1="80" x2="194" y2="123" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="0"/>
-<g class="cpu" data-r="1"><rect x="6" y="108" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="123" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">2</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
-<line x1="38" y1="119" x2="42" y2="119" stroke="#8aa2c4" stroke-width="1.2"/>
-<line x1="158" y1="119" x2="194" y2="138.6" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="1"/>
-<g class="cpu" data-r="2"><rect x="6" y="147" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="162" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5">3</tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
-<line x1="38" y1="158" x2="42" y2="158" stroke="#8aa2c4" stroke-width="1.2"/>
-<line x1="158" y1="158" x2="194" y2="154.1" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="2"/>
-<text x="22" y="195" class="m b" style="fill:#527bbd">&#8942;</text>
-<line x1="158" y1="190" x2="192" y2="151" stroke="#c3cfe2" stroke-width="1.2" stroke-dasharray="3 3"/>
-<g class="cpu" data-r="4"><rect x="6" y="211" width="32" height="22" rx="4" fill="#fff" stroke="#8aa2c4" stroke-width="1.2"/><text x="22" y="226" class="s b m" style="fill:#1f3f73">P<tspan dy="3.5" font-size="8.5"><tspan font-style="italic">n</tspan></tspan><tspan dy="-3.5">&#8202;</tspan></text></g>
-<line x1="38" y1="222" x2="42" y2="222" stroke="#8aa2c4" stroke-width="1.2"/>
-<line x1="158" y1="222" x2="194" y2="179" stroke="#8aa2c4" stroke-width="1.3" class="lk" data-r="4"/>
-<g class="crd"><rect x="196" y="113" width="98" height="76" rx="7" fill="#f4f7fb" stroke="#224b8d" stroke-width="1.4" class="cb"/><text x="245" y="137" class="m b c1" style="fill:#1f3f73">coordinator</text><text x="245" y="157" class="m s c2">checks agreement,</text><text x="245" y="173" class="m s c3">sets prices</text></g>
-<g class="dots"></g>
-<text x="150" y="266" class="s m st1">each processor updates its block,</text>
-<text x="150" y="283" class="s g m st2">then the coordinator decides</text>
-</svg>
+<section class="rx-demo" id="bpw" aria-label="Block updates">
+<div class="rx-choose" role="group" aria-label="Update rule" hidden>
+<button type="button" data-mode="0" aria-pressed="true">Cyclic</button>
+<button type="button" data-mode="1" aria-pressed="false">Randomized</button>
+<button type="button" data-mode="2" aria-pressed="false">Parallel</button>
 </div>
-<p class="anim-ctl"><button type="button" id="bp-play" class="abtn" aria-pressed="true" hidden>Pause the animation</button></p>
+<div class="rx-pair">
+<div class="rx-matrix" role="img" aria-label="Four blocks before and after an update"></div>
+<div class="rx-explain" role="status" aria-atomic="true">
+<div class="rx-count"></div>
+<strong class="rx-title">Which blocks change?</strong>
+<div class="rx-note">Cyclic updates follow a fixed order. Randomized updates sample a block at each step. Parallel updates change several blocks in the same round.</div>
+<div class="rx-sequence" aria-hidden="true"></div>
 </div>
-<p class="cap">The highlighted blocks show which variables change at each step.</p>
-<script>
-(function () {
-  var root = document.getElementById("bpw"); if (!root || !window.requestAnimationFrame) return;
-  var NS = "http://www.w3.org/2000/svg";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var btn = document.getElementById("bp-play");
-  function mix(v) {
-    var a = [232, 238, 247], b = [45, 85, 150];
-    return "rgb(" + a.map(function (c, i) { return Math.round(c + (b[i] - c) * v); }).join(",") + ")";
-  }
-  // "x_1" -> x with subscript 1, using dy shifts; "x_{n-1}" works too
-  function setT(el, s) {
-    while (el.firstChild) el.removeChild(el.firstChild);
-    var re = /([A-Za-z])_(\{[^}]*\}|.)/g, last = 0, m;
-    function add(str, attrs) {
-      var t = document.createElementNS(NS, "tspan");
-      for (var k in attrs) t.setAttribute(k, attrs[k]);
-      t.textContent = str; el.appendChild(t);
-    }
-    while ((m = re.exec(s))) {
-      if (m.index > last) add(s.slice(last, m.index), {});
-      add(m[1], {"font-style": "italic"});
-      var subs = m[2].replace(/[{}]/g, "").replace("-", "−").split(/([a-z])/);
-      var first = true;
-      subs.forEach(function (part) {
-        if (!part) return;
-        var at = {"font-size": "9.5"};
-        if (first) { at.dy = "3.5"; first = false; }
-        if (/^[a-z]$/.test(part)) at["font-style"] = "italic";
-        add(part, at);
-      });
-      add(" ", {dy: "-3.5"});
-      last = re.lastIndex;
-    }
-    if (last < s.length) add(s.slice(last), {});
-  }
-  function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
-  var NAMES = ["x_1", "x_2", "x_3", "x_4, …, x_{n-1}", "x_n"];
-
-  function Panel(svg) {
-    var me = this;
-    me.kind = svg.getAttribute("data-kind");
-    me.svg = svg;
-    me.rows = Array.prototype.map.call(svg.querySelectorAll("g.bk"), function (g) {
-      return {g: g, box: g.querySelector(".bb"), cells: Array.prototype.map.call(g.querySelectorAll(".cl"), function (c) {
-        return {el: c, v: +c.getAttribute("data-v"), a: 0, b: 0}; })};
-    });
-    me.st1 = svg.querySelector(".st1"); me.st2 = svg.querySelector(".st2");
-    me.ptr = svg.querySelector(".ptr");
-    me.rowY = me.rows.map(function (r) { var b = r.box; return +b.getAttribute("y") + +b.getAttribute("height") / 2; });
-    me.t = 0; me.k = 0; me.cur = -1; me.prev = 0; me.seed = 7;
-    if (me.kind === "rnd") me.faces = svg.querySelectorAll(".face");
-    if (me.kind === "par") {
-      me.cpus = svg.querySelectorAll(".cpu"); me.links = svg.querySelectorAll(".lk");
-      me.cb = svg.querySelector(".cb"); me.c1 = svg.querySelector(".c1"); me.c2 = svg.querySelector(".c2"); me.c3 = svg.querySelector(".c3");
-      me.dotg = svg.querySelector(".dots"); me.dots = [];
-      for (var i = 0; i < me.links.length; i++) {
-        var c = document.createElementNS(NS, "circle"); c.setAttribute("r", 3.6); c.setAttribute("opacity", 0);
-        me.dotg.appendChild(c); me.dots.push(c);
-      }
-    }
-  }
-  Panel.prototype.rand = function () { this.seed = (this.seed * 16807) % 2147483647; return (this.seed - 1) / 2147483646; };
-  Panel.prototype.highlight = function (act, dimOthers) {
-    for (var i = 0; i < this.rows.length; i++) {
-      var on = act.indexOf(i) >= 0, r = this.rows[i];
-      r.box.setAttribute("fill", on ? "#fdeee8" : "#f4f7fb");
-      r.box.setAttribute("stroke", on ? "#c8462b" : "#9fb3d6");
-      r.box.setAttribute("stroke-width", on ? 2 : 1.2);
-      r.g.setAttribute("opacity", dimOthers && !on ? 0.5 : 1);
-    }
-  };
-  Panel.prototype.target = function (rows) {
-    var me = this;
-    rows.forEach(function (i) {
-      me.rows[i].cells.forEach(function (c) {
-        c.a = c.v;
-        var nv = c.v + (me.rand() - 0.5) * 0.9;
-        if (nv < 0.08 || nv > 0.92) nv = c.v - (nv - c.v);
-        c.b = Math.min(0.92, Math.max(0.08, nv));
-      });
-    });
-  };
-  Panel.prototype.blend = function (rows, u) {
-    var me = this, e = ease(Math.min(1, Math.max(0, u)));
-    rows.forEach(function (i) {
-      me.rows[i].cells.forEach(function (c) { c.v = c.a + (c.b - c.a) * e; c.el.setAttribute("fill", mix(c.v)); });
-    });
-  };
-  Panel.prototype.movePtr = function (from, to, u) {
-    var e = ease(Math.min(1, Math.max(0, u))), y = this.rowY[from] + (this.rowY[to] - this.rowY[from]) * e;
-    this.ptr.setAttribute("transform", "translate(0 " + y.toFixed(1) + ")");
-  };
-  Panel.prototype.begin = function () {
-    if (this.ptr) this.ptr.setAttribute("opacity", 1);
-    this.t = 0; this.cur = -1; this.enter();
-  };
-  // one step (cyclic, randomized) or one round (parallel) at a time
-  Panel.prototype.enter = function () {
-    var me = this;
-    if (me.kind === "cyc") {
-      me.prev = me.cur < 0 ? 0 : me.cur;
-      me.cur = (me.cur + 1) % me.rows.length;
-      if (me.cur === 0) me.k++;
-      me.dur = 1150;
-      me.target([me.cur]);
-      setT(me.st1, "sweep " + me.k + ": update " + NAMES[me.cur]);
-      setT(me.st2, "the other blocks stay fixed");
-    } else if (me.kind === "rnd") {
-      me.prev = me.cur < 0 ? 0 : me.cur; me.k++;
-      var r = Math.floor(me.rand() * me.rows.length);
-      me.cur = r; me.dur = 1350; me.shown = false; me.face = -1;
-      me.target([me.cur]);
-      setT(me.st1, "step " + me.k + ": picking a block…");
-      setT(me.st2, "the other blocks stay fixed");
-    } else {
-      me.k++; me.dur = 4600; me.phase = -1;
-      me.all = me.rows.map(function (_, i) { return i; });
-      me.target(me.all);
-    }
-  };
-  Panel.prototype.advance = function (dt) {
-    var me = this;
-    me.t += dt;
-    if (me.t >= me.dur) { me.t -= me.dur; me.enter(); }
-    var t = me.t;
-    if (me.kind === "cyc") {
-      me.movePtr(me.prev, me.cur, t / 280);
-      me.highlight(t > 200 ? [me.cur] : [], true);
-      me.blend([me.cur], (t - 280) / 600);
-    } else if (me.kind === "rnd") {
-      if (t < 420) {
-        var f = Math.floor(t / 70) % 6;
-        if (f !== me.face) { me.face = f; var ff = Math.floor(me.rand() * 6); for (var i = 0; i < 6; i++) me.faces[i].setAttribute("opacity", i === ff ? 1 : 0); }
-        me.highlight([], true);
-        me.movePtr(me.prev, me.prev, 1);
-      } else {
-        if (!me.shown) {
-          me.shown = true;
-          var face = me.cur === 4 ? 6 : me.cur === 3 ? 4 : me.cur + 1;
-          for (var j = 0; j < 6; j++) me.faces[j].setAttribute("opacity", j === face - 1 ? 1 : 0);
-          setT(me.st1, "step " + me.k + ": update " + (me.cur === 3 ? "one of " : "") + NAMES[me.cur]);
-        }
-        me.movePtr(me.prev, me.cur, (t - 420) / 260);
-        me.highlight(t > 560 ? [me.cur] : [], true);
-        me.blend([me.cur], (t - 640) / 560);
-      }
-    } else {
-      var ph = t < 1400 ? 0 : t < 2200 ? 1 : t < 3800 ? 2 : 3;
-      if (ph !== me.phase) {
-        me.phase = ph;
-        var msgs = [["each processor updates its block", "round " + me.k + ": all blocks at once"],
-                    ["the results go to the coordinator", "round " + me.k],
-                    ["the coordinator decides", "round " + me.k],
-                    ["new prices go back to the blocks", "then the next round"]][ph];
-        setT(me.st1, msgs[0]); setT(me.st2, msgs[1]);
-        for (var c = 0; c < me.cpus.length; c++) {
-          var rr = me.cpus[c].querySelector("rect");
-          rr.setAttribute("fill", ph === 0 ? "#c8462b" : "#fff"); rr.setAttribute("stroke", ph === 0 ? "#c8462b" : "#8aa2c4");
-          me.cpus[c].querySelector("text").style.fill = ph === 0 ? "#fff" : "#1f3f73";
-        }
-        me.highlight(ph === 0 ? me.all : [], false);
-        var act = ph === 2;
-        me.cb.setAttribute("fill", act ? "#224b8d" : "#f4f7fb");
-        me.c1.setAttribute("style", act ? "fill:#fff" : "fill:#1f3f73");
-        me.c2.setAttribute("style", act ? "fill:#fff" : ""); me.c3.setAttribute("style", act ? "fill:#fff" : "");
-        if (!act) { me.c2.textContent = "checks agreement,"; me.c3.textContent = "sets prices"; }
-        for (var d = 0; d < me.dots.length; d++) {
-          me.dots[d].setAttribute("opacity", ph === 1 || ph === 3 ? 1 : 0);
-          me.dots[d].setAttribute("fill", ph === 3 ? "#c9971c" : "#224b8d");
-        }
-      }
-      if (ph === 0) me.blend(me.all, (t - 200) / 900);
-      if (ph === 2) {
-        var half = t < 3000;
-        me.c2.textContent = half ? "checks that the" : "sets new prices";
-        me.c3.textContent = half ? "blocks agree" : "for the blocks";
-      }
-      if (ph === 1 || ph === 3) {
-        var u = ease(ph === 1 ? (t - 1400) / 800 : (t - 3800) / 800);
-        for (var q = 0; q < me.links.length; q++) {
-          var L = me.links[q], x1 = +L.getAttribute("x1"), y1 = +L.getAttribute("y1"), x2 = +L.getAttribute("x2"), y2 = +L.getAttribute("y2");
-          var w = ph === 1 ? u : 1 - u;
-          me.dots[q].setAttribute("cx", (x1 + (x2 - x1) * w).toFixed(1)); me.dots[q].setAttribute("cy", (y1 + (y2 - y1) * w).toFixed(1));
-        }
-      }
-    }
-  };
-
-  var panels = Array.prototype.map.call(root.querySelectorAll("svg.bp"), function (s) { return new Panel(s); });
-  var running = false, visible = false, userPaused = !!reduce, begun = false, raf = null, last = null;
-  function loop(ts) {
-    if (last === null) last = ts;
-    var dt = Math.min(ts - last, 80); last = ts;
-    panels.forEach(function (p) { p.advance(dt); });
-    raf = requestAnimationFrame(loop);
-  }
-  function update() {
-    var go = visible && !userPaused;
-    if (go && !running) {
-      running = true; last = null;
-      if (!begun) { begun = true; panels.forEach(function (p) { p.begin(); }); }
-      raf = requestAnimationFrame(loop);
-    } else if (!go && running) {
-      running = false; cancelAnimationFrame(raf);
-    }
-    btn.textContent = userPaused ? "▶ Play the animation" : "❚❚ Pause the animation";
-    btn.setAttribute("aria-pressed", userPaused ? "false" : "true");
-  }
-  btn.hidden = false;
-  btn.addEventListener("click", function () { userPaused = !userPaused; if (!userPaused) visible = true; update(); });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; }); update(); }, { threshold: 0.35 }).observe(root);
-  } else { visible = true; }
-  update();
-})();
-</script>
+</div>
+<div class="rx-controls" role="group" aria-label="Playback" hidden>
+<button type="button" data-action="back">Back</button>
+<button type="button" data-action="play">Play</button>
+<button type="button" data-action="next">Next</button>
+<button type="button" data-action="reset">Reset</button>
+</div>
+</section>
 
 <h2 id="inexact">Inexact Optimization</h2>
-<p>In <a href="/research/my-work/index.html#tr">trust-region methods</a> and augmented Lagrangian methods, a single step can require solving another optimization problem. Early on, a rough solution may be enough. I develop stopping rules that tell us when to accept an approximate solution and move to the next step while preserving convergence guarantees.</p>
+<p>Updating a block can itself require solving an optimization problem. How much work should we spend on it before moving to the next block? My research asks when an approximate solution is accurate enough to preserve convergence.</p>
+<p>In this example, the star marks the exact minimizer <i>y</i>★ of the current subproblem. The dashed line shows the distance <i>d</i> from the trial point to the star. The shaded disk has radius ε. We can stop as soon as <i>d</i> ≤ ε.</p>
 
-<div class="fig">
-<svg class="sv" id="in-svg" data-steps="{&quot;p&quot;:[[39.9,98.6],[179.9,143.0],[199.3,178.6],[254.6,174.3],[277.3,186.0],[283.4,178.0],[294.8,178.2],[298.0,171.1],[299.9,170.4]],&quot;t&quot;:[[128.6,161.2],[222.0,168.7],[238.9,188.1],[272.9,177.4],[288.6,181.4],[291.4,175.6],[298.5,174.0],[299.6,169.1]],&quot;r&quot;:[72.3,32.9,27.4,12.5,8.2,5.6,3.7,1.7]}" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Contour lines of a bowl-shaped function with the solution marked by a star. A red path of inexact steps approaches the solution. Around each exact-step target there is a shaded circle of allowed error, and the circles shrink as the path gets closer to the solution." xmlns="http://www.w3.org/2000/svg">
-<rect x="10" y="10" width="580" height="310" rx="6" fill="#fbfcfe" stroke="#d5deec" stroke-width="1"/>
-<defs><clipPath id="inclip"><rect x="10" y="10" width="580" height="310" rx="6"/></clipPath></defs>
-<g clip-path="url(#inclip)"><ellipse cx="300" cy="165" rx="54.2" ry="22" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="108.4" ry="44.1" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="162.6" ry="66.1" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="216.8" ry="88.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="271" ry="110.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="325.2" ry="132.2" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/>
-<ellipse cx="300" cy="165" rx="383.2" ry="155.8" transform="rotate(159 300 165)" fill="none" stroke="#9fb3d6" stroke-width="1"/></g>
-<circle cx="128.6" cy="161.2" r="72.3" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="0"/>
-<circle cx="222" cy="168.7" r="32.9" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="1"/>
-<circle cx="238.9" cy="188.1" r="27.4" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="2"/>
-<circle cx="272.9" cy="177.4" r="12.5" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="3"/>
-<circle cx="288.6" cy="181.4" r="8.2" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="4"/>
-<circle cx="291.4" cy="175.6" r="5.6" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="5"/>
-<circle cx="298.5" cy="174" r="3.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="6"/>
-<circle cx="299.6" cy="169.1" r="1.7" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13" class="in-d" data-k="7"/>
-<line id="in-guide" stroke="#6f7d91" stroke-width="1.4" stroke-dasharray="4 3" opacity="0"/>
-<circle cx="128.6" cy="161.2" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="0"/>
-<circle cx="222" cy="168.7" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="1"/>
-<circle cx="238.9" cy="188.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="2"/>
-<circle cx="272.9" cy="177.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="3"/>
-<circle cx="288.6" cy="181.4" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="4"/>
-<circle cx="291.4" cy="175.6" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="5"/>
-<circle cx="298.5" cy="174" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="6"/>
-<circle cx="299.6" cy="169.1" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4" class="in-t" data-k="7"/>
-<polyline id="in-path" points="39.9,98.6 179.9,143 199.3,178.6 254.6,174.3 277.3,186 283.4,178 294.8,178.2 298,171.1 299.9,170.4" fill="none" stroke="#c8462b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="39.9" cy="98.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="0"/>
-<circle cx="179.9" cy="143" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="1"/>
-<circle cx="199.3" cy="178.6" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="2"/>
-<circle cx="254.6" cy="174.3" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="3"/>
-<circle cx="277.3" cy="186" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="4"/>
-<circle cx="283.4" cy="178" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="5"/>
-<circle cx="294.8" cy="178.2" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="6"/>
-<circle cx="298" cy="171.1" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="7"/>
-<circle cx="299.9" cy="170.4" r="3.6" fill="#c8462b" stroke="none" stroke-width="1" class="in-p" data-k="8"/>
-<circle cx="300" cy="165" r="10" fill="none" stroke="#224b8d" stroke-width="1.6" id="in-ring" opacity="0"/>
-<polygon points="300,156 302.4,161.8 308.6,162.2 303.8,166.2 305.3,172.3 300,169 294.7,172.3 296.2,166.2 291.4,162.2 297.6,161.8" fill="#224b8d" stroke="none" stroke-width="1"/>
-<circle cx="39.9" cy="98.6" r="5" fill="#c8462b" stroke="#fff" stroke-width="1.6" id="in-pt" opacity="0"/>
-<text x="37.9" y="86.6" class="b">start</text>
-<text x="296" y="149" class="b m" style="fill:#224b8d">solution</text>
-<rect x="362" y="218" width="214" height="82" rx="4" fill="#fff" stroke="#d5deec" stroke-width="1"/>
-<circle cx="378" cy="233" r="3.6" fill="#fff" stroke="#6f7d91" stroke-width="1.4"/>
-<text x="390" y="237" class="s">where an exact step would go</text>
-<circle cx="378" cy="255" r="9" fill="#c8462b" stroke="none" stroke-width="1" fill-opacity="0.13"/>
-<text x="390" y="259" class="s">error allowed in that step</text>
-<circle cx="378" cy="277" r="3.6" fill="#c8462b" stroke="none" stroke-width="1"/>
-<text x="390" y="281" class="s">where the inexact step lands</text>
-</svg>
+<section class="rx-demo" id="in-demo" aria-label="When to stop solving one subproblem">
+<div class="rx-choose" role="group" aria-label="Distance tolerance" hidden>
+<span>Tolerance</span>
+<button type="button" data-eps="0.6" aria-pressed="true">ε = 0.60</button>
+<button type="button" data-eps="0.3" aria-pressed="false">ε = 0.30</button>
 </div>
-<p class="anim-ctl"><button type="button" id="in-replay" class="abtn" hidden>&#8635; Replay</button></p>
-<p class="cap">Each red point is an approximate step. The shaded circles show how the allowed error shrinks as the iterates approach the solution marked by a star.</p>
-<script>
-(function () {
-  var svg = document.getElementById("in-svg"); if (!svg || !window.requestAnimationFrame) return;
-  var D = JSON.parse(svg.getAttribute("data-steps"));   // {p: points, t: targets, r: radii}
-  var P = D.p, Tg = D.t, R = D.r, n = Tg.length;
-  var path = document.getElementById("in-path"), pt = document.getElementById("in-pt"), guide = document.getElementById("in-guide");
-  var ring = document.getElementById("in-ring"), btn = document.getElementById("in-replay");
-  var disks = svg.querySelectorAll(".in-d"), tgts = svg.querySelectorAll(".in-t"), dots = svg.querySelectorAll(".in-p");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STEP = 1000, raf = null, t0 = null;
-  function clamp(u) { return Math.min(1, Math.max(0, u)); }
-  function ease(u) { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
-  function pts(k, x, y) {
-    var a = [];
-    for (var i = 0; i <= k; i++) a.push(P[i][0] + "," + P[i][1]);
-    if (x !== undefined) a.push(x.toFixed(1) + "," + y.toFixed(1));
-    return a.join(" ");
-  }
-  function state(k) {   // steps 0..k-1 finished
-    for (var i = 0; i < n; i++) {
-      disks[i].setAttribute("r", i < k ? R[i] : 0); disks[i].setAttribute("opacity", i < k ? 1 : 0);
-      tgts[i].setAttribute("opacity", i < k ? 1 : 0);
-    }
-    for (var j = 0; j < dots.length; j++) dots[j].setAttribute("opacity", j <= k ? 1 : 0);
-    path.setAttribute("points", pts(k));
-  }
-  function final() {
-    state(n); pt.setAttribute("opacity", 0); guide.setAttribute("opacity", 0); ring.setAttribute("opacity", 0);
-  }
-  var T = n * STEP;
-  function frame(ts) {
-    if (t0 === null) t0 = ts;
-    var t = ts - t0;
-    if (t >= T) {
-      final();
-      var u = clamp((t - T) / 900);
-      ring.setAttribute("r", (10 + 18 * u).toFixed(1)); ring.setAttribute("opacity", (1 - u).toFixed(2));
-      if (u < 1) { raf = requestAnimationFrame(frame); } else { raf = null; }
-      return;
-    }
-    var k = Math.floor(t / STEP), r = t - k * STEP;
-    state(k);
-    var a = P[k], g = Tg[k], b = P[k + 1];
-    // the exact step: a dashed guide toward the target, which appears
-    var e1 = ease(r / 260);
-    guide.setAttribute("x1", a[0]); guide.setAttribute("y1", a[1]);
-    guide.setAttribute("x2", (a[0] + (g[0] - a[0]) * e1).toFixed(1)); guide.setAttribute("y2", (a[1] + (g[1] - a[1]) * e1).toFixed(1));
-    guide.setAttribute("opacity", r < 850 ? 1 : clamp((1000 - r) / 150));
-    tgts[k].setAttribute("opacity", clamp((r - 150) / 150));
-    // the error allowed in this step
-    disks[k].setAttribute("opacity", r > 220 ? 1 : 0);
-    disks[k].setAttribute("r", (R[k] * ease((r - 220) / 300)).toFixed(1));
-    // the inexact step lands somewhere in the disk
-    var e2 = ease((r - 540) / 330), x = a[0] + (b[0] - a[0]) * e2, y = a[1] + (b[1] - a[1]) * e2;
-    pt.setAttribute("cx", x.toFixed(1)); pt.setAttribute("cy", y.toFixed(1));
-    path.setAttribute("points", r > 540 ? pts(k, x, y) : pts(k));
-    if (r > 870) dots[k + 1].setAttribute("opacity", 1);
-    raf = requestAnimationFrame(frame);
-  }
-  function play() {
-    if (raf) cancelAnimationFrame(raf);
-    t0 = null; state(0); pt.setAttribute("opacity", 1); ring.setAttribute("opacity", 0);
-    pt.setAttribute("cx", P[0][0]); pt.setAttribute("cy", P[0][1]);
-    raf = requestAnimationFrame(frame);
-  }
-  btn.hidden = false;
-  btn.addEventListener("click", play);
-  if (reduce) { final(); return; }
-  state(0); pt.setAttribute("opacity", 1); guide.setAttribute("opacity", 0);
-  var started = false;
-  function start() { if (!started) { started = true; play(); } }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(start, 400); } });
-    }, { threshold: 0.6 });
-    io.observe(svg);
-  } else { start(); }
-})();
-</script>
+<div class="rx-pair">
+<svg id="in-svg" class="rx-plot" viewBox="0 0 360 252" role="img" aria-label="A trial point approaches the exact subproblem minimizer" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#d3deed" stroke-width="1">
+<ellipse cx="229" cy="154" rx="275" ry="158.77"/>
+<ellipse cx="229" cy="154" rx="211" ry="121.82"/>
+<ellipse cx="229" cy="154" rx="146" ry="84.29"/>
+<ellipse cx="229" cy="154" rx="92" ry="53.12"/>
+<ellipse cx="229" cy="154" rx="49" ry="28.29"/>
+</g>
+<circle class="rx-radius" cx="229" cy="154" r="31.8" fill="#d3eee4" fill-opacity=".85" stroke="#26715a" stroke-width="1.6"/>
+<path d="M237 148 L278 109 H331" stroke="#335682" fill="none"/>
+<text x="304" y="100" text-anchor="middle">Target y★</text>
+<text x="47" y="32" text-anchor="end">Start</text>
+<polyline class="rx-path" fill="none" stroke="#a64b2c" stroke-width="2" stroke-linejoin="round"/>
+<g class="rx-trials" stroke="white" stroke-width="1.5" fill="#b44c28"></g>
+<line class="rx-distance" x1="59.4" y1="26.8" x2="229" y2="154" stroke="#224b8d" stroke-width="1.8" stroke-dasharray="4 3"/>
+<path transform="translate(229 154) scale(.80) translate(-229 -154)" d="M229 144.5l2.6 6.2 6.7.55-5.1 4.35 1.6 6.55-5.8-3.5-5.8 3.5 1.6-6.55-5.1-4.35 6.7-.55z" fill="#1e4077" stroke="white" stroke-width="1.1"/>
+<circle class="rx-point" cx="59.4" cy="26.8" r="5.8" fill="#b54423" stroke="#fff" stroke-width="2"/>
+</svg>
+<div class="rx-explain" role="status" aria-atomic="true">
+<div class="rx-count">Starting point</div>
+<div>Distance to the minimizer</div>
+<div class="rx-test">4.00 &gt; 0.60</div>
+<strong class="rx-title">d &gt; ε · Keep solving</strong>
+<div class="rx-note">The trial point lies outside the disk. Each step halves the distance. With ε = 0.60, we can stop after three steps at distance 0.50.</div>
+</div>
+</div>
+<div class="rx-controls" role="group" aria-label="Playback" hidden>
+<button type="button" data-action="back">Back</button>
+<button type="button" data-action="play">Play</button>
+<button type="button" data-action="next">Next</button>
+<button type="button" data-action="reset">Reset</button>
+</div>
+</section>
+
+<p>With ε = 0.60, we stop after three steps. Tightening ε to 0.30 costs one more step. The next subproblem may have a different minimizer, so solving this one to high precision can waste work.</p>
+<p>In practice, we rarely know the exact minimizer. I study how to replace this distance test with quantities we can compute, such as a measure of stationarity. This question arises in my work on <a href="/research/my-work/index.html#bcd">block methods</a>, <a href="/research/my-work/index.html#tr">trust-region methods</a> and augmented Lagrangian methods.</p>
+<details class="rx-math"><summary>Why does the distance halve?</summary>
+<p>Write <i>u</i> and <i>v</i> for the two coordinates relative to the star. The contours show the quadratic (<i>u</i>² + 3<i>v</i>²)/2. Gradient descent with step size 1/2 takes (<i>u</i>, <i>v</i>) to (<i>u</i>/2, −<i>v</i>/2). The second coordinate changes sign, so the path zigzags even as the distance halves.</p>
+</details>
+</div>
+<script src="/research-demos.js?v=1" defer="defer"></script>
 
 <h2 id="directions">Current Research Directions</h2>
 <ul>
